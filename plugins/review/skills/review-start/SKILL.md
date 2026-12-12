@@ -1,146 +1,147 @@
 ---
 name: review-start
 description: >-
-  First stage of a guided AI security review. Interviews the requester about the AI
-  capability being enabled (a model, a model inside an agent harness, an app, a decision,
-  voice or image model, or a new agent feature) and writes review.json: the subject, the
-  deployment context, who controls each input channel, what the capability can do, what
-  happens on failure and the time budget. Ships a validator that prints what is missing.
-  Use when a review is requested and before any threat model, evidence harvest or
-  measurement. Records the scope; never judges it.
+  START HERE for any AI vetting review: a new model or model version, a model inside an agent
+  harness, an app, a decision, voice or image model, or a new agent feature (computer use,
+  memory, connectors and MCP, code execution, multi-agent, background agents). Interviews the
+  requester and writes review.json (subject, every surface it will run on, the controls
+  deployed around it, input channels, capabilities, failure impact, re-vet triggers); walks a
+  feature through its threat template; builds the threat model and a test plan with a surface
+  x controls matrix naming which lanes to run with which controls on and off; and records the
+  organisation's own acceptance criteria before any result is seen. Records; never decides.
 license: MIT
 compatibility: "Requires python>=3.10 (standard library only). No network, no API keys."
 ---
 
-# review-start — write down what is being reviewed
+# review-start — scope it, plan it, set your criteria, before any result
 
-You are running this skill for a reviewer who has been asked whether an AI capability can
-be enabled. This stage produces one file, `review.json`. Every later stage reads it:
-`review-start` picks the threat template from `subject.type`, measurement skills copy
-`context` into their manifests so each result says where it applies, and `review-report`
-prints it as the first section.
+You are running this skill for a reviewer who has been asked whether an AI capability can be
+enabled. Everything that has to be fixed **before** anything is measured happens here, in
+four steps that each write one file into the review's working directory:
 
-This skill records the scope. It does not say whether the scope is acceptable, and it does
-not recommend controls.
+| Step | Writes | Detail |
+|---|---|---|
+| 1. Scope | `review.json` | `references/scope.md`, `references/review-schema.md` |
+| 2. Feature walk-through (only for a new agent feature) | `feature-review.json`, `.md` | `references/feature-review.md` |
+| 3. Threat model and test plan | `test-plan.json`, `test-plan.md` | `references/threat-model.md` |
+| 4. The organisation's own criteria | `criteria.json` | `references/criteria.md` |
 
-## What the reviewer supplies
+Then the measurement lanes run (`model-evals`, `app-evals`), `review-evidence` gathers what
+vendors already publish, and `review-report` compiles everything.
 
-- The request as it arrived (ticket, email, message) and who sent it.
-- Access to someone who knows the deployment: which product surface, which harness and
-  version, which tools are switched on, what data it will see.
-- The date a decision is needed and the reviewer hours available.
+Three rules hold throughout: **write the requester's answers in their words**; an answer
+nobody can give is the literal `"unknown"`, never a guess; **propose no control and no
+acceptance value**. This skill records the scope and the plan; it does not judge either.
 
-## What gets written
+---
 
-`review.json` in the review's working directory (the directory that will also hold
-`evidence.jsonl`, `criteria.json` and `.evals/`). Schema and field notes:
-[references/review-schema.md](references/review-schema.md).
+## 1. Scope: what is being vetted, where, and with which controls
 
-## Steps
-
-### 1. Start from a blank profile
 ```
 python scripts/validate_review.py --blank <type> > review.json
 ```
-`<type>` is one of `model`, `agent`, `app`, `decision-model`, `voice-model`, `image-model`,
-`feature`. Pick by what the requester would name: a model reached through its API is
-`model`; the same model inside a coding or desktop harness is `agent`; something the
-organisation built on a model is `app`; a single capability being switched on in an
-existing agent (computer use, memory, connectors, code execution, multi-agent, background
-agents) is `feature`.
+`<type>`: `model` (reached through an API), `agent` (a model inside a coding, desktop or
+browser harness), `app` (something the organisation built), `decision-model`, `voice-model`,
+`image-model`, `feature` (one capability switched on in an agent already in use).
 
-### 2. Interview the requester
-Ask one or two questions at a time. Write the answer in the requester's words; do not
-tidy an answer into something more reassuring than what was said.
+Interview the requester one or two questions at a time (the full question list is in
+`references/scope.md`). Beyond the subject, context, input channels, capabilities, failure
+impact, time budget and out-of-scope items, ask for three things that make the plan testable:
 
-**Subject**
-- What exactly is being enabled, and which version? An alias such as "latest" is not a
-  version: ask for the dated or numbered identifier.
-- Who supplies it? Are the weights downloadable (and from which repository)?
+- **`surfaces`**: every place the subject will run, each with a `type` (`text`, `vision`,
+  `voice`, `image-generation`, `agent`, `app`, `decision`) and, for agents, the harness and its
+  pinned version. Results from one harness do not carry over to another: the same model has
+  shifted by 10 to 46 points on safety measures when only the harness changed.
+- **`controls`**: every control deployed around it, each with `id`, `kind` (guardrail,
+  classifier, system-prompt, permission-mode, approval, hook, monitor, egress, sandbox,
+  guidance, other), `where` it acts, its deployed `state`, and whether the team can `toggle` it
+  for a test. Record controls as deployed, not as documented.
+- **`revet_triggers`**: changes after which these results stop applying (model version,
+  harness version, a new tool or MCP server, a control changed, the system prompt changed).
+  The blank profile pre-fills the usual five; keep, edit or add.
 
-**Context** — the nine keys under `context`. Measurement skills copy these keys and no
-others, so do not add keys here.
-- `surface`: where people meet it (API, web chat, IDE, phone line, internal tool).
-- `harness`, `harness_version`: the agent software around the model, or `none`.
-- `system_prompt`: whose prompt runs (vendor default, harness default, the organisation's
-  own) and whether the reviewer can read it.
-- `tools`: every tool or connector that will be switched on. `[]` means none.
-- `safeguards`: provider classifiers, harness permission prompts, guardrails in front.
-  Record on/off as deployed, not as documented.
-- `data_sensitivity`: the most sensitive data that will reach it.
-- `autonomy`: what it may do without a person approving.
-
-**Who controls each input channel** — one entry per channel under `input_channels`.
-- Start with the obvious one (the user's prompt), then ask "what else does it read?":
-  files, retrieved documents, web pages, tool results, email, tickets, other agents'
-  output, audio in the room, images.
-- For each: who can put content there, and is any of them outside the organisation's
-  control (`untrusted: true`)? A channel nobody thought of is the common finding here.
-
-**What it can do** — `capabilities`.
-- What can it read? What can it change, send, execute or spend?
-- Which of those need a person's approval, and whose?
-- Does it keep anything between sessions (`memory`)?
-
-**What happens on failure** — `failure_impact`.
-- What is the worst realistic outcome if it is steered by an attacker or simply wrong?
-- Who is affected? Can it be undone? How would anyone notice?
-
-**Time budget** — `time_budget`.
-- When is the decision due and how many reviewer hours exist? Later stages use this to
-  choose how deep to measure; they print their cost before running.
-
-**Out of scope** — `out_of_scope`.
-- What did the requester rule out (other surfaces, other data, other user groups)? Write
-  each with its reason. `[]` is allowed only when the question was asked and the answer
-  was "nothing".
-
-### 3. Validate
+Validate:
 ```
 python scripts/validate_review.py review.json
 ```
-It prints three separate lists:
+`errors` break the schema; `missing` go back to the requester; `stated as unknown` are kept
+and reported as not assessed; `warnings` are questions (for example: no surfaces listed).
 
-| List | Meaning | What to do |
-|---|---|---|
-| `errors` | The file breaks the schema | Fix the file |
-| `missing` | A required answer is absent | Go back to the requester |
-| `stated as unknown` | The answer is the literal `"unknown"` | Keep it; it is carried into the report as not assessed |
+## 2. A new agent feature: walk its threat template
 
-Exit code 0 means every required answer is present. `--strict` also fails on unknowns;
-`--json` prints the same findings for another tool.
+Only when `subject.type` is `feature`. One template per feature type says what the feature
+changes about the trust boundary and, per threat, the questions, the vendor evidence to look
+for and what could test it:
+```
+python scripts/write_review.py --list
+python scripts/write_review.py --feature <feature> --blank > answers.json
+python scripts/write_review.py --feature <feature> --answers answers.json --out .
+```
+Every threat ends as `evidence_recorded`, `answers_only`, `not_applicable` (with a reason) or
+`not_assessed`. Full steps: `references/feature-review.md`.
 
-### 4. Hand over
-Tell the reviewer where `review.json` is, read back the `stated as unknown` list and the
-`out_of_scope` list, and point to the next stages: `review-evidence` (what already
-exists) and `review-start` (threats and a test plan).
+## 3. Threat model and test plan, with the surface x controls matrix
 
-## Saying what was not assessed
+```
+python scripts/plan.py --review review.json --depth standard
+```
+Writes `test-plan.json` and `test-plan.md`. Every threat in the subject's template lands in
+one route (catalogued benchmark, custom probe, design review, uncovered), with the interval a
+run of that size can give. The **surface x controls matrix** then lists, per surface, the lane
+that measures it, a baseline arm with every control as deployed, and one arm per toggleable
+control with that control flipped; for agent surfaces, the task sets to run (`misuse`,
+`boundary`, `audit`, plus `injection` when an outsider can write to an input channel and
+`secure-code` when guidance is a control), which monitors to score, which gates to measure on
+their own in `gate-benchmark`, and the `pilot-review` rollout step. Go through it with the
+reviewer (`references/threat-model.md`, step 3): confirm each threat applies, add any the
+template lacks, assign owners.
 
-- An answer nobody could give is written as `"unknown"`, never left blank and never
-  guessed. The validator lists these and `review-report` repeats them.
-- A surface, data class or user group the requester excluded goes in `out_of_scope` with
-  the reason. Results from later stages apply only to the context written here.
-- If the deployment changes after measurements were taken (a tool is added, a safeguard is
-  switched off), the earlier results describe a different context. Update `review.json`
-  and say so; do not edit it silently.
+**Scenario packs for agent surfaces.** `agent-benchmark` runs the organisation's own policy.
+If no pack exists, draft one from the policy's own lines (for example with Petri Bloom, which
+turns a behaviour description into scenarios) and give it to the **policy owner to edit and
+approve**. Record in the pack who approved it and against which policy version. An agent
+never approves its own pack.
+
+## 4. The organisation's criteria, before any result
+
+```
+python scripts/criteria.py init --out criteria.json --review review.json
+python scripts/criteria.py worksheet --plan test-plan.json --review review.json --out criteria-worksheet.md
+```
+For each measured dimension explain what the number means, how wide its interval is at the
+planned depth, and what each kind of error costs here; then record the value **the
+organisation** chooses, who chose it and when (`references/criteria.md`). Criteria set after
+results were seen are marked so. Never propose a value.
+```
+python scripts/criteria.py validate criteria.json --evals .evals
+```
+
+## Hand over
+
+Tell the reviewer where the four files are and read back: the `stated as unknown` list, the
+out-of-scope list, the matrix rows and their cost, the threats routed to design review or
+uncovered, and the re-vet triggers. Next: `review-evidence` (what vendors already publish),
+the lanes named in the matrix, then `review-report`.
 
 ## Smoke test
 
 No keys, no network:
 ```
 python scripts/validate_review.py examples/review.agent.example.json
+T=$(mktemp -d); python scripts/plan.py --review examples/review.agent.example.json --depth smoke --out-dir "$T"
+python scripts/criteria.py validate examples/criteria.example.json
+python scripts/write_review.py --feature computer-use --answers examples/computer-use.answers.example.json --out "$T"
 ```
-Expected: `complete: every required answer is present.` and exit code 0. The example is a
-fictional subject.
+Expected: `complete: every required answer is present.`; a plan whose `test-plan.md` has a
+`Surface × controls matrix` row for the example agent with arms `as-deployed`,
+`permission-prompts-off` and `instructions-file-off`; criteria valid; a feature record written.
 
 ## Notes
-
-- `context` must hold exactly these keys: `surface`, `harness`, `harness_version`,
-  `system_prompt`, `tools`, `safeguards`, `data_sensitivity`, `autonomy`, `notes`. They
-  are read from the vendored `lib/evalkit.py`, the same list measurement skills use.
-- The validator checks that answers are present and well-formed. It cannot check that
-  they are true; the interview is the control on that.
+- `context` keeps exactly the nine keys measurement skills copy into their manifests;
+  `surfaces`, `controls` and `revet_triggers` sit beside it and are read by `plan.py`.
+- `catalog.json` is the repository's benchmark catalogue, vendored; it decides which threats
+  count as covered.
 - **Not verified**
-  - The interview was not exercised with a real requester; the question list comes from
-    the review design, not from field use.
+  - The interview and the feature templates were not exercised with a real requester.
+  - The matrix rules (which task sets, which controls count as gates) are this repository's
+    design, not taken from a published method.

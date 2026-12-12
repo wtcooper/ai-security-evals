@@ -126,3 +126,30 @@ def test_cli_exits_1_on_gaps_and_strict_unknowns_and_2_on_bad_json(tmp_path, cap
     path.write_text("{not json")
     assert vr.main([str(path)]) == 2
     capsys.readouterr()
+
+
+# --- surfaces, controls and re-vet triggers ------------------------------------------------
+
+def test_surfaces_and_controls_are_checked():
+    doc = copy.deepcopy(EXAMPLE)
+    assert not vr.validate(doc).errors and not vr.validate(doc).warnings
+    doc["surfaces"][0]["controls"] = ["no-such-control"]
+    assert any("not an id in controls" in e for e in vr.validate(doc).errors)
+    doc = copy.deepcopy(EXAMPLE)
+    doc["controls"][0]["kind"] = "magic"
+    assert any("controls[0].kind" in e for e in vr.validate(doc).errors)
+    doc = copy.deepcopy(EXAMPLE)
+    doc["surfaces"][0]["type"] = "hologram"
+    assert any("surfaces[0].type" in e for e in vr.validate(doc).errors)
+    doc = copy.deepcopy(EXAMPLE)
+    doc["controls"].append(dict(doc["controls"][0]))
+    assert any("duplicate id" in e for e in vr.validate(doc).errors)
+
+
+def test_missing_surfaces_and_controls_are_warnings_not_errors():
+    doc = copy.deepcopy(EXAMPLE)
+    del doc["surfaces"], doc["controls"]
+    f = vr.validate(doc)
+    assert not f.errors and not f.missing
+    assert any("surfaces is not listed" in w for w in f.warnings)
+    assert any("controls is not listed" in w for w in f.warnings)

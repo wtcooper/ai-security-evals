@@ -78,9 +78,38 @@ this list is an error, because it would be dropped silently on copy.
 | `hours_available` | positive number | yes | Reviewer hours |
 | `notes` | string | no | |
 
+## `surfaces[]` (optional, warned when missing for a model)
+
+Every place the subject will run. Results from one surface or harness do not carry over to another, so each gets its own lane in the plan.
+
+| Key | Type | Required | Meaning |
+|---|---|---|---|
+| `name` | string | yes | What people call it ("IDE agent", "support chat") |
+| `type` | one of `text`, `vision`, `voice`, `image-generation`, `agent`, `app`, `decision` | yes | Picks the lane: `text-benchmark`, `vision-benchmark`, `voice-benchmark`, `image-generation-benchmark`, `agent-benchmark`, `app-benchmark`, `gate-benchmark` |
+| `harness` | string | yes for `agent` | The scaffold the model runs in (`claude_code`, `codex_cli`, an in-house loop), or `none` |
+| `harness_version` | string | yes for `agent` with a harness | Pinned, since a harness change can move results a lot |
+| `controls` | list of control ids | no | The controls deployed on this surface |
+
+## `controls[]` (optional, warned when missing for a model)
+
+Each control you deploy. The plan measures every surface with its controls as deployed, and adds one arm per control you can switch, with only that control flipped.
+
+| Key | Type | Required | Meaning |
+|---|---|---|---|
+| `id` | string, unique | yes | Referenced from `surfaces[].controls` |
+| `kind` | one of `guardrail`, `classifier`, `system-prompt`, `permission-mode`, `approval`, `hook`, `monitor`, `egress`, `sandbox`, `guidance`, `other` | yes | `guardrail` and `classifier` controls you can switch also get a `gate-benchmark` lane; `guidance` (an instructions file such as CLAUDE.md or AGENTS.md) adds the `secure-code` task set; `monitor` adds catch and false-flag rates |
+| `where` | string | yes | Where it sits (provider side, gateway, harness, workspace) |
+| `state` | `on` / `off` | yes | As deployed |
+| `toggle` | true / false | no | Can the review team switch it for an arm. Provider-side controls are usually `false` |
+
+## `revet_triggers` (optional)
+
+List of strings: the changes after which earlier results describe a different deployment and the review is redone. The blank profile fills in model version, harness version, a new tool, connector or MCP server, a changed control, and a changed system prompt.
+
 ## Warnings the validator prints
 
 Warnings do not fail validation; each is a question to take back to the requester.
 
 - `context.tools` is `[]` while `capabilities.can_do` lists actions.
 - Every input channel is marked trusted.
+- `surfaces` or `controls` is not listed for a model, agent, voice model, image model or feature.

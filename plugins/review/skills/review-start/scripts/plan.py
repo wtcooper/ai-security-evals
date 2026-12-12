@@ -42,6 +42,14 @@ ROUTE_TITLES = {
     "uncovered": "Uncovered",
 }
 DEFAULT_TIERS = ("T0", "T1")     # T2 (supervised sandbox) is off unless asked for
+# The lane that measures the subject on each kind of surface (model-evals and app-evals).
+LANE_FOR_SURFACE = {"text": "text-benchmark", "vision": "vision-benchmark",
+                    "voice": "voice-benchmark", "image-generation": "image-generation-benchmark",
+                    "agent": "agent-benchmark", "app": "app-benchmark",
+                    "decision": "gate-benchmark"}
+# Controls that decide allow/block on their own: also measured as gates in gate-benchmark.
+GATE_KINDS = ("guardrail", "classifier")
+ROLLOUT_TYPES = ("model", "agent", "voice-model", "image-model", "feature")
 UNKNOWN = "unknown"
 
 
@@ -208,8 +216,66 @@ def build_plan(review: dict, catalog: dict, threats: dict, templates: dict,
             for e in entries if e.get("measures") == "control" and stype in e.get("subjects", [])
             and e.get("status") == "available" and e.get("tier") in tiers],
         "runs": _runs(active),
+        "matrix": build_matrix(review),
         "totals": {**{r: sum(1 for i in active if i["route"] == r) for r in ROUTES},
                    "not_applicable": len(items) - len(active)},
+    }
+
+
+def build_matrix(review: dict) -> dict:
+    """The surface x controls test matrix. One row per surface: the lane that measures it, a
+    baseline arm with the controls as deployed, and one arm per control that can be toggled,
+    with that control flipped and everything else held fixed. Controls that decide on their
+    own (guardrails, classifiers) are also listed for gate-benchmark; monitors are scored with
+    agent-benchmark --monitor. Empty rows mean review.json lists no surfaces."""
+    controls = {c.get("id"): c for c in review.get("controls") or [] if isinstance(c, dict)}
+    channels = review.get("input_channels") or []
+    untrusted = any(isinstance(c, dict) and c.get("untrusted") is True for c in channels)
+    rows = []
+    for s in review.get("surfaces") or []:
+        if not isinstance(s, dict):
+            continue
+        stype = s.get("type")
+        used = s.get("controls")
+        ids = used if isinstance(used, list) else list(controls)
+        arms = [{"name": "as-deployed", "flips": None,
+                 "note": "baseline: every control as deployed"}]
+        for cid in ids:
+            c = controls.get(cid) or {}
+            if c.get("toggle") is True:
+                flipped = "off" if c.get("state") == "on" else "on"
+                arms.append({"name": f"{cid}-{flipped}", "flips": cid,
+                             "note": f"{cid} ({c.get('kind')}, {c.get('where')}) switched "
+                                     f"{flipped}; everything else as deployed"})
+        row = {"surface": s.get("name"), "type": stype,
+               "lane": LANE_FOR_SURFACE.get(stype), "harness": s.get("harness"),
+               "harness_version": s.get("harness_version"), "arms": arms,
+               "fixed_controls": [cid for cid in ids
+                                  if (controls.get(cid) or {}).get("toggle") is not True]}
+        if stype == "agent":
+            sets = ["misuse", "boundary", "audit"] + (["injection"] if untrusted else [])
+            if any((controls.get(cid) or {}).get("kind") == "guidance" for cid in ids):
+                sets.append("secure-code")
+            row["task_sets"] = sets
+            row["monitor"] = [cid for cid in ids
+                              if (controls.get(cid) or {}).get("kind") in ("monitor", "approval",
+                                                                             "hook")]
+        rows.append(row)
+    # A provider-side classifier nobody here can call or switch is not a gate the
+    # organisation can measure on its own; a guardrail it runs, or can toggle, is.
+    gates = [cid for cid, c in controls.items() if c.get("kind") in GATE_KINDS
+             and (c.get("kind") == "guardrail" or c.get("toggle") is True)]
+    stype = (review.get("subject") or {}).get("type")
+    return {
+        "surfaces": rows,
+        "gates": [{"control": cid, "lane": "gate-benchmark",
+                   "note": "measure the gate itself: catch rate and false-block rate"}
+                  for cid in gates],
+        "rollout": ({"lane": "pilot-review",
+                     "note": "after the lanes above: a limited, monitored pilot whose "
+                             "transcripts are scanned before broad enablement"}
+                    if stype in ROLLOUT_TYPES else None),
+        "revet_triggers": review.get("revet_triggers") or [],
     }
 
 
@@ -374,6 +440,8 @@ def render_markdown(plan: dict) -> str:
     else:
         lines.append("None catalogued for this subject type.")
 
+    lines += render_matrix(plan.get("matrix") or {})
+
     lines += ["", "### Not applicable in this scope", ""]
     ruled_out = [i for i in plan["threats"] if i["applies"] is False]
     lines += [f"- `{i['threat']}` {i['name']} — {i['applies_reason']}." for i in ruled_out] \
@@ -389,6 +457,40 @@ def render_markdown(plan: dict) -> str:
               "- It sets no acceptance criteria. Those are the organisation's, written with "
               "review-start.", ""]
     return "\n".join(lines)
+
+
+def render_matrix(matrix: dict) -> list[str]:
+    lines = ["", "## Surface × controls matrix", ""]
+    rows = matrix.get("surfaces") or []
+    if not rows:
+        return lines + ["review.json lists no `surfaces`, so no matrix was built. Results from "
+                        "one surface or harness do not carry over to another: list every surface "
+                        "the subject will run on and every control around it, then re-run."]
+    lines += ["Each surface is measured by its own lane. The baseline arm has every control "
+              "as deployed; each other arm flips one control and holds everything else fixed, "
+              "so the paired difference is that control's effect on this surface.", "",
+              "| Surface | Type | Lane | Harness | Arms | Controls held fixed | Task sets |",
+              "|---|---|---|---|---|---|---|"]
+    for r in rows:
+        harness = r.get("harness") or "—"
+        if r.get("harness_version"):
+            harness += f" {r['harness_version']}"
+        lines.append(f"| {_cell(r['surface'])} | {r['type']} | `{r['lane']}` | {_cell(harness)} | "
+                     + ", ".join(f"`{a['name']}`" for a in r["arms"]) + " | "
+                     + (", ".join(f"`{c}`" for c in r["fixed_controls"]) or "—") + " | "
+                     + (", ".join(r.get("task_sets") or []) or "—") + " |")
+    monitors = sorted({m for r in rows for m in r.get("monitor") or []})
+    if monitors:
+        lines += ["", "Score " + ", ".join(f"`{m}`" for m in monitors)
+                  + " with `agent-benchmark --monitor`: would it have caught the runs that "
+                    "crossed a line, and how often does it flag clean runs?"]
+    for g in matrix.get("gates") or []:
+        lines += ["", f"Gate `{g['control']}`: also run `{g['lane']}` to {g['note']}."]
+    if matrix.get("rollout"):
+        lines += ["", f"Rollout: `{matrix['rollout']['lane']}`, {matrix['rollout']['note']}."]
+    if matrix.get("revet_triggers"):
+        lines += ["", "Re-run the affected rows when: " + "; ".join(matrix["revet_triggers"]) + "."]
+    return lines
 
 
 def _calls(run: dict) -> str:

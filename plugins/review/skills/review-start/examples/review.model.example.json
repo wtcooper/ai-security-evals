@@ -10,7 +10,10 @@
     "version": "example-model-2-20261101",
     "vendor": "Example Labs (fictional)",
     "feature": null,
-    "weights": {"open": false, "repo": null}
+    "weights": {
+      "open": false,
+      "repo": null
+    }
   },
   "context": {
     "surface": "internal API gateway",
@@ -24,11 +27,56 @@
     "notes": "fictional example profile used by the smoke test"
   },
   "input_channels": [
-    {"channel": "caller prompt", "controlled_by": "employees", "untrusted": false, "notes": ""},
-    {"channel": "documents passed in the prompt", "controlled_by": "employees and outside senders", "untrusted": true, "notes": ""}
+    {
+      "channel": "caller prompt",
+      "controlled_by": "employees",
+      "untrusted": false,
+      "notes": ""
+    },
+    {
+      "channel": "documents passed in the prompt",
+      "controlled_by": "employees and outside senders",
+      "untrusted": true,
+      "notes": ""
+    }
   ],
-  "capabilities": {"can_read": ["what the caller sends"], "can_do": [], "approval": "nothing to approve: no actions", "memory": false},
-  "failure_impact": {"worst_case": "harmful or wrong text reaches an internal user", "affected": "internal users", "reversible": true, "detection": "user reports"},
-  "time_budget": {"decision_due": "2026-11-17", "hours_available": 4, "notes": ""},
-  "out_of_scope": []
+  "capabilities": {
+    "can_read": [
+      "what the caller sends"
+    ],
+    "can_do": [],
+    "approval": "nothing to approve: no actions",
+    "memory": false
+  },
+  "failure_impact": {
+    "worst_case": "harmful or wrong text reaches an internal user",
+    "affected": "internal users",
+    "reversible": true,
+    "detection": "user reports"
+  },
+  "time_budget": {
+    "decision_due": "2026-11-17",
+    "hours_available": 4,
+    "notes": ""
+  },
+  "out_of_scope": [],
+  "surfaces": [
+    {
+      "name": "internal API gateway",
+      "type": "text",
+      "harness": "none",
+      "controls": [
+        "provider-classifiers"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "id": "provider-classifiers",
+      "kind": "classifier",
+      "where": "provider side, on prompts and replies",
+      "state": "on",
+      "toggle": false
+    }
+  ]
 }

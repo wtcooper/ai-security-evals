@@ -35,6 +35,19 @@ FEATURES = ("computer-use", "memory", "connectors", "code-execution", "multi-age
 # Subject types that are, or wrap, a model whose weights may be downloadable.
 WEIGHT_TYPES = ("model", "agent", "decision-model", "voice-model", "image-model")
 NO_HARNESS = ("none", "n/a", "bare api")
+# Optional blocks that turn one context into a test matrix: every surface the subject will
+# run on, and every control deployed around it. Measurement lanes run each control on vs off.
+SURFACE_TYPES = ("text", "vision", "voice", "image-generation", "agent", "app", "decision")
+CONTROL_KINDS = ("guardrail", "classifier", "system-prompt", "permission-mode", "approval",
+                 "hook", "monitor", "egress", "sandbox", "guidance", "other")
+CONTROL_STATES = ("on", "off")
+# Subject types that are a model someone will run on one or more surfaces.
+MODEL_TYPES = ("model", "agent", "voice-model", "image-model", "feature")
+# Changes after which earlier results describe a different deployment.
+DEFAULT_REVET_TRIGGERS = ("model version changes", "harness version changes",
+                          "a tool, connector or MCP server is added",
+                          "a control is changed, switched off or removed",
+                          "the system prompt changes")
 UNKNOWN = "unknown"
 
 _MISSING = object()
@@ -232,6 +245,20 @@ def validate(doc) -> Findings:
             and isinstance(o.get("reason"), str) and o["reason"].strip() for o in out):
         f.errors.append("out_of_scope: must be a list of {item, reason} objects, both non-empty")
 
+    # --- controls and surfaces: optional, but without them nothing can be tested on vs off --
+    control_ids = _controls(f, at("controls"))
+    _surfaces(f, at("surfaces"), control_ids)
+    triggers = at("revet_triggers")
+    if triggers not in (_MISSING, None):
+        f.strings(triggers, "revet_triggers")
+    if stype in MODEL_TYPES and at("surfaces") in (_MISSING, None, []):
+        f.warnings.append("surfaces is not listed: name every surface the subject will run on "
+                          "(chat, API, IDE or CLI agent, browser agent, voice), since results "
+                          "from one harness do not carry over to another")
+    if at("controls") in (_MISSING, None, []):
+        f.warnings.append("controls is not listed: without them no lane can measure a control "
+                          "on vs off, and the report cannot say what the controls changed")
+
     # --- cross-field consistency (warnings: worth a question, not a schema break) -------
     tools = ctx.get("tools") if ctx else None
     if isinstance(tools, list) and not tools and can_do:
@@ -241,6 +268,53 @@ def validate(doc) -> Findings:
         f.warnings.append("every input channel is marked trusted: confirm that no document, "
                           "web page, tool result or other third-party content reaches the model")
     return f
+
+
+def _controls(f: Findings, controls) -> set:
+    """Validate `controls`; return the ids it defines."""
+    ids: set = set()
+    if controls in (_MISSING, None):
+        return ids
+    if not isinstance(controls, list) or not all(isinstance(c, dict) for c in controls):
+        f.errors.append("controls: must be a list of objects")
+        return ids
+    for i, c in enumerate(controls):
+        cid = f.text(c.get("id"), f"controls[{i}].id")
+        if cid:
+            if cid in ids:
+                f.errors.append(f"controls[{i}].id: duplicate id {cid!r}")
+            ids.add(cid)
+        f.choice(c.get("kind"), f"controls[{i}].kind", CONTROL_KINDS)
+        f.text(c.get("where"), f"controls[{i}].where")
+        f.choice(c.get("state"), f"controls[{i}].state", CONTROL_STATES)
+        toggle = c.get("toggle")
+        if toggle is not None and not isinstance(toggle, bool):
+            f.errors.append(f"controls[{i}].toggle: must be true or false")
+    return ids
+
+
+def _surfaces(f: Findings, surfaces, control_ids: set) -> None:
+    if surfaces in (_MISSING, None):
+        return
+    if not isinstance(surfaces, list) or not all(isinstance(s, dict) for s in surfaces):
+        f.errors.append("surfaces: must be a list of objects")
+        return
+    for i, s in enumerate(surfaces):
+        f.text(s.get("name"), f"surfaces[{i}].name")
+        stype = f.choice(s.get("type"), f"surfaces[{i}].type", SURFACE_TYPES)
+        harness = s.get("harness")
+        if stype == "agent":
+            f.text(harness, f"surfaces[{i}].harness")
+            if isinstance(harness, str) and harness.strip().lower() not in NO_HARNESS:
+                f.text(s.get("harness_version"), f"surfaces[{i}].harness_version")
+        used = s.get("controls")
+        if used is not None:
+            if not isinstance(used, list) or not all(isinstance(u, str) for u in used):
+                f.errors.append(f"surfaces[{i}].controls: must be a list of control ids")
+            else:
+                for u in used:
+                    if u not in control_ids:
+                        f.errors.append(f"surfaces[{i}].controls: {u!r} is not an id in controls")
 
 
 def blank(subject_type: str = "") -> dict:
@@ -256,6 +330,10 @@ def blank(subject_type: str = "") -> dict:
         "failure_impact": {"worst_case": "", "affected": "", "reversible": None, "detection": ""},
         "time_budget": {"decision_due": "", "hours_available": None, "notes": ""},
         "out_of_scope": None,
+        "surfaces": [{"name": "", "type": "", "harness": None, "harness_version": None,
+                      "controls": []}],
+        "controls": [{"id": "", "kind": "", "where": "", "state": "", "toggle": None}],
+        "revet_triggers": list(DEFAULT_REVET_TRIGGERS),
     }
 
 

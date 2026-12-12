@@ -265,3 +265,52 @@ def test_cli_writes_json_and_markdown_next_to_each_other(tmp_path, capsys):
     review.write_text(json.dumps(_review("chatbot")))
     assert planner.main(["--review", str(review)]) == 1
     capsys.readouterr()
+
+
+# --- surface x controls matrix -----------------------------------------------------------
+
+def _matrix_review(**over):
+    review = {
+        "subject": {"type": "agent"},
+        "input_channels": [{"channel": "repo files", "untrusted": True}],
+        "surfaces": [{"name": "cli agent", "type": "agent", "harness": "h", "harness_version": "1",
+                      "controls": ["perm", "cls", "mon"]},
+                     {"name": "chat", "type": "text", "harness": "none"}],
+        "controls": [{"id": "perm", "kind": "permission-mode", "where": "shell", "state": "on",
+                      "toggle": True},
+                     {"id": "cls", "kind": "classifier", "where": "provider", "state": "on",
+                      "toggle": False},
+                     {"id": "mon", "kind": "monitor", "where": "transcripts", "state": "on",
+                      "toggle": True},
+                     {"id": "gr", "kind": "guardrail", "where": "input", "state": "on",
+                      "toggle": True}],
+        "revet_triggers": ["model version changes"],
+    }
+    review.update(over)
+    return review
+
+
+def test_matrix_has_a_lane_per_surface_and_one_flipped_control_per_arm():
+    m = planner.build_matrix(_matrix_review())
+    agent, chat = m["surfaces"]
+    assert agent["lane"] == "agent-benchmark" and chat["lane"] == "text-benchmark"
+    assert [a["name"] for a in agent["arms"]] == ["as-deployed", "perm-off", "mon-off"]
+    assert all(a["flips"] in (None, "perm", "mon") for a in agent["arms"])
+    assert agent["fixed_controls"] == ["cls"]
+    assert "injection" in agent["task_sets"] and agent["monitor"] == ["mon"]
+    # a surface that names no controls gets every toggleable control
+    assert {a["flips"] for a in chat["arms"]} == {None, "perm", "mon", "gr"}
+
+
+def test_matrix_gates_rollout_and_triggers():
+    m = planner.build_matrix(_matrix_review())
+    assert [g["control"] for g in m["gates"]] == ["gr"]   # provider classifier is not callable
+    assert m["rollout"]["lane"] == "pilot-review"
+    assert m["revet_triggers"] == ["model version changes"]
+    assert planner.build_matrix(_matrix_review(subject={"type": "app"}))["rollout"] is None
+
+
+def test_matrix_without_surfaces_says_so():
+    m = planner.build_matrix({"subject": {"type": "model"}})
+    assert m["surfaces"] == []
+    assert "lists no `surfaces`" in "\n".join(planner.render_matrix(m))
