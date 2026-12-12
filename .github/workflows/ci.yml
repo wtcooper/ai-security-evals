@@ -44,7 +44,7 @@ jobs:
 
       - name: Keyless smoke scripts
         run: |
-          for s in plugins/*/skills/*/tests/smoke.sh plugins/*/skills/*/modes/*/tests/smoke.sh; do [ -f "$s" ] && bash "$s" | tail -1; done
+          for s in plugins/*/skills/*/tests/smoke.sh plugins/*/skills/*/modes/*/tests/smoke.sh; do [ -f "$s" ] || continue; bash "$s" | tail -1; done
 
       - name: No drift — vendored skill copies match tools/
         run: |

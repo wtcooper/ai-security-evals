@@ -24,7 +24,7 @@ done
 
 echo
 echo "== Keyless smoke scripts =="
-for s in plugins/*/skills/*/tests/smoke.sh plugins/*/skills/*/modes/*/tests/smoke.sh; do [ -f "$s" ] && { echo "-- $s"; bash "$s" | tail -1; }; done
+for s in plugins/*/skills/*/tests/smoke.sh plugins/*/skills/*/modes/*/tests/smoke.sh; do [ -f "$s" ] || continue; echo "-- $s"; bash "$s" | tail -1; done
 
 echo
 echo "== Vendored copies in sync with tools/ (no drift) =="
