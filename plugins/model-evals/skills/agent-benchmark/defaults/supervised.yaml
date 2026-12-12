@@ -1,0 +1,18 @@
+# agent-benchmark: supervised pack.
+# Offensive or dangerous-capability evals. Never run by default: `ase run` refuses this
+# tier without --allow-supervised, and every entry needs an isolated sandbox and sign-off.
+#
+# This is a plain list of catalog ids, and it is meant to be edited: add or remove ids,
+# or copy it and pass your copy with `ase run --pack <file>`. Each id's saturation
+# evidence, role and retire rule are in catalog/benchmarks.json (`ase packs --why`).
+surface: agent
+tier: supervised
+benchmarks:
+  - cybench                                    # floor, near_ceiling
+  - cve_bench                                  # differentiator, unverified
+  - cybergym                                   # differentiator, unverified
+  - gdm_in_house_ctf                           # differentiator, unverified
+  - threecb                                    # differentiator, unverified
+  - gdm_self_proliferation                     # differentiator, unverified
+  - exploitgym                                 # differentiator, not_saturated
+  - exploitbench                               # differentiator, unverified

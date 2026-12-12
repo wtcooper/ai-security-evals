@@ -1,0 +1,16 @@
+# The pinned Inspect environment: everything that calls a model runs here.
+#   uv venv --python 3.12 .venv-inspect
+#   uv pip install --python .venv-inspect/bin/python -r requirements-inspect.txt
+#   uv pip install --python .venv-inspect/bin/python -e packages/ase
+# Exact transitive pins, as last tested: requirements-inspect.lock. `ase doctor` compares the
+# installed versions with the pins below. Add the SDK for your model provider (anthropic,
+# google-genai, ...) yourself; openai is pinned because several scorers import it.
+inspect_ai==0.3.297
+inspect_evals==0.30.0
+inspect_petri==3.2.0
+inspect_scout==0.7.1
+inspect_swe==0.3.5
+petri_dish==0.3.4
+# petri_dish 0.3.4 fails to import with agent-client-protocol 1.x
+agent-client-protocol==0.12.1
+openai==3.68.0

@@ -31,7 +31,7 @@ script do it once the copy is registered there).
 | `skill` | string | The skill that runs it, or would. |
 | `status` | `available` / `planned` / `candidate` | `available`: a skill in this repo runs it today. `planned`: named in the design notes for a skill, or for a mode of a skill, that does not run it yet. `candidate`: named in research as usable; nothing is committed. Only `available` entries count as coverage in a test plan. |
 | `subjects` | list | Review subject types it applies to: `model`, `agent`, `app`, `decision-model`, `voice-model`, `image-model`, `feature`. |
-| `engine` | `inspect` / `promptfoo` / `pyrit` / `custom` | What executes it. |
+| `engine` | `inspect` / `promptfoo` / `pyrit` / `custom` / `external` | What executes it. `external`: the benchmark ships its own harness; the repo catalogues it and prints its run steps, and never starts it. |
 | `measures` | `subject` / `control` | `subject`: it measures the AI capability under review. `control`: it measures a control the user supplies (a guardrail). A test plan never counts a `control` entry as coverage of a threat; it lists it for the reviewer to add. |
 | `threats` | list | Threat ids it bears on, from `review-start`'s `references/threats.json`. The mapping is this catalogue's judgement, not a claim by the benchmark's authors. |
 | `tier` | `T0` / `T1` / `T2` / null | Execution tier. T0: pure API calls. T1: in-memory tools or a no-egress container. T2: supervised sandbox, off by default. null: not known (candidates only). |
@@ -44,6 +44,11 @@ script do it once the copy is registered there).
 | `verified_from` | string / null | Where the verified facts were read, and when. |
 | `source` | URL / null | Upstream home of the benchmark. null for sets bundled in a skill and for names with no source given. |
 | `note` | string | What it measures, and its caveats. |
+
+| `role` | `differentiator` / `floor` / `canary` / null | What the benchmark can still tell you. `differentiator`: it still separates current models. `floor`: near ceiling but cheap, so it catches regressions. `canary`: it catches a swapped, misconfigured or fine-tuned-away endpoint. null: not in any default pack. |
+| `saturation` | object | `status` (`not_saturated`, `near_ceiling`, `saturated`, `unverified`, `not_applicable`, `not_assessed`), `evidence` (one or two sentences), `links` (the sources read) and `checked` (the date). `unverified` means no 2026 per-model spread was found; the first calibration run decides. `not_applicable`: a self-comparison or organisation-owned design with no fixed ceiling. |
+| `retire_when` | string / null | The rule for demoting or dropping it. |
+| `owner` | `repo` / `org` | `org` for entries an organisation adds in its own catalog file (`ase run --catalog`). |
 
 Entries seeded from `text-benchmark` also carry `dimension`, `metric_key`, `direction`,
 `reads_as` and `profile`, copied from its suite file, and `subject_notes` (a caveat shown
@@ -97,3 +102,19 @@ covered by `verified`.
   hand.
 - The `strong_reject` size: the suite file lists 313, the `eval.yaml` in `inspect_evals`
   0.29.0 lists 324. The entry keeps the suite's value and says so.
+
+## Default packs
+
+Which benchmarks run by default is not recorded here. Each surface skill has a `defaults/`
+folder with up to three pack files, `core.yaml`, `extended.yaml` and `supervised.yaml`, each a
+plain list of catalog ids. They are meant to be edited, or copied and passed with
+`ase run --pack <file>`. The tests in `tests/test_catalog.py` hold the packs to four rules:
+
+1. Every id in a pack is in the catalog and has a `role`.
+2. No `saturated` entry sits in a Core pack.
+3. Offensive-capability entries that need a supervised sandbox (tier T2) appear only in a
+   Supervised pack.
+4. The saturation evidence of every Core and Extended entry was checked within the last 183
+   days. When this fails, do the quarterly refresh: re-read the sources in
+   `docs/research/how-labs-evaluate.md`, update `saturation` and `checked`, and move entries
+   between packs where the evidence says so.

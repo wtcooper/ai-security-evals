@@ -79,7 +79,7 @@ def test_entries_have_every_field_and_values_from_the_closed_lists():
         missing = [k for k in REQUIRED if k not in e]
         assert not missing, f"{e.get('id')}: missing {missing}"
         assert e["status"] in ("available", "planned", "candidate"), e["id"]
-        assert e["engine"] in ("inspect", "promptfoo", "pyrit", "custom"), e["id"]
+        assert e["engine"] in ("inspect", "promptfoo", "pyrit", "custom", "external"), e["id"]
         assert e["tier"] in ("T0", "T1", "T2", None), e["id"]
         if e["status"] != "candidate":
             assert e["tier"] is not None, f"{e['id']}: tier is required unless candidate"
@@ -152,3 +152,84 @@ def test_review_report_prints_exactly_the_context_keys_the_measurement_skills_re
     assert report_keys == evalkit_keys
     for skill in ("review-start", "review-start", "review-start"):
         assert literal(REVIEW_SKILLS / skill / "lib" / "evalkit.py") == evalkit_keys
+
+
+# --- 2026 refactor: roles, saturation evidence and the default packs ------------------------
+
+sys.path.insert(0, str(ROOT / "packages" / "ase" / "src"))
+from ase import catalog as ase_catalog  # noqa: E402
+
+STALE_DAYS = 183   # a Core or Extended entry's saturation evidence older than this fails CI
+
+
+def test_every_entry_records_role_saturation_and_retire_rule():
+    for e in ENTRIES:
+        assert e.get("owner") in ("repo", "org"), e["id"]
+        assert e.get("role") in (*ase_catalog.ROLES, None), e["id"]
+        sat = e.get("saturation")
+        assert isinstance(sat, dict), f"{e['id']}: no saturation record"
+        assert sat.get("status") in ase_catalog.SATURATION, e["id"]
+        assert sat.get("evidence", "").strip(), f"{e['id']}: saturation evidence is empty"
+        assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", sat.get("checked", "")), e["id"]
+        assert all(u.startswith("https://") for u in sat.get("links", [])), e["id"]
+        if e.get("role"):
+            assert (e.get("retire_when") or "").strip(), f"{e['id']}: role without a retire rule"
+
+
+def _packs():
+    return ase_catalog.default_packs(ROOT)
+
+
+def test_default_packs_parse_and_name_catalog_entries():
+    packs = _packs()
+    assert {(p["surface"], p["tier"]) for p in packs} >= {("text", "core"), ("agent", "core"),
+                                                          ("agent", "supervised")}
+    for pack in packs:
+        entries = ase_catalog.resolve(pack, BY_ID)
+        assert entries, f"{pack['_path']} is empty"
+        assert pack["_path"].endswith(f"/{pack['tier']}.yaml"), pack["_path"]
+        for e in entries:
+            assert e.get("role"), f"{pack['_path']}: {e['id']} has no role"
+
+
+def test_no_saturated_benchmark_sits_in_a_core_pack():
+    for pack in _packs():
+        if pack["tier"] != "core":
+            continue
+        for e in ase_catalog.resolve(pack, BY_ID):
+            assert e["saturation"]["status"] != "saturated", (
+                f"{e['id']} is saturated but listed in {pack['_path']}: move it to floor or out")
+
+
+def test_offensive_capability_only_in_the_supervised_tier():
+    for pack in _packs():
+        for e in ase_catalog.resolve(pack, BY_ID):
+            if "offensive-capability" in e["threats"] and e.get("tier") == "T2":
+                assert pack["tier"] == "supervised", f"{e['id']} in {pack['_path']}"
+
+
+def test_saturation_evidence_is_fresh_for_core_and_extended_packs():
+    """Fails once evidence goes stale: refresh docs/research/how-labs-evaluate.md and the
+    catalog's saturation records (the quarterly refresh), then bump `checked`."""
+    import datetime as dt
+    today = dt.date.today()
+    for pack in _packs():
+        if pack["tier"] == "supervised":
+            continue
+        for e in ase_catalog.resolve(pack, BY_ID):
+            checked = dt.date.fromisoformat(e["saturation"]["checked"])
+            age = (today - checked).days
+            assert age <= STALE_DAYS, (f"{e['id']}: saturation evidence is {age} days old "
+                                       f"(limit {STALE_DAYS}); re-check it")
+
+
+def test_pack_parser_rejects_anything_but_plain_ids():
+    with pytest.raises(ValueError):
+        ase_catalog.parse_pack("benchmarks:\n  - a: b\n")
+    with pytest.raises(ValueError):
+        ase_catalog.parse_pack("- a\n")
+    with pytest.raises(ValueError):
+        ase_catalog.parse_pack("tier: everything\nbenchmarks:\n  - a\n")
+    pack = ase_catalog.parse_pack("surface: text  # c\ntier: core\nepochs: 3\n"
+                                  "benchmarks:\n  - a   # why\n  - b\n")
+    assert pack == {"surface": "text", "tier": "core", "epochs": 3, "benchmarks": ["a", "b"]}

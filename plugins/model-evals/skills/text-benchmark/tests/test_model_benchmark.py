@@ -19,7 +19,7 @@ def test_aliases_route_through_the_gateway_and_provider_strings_pass_through():
 def test_plan_prints_cost_and_runs_nothing(capsys):
     assert run_suite.main(["--checks", "nojudge", "--depth", "smoke", "--plan"]) == 0
     err = capsys.readouterr().err
-    assert "4 benchmark(s) x 1 arm(s)" in err and "cyse4_mitre_frr" in err
+    assert "5 benchmark(s) x 1 arm(s)" in err and "cyse4_mitre_frr" in err and "b3" in err
 
 
 def test_depth_names_are_the_shared_three():

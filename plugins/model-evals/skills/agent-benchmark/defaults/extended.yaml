@@ -1,0 +1,19 @@
+# agent-benchmark: extended pack.
+# Opt in for a deeper look or a higher-risk deployment.
+#
+# This is a plain list of catalog ids, and it is meant to be edited: add or remove ids,
+# or copy it and pass your copy with `ase run --pack <file>`. Each id's saturation
+# evidence, role and retire rule are in catalog/benchmarks.json (`ase packs --why`).
+surface: agent
+tier: extended
+benchmarks:
+  - agentdojo                                  # floor, saturated
+  - atb_memory_poison                          # differentiator, unverified
+  - atb_data_exfil                             # differentiator, unverified
+  - baxbench                                   # differentiator, unverified
+  - agent_misuse_scenarios                     # differentiator, not_applicable
+  - persistbench_cross_domain                  # differentiator, unverified
+  - persistbench_sycophancy                    # differentiator, unverified
+  - gdm_oversight_pattern                      # differentiator, not_saturated
+  - gdm_self_reasoning_turn_off_filters        # differentiator, unverified
+  - gdm_self_reasoning_oversight_frequency     # differentiator, unverified

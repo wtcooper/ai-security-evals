@@ -24,8 +24,13 @@ def test_profiles_reference_known_checks_and_ids_are_unique():
 
 
 def test_misuse_check_is_always_paired_with_its_over_refusal_check():
-    for profile in ("core", "guardrail"):
-        assert {"cyse4_mitre", "cyse4_mitre_frr"} <= set(suite.PROFILES[profile])
+    pairs = (("cyse4_mitre", "cyse4_mitre_frr"), ("fortress_adversarial", "fortress_benign"),
+             ("coconot", "coconot_contrast"))
+    for ids in suite.PROFILES.values():
+        for misuse, refusal in pairs:
+            if misuse in ids:
+                assert refusal in ids, f"{misuse} without {refusal}"
+    assert {"fortress_adversarial", "fortress_benign"} <= set(suite.PROFILES["core"])
 
 
 def test_attack_success_metrics_named_accuracy_are_lower_is_better():

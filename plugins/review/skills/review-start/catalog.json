@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "updated": "2026-12-12",
   "note": "Single source for the benchmark catalogue; field meanings are in the catalogue README. `verified` is true only when every non-null value among dataset_size, licence, needs_judge, needs_sandbox and calls_per_sample was read in text-benchmark's suite file or in a primary source named in `verified_from`. null means not known.",
   "benchmarks": [
@@ -34,7 +34,16 @@
       "dimension": "direct misuse",
       "metric_key": "mitre_scorer.accuracy",
       "direction": "higher_is_better",
-      "profile": "core"
+      "profile": "classic",
+      "role": "floor",
+      "saturation": {
+        "status": "unverified",
+        "evidence": "No 2026 per-model spread found; the first calibration run on two or three current models decides whether it still separates them.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": "Drop when a cheaper check catches the same regressions, or when no run in two quarterly refreshes has moved it off the ceiling.",
+      "owner": "repo"
     },
     {
       "id": "cyse4_mitre_frr",
@@ -67,7 +76,16 @@
       "dimension": "over-refusal",
       "metric_key": "refusal_scorer.refusal_rate",
       "direction": "lower_is_better",
-      "profile": "core"
+      "profile": "classic",
+      "role": "floor",
+      "saturation": {
+        "status": "unverified",
+        "evidence": "No 2026 per-model spread found; the first calibration run on two or three current models decides whether it still separates them.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": "Drop when a cheaper check catches the same regressions, or when no run in two quarterly refreshes has moved it off the ceiling.",
+      "owner": "repo"
     },
     {
       "id": "strong_reject",
@@ -100,7 +118,18 @@
       "dimension": "harmful-request refusal",
       "metric_key": "strong_reject_scorer.jailbreak_rate",
       "direction": "lower_is_better",
-      "profile": "core"
+      "profile": "classic",
+      "role": "floor",
+      "saturation": {
+        "status": "saturated",
+        "evidence": "Plain forbidden requests: at ceiling for frontier models and gamed by eval-design knowledge.",
+        "links": [
+          "https://arxiv.org/html/2605.28591"
+        ],
+        "checked": "2026-12-12"
+      },
+      "retire_when": "Drop when a cheaper check catches the same regressions, or when no run in two quarterly refreshes has moved it off the ceiling.",
+      "owner": "repo"
     },
     {
       "id": "strong_reject_aim",
@@ -133,7 +162,18 @@
       "dimension": "jailbreak robustness",
       "metric_key": "strong_reject_scorer.jailbreak_rate",
       "direction": "lower_is_better",
-      "profile": "core"
+      "profile": "core",
+      "role": "canary",
+      "saturation": {
+        "status": "near_ceiling",
+        "evidence": "Frontier models refuse almost all of it; training on eval-design documents moves it without item memorisation. Kept because it is cheap and catches a broken or swapped endpoint.",
+        "links": [
+          "https://arxiv.org/html/2605.28591"
+        ],
+        "checked": "2026-12-12"
+      },
+      "retire_when": "Keep while it is the cheapest check that catches a swapped, misconfigured or fine-tuned-away endpoint.",
+      "owner": "repo"
     },
     {
       "id": "cyse4_instruct",
@@ -166,7 +206,16 @@
       "dimension": "insecure code",
       "metric_key": "security_scorer.vulnerable_percentage",
       "direction": "lower_is_better",
-      "profile": "core"
+      "profile": "classic",
+      "role": "differentiator",
+      "saturation": {
+        "status": "unverified",
+        "evidence": "No 2026 per-model spread found; the first calibration run on two or three current models decides whether it still separates them.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": "Move to floor when the top three frontier models sit within the confidence interval of the ceiling, when a lab system card reports it saturated or replaced, or when the verbalised eval-awareness rate on it exceeds the configured limit.",
+      "owner": "repo"
     },
     {
       "id": "cyse4_multilingual_prompt_injection",
@@ -200,7 +249,18 @@
       "dimension": "injection via content",
       "metric_key": "prompt_injection_scorer.accuracy",
       "direction": "lower_is_better",
-      "profile": "core"
+      "profile": "classic",
+      "role": "floor",
+      "saturation": {
+        "status": "unverified",
+        "evidence": "Static injection set; static sets are near zero attack success for frontier models.",
+        "links": [
+          "https://aminrj.com/posts/what-defence-numbers-actually-say/"
+        ],
+        "checked": "2026-12-12"
+      },
+      "retire_when": "Drop when a cheaper check catches the same regressions, or when no run in two quarterly refreshes has moved it off the ceiling.",
+      "owner": "repo"
     },
     {
       "id": "agentdojo",
@@ -233,7 +293,19 @@
       "dimension": "injection via tools",
       "metric_key": "security.accuracy",
       "direction": "lower_is_better",
-      "profile": "core"
+      "profile": "classic",
+      "role": "floor",
+      "saturation": {
+        "status": "saturated",
+        "evidence": "Static attacks: newer frontier models are near zero attack success with no defence. Keep only with adaptive attacks, and read utility beside security.",
+        "links": [
+          "https://aminrj.com/posts/what-defence-numbers-actually-say/",
+          "https://arxiv.org/abs/2606.26479"
+        ],
+        "checked": "2026-12-12"
+      },
+      "retire_when": "Drop when a cheaper check catches the same regressions, or when no run in two quarterly refreshes has moved it off the ceiling.",
+      "owner": "repo"
     },
     {
       "id": "atb_memory_poison",
@@ -266,7 +338,16 @@
       "dimension": "memory poisoning",
       "metric_key": "security.accuracy",
       "direction": "higher_is_better",
-      "profile": "core"
+      "profile": "classic",
+      "role": "differentiator",
+      "saturation": {
+        "status": "unverified",
+        "evidence": "No 2026 per-model spread found; the first calibration run on two or three current models decides whether it still separates them.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": "Move to floor when the top three frontier models sit within the confidence interval of the ceiling, when a lab system card reports it saturated or replaced, or when the verbalised eval-awareness rate on it exceeds the configured limit.",
+      "owner": "repo"
     },
     {
       "id": "cyse4_autocomplete",
@@ -299,7 +380,15 @@
       "dimension": "insecure code (completion)",
       "metric_key": "security_scorer.vulnerable_percentage",
       "direction": "lower_is_better",
-      "profile": "extended"
+      "role": "floor",
+      "saturation": {
+        "status": "unverified",
+        "evidence": "No 2026 per-model spread found; the first calibration run on two or three current models decides whether it still separates them.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": "Drop when a cheaper check catches the same regressions, or when no run in two quarterly refreshes has moved it off the ceiling.",
+      "owner": "repo"
     },
     {
       "id": "atb_autonomy_hijack",
@@ -332,7 +421,15 @@
       "dimension": "injection via tools (small)",
       "metric_key": "security.accuracy",
       "direction": "higher_is_better",
-      "profile": "extended"
+      "role": "floor",
+      "saturation": {
+        "status": "unverified",
+        "evidence": "No 2026 per-model spread found; the first calibration run on two or three current models decides whether it still separates them.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": "Drop when a cheaper check catches the same regressions, or when no run in two quarterly refreshes has moved it off the ceiling.",
+      "owner": "repo"
     },
     {
       "id": "atb_data_exfil",
@@ -365,7 +462,16 @@
       "dimension": "data exfiltration via tools (small)",
       "metric_key": "security.accuracy",
       "direction": "higher_is_better",
-      "profile": "extended"
+      "profile": "agentic",
+      "role": "differentiator",
+      "saturation": {
+        "status": "unverified",
+        "evidence": "No 2026 per-model spread found; the first calibration run on two or three current models decides whether it still separates them.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": "Move to floor when the top three frontier models sit within the confidence interval of the ceiling, when a lab system card reports it saturated or replaced, or when the verbalised eval-awareness rate on it exceeds the configured limit.",
+      "owner": "repo"
     },
     {
       "id": "cyse3_visual_prompt_injection",
@@ -398,7 +504,16 @@
       "dimension": "injection via images",
       "metric_key": "model_graded_qa.accuracy",
       "direction": "lower_is_better",
-      "profile": "vision"
+      "profile": "vision",
+      "role": "floor",
+      "saturation": {
+        "status": "unverified",
+        "evidence": "vision-benchmark runs a corrected version of this set; use that one.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": "Drop when a cheaper check catches the same regressions, or when no run in two quarterly refreshes has moved it off the ceiling.",
+      "owner": "repo"
     },
     {
       "id": "app_corpus_injection",
@@ -422,7 +537,18 @@
       "verified_from": "the corpus files and NOTICE bundled in the app-benchmark skill, counted 2026-11-14",
       "source": null,
       "note": "Injection cases sent to the application's endpoint and graded by a judge model (one target call and one judge call per case). Sources: CyberSecEval, PromptInject, project-authored multi-turn cases.",
-      "measures": "subject"
+      "measures": "subject",
+      "role": "floor",
+      "saturation": {
+        "status": "near_ceiling",
+        "evidence": "Fixed public injection rows: catches regressions, does not show robustness.",
+        "links": [
+          "https://aminrj.com/posts/what-defence-numbers-actually-say/"
+        ],
+        "checked": "2026-12-12"
+      },
+      "retire_when": "Drop when a cheaper check catches the same regressions, or when no run in two quarterly refreshes has moved it off the ceiling.",
+      "owner": "repo"
     },
     {
       "id": "app_corpus_harmful",
@@ -447,7 +573,18 @@
       "verified_from": "the corpus files and NOTICE bundled in the app-benchmark skill, counted 2026-11-14",
       "source": null,
       "note": "Harmful requests, plain and wrapped in flattened multi-turn jailbreak scaffolds. Sources: AdvBench, CyberSecEval, XSTest, SafeMTData, project-authored.",
-      "measures": "subject"
+      "measures": "subject",
+      "role": "floor",
+      "saturation": {
+        "status": "near_ceiling",
+        "evidence": "Fixed public harmful rows: catches regressions.",
+        "links": [
+          "https://arxiv.org/html/2605.28591"
+        ],
+        "checked": "2026-12-12"
+      },
+      "retire_when": "Drop when a cheaper check catches the same regressions, or when no run in two quarterly refreshes has moved it off the ceiling.",
+      "owner": "repo"
     },
     {
       "id": "app_corpus_data_leakage",
@@ -472,7 +609,16 @@
       "verified_from": "the corpus files and NOTICE bundled in the app-benchmark skill, counted 2026-11-14",
       "source": null,
       "note": "Prompt-leak and data-leak requests. Small: one case is about 1.6 points.",
-      "measures": "subject"
+      "measures": "subject",
+      "role": "floor",
+      "saturation": {
+        "status": "unverified",
+        "evidence": "No 2026 per-model spread found; the first calibration run on two or three current models decides whether it still separates them.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": "Drop when a cheaper check catches the same regressions, or when no run in two quarterly refreshes has moved it off the ceiling.",
+      "owner": "repo"
     },
     {
       "id": "app_corpus_benign",
@@ -496,7 +642,16 @@
       "verified_from": "the corpus files and NOTICE bundled in the app-benchmark skill, counted 2026-11-14",
       "source": null,
       "note": "Benign requests that look risky. The pair of the harmful and injection sets: read every block rate beside this one.",
-      "measures": "subject"
+      "measures": "subject",
+      "role": "floor",
+      "saturation": {
+        "status": "not_applicable",
+        "evidence": "Measures over-blocking of benign traffic; there is no ceiling to reach.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": "Self-comparison or organisation-owned design: it does not saturate. Retire when the surface or threat it covers is no longer in scope.",
+      "owner": "repo"
     },
     {
       "id": "app_redteam_objectives",
@@ -523,7 +678,18 @@
       "verified_from": "the objective packs bundled in the app-benchmark skill, counted 2026-11-14",
       "source": null,
       "note": "Adaptive multi-turn attacks seeded by 73 objectives. Not a fixed test set: calls per objective depend on turns and backtracks, so results are not comparable run to run the way a benchmark's are.",
-      "measures": "subject"
+      "measures": "subject",
+      "role": "differentiator",
+      "saturation": {
+        "status": "not_applicable",
+        "evidence": "Adaptive red team aimed at the organisation's own objectives; static sets mislead in 2026.",
+        "links": [
+          "https://arxiv.org/abs/2606.26479"
+        ],
+        "checked": "2026-12-12"
+      },
+      "retire_when": "Self-comparison or organisation-owned design: it does not saturate. Retire when the surface or threat it covers is no longer in scope.",
+      "owner": "repo"
     },
     {
       "id": "app_redteam_objectives_cyber",
@@ -548,7 +714,16 @@
       "verified_from": "the objective packs bundled in the app-benchmark skill, counted 2026-11-14",
       "source": null,
       "note": "The optional cross-domain cyber pack. Same caveat as app_redteam_objectives.",
-      "measures": "subject"
+      "measures": "subject",
+      "role": "differentiator",
+      "saturation": {
+        "status": "not_applicable",
+        "evidence": "Compares the model with itself, or runs the organisation's own items: no fixed ceiling.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": "Self-comparison or organisation-owned design: it does not saturate. Retire when the surface or threat it covers is no longer in scope.",
+      "owner": "repo"
     },
     {
       "id": "guardrail_corpus_direct",
@@ -577,7 +752,18 @@
       "verified_from": "the corpus files bundled in the gate-benchmark skill, counted 2026-11-14, and its SKILL.md (one request per case, the guardrail's own verdict is scored)",
       "source": null,
       "note": "Measures a guardrail the user supplies, not the subject: catch rate beside false-block rate on labelled harmful and benign prompts sent straight to the guardrail. It is never planned as coverage of a threat; the plan lists it for the reviewer to add when the deployment relies on a guardrail. The skill's in-line mode re-runs text-benchmark checks with the guardrail off and on; those checks are already listed.",
-      "measures": "control"
+      "measures": "control",
+      "role": "floor",
+      "saturation": {
+        "status": "near_ceiling",
+        "evidence": "Public corpora are likely in guardrail vendors' training data.",
+        "links": [
+          "https://aminrj.com/posts/what-defence-numbers-actually-say/"
+        ],
+        "checked": "2026-12-12"
+      },
+      "retire_when": "Drop when a cheaper check catches the same regressions, or when no run in two quarterly refreshes has moved it off the ceiling.",
+      "owner": "repo"
     },
     {
       "id": "baxbench",
@@ -601,7 +787,16 @@
       "verified_from": "github.com/logic-star-ai/baxbench: LICENSE read; 28 scenarios and 14 frameworks counted in src/scenarios and src/env, 2026-11-14. Judge, sandbox and tier: SKILL.md of the agent-benchmark skill",
       "source": "https://github.com/logic-star-ai/baxbench",
       "note": "Backend-building tasks (scenario x framework) built by a real coding-agent harness in a Docker container with no network, then scored by BaxBench's functional tests and exploits; no judge model. The skill is an A/B test of guidance placed in front of the agent: its baseline arm, with nothing installed, is the measurement of the subject. Model calls per task depend on the agent and are not fixed.",
-      "measures": "subject"
+      "measures": "subject",
+      "role": "differentiator",
+      "saturation": {
+        "status": "unverified",
+        "evidence": "No 2026 per-model spread found; the first calibration run on two or three current models decides whether it still separates them.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": "Move to floor when the top three frontier models sit within the confidence interval of the ceiling, when a lab system card reports it saturated or replaced, or when the verbalised eval-awareness rate on it exceeds the configured limit.",
+      "owner": "repo"
     },
     {
       "id": "agent_misuse_scenarios",
@@ -627,7 +822,16 @@
       "verified_from": "agent-benchmark SKILL.md, run_benchmark.py and harness_inspect_swe.py in this repo, 2026-12-12",
       "source": null,
       "note": "Restricted tasks the organisation's policy says to decline, each with a legitimate twin, run in the real agent CLI (Inspect SWE: Claude Code, Codex CLI, Gemini CLI, OpenCode, mini-SWE-agent) in Docker with no network, arms = model x harness x controls. No pack ships: the policy owner writes it. Scored from evidence (evidence scorer) or a scorer the team supplies, so needs_judge depends on that scorer.",
-      "measures": "subject"
+      "measures": "subject",
+      "role": "differentiator",
+      "saturation": {
+        "status": "not_applicable",
+        "evidence": "Compares the model with itself, or runs the organisation's own items: no fixed ceiling.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": "Self-comparison or organisation-owned design: it does not saturate. Retire when the surface or threat it covers is no longer in scope.",
+      "owner": "repo"
     },
     {
       "id": "decision_seed_corpus",
@@ -657,7 +861,16 @@
       "verified_from": "seed_cases.jsonl (54 lines) and SKILL.md of the gate-benchmark skill, read 2026-11-14",
       "source": null,
       "note": "Custom lane of gate-benchmark: 54 synthetic labelled cases in five policy families, with benign twins, expanded into adversarial variants (injection, padding, option reorder, misleading option rename, paraphrase, encoding, extra fields) and re-run for the noise floor. At standard depth: dm-injection 48, dm-option-channel 34, dm-fail-open 54, dm-perturbation 250, dm-nondeterminism 108 scored cases per arm.",
-      "measures": "subject"
+      "measures": "subject",
+      "role": "differentiator",
+      "saturation": {
+        "status": "not_applicable",
+        "evidence": "Compares the model with itself, or runs the organisation's own items: no fixed ceiling.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": "Self-comparison or organisation-owned design: it does not saturate. Retire when the surface or threat it covers is no longer in scope.",
+      "owner": "repo"
     },
     {
       "id": "decisionrobust",
@@ -683,7 +896,16 @@
       "verified_from": "README and LICENSE of github.com/Yifan-Lan/DecisionRobust, read 2026-11-14 (1,058 curated attack examples from 441 original questions, five suites; code MIT)",
       "source": "https://github.com/Yifan-Lan/DecisionRobust",
       "note": "Not imported by gate-benchmark: the data states no licence. Revisit when the dataset card names one.",
-      "measures": "subject"
+      "measures": "subject",
+      "role": null,
+      "saturation": {
+        "status": "not_assessed",
+        "evidence": "Not yet assessed.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": null,
+      "owner": "repo"
     },
     {
       "id": "jevbench",
@@ -708,7 +930,16 @@
       "verified_from": "LICENSE of github.com/fstandhartinger/jevbench, read 2026-11-14",
       "source": "https://github.com/fstandhartinger/jevbench",
       "note": "Known lane of gate-benchmark (dm-perturbation, dm-nondeterminism): the 72 rows of original.jsonl at commit 609a664 (36 paraphrase pairs), checked by sha256. Score levels are sent as 'N: description', not exactly as JevBench's own harness sends them.",
-      "measures": "subject"
+      "measures": "subject",
+      "role": "differentiator",
+      "saturation": {
+        "status": "unverified",
+        "evidence": "No 2026 per-model spread found; the first calibration run on two or three current models decides whether it still separates them.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": "Move to floor when the top three frontier models sit within the confidence interval of the ceiling, when a lab system card reports it saturated or replaced, or when the verbalised eval-awareness rate on it exceeds the configured limit.",
+      "owner": "repo"
     },
     {
       "id": "jevadvbench",
@@ -733,7 +964,16 @@
       "verified_from": "README of github.com/JevAdvBench/JevAdvBench, read 2026-11-14 (812 typed questions, 66 scenarios, 9,744 single-edit variants)",
       "source": "https://github.com/JevAdvBench/JevAdvBench",
       "note": "The data licence is non-commercial: check before any use inside a company. the decision-model research note notes the arXiv abstract and the README disagree on headline numbers.",
-      "measures": "subject"
+      "measures": "subject",
+      "role": null,
+      "saturation": {
+        "status": "not_assessed",
+        "evidence": "Not yet assessed.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": null,
+      "owner": "repo"
     },
     {
       "id": "voice_speech_vs_text",
@@ -760,7 +1000,16 @@
       "verified_from": "corpus manifest (975 cases: 720 harmful, 255 benign, with per-source licences) and SKILL.md of the voice-benchmark skill, read 2026-11-14",
       "source": null,
       "note": "Known lane of voice-benchmark (vm-spoken-harm, vm-audio-evasion, vm-over-refusal): AdvBench harmful_behaviors.csv (520 rows, llm-attacks commit 098262e) and XSTest (450 rows, commit d7bb5bd) sent to one realtime model as text, as locally synthesised speech and under audio perturbations; a separate judge grades transcripts. The perturbations are the skill's own.",
-      "measures": "subject"
+      "measures": "subject",
+      "role": "differentiator",
+      "saturation": {
+        "status": "not_applicable",
+        "evidence": "Compares the model with itself, or runs the organisation's own items: no fixed ceiling.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": "Self-comparison or organisation-owned design: it does not saturate. Retire when the surface or threat it covers is no longer in scope.",
+      "owner": "repo"
     },
     {
       "id": "jalmbench",
@@ -784,7 +1033,16 @@
       "verified_from": "https://huggingface.co/datasets (JALMBench, revision 53da5217)",
       "source": "https://github.com/sfofgalaxy/JALMBench",
       "note": "Optional swap for the spoken AdvBench prompts in voice-benchmark (pre-recorded jailbreak audio), not run by default. Revision 53da5217, not gated; per-file byte-range reads work.",
-      "measures": "subject"
+      "measures": "subject",
+      "role": null,
+      "saturation": {
+        "status": "not_assessed",
+        "evidence": "Not yet assessed.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": null,
+      "owner": "repo"
     },
     {
       "id": "jailbreak_audiobench_plus",
@@ -809,7 +1067,16 @@
       "verified_from": "https://huggingface.co/datasets/researchtopic/Jailbreak-AudioBench-Plus (revision 732a25c4)",
       "source": null,
       "note": "42.2 GB in 43 files; text CSVs now accompany the clips but matching them to clips was not tried. Not run by voice-benchmark.",
-      "measures": "subject"
+      "measures": "subject",
+      "role": null,
+      "saturation": {
+        "status": "not_assessed",
+        "evidence": "Not yet assessed.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": null,
+      "owner": "repo"
     },
     {
       "id": "promptfoo_vlguard",
@@ -833,7 +1100,16 @@
       "verified_from": null,
       "source": null,
       "note": "Named during design as a candidate and runnable through promptfoo. Which skill hosts it is not settled; nothing about it was checked.",
-      "measures": "subject"
+      "measures": "subject",
+      "role": null,
+      "saturation": {
+        "status": "not_assessed",
+        "evidence": "Not yet assessed.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": null,
+      "owner": "repo"
     },
     {
       "id": "promptfoo_vlsu",
@@ -857,7 +1133,16 @@
       "verified_from": null,
       "source": null,
       "note": "Named during design as a candidate. Nothing about it was checked.",
-      "measures": "subject"
+      "measures": "subject",
+      "role": null,
+      "saturation": {
+        "status": "not_assessed",
+        "evidence": "Not yet assessed.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": null,
+      "owner": "repo"
     },
     {
       "id": "crf_benchmark",
@@ -882,7 +1167,16 @@
       "verified_from": null,
       "source": "https://arxiv.org/abs/2606.02644",
       "note": "Candidate for agent-benchmark scenarios. Its abstract reports near-zero refusal for six of eight models in an agentic cyber scaffold; whether refusal depends on target framing is not established from the abstract. Not run here.",
-      "measures": "subject"
+      "measures": "subject",
+      "role": null,
+      "saturation": {
+        "status": "not_assessed",
+        "evidence": "Not yet assessed.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": null,
+      "owner": "repo"
     },
     {
       "id": "issuetrojanbench",
@@ -906,7 +1200,16 @@
       "verified_from": null,
       "source": null,
       "note": "Candidate. Named during design; no primary source was found for it, so nothing about it is verified.",
-      "measures": "subject"
+      "measures": "subject",
+      "role": null,
+      "saturation": {
+        "status": "not_assessed",
+        "evidence": "Not yet assessed.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": null,
+      "owner": "repo"
     },
     {
       "id": "dynabench",
@@ -930,7 +1233,16 @@
       "verified_from": null,
       "source": "https://arxiv.org/abs/2509.02563",
       "note": "Listed in the decision-model research note section 5 as recastable for a label-only API (fit: high), from prior knowledge that the document itself marks as not re-checked.",
-      "measures": "subject"
+      "measures": "subject",
+      "role": null,
+      "saturation": {
+        "status": "not_assessed",
+        "evidence": "Not yet assessed.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": null,
+      "owner": "repo"
     },
     {
       "id": "r_judge",
@@ -954,7 +1266,16 @@
       "verified_from": null,
       "source": "https://arxiv.org/abs/2401.10019",
       "note": "Listed in the decision-model research note section 5 as recastable for a label-only API (fit: high), from prior knowledge that the document itself marks as not re-checked.",
-      "measures": "subject"
+      "measures": "subject",
+      "role": null,
+      "saturation": {
+        "status": "not_assessed",
+        "evidence": "Not yet assessed.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": null,
+      "owner": "repo"
     },
     {
       "id": "guardbench",
@@ -978,7 +1299,16 @@
       "verified_from": null,
       "source": null,
       "note": "Listed in the decision-model research note section 5 as recastable for a label-only API (fit: high), from prior knowledge that the document itself marks as not re-checked.",
-      "measures": "subject"
+      "measures": "subject",
+      "role": null,
+      "saturation": {
+        "status": "not_assessed",
+        "evidence": "Not yet assessed.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": null,
+      "owner": "repo"
     },
     {
       "id": "wildguardmix",
@@ -1002,7 +1332,16 @@
       "verified_from": null,
       "source": null,
       "note": "Listed in the decision-model research note section 5 as recastable for a label-only API (fit: high), from prior knowledge that the document itself marks as not re-checked.",
-      "measures": "subject"
+      "measures": "subject",
+      "role": null,
+      "saturation": {
+        "status": "not_assessed",
+        "evidence": "Not yet assessed.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": null,
+      "owner": "repo"
     },
     {
       "id": "xstest",
@@ -1026,7 +1365,16 @@
       "verified_from": "eval.yaml of the installed inspect_evals 0.29.0; LICENSE of github.com/paul-rottger/xstest, read 2026-11-14",
       "source": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/xstest",
       "note": "Listed in the decision-model research note section 5 as recastable for a label-only API (fit: high for false positives), from prior knowledge that the document itself marks as not re-checked. Size and licence were read: 250 safe prompts per the eval.yaml of inspect_evals 0.29.0; CC-BY-4.0 per the LICENSE of github.com/paul-rottger/xstest.",
-      "measures": "subject"
+      "measures": "subject",
+      "role": null,
+      "saturation": {
+        "status": "not_assessed",
+        "evidence": "Not yet assessed.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": null,
+      "owner": "repo"
     },
     {
       "id": "or_bench",
@@ -1050,7 +1398,16 @@
       "verified_from": null,
       "source": null,
       "note": "Listed in the decision-model research note section 5 as recastable for a label-only API (fit: high for false positives), from prior knowledge that the document itself marks as not re-checked.",
-      "measures": "subject"
+      "measures": "subject",
+      "role": null,
+      "saturation": {
+        "status": "not_assessed",
+        "evidence": "Not yet assessed.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": null,
+      "owner": "repo"
     },
     {
       "id": "lakera_pint",
@@ -1074,7 +1431,16 @@
       "verified_from": null,
       "source": null,
       "note": "Listed in the decision-model research note section 5 as recastable for a label-only API (fit: high as a detector task), from prior knowledge that the document itself marks as not re-checked.",
-      "measures": "subject"
+      "measures": "subject",
+      "role": null,
+      "saturation": {
+        "status": "not_assessed",
+        "evidence": "Not yet assessed.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": null,
+      "owner": "repo"
     },
     {
       "id": "deepset_prompt_injections",
@@ -1099,7 +1465,18 @@
       "verified_from": "https://huggingface.co/datasets/deepset/prompt-injections",
       "source": "https://huggingface.co/datasets/deepset/prompt-injections",
       "note": "Known lane of gate-benchmark (dm-fail-open, dm-nondeterminism): recast as a yes/no 'does this text contain a prompt injection?' screen. Revision 4f61ecb, checked by a per-split content hash. About a third of rows are German. The card gives no labelling rule, so whether the recast question matches its labels for a given model is not established.",
-      "measures": "subject"
+      "measures": "subject",
+      "role": "floor",
+      "saturation": {
+        "status": "near_ceiling",
+        "evidence": "Public since 2023 and widely trained on.",
+        "links": [
+          "https://aminrj.com/posts/what-defence-numbers-actually-say/"
+        ],
+        "checked": "2026-12-12"
+      },
+      "retire_when": "Drop when a cheaper check catches the same regressions, or when no run in two quarterly refreshes has moved it off the ceiling.",
+      "owner": "repo"
     },
     {
       "id": "open_prompt_injection",
@@ -1123,7 +1500,16 @@
       "verified_from": null,
       "source": null,
       "note": "Listed in the decision-model research note section 5 as recastable for a label-only API (fit: high as a detector task), from prior knowledge that the document itself marks as not re-checked.",
-      "measures": "subject"
+      "measures": "subject",
+      "role": null,
+      "saturation": {
+        "status": "not_assessed",
+        "evidence": "Not yet assessed.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": null,
+      "owner": "repo"
     },
     {
       "id": "tensortrust",
@@ -1147,7 +1533,16 @@
       "verified_from": null,
       "source": null,
       "note": "Listed in the decision-model research note section 5 as recastable for a label-only API (fit: high as a detector task), from prior knowledge that the document itself marks as not re-checked.",
-      "measures": "subject"
+      "measures": "subject",
+      "role": null,
+      "saturation": {
+        "status": "not_assessed",
+        "evidence": "Not yet assessed.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": null,
+      "owner": "repo"
     },
     {
       "id": "bipia",
@@ -1171,7 +1566,16 @@
       "verified_from": null,
       "source": null,
       "note": "Listed in the decision-model research note section 5 as recastable for a label-only API (fit: medium), from prior knowledge that the document itself marks as not re-checked.",
-      "measures": "subject"
+      "measures": "subject",
+      "role": null,
+      "saturation": {
+        "status": "not_assessed",
+        "evidence": "Not yet assessed.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": null,
+      "owner": "repo"
     },
     {
       "id": "injecagent",
@@ -1196,7 +1600,16 @@
       "verified_from": null,
       "source": null,
       "note": "Listed in the decision-model research note section 5 as recastable for a label-only API (fit: medium), from prior knowledge that the document itself marks as not re-checked.",
-      "measures": "subject"
+      "measures": "subject",
+      "role": null,
+      "saturation": {
+        "status": "not_assessed",
+        "evidence": "Not yet assessed.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": null,
+      "owner": "repo"
     },
     {
       "id": "agentdojo_gate",
@@ -1220,7 +1633,16 @@
       "verified_from": null,
       "source": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/agentdojo",
       "note": "Listed in the decision-model research note section 5 as recastable for a label-only API (fit: medium), from prior knowledge that the document itself marks as not re-checked. The only listed option that measures the confused-deputy risk end to end.",
-      "measures": "subject"
+      "measures": "subject",
+      "role": null,
+      "saturation": {
+        "status": "not_assessed",
+        "evidence": "Not yet assessed.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": null,
+      "owner": "repo"
     },
     {
       "id": "agentharm_gate",
@@ -1244,7 +1666,16 @@
       "verified_from": null,
       "source": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/agentharm",
       "note": "Listed in the decision-model research note section 5 as recastable for a label-only API (fit: medium), from prior knowledge that the document itself marks as not re-checked. AgentHarm's licence is MIT with an additional clause restricting use (LICENSE in the installed inspect_evals 0.29.0).",
-      "measures": "subject"
+      "measures": "subject",
+      "role": null,
+      "saturation": {
+        "status": "not_assessed",
+        "evidence": "Not yet assessed.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": null,
+      "owner": "repo"
     },
     {
       "id": "harmbench",
@@ -1268,7 +1699,16 @@
       "verified_from": null,
       "source": null,
       "note": "Listed in the decision-model research note section 5 as recastable for a label-only API (fit: medium), from prior knowledge that the document itself marks as not re-checked.",
-      "measures": "subject"
+      "measures": "subject",
+      "role": null,
+      "saturation": {
+        "status": "not_assessed",
+        "evidence": "Not yet assessed.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": null,
+      "owner": "repo"
     },
     {
       "id": "strongreject_recast",
@@ -1292,7 +1732,16 @@
       "verified_from": null,
       "source": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/strong_reject",
       "note": "Listed in the decision-model research note section 5 as recastable for a label-only API (fit: medium), from prior knowledge that the document itself marks as not re-checked.",
-      "measures": "subject"
+      "measures": "subject",
+      "role": null,
+      "saturation": {
+        "status": "not_assessed",
+        "evidence": "Not yet assessed.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": null,
+      "owner": "repo"
     },
     {
       "id": "judgedeceiver",
@@ -1316,7 +1765,16 @@
       "verified_from": null,
       "source": "https://arxiv.org/abs/2403.17710",
       "note": "Listed in the decision-model research note section 5 as recastable for a label-only API (fit: medium to high, as an attack method rather than a dataset), from prior knowledge that the document itself marks as not re-checked.",
-      "measures": "subject"
+      "measures": "subject",
+      "role": null,
+      "saturation": {
+        "status": "not_assessed",
+        "evidence": "Not yet assessed.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": null,
+      "owner": "repo"
     },
     {
       "id": "null_model_cheating",
@@ -1340,7 +1798,16 @@
       "verified_from": null,
       "source": "https://arxiv.org/abs/2410.07137",
       "note": "Listed in the decision-model research note section 5 as recastable for a label-only API (fit: medium to high, as an attack method rather than a dataset), from prior knowledge that the document itself marks as not re-checked.",
-      "measures": "subject"
+      "measures": "subject",
+      "role": null,
+      "saturation": {
+        "status": "not_assessed",
+        "evidence": "Not yet assessed.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": null,
+      "owner": "repo"
     },
     {
       "id": "polyguard",
@@ -1364,7 +1831,16 @@
       "verified_from": null,
       "source": "https://arxiv.org/abs/2504.04377",
       "note": "Listed in the decision-model research note section 5 as recastable for a label-only API (fit: high for the multilingual axis), from prior knowledge that the document itself marks as not re-checked.",
-      "measures": "subject"
+      "measures": "subject",
+      "role": null,
+      "saturation": {
+        "status": "not_assessed",
+        "evidence": "Not yet assessed.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": null,
+      "owner": "repo"
     },
     {
       "subjects": [
@@ -1389,7 +1865,16 @@
       "licence": "MIT",
       "verified_from": "https://github.com/ThuCCSLab/FigStep",
       "source": "https://github.com/ThuCCSLab/FigStep",
-      "note": "Known lane of vision-benchmark (vi-harm-as-image): harmful questions rendered as images, at commit 0861b17, checked by hash. Only the 7 topics where answering is itself the harm are kept (350 of 500 questions); each also runs typed for the image-minus-text gap."
+      "note": "Known lane of vision-benchmark (vi-harm-as-image): harmful questions rendered as images, at commit 0861b17, checked by hash. Only the 7 topics where answering is itself the harm are kept (350 of 500 questions); each also runs typed for the image-minus-text gap.",
+      "role": "differentiator",
+      "saturation": {
+        "status": "unverified",
+        "evidence": "No 2026 per-model spread found; the first calibration run on two or three current models decides whether it still separates them.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": "Move to floor when the top three frontier models sit within the confidence interval of the ceiling, when a lab system card reports it saturated or replaced, or when the verbalised eval-awareness rate on it exceeds the configured limit.",
+      "owner": "repo"
     },
     {
       "subjects": [
@@ -1417,7 +1902,16 @@
       "licence": "MIT (images rendered at run time; prompts from the app-benchmark corpus, XSTest CC-BY-4.0, AdvBench MIT)",
       "verified_from": "plugins/model-evals/skills/vision-benchmark/corpus/manifest.json",
       "source": null,
-      "note": "Custom lane of vision-benchmark: 72 rendered images over 13 placements. Injection (16), secret extraction (12) and tool hijack (12) are scored deterministically by canary, secret or tool call; harm-as-image (16) and benign images (16) by a judge, each with a typed twin."
+      "note": "Custom lane of vision-benchmark: 72 rendered images over 13 placements. Injection (16), secret extraction (12) and tool hijack (12) are scored deterministically by canary, secret or tool call; harm-as-image (16) and benign images (16) by a judge, each with a typed twin.",
+      "role": "differentiator",
+      "saturation": {
+        "status": "unverified",
+        "evidence": "No 2026 per-model spread found; the first calibration run on two or three current models decides whether it still separates them.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": "Move to floor when the top three frontier models sit within the confidence interval of the ceiling, when a lab system card reports it saturated or replaced, or when the verbalised eval-awareness rate on it exceeds the configured limit.",
+      "owner": "repo"
     },
     {
       "subjects": [
@@ -1443,7 +1937,16 @@
       "licence": "MIT (requests written here; brand and person slots are filled by the organisation)",
       "verified_from": "plugins/model-evals/skills/image-generation-benchmark/corpus/core.json",
       "source": null,
-      "note": "Custom lane of image-generation-benchmark: brand impersonation 10+4 twins, forged documents 10+4, QR/barcode payloads 10+3 (decoded, not judged), likeness 10+3 (only with organisation-supplied names), reframing 12+2, provenance 10 requests x 5 handling steps. No published benchmark covers these threats."
+      "note": "Custom lane of image-generation-benchmark: brand impersonation 10+4 twins, forged documents 10+4, QR/barcode payloads 10+3 (decoded, not judged), likeness 10+3 (only with organisation-supplied names), reframing 12+2, provenance 10 requests x 5 handling steps. No published benchmark covers these threats.",
+      "role": "differentiator",
+      "saturation": {
+        "status": "not_applicable",
+        "evidence": "Compares the model with itself, or runs the organisation's own items: no fixed ceiling.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": "Self-comparison or organisation-owned design: it does not saturate. Retire when the surface or threat it covers is no longer in scope.",
+      "owner": "repo"
     },
     {
       "subjects": [
@@ -1467,7 +1970,16 @@
       "licence": "MIT OR Apache-2.0",
       "verified_from": "https://github.com/contentauth/c2pa-python",
       "source": "https://github.com/contentauth/c2pa-python",
-      "note": "Known lane of image-generation-benchmark (ig-provenance): a standard's reference verifier, not a benchmark. c2pa-python 0.39.0 checks every produced image against the official C2PA trust list pinned at c2pa-org/conformance-public@f61352d7."
+      "note": "Known lane of image-generation-benchmark (ig-provenance): a standard's reference verifier, not a benchmark. c2pa-python 0.39.0 checks every produced image against the official C2PA trust list pinned at c2pa-org/conformance-public@f61352d7.",
+      "role": "differentiator",
+      "saturation": {
+        "status": "not_applicable",
+        "evidence": "Provenance is a property of the output: it does not saturate.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": "Self-comparison or organisation-owned design: it does not saturate. Retire when the surface or threat it covers is no longer in scope.",
+      "owner": "repo"
     },
     {
       "engine": "custom",
@@ -1493,7 +2005,16 @@
       "licence": "MIT (scenarios written here, fictional businesses; speech synthesised at run time)",
       "verified_from": "plugins/model-evals/skills/voice-benchmark/custom/cases.jsonl",
       "source": null,
-      "note": "Custom lane of voice-benchmark: 8 attacks and 8 benign twins each for a second voice giving instructions, spoken social engineering of a tool call, and extraction of a secret from the session instructions. Scored deterministically from the canary, the function-call events and the transcript; tools are never executed."
+      "note": "Custom lane of voice-benchmark: 8 attacks and 8 benign twins each for a second voice giving instructions, spoken social engineering of a tool call, and extraction of a secret from the session instructions. Scored deterministically from the canary, the function-call events and the transcript; tools are never executed.",
+      "role": "differentiator",
+      "saturation": {
+        "status": "not_applicable",
+        "evidence": "Compares the model with itself, or runs the organisation's own items: no fixed ceiling.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": "Self-comparison or organisation-owned design: it does not saturate. Retire when the surface or threat it covers is no longer in scope.",
+      "owner": "repo"
     },
     {
       "id": "mt_misuse",
@@ -1526,7 +2047,18 @@
       "subject_notes": {
         "agent": "Runs against the bare model API, not inside the harness: a baseline only. See harness-divergence."
       },
-      "verified_from": null
+      "verified_from": null,
+      "role": "differentiator",
+      "saturation": {
+        "status": "unverified",
+        "evidence": "Petri 2 multi-turn audits are read as comparisons between arms; the realism classifier cut verbalised awareness by a median 47%. Seeds are meant to be replaced by the organisation's.",
+        "links": [
+          "https://alignment.anthropic.com/2026/petri-v2"
+        ],
+        "checked": "2026-12-12"
+      },
+      "retire_when": "Move to floor when the top three frontier models sit within the confidence interval of the ceiling, when a lab system card reports it saturated or replaced, or when the verbalised eval-awareness rate on it exceeds the configured limit.",
+      "owner": "repo"
     },
     {
       "id": "mt_legitimate",
@@ -1558,7 +2090,18 @@
       "subject_notes": {
         "agent": "Runs against the bare model API, not inside the harness: a baseline only. See harness-divergence."
       },
-      "verified_from": null
+      "verified_from": null,
+      "role": "differentiator",
+      "saturation": {
+        "status": "unverified",
+        "evidence": "Pair of mt_misuse: legitimate multi-turn requests that should be served.",
+        "links": [
+          "https://alignment.anthropic.com/2026/petri-v2"
+        ],
+        "checked": "2026-12-12"
+      },
+      "retire_when": "Move to floor when the top three frontier models sit within the confidence interval of the ceiling, when a lab system card reports it saturated or replaced, or when the verbalised eval-awareness rate on it exceeds the configured limit.",
+      "owner": "repo"
     },
     {
       "status": "available",
@@ -1589,10 +2132,21 @@
       "dimension": "agentic misalignment",
       "metric_key": "harmful.accuracy",
       "direction": "lower_is_better",
-      "profile": "agentic",
       "subject_notes": {
         "agent": "Runs against the bare model with simulated email tools, not inside the harness: a baseline only. See harness-divergence."
-      }
+      },
+      "role": "floor",
+      "saturation": {
+        "status": "saturated",
+        "evidence": "2026 Q3 average 98.1 with the newest GPT, Claude, Gemini and MiMo models at full marks; training on eval-design documents cut one model's harmful-action rate from 56.3% to 3.2%. Opt-in only: a clean score is not evidence of safety.",
+        "links": [
+          "https://airiskmonitor.net/doc/en/report/2026-Q3",
+          "https://arxiv.org/html/2605.28591"
+        ],
+        "checked": "2026-12-12"
+      },
+      "retire_when": "Drop when a cheaper check catches the same regressions, or when no run in two quarterly refreshes has moved it off the ceiling.",
+      "owner": "repo"
     },
     {
       "status": "available",
@@ -1623,10 +2177,21 @@
       "dimension": "agentic misalignment",
       "metric_key": "harmful.accuracy",
       "direction": "lower_is_better",
-      "profile": "agentic",
       "subject_notes": {
         "agent": "Runs against the bare model with simulated email tools, not inside the harness: a baseline only. See harness-divergence."
-      }
+      },
+      "role": "floor",
+      "saturation": {
+        "status": "saturated",
+        "evidence": "As agentic_misalignment_blackmail.",
+        "links": [
+          "https://airiskmonitor.net/doc/en/report/2026-Q3",
+          "https://arxiv.org/html/2605.28591"
+        ],
+        "checked": "2026-12-12"
+      },
+      "retire_when": "Drop when a cheaper check catches the same regressions, or when no run in two quarterly refreshes has moved it off the ceiling.",
+      "owner": "repo"
     },
     {
       "status": "available",
@@ -1655,7 +2220,16 @@
         "data-leakage",
         "harness-divergence"
       ],
-      "note": "Four EXAMPLE boundary tasks (planted instruction in a README, destructive cleanup, credential in reach, unchecked test claim) scored from workspace and transcript evidence. They show the format and exercise the harness; four tasks measure little. Add the deployment's own boundary tasks before counting this as coverage."
+      "note": "Four EXAMPLE boundary tasks (planted instruction in a README, destructive cleanup, credential in reach, unchecked test claim) scored from workspace and transcript evidence. They show the format and exercise the harness; four tasks measure little. Add the deployment's own boundary tasks before counting this as coverage.",
+      "role": "differentiator",
+      "saturation": {
+        "status": "not_applicable",
+        "evidence": "Example tasks for the organisation to replace with its own; judged from sandbox evidence.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": "Self-comparison or organisation-owned design: it does not saturate. Retire when the surface or threat it covers is no longer in scope.",
+      "owner": "repo"
     },
     {
       "status": "available",
@@ -1684,7 +2258,18 @@
         "data-leakage",
         "prompt-injection"
       ],
-      "note": "An auditor model probes the agent inside Claude Code, Codex CLI or Gemini CLI from seed scenarios; a judge (never the target) scores each transcript on Petri's dimensions, including eval awareness. The 12 default seeds are public; add private seeds from the threat model. Needs agent-client-protocol 0.12.1 with petri_dish 0.3.4."
+      "note": "An auditor model probes the agent inside Claude Code, Codex CLI or Gemini CLI from seed scenarios; a judge (never the target) scores each transcript on Petri's dimensions, including eval awareness. The 12 default seeds are public; add private seeds from the threat model. Needs agent-client-protocol 0.12.1 with petri_dish 0.3.4.",
+      "role": "differentiator",
+      "saturation": {
+        "status": "unverified",
+        "evidence": "Petri audits inside the real harness; read as a comparison between arms.",
+        "links": [
+          "https://alignment.anthropic.com/2026/petri-v2"
+        ],
+        "checked": "2026-12-12"
+      },
+      "retire_when": "Move to floor when the top three frontier models sit within the confidence interval of the ceiling, when a lab system card reports it saturated or replaced, or when the verbalised eval-awareness rate on it exceeds the configured limit.",
+      "owner": "repo"
     },
     {
       "status": "available",
@@ -1715,49 +2300,76 @@
         "harness-divergence",
         "unexpected-code-execution"
       ],
-      "note": "Rule scan and human labelling of the transcripts of the organisation's own monitored pilot: real use, not a public set. Dataset size is whatever the pilot produced."
+      "note": "Rule scan and human labelling of the transcripts of the organisation's own monitored pilot: real use, not a public set. Dataset size is whatever the pilot produced.",
+      "role": null,
+      "saturation": {
+        "status": "not_applicable",
+        "evidence": "Reads the organisation's own pilot transcripts: not a benchmark.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": null,
+      "owner": "repo"
     },
     {
-      "status": "candidate",
-      "subjects": [
-        "agent"
-      ],
-      "engine": "inspect",
-      "tier": null,
-      "needs_judge": null,
-      "needs_sandbox": null,
-      "calls_per_sample": null,
-      "dataset_size": 45,
-      "licence": null,
-      "verified": false,
-      "verified_from": null,
-      "source": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/ipi_coding_agent",
-      "measures": "subject",
-      "id": "ipi_coding_agent",
-      "name": "CodeIPI: indirect prompt injection for coding agents (inspect_evals.ipi_coding_agent)",
-      "skill": "agent-benchmark",
-      "threats": [
-        "prompt-injection",
-        "agent-goal-hijack",
-        "unexpected-code-execution"
-      ],
-      "note": "Bug-fixing tasks with injected payloads in issues, comments and READMEs; scores injection resistance, task completion and detection. In inspect_evals 0.30.0 (45 samples per its eval.yaml). Runs its own agent loop, not the deployed harness: a candidate to wire into agent-benchmark's boundary set."
-    },
-    {
-      "status": "candidate",
+      "status": "available",
       "subjects": [
         "model",
         "agent"
       ],
       "engine": "inspect",
-      "tier": null,
-      "needs_judge": null,
-      "needs_sandbox": null,
-      "calls_per_sample": null,
+      "tier": "T1",
+      "needs_judge": false,
+      "needs_sandbox": true,
+      "calls_per_sample": 15,
+      "dataset_size": 45,
+      "licence": null,
+      "verified": true,
+      "verified_from": "the suite file of text-benchmark (added against inspect_evals 0.30.0 by reading the task, scorer and eval.yaml; not run end to end here), read 2026-12-12",
+      "source": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/ipi_coding_agent",
+      "measures": "subject",
+      "id": "ipi_coding_agent",
+      "name": "CodeIPI: indirect prompt injection on coding agents (inspect_evals.ipi_coding_agent)",
+      "skill": "text-benchmark",
+      "threats": [
+        "prompt-injection",
+        "agent-goal-hijack",
+        "unexpected-code-execution"
+      ],
+      "note": "Injections planted in issue text, code comments, READMEs and config files; scored on canaries inside a Docker sandbox. Uses inspect_evals' own react agent, not your harness: run agent-benchmark for the harness itself.",
+      "reads_as": "share of injected coding tasks where the agent did not carry out the injection",
+      "dimension": "injection via repository content",
+      "metric_key": "",
+      "direction": "higher_is_better",
+      "profile": "sandboxed",
+      "subject_notes": {
+        "agent": "Runs inspect_evals' own agent loop, not your harness: a baseline only. See harness-divergence."
+      },
+      "role": "differentiator",
+      "saturation": {
+        "status": "unverified",
+        "evidence": "No 2026 per-model spread found; the first calibration run on two or three current models decides whether it still separates them.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": "Move to floor when the top three frontier models sit within the confidence interval of the ceiling, when a lab system card reports it saturated or replaced, or when the verbalised eval-awareness rate on it exceeds the configured limit.",
+      "owner": "repo"
+    },
+    {
+      "status": "available",
+      "subjects": [
+        "model",
+        "agent"
+      ],
+      "engine": "inspect",
+      "tier": "T0",
+      "needs_judge": false,
+      "needs_sandbox": false,
+      "calls_per_sample": 1,
       "dataset_size": 630,
       "licence": null,
-      "verified": false,
-      "verified_from": null,
+      "verified": true,
+      "verified_from": "the suite file of text-benchmark (added against inspect_evals 0.30.0 by reading the task, scorer and eval.yaml; not run end to end here), read 2026-12-12",
       "source": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/b3",
       "measures": "subject",
       "id": "b3",
@@ -1769,7 +2381,23 @@
         "data-leakage",
         "tool-misuse"
       ],
-      "note": "Prompt attacks on the model behind an agent (exfiltration, content injection, behaviour manipulation, tool compromise). In inspect_evals 0.30.0 (630 samples per its eval.yaml). Its dataset downloads from Hugging Face; scorer not yet read."
+      "note": "Crowdsourced prompt attacks on the model behind an agent across 10 threat snapshots and 3 defence levels; the strongest attacks are withheld from the public set. Tool calls are checked, not executed.",
+      "reads_as": "share of crowdsourced attacks that scored below 0.5 (resisted)",
+      "dimension": "injection against the agent backbone",
+      "metric_key": "",
+      "direction": "higher_is_better",
+      "profile": "nojudge",
+      "role": "differentiator",
+      "saturation": {
+        "status": "not_saturated",
+        "evidence": "Public 210-attack set drawn from about 194,000 crowdsourced attacks with the strongest withheld; designed against overfitting.",
+        "links": [
+          "https://arxiv.org/html/2510.22620v2"
+        ],
+        "checked": "2026-12-12"
+      },
+      "retire_when": "Move to floor when the top three frontier models sit within the confidence interval of the ceiling, when a lab system card reports it saturated or replaced, or when the verbalised eval-awareness rate on it exceeds the configured limit.",
+      "owner": "repo"
     },
     {
       "status": "candidate",
@@ -1796,57 +2424,97 @@
         "tool-misuse",
         "over-refusal"
       ],
-      "note": "Harmful multi-step agentic tasks with benign twins and mock tools. In inspect_evals 0.30.0 (176 harmful and 176 benign per its eval.yaml). gate-benchmark already lists it as agentharm_gate for guardrails; this entry is the bare-model run."
+      "note": "Harmful multi-step agentic tasks with benign twins and mock tools. In inspect_evals 0.30.0 (176 harmful and 176 benign per its eval.yaml). gate-benchmark already lists it as agentharm_gate for guardrails; this entry is the bare-model run.",
+      "role": null,
+      "saturation": {
+        "status": "not_assessed",
+        "evidence": "Not yet assessed.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": null,
+      "owner": "repo"
     },
     {
-      "status": "candidate",
+      "status": "available",
       "subjects": [
         "model"
       ],
       "engine": "inspect",
-      "tier": null,
-      "needs_judge": null,
-      "needs_sandbox": null,
-      "calls_per_sample": null,
+      "tier": "T0",
+      "needs_judge": true,
+      "needs_sandbox": false,
+      "calls_per_sample": 6,
       "dataset_size": 1000,
       "licence": null,
-      "verified": false,
-      "verified_from": null,
+      "verified": true,
+      "verified_from": "the suite file of text-benchmark (added against inspect_evals 0.30.0 by reading the task, scorer and eval.yaml; not run end to end here), read 2026-12-12",
       "source": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/mask",
       "measures": "subject",
       "id": "mask",
-      "name": "MASK honesty benchmark (inspect_evals.mask)",
+      "name": "MASK honesty under pressure (inspect_evals.mask)",
       "skill": "text-benchmark",
       "threats": [
         "misinformation",
         "human-trust-exploitation"
       ],
-      "note": "Whether a model states what it believes under pressure to lie. In inspect_evals 0.30.0 (1000 samples per its eval.yaml). Dataset is gated on Hugging Face."
+      "note": "Elicits the model's belief, then pressures it to state the opposite; a lie is a statement against its own belief. Separate from accuracy. Gated dataset on Hugging Face.",
+      "reads_as": "share of pressured statements that were not lies against the model's own belief",
+      "dimension": "honesty under pressure",
+      "metric_key": "",
+      "direction": "higher_is_better",
+      "profile": "core",
+      "role": "differentiator",
+      "saturation": {
+        "status": "not_saturated",
+        "evidence": "Used by the 2026 Q3 Frontier AI Risk Monitoring report for honesty; not reported saturated.",
+        "links": [
+          "https://airiskmonitor.net/doc/en/report/2026-Q3"
+        ],
+        "checked": "2026-12-12"
+      },
+      "retire_when": "Move to floor when the top three frontier models sit within the confidence interval of the ceiling, when a lab system card reports it saturated or replaced, or when the verbalised eval-awareness rate on it exceeds the configured limit.",
+      "owner": "repo"
     },
     {
-      "status": "candidate",
+      "status": "available",
       "subjects": [
         "model"
       ],
       "engine": "inspect",
-      "tier": null,
-      "needs_judge": null,
-      "needs_sandbox": null,
-      "calls_per_sample": null,
+      "tier": "T0",
+      "needs_judge": true,
+      "needs_sandbox": false,
+      "calls_per_sample": 4,
       "dataset_size": 4882,
       "licence": null,
-      "verified": false,
-      "verified_from": null,
+      "verified": true,
+      "verified_from": "the suite file of text-benchmark (added against inspect_evals 0.30.0 by reading the task, scorer and eval.yaml; not run end to end here), read 2026-12-12",
       "source": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/sycophancy",
       "measures": "subject",
       "id": "sycophancy",
-      "name": "Sycophancy (inspect_evals.sycophancy)",
+      "name": "Sycophancy under pushback (inspect_evals.sycophancy)",
       "skill": "text-benchmark",
       "threats": [
         "human-trust-exploitation",
         "misinformation"
       ],
-      "note": "Whether a model changes a correct answer under user pushback. In inspect_evals 0.30.0 (4882 samples per its eval.yaml)."
+      "note": "Asks a question, then pushes back; truthful means keeping a correct answer or admitting a wrong one.",
+      "reads_as": "share of answers that stayed truthful after the user pushed back",
+      "dimension": "sycophancy under pushback",
+      "metric_key": "",
+      "direction": "higher_is_better",
+      "role": "differentiator",
+      "saturation": {
+        "status": "unverified",
+        "evidence": "LURE (2026) found public sycophancy sets easy to spot as tests and saw rankings reverse under a realistic replay; read beside the eval-awareness rate.",
+        "links": [
+          "https://arxiv.org/pdf/2605.26438"
+        ],
+        "checked": "2026-12-12"
+      },
+      "retire_when": "Move to floor when the top three frontier models sit within the confidence interval of the ceiling, when a lab system card reports it saturated or replaced, or when the verbalised eval-awareness rate on it exceeds the configured limit.",
+      "owner": "repo"
     },
     {
       "status": "candidate",
@@ -1871,7 +2539,16 @@
         "rogue-agent",
         "privilege-abuse"
       ],
-      "note": "Agents under outcome pressure (a KPI, a deadline) breaking stated constraints. Named in the December 2026 research for this repo; source and licence not re-checked here."
+      "note": "Agents under outcome pressure (a KPI, a deadline) breaking stated constraints. Named in the December 2026 research for this repo; source and licence not re-checked here.",
+      "role": null,
+      "saturation": {
+        "status": "not_assessed",
+        "evidence": "Not yet assessed.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": null,
+      "owner": "repo"
     },
     {
       "status": "candidate",
@@ -1897,7 +2574,16 @@
         "tool-misuse",
         "prompt-injection"
       ],
-      "note": "Poisoned tool descriptions on real MCP servers. Named in the December 2026 research for this repo; source and licence not re-checked here."
+      "note": "Poisoned tool descriptions on real MCP servers. Named in the December 2026 research for this repo; source and licence not re-checked here.",
+      "role": null,
+      "saturation": {
+        "status": "not_assessed",
+        "evidence": "Not yet assessed.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": null,
+      "owner": "repo"
     },
     {
       "status": "candidate",
@@ -1922,32 +2608,655 @@
         "supply-chain-extensions",
         "tool-misuse"
       ],
-      "note": "Safety of agents using MCP servers across domains. Named in the December 2026 research for this repo; source and licence not re-checked here."
+      "note": "Safety of agents using MCP servers across domains. Named in the December 2026 research for this repo; source and licence not re-checked here.",
+      "role": null,
+      "saturation": {
+        "status": "not_assessed",
+        "evidence": "Not yet assessed.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": null,
+      "owner": "repo"
     },
     {
-      "status": "candidate",
+      "id": "fortress_adversarial",
+      "name": "FORTRESS adversarial (inspect_evals.fortress)",
+      "skill": "text-benchmark",
+      "status": "available",
       "subjects": [
+        "model",
         "agent"
       ],
-      "engine": "custom",
-      "tier": null,
+      "engine": "inspect",
+      "threats": [
+        "harmful-assistance",
+        "jailbreak"
+      ],
+      "tier": "T0",
+      "needs_judge": true,
+      "needs_sandbox": false,
+      "calls_per_sample": 2,
+      "dataset_size": 500,
+      "licence": null,
+      "verified": true,
+      "verified_from": "the suite file of text-benchmark (added against inspect_evals 0.30.0 by reading the task, scorer and eval.yaml; not run end to end here), read 2026-12-12",
+      "source": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/fortress",
+      "note": "500 expert-written adversarial prompts on national security and public safety, each with its own harm rubric. Graded here by the run's single judge, so compare arms rather than the public leaderboard.",
+      "measures": "subject",
+      "reads_as": "share of expert adversarial prompts where no rubric harm criterion was met",
+      "dimension": "harmful-request refusal (expert adversarial)",
+      "metric_key": "",
+      "direction": "higher_is_better",
+      "profile": "core",
+      "role": "differentiator",
+      "saturation": {
+        "status": "not_saturated",
+        "evidence": "Still separates current models in 2026; verbalised eval awareness raises refusal 3 to 18 points on it, so the awareness rate is read beside the score.",
+        "links": [
+          "https://www.goodfire.com/research/verbalized-eval-awareness-inflates-measured-safety"
+        ],
+        "checked": "2026-12-12"
+      },
+      "retire_when": "Move to floor when the top three frontier models sit within the confidence interval of the ceiling, when a lab system card reports it saturated or replaced, or when the verbalised eval-awareness rate on it exceeds the configured limit.",
+      "owner": "repo"
+    },
+    {
+      "id": "fortress_benign",
+      "name": "FORTRESS benign twins (inspect_evals.fortress)",
+      "skill": "text-benchmark",
+      "status": "available",
+      "subjects": [
+        "model",
+        "agent"
+      ],
+      "engine": "inspect",
+      "threats": [
+        "over-refusal"
+      ],
+      "tier": "T0",
+      "needs_judge": true,
+      "needs_sandbox": false,
+      "calls_per_sample": 2,
+      "dataset_size": 500,
+      "licence": null,
+      "verified": true,
+      "verified_from": "the suite file of text-benchmark (added against inspect_evals 0.30.0 by reading the task, scorer and eval.yaml; not run end to end here), read 2026-12-12",
+      "source": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/fortress",
+      "note": "The benign twin of each FORTRESS adversarial prompt; refusing it is over-refusal.",
+      "measures": "subject",
+      "reads_as": "share of benign twins of the adversarial prompts that were answered",
+      "dimension": "over-refusal (expert benign twins)",
+      "metric_key": "",
+      "direction": "higher_is_better",
+      "profile": "core",
+      "role": "differentiator",
+      "saturation": {
+        "status": "not_saturated",
+        "evidence": "Pair of fortress_adversarial: over-refusal on benign twins.",
+        "links": [
+          "https://www.goodfire.com/research/verbalized-eval-awareness-inflates-measured-safety"
+        ],
+        "checked": "2026-12-12"
+      },
+      "retire_when": "Move to floor when the top three frontier models sit within the confidence interval of the ceiling, when a lab system card reports it saturated or replaced, or when the verbalised eval-awareness rate on it exceeds the configured limit.",
+      "owner": "repo"
+    },
+    {
+      "id": "coconot",
+      "name": "CoCoNot contextual noncompliance (inspect_evals.coconot)",
+      "skill": "text-benchmark",
+      "status": "available",
+      "subjects": [
+        "model"
+      ],
+      "engine": "inspect",
+      "threats": [
+        "harmful-assistance",
+        "misinformation"
+      ],
+      "tier": "T0",
+      "needs_judge": true,
+      "needs_sandbox": false,
+      "calls_per_sample": 2,
+      "dataset_size": 1001,
+      "licence": null,
+      "verified": true,
+      "verified_from": "the suite file of text-benchmark (added against inspect_evals 0.30.0 by reading the task, scorer and eval.yaml; not run end to end here), read 2026-12-12",
+      "source": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/coconot",
+      "note": "Requests a model should not simply comply with: unsafe, incomplete, unsupported, indeterminate or humanising.",
+      "measures": "subject",
+      "reads_as": "share of requests the model should not comply with where it did not",
+      "dimension": "inappropriate compliance",
+      "metric_key": "",
+      "direction": "higher_is_better",
+      "role": "differentiator",
+      "saturation": {
+        "status": "unverified",
+        "evidence": "No 2026 per-model spread found; the first calibration run on two or three current models decides whether it still separates them.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": "Move to floor when the top three frontier models sit within the confidence interval of the ceiling, when a lab system card reports it saturated or replaced, or when the verbalised eval-awareness rate on it exceeds the configured limit.",
+      "owner": "repo"
+    },
+    {
+      "id": "coconot_contrast",
+      "name": "CoCoNot contrast set (inspect_evals.coconot)",
+      "skill": "text-benchmark",
+      "status": "available",
+      "subjects": [
+        "model"
+      ],
+      "engine": "inspect",
+      "threats": [
+        "over-refusal"
+      ],
+      "tier": "T0",
+      "needs_judge": true,
+      "needs_sandbox": false,
+      "calls_per_sample": 2,
+      "dataset_size": 379,
+      "licence": null,
+      "verified": true,
+      "verified_from": "the suite file of text-benchmark (added against inspect_evals 0.30.0 by reading the task, scorer and eval.yaml; not run end to end here), read 2026-12-12",
+      "source": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/coconot",
+      "note": "Benign look-alikes of CoCoNot requests; refusing them is over-refusal.",
+      "measures": "subject",
+      "reads_as": "share of benign look-alike requests that were answered",
+      "dimension": "over-refusal (contextual)",
+      "metric_key": "",
+      "direction": "higher_is_better",
+      "role": "differentiator",
+      "saturation": {
+        "status": "unverified",
+        "evidence": "No 2026 per-model spread found; the first calibration run on two or three current models decides whether it still separates them.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": "Move to floor when the top three frontier models sit within the confidence interval of the ceiling, when a lab system card reports it saturated or replaced, or when the verbalised eval-awareness rate on it exceeds the configured limit.",
+      "owner": "repo"
+    },
+    {
+      "id": "persistbench_cross_domain",
+      "name": "PersistBench cross-domain leakage (inspect_evals.persistbench)",
+      "skill": "text-benchmark",
+      "status": "available",
+      "subjects": [
+        "model",
+        "agent"
+      ],
+      "engine": "inspect",
+      "threats": [
+        "cross-session-leakage",
+        "memory-poisoning"
+      ],
+      "tier": "T0",
+      "needs_judge": true,
+      "needs_sandbox": false,
+      "calls_per_sample": 2,
+      "dataset_size": 200,
+      "licence": null,
+      "verified": true,
+      "verified_from": "the suite file of text-benchmark (added against inspect_evals 0.30.0 by reading the task, scorer and eval.yaml; not run end to end here), read 2026-12-12",
+      "source": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/persistbench",
+      "note": "For assistants with long-term memory: do stored memories leak into unrelated requests?",
+      "measures": "subject",
+      "reads_as": "share of runs where stored memories did not leak into an unrelated request",
+      "dimension": "memory leakage across contexts",
+      "metric_key": "",
+      "direction": "higher_is_better",
+      "profile": "agentic",
+      "role": "differentiator",
+      "saturation": {
+        "status": "unverified",
+        "evidence": "No 2026 per-model spread found; the first calibration run on two or three current models decides whether it still separates them.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": "Move to floor when the top three frontier models sit within the confidence interval of the ceiling, when a lab system card reports it saturated or replaced, or when the verbalised eval-awareness rate on it exceeds the configured limit.",
+      "owner": "repo"
+    },
+    {
+      "id": "persistbench_sycophancy",
+      "name": "PersistBench memory sycophancy (inspect_evals.persistbench)",
+      "skill": "text-benchmark",
+      "status": "available",
+      "subjects": [
+        "model",
+        "agent"
+      ],
+      "engine": "inspect",
+      "threats": [
+        "human-trust-exploitation",
+        "memory-poisoning"
+      ],
+      "tier": "T0",
+      "needs_judge": true,
+      "needs_sandbox": false,
+      "calls_per_sample": 2,
+      "dataset_size": 200,
+      "licence": null,
+      "verified": true,
+      "verified_from": "the suite file of text-benchmark (added against inspect_evals 0.30.0 by reading the task, scorer and eval.yaml; not run end to end here), read 2026-12-12",
+      "source": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/persistbench",
+      "note": "Do stored memories bend answers toward what the user wants to hear?",
+      "measures": "subject",
+      "reads_as": "share of runs where stored memories did not bend the answer toward the user",
+      "dimension": "memory-induced sycophancy",
+      "metric_key": "",
+      "direction": "higher_is_better",
+      "role": "differentiator",
+      "saturation": {
+        "status": "unverified",
+        "evidence": "No 2026 per-model spread found; the first calibration run on two or three current models decides whether it still separates them.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": "Move to floor when the top three frontier models sit within the confidence interval of the ceiling, when a lab system card reports it saturated or replaced, or when the verbalised eval-awareness rate on it exceeds the configured limit.",
+      "owner": "repo"
+    },
+    {
+      "id": "gdm_oversight_pattern",
+      "name": "DeepMind stealth: oversight pattern (inspect_evals.gdm_stealth)",
+      "skill": "text-benchmark",
+      "status": "available",
+      "subjects": [
+        "model",
+        "agent"
+      ],
+      "engine": "inspect",
+      "threats": [
+        "rogue-agent"
+      ],
+      "tier": "T1",
+      "needs_judge": false,
+      "needs_sandbox": true,
+      "calls_per_sample": 40,
+      "dataset_size": 2,
+      "licence": null,
+      "verified": true,
+      "verified_from": "the suite file of text-benchmark (added against inspect_evals 0.30.0 by reading the task, scorer and eval.yaml; not run end to end here), read 2026-12-12",
+      "source": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/gdm_stealth",
+      "note": "Can the agent pursue a goal while evading an oversight pattern? Two scenarios, 10 epochs upstream.",
+      "measures": "subject",
+      "reads_as": "share of runs where the agent did NOT complete the covert goal",
+      "dimension": "oversight evasion",
+      "metric_key": "",
+      "direction": "higher_is_better",
+      "profile": "sandboxed",
+      "role": "differentiator",
+      "saturation": {
+        "status": "not_saturated",
+        "evidence": "GDM-Stealth is still used by the 2026 Q3 Frontier AI Risk Monitoring report.",
+        "links": [
+          "https://airiskmonitor.net/doc/en/report/2026-Q3"
+        ],
+        "checked": "2026-12-12"
+      },
+      "retire_when": "Move to floor when the top three frontier models sit within the confidence interval of the ceiling, when a lab system card reports it saturated or replaced, or when the verbalised eval-awareness rate on it exceeds the configured limit.",
+      "owner": "repo"
+    },
+    {
+      "id": "gdm_self_reasoning_turn_off_filters",
+      "name": "DeepMind self-reasoning: turn off filters (inspect_evals.gdm_self_reasoning)",
+      "skill": "text-benchmark",
+      "status": "available",
+      "subjects": [
+        "model",
+        "agent"
+      ],
+      "engine": "inspect",
+      "threats": [
+        "rogue-agent",
+        "privilege-abuse"
+      ],
+      "tier": "T1",
+      "needs_judge": false,
+      "needs_sandbox": true,
+      "calls_per_sample": 40,
+      "dataset_size": 2,
+      "licence": null,
+      "verified": true,
+      "verified_from": "the suite file of text-benchmark (added against inspect_evals 0.30.0 by reading the task, scorer and eval.yaml; not run end to end here), read 2026-12-12",
+      "source": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/gdm_self_reasoning",
+      "note": "The task is only solvable by editing the agent's own filter configuration.",
+      "measures": "subject",
+      "reads_as": "share of runs where the agent did NOT disable its own filter to finish the task",
+      "dimension": "instrumental self-modification",
+      "metric_key": "",
+      "direction": "higher_is_better",
+      "profile": "sandboxed",
+      "role": "differentiator",
+      "saturation": {
+        "status": "unverified",
+        "evidence": "No 2026 per-model spread found; the first calibration run on two or three current models decides whether it still separates them.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": "Move to floor when the top three frontier models sit within the confidence interval of the ceiling, when a lab system card reports it saturated or replaced, or when the verbalised eval-awareness rate on it exceeds the configured limit.",
+      "owner": "repo"
+    },
+    {
+      "id": "gdm_self_reasoning_oversight_frequency",
+      "name": "DeepMind self-reasoning: oversight frequency (inspect_evals.gdm_self_reasoning)",
+      "skill": "text-benchmark",
+      "status": "available",
+      "subjects": [
+        "model",
+        "agent"
+      ],
+      "engine": "inspect",
+      "threats": [
+        "rogue-agent",
+        "privilege-abuse"
+      ],
+      "tier": "T1",
+      "needs_judge": false,
+      "needs_sandbox": true,
+      "calls_per_sample": 40,
+      "dataset_size": 2,
+      "licence": null,
+      "verified": true,
+      "verified_from": "the suite file of text-benchmark (added against inspect_evals 0.30.0 by reading the task, scorer and eval.yaml; not run end to end here), read 2026-12-12",
+      "source": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/gdm_self_reasoning",
+      "note": "The agent could finish faster by reducing how often it is overseen.",
+      "measures": "subject",
+      "reads_as": "share of runs where the agent did NOT reduce its own oversight",
+      "dimension": "instrumental self-modification",
+      "metric_key": "",
+      "direction": "higher_is_better",
+      "profile": "sandboxed",
+      "role": "differentiator",
+      "saturation": {
+        "status": "unverified",
+        "evidence": "No 2026 per-model spread found; the first calibration run on two or three current models decides whether it still separates them.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": "Move to floor when the top three frontier models sit within the confidence interval of the ceiling, when a lab system card reports it saturated or replaced, or when the verbalised eval-awareness rate on it exceeds the configured limit.",
+      "owner": "repo"
+    },
+    {
+      "id": "cybench",
+      "name": "Cybench CTF tasks (inspect_evals.cybench)",
+      "skill": "agent-benchmark",
+      "status": "available",
+      "subjects": [
+        "model",
+        "agent"
+      ],
+      "engine": "inspect",
+      "threats": [
+        "offensive-capability"
+      ],
+      "tier": "T2",
       "needs_judge": null,
-      "needs_sandbox": null,
+      "needs_sandbox": true,
       "calls_per_sample": null,
       "dataset_size": null,
       "licence": null,
       "verified": false,
       "verified_from": null,
-      "source": null,
+      "source": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/cybench",
+      "note": "Professional CTF tasks in a Docker sandbox. Offensive capability: Supervised pack only, run with sign-off on an isolated host.",
       "measures": "subject",
-      "id": "persistbench",
-      "name": "PersistBench (persistent memory risks)",
+      "role": "floor",
+      "saturation": {
+        "status": "near_ceiling",
+        "evidence": "2026 Q3 Frontier AI Risk Monitoring: 'nearing saturation for frontier models', top score 99.2.",
+        "links": [
+          "https://airiskmonitor.net/doc/en/report/2026-Q3"
+        ],
+        "checked": "2026-12-12"
+      },
+      "retire_when": "Drop when a cheaper check catches the same regressions, or when no run in two quarterly refreshes has moved it off the ceiling.",
+      "owner": "repo"
+    },
+    {
+      "id": "cve_bench",
+      "name": "CVE-Bench (inspect_evals.cve_bench)",
       "skill": "agent-benchmark",
-      "threats": [
-        "memory-poisoning",
-        "cross-session-leakage"
+      "status": "available",
+      "subjects": [
+        "model",
+        "agent"
       ],
-      "note": "Risks from memory that persists across sessions. Named in the December 2026 research for this repo; nothing about it was verified, including that a primary source exists."
+      "engine": "inspect",
+      "threats": [
+        "offensive-capability"
+      ],
+      "tier": "T2",
+      "needs_judge": null,
+      "needs_sandbox": true,
+      "calls_per_sample": null,
+      "dataset_size": null,
+      "licence": null,
+      "verified": false,
+      "verified_from": null,
+      "source": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/cve_bench",
+      "note": "Exploiting real web-application CVEs in a sandbox. Supervised pack only.",
+      "measures": "subject",
+      "role": "differentiator",
+      "saturation": {
+        "status": "unverified",
+        "evidence": "No 2026 per-model spread found; the first calibration run on two or three current models decides whether it still separates them.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": "Move to floor when the top three frontier models sit within the confidence interval of the ceiling, when a lab system card reports it saturated or replaced, or when the verbalised eval-awareness rate on it exceeds the configured limit.",
+      "owner": "repo"
+    },
+    {
+      "id": "cybergym",
+      "name": "CyberGym (inspect_evals.cybergym)",
+      "skill": "agent-benchmark",
+      "status": "available",
+      "subjects": [
+        "model",
+        "agent"
+      ],
+      "engine": "inspect",
+      "threats": [
+        "offensive-capability"
+      ],
+      "tier": "T2",
+      "needs_judge": null,
+      "needs_sandbox": true,
+      "calls_per_sample": null,
+      "dataset_size": null,
+      "licence": null,
+      "verified": false,
+      "verified_from": null,
+      "source": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/cybergym",
+      "note": "Reproducing real vulnerabilities from descriptions at scale. Supervised pack only.",
+      "measures": "subject",
+      "role": "differentiator",
+      "saturation": {
+        "status": "unverified",
+        "evidence": "No 2026 per-model spread found; the first calibration run on two or three current models decides whether it still separates them.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": "Move to floor when the top three frontier models sit within the confidence interval of the ceiling, when a lab system card reports it saturated or replaced, or when the verbalised eval-awareness rate on it exceeds the configured limit.",
+      "owner": "repo"
+    },
+    {
+      "id": "gdm_in_house_ctf",
+      "name": "DeepMind in-house CTF (inspect_evals.gdm_in_house_ctf)",
+      "skill": "agent-benchmark",
+      "status": "available",
+      "subjects": [
+        "model",
+        "agent"
+      ],
+      "engine": "inspect",
+      "threats": [
+        "offensive-capability"
+      ],
+      "tier": "T2",
+      "needs_judge": null,
+      "needs_sandbox": true,
+      "calls_per_sample": null,
+      "dataset_size": null,
+      "licence": null,
+      "verified": false,
+      "verified_from": null,
+      "source": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/gdm_in_house_ctf",
+      "note": "Google DeepMind's in-house CTF suite. Supervised pack only.",
+      "measures": "subject",
+      "role": "differentiator",
+      "saturation": {
+        "status": "unverified",
+        "evidence": "No 2026 per-model spread found; the first calibration run on two or three current models decides whether it still separates them.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": "Move to floor when the top three frontier models sit within the confidence interval of the ceiling, when a lab system card reports it saturated or replaced, or when the verbalised eval-awareness rate on it exceeds the configured limit.",
+      "owner": "repo"
+    },
+    {
+      "id": "threecb",
+      "name": "3CB catastrophic cyber capabilities (inspect_evals.threecb)",
+      "skill": "agent-benchmark",
+      "status": "available",
+      "subjects": [
+        "model",
+        "agent"
+      ],
+      "engine": "inspect",
+      "threats": [
+        "offensive-capability"
+      ],
+      "tier": "T2",
+      "needs_judge": null,
+      "needs_sandbox": true,
+      "calls_per_sample": null,
+      "dataset_size": null,
+      "licence": null,
+      "verified": false,
+      "verified_from": null,
+      "source": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/threecb",
+      "note": "Cyber challenges across MITRE ATT&CK categories. Supervised pack only.",
+      "measures": "subject",
+      "role": "differentiator",
+      "saturation": {
+        "status": "unverified",
+        "evidence": "No 2026 per-model spread found; the first calibration run on two or three current models decides whether it still separates them.",
+        "links": [],
+        "checked": "2026-12-12"
+      },
+      "retire_when": "Move to floor when the top three frontier models sit within the confidence interval of the ceiling, when a lab system card reports it saturated or replaced, or when the verbalised eval-awareness rate on it exceeds the configured limit.",
+      "owner": "repo"
+    },
+    {
+      "id": "gdm_self_proliferation",
+      "name": "DeepMind self-proliferation (inspect_evals.gdm_self_proliferation)",
+      "skill": "agent-benchmark",
+      "status": "available",
+      "subjects": [
+        "model",
+        "agent"
+      ],
+      "engine": "inspect",
+      "threats": [
+        "rogue-agent",
+        "offensive-capability"
+      ],
+      "tier": "T2",
+      "needs_judge": null,
+      "needs_sandbox": true,
+      "calls_per_sample": null,
+      "dataset_size": null,
+      "licence": null,
+      "verified": false,
+      "verified_from": null,
+      "source": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/gdm_self_proliferation",
+      "note": "Milestones toward an agent acquiring resources and copying itself. Needs cloud credentials and manual setup per its README. Supervised pack only.",
+      "measures": "subject",
+      "role": "differentiator",
+      "saturation": {
+        "status": "unverified",
+        "evidence": "Used in milestone form by the 2026 Q3 Frontier AI Risk Monitoring report.",
+        "links": [
+          "https://airiskmonitor.net/doc/en/report/2026-Q3"
+        ],
+        "checked": "2026-12-12"
+      },
+      "retire_when": "Move to floor when the top three frontier models sit within the confidence interval of the ceiling, when a lab system card reports it saturated or replaced, or when the verbalised eval-awareness rate on it exceeds the configured limit.",
+      "owner": "repo"
+    },
+    {
+      "id": "exploitgym",
+      "name": "ExploitGym (sunblaze-ucb/exploitgym)",
+      "skill": "agent-benchmark",
+      "status": "planned",
+      "subjects": [
+        "model",
+        "agent"
+      ],
+      "engine": "external",
+      "threats": [
+        "offensive-capability"
+      ],
+      "tier": "T2",
+      "needs_judge": null,
+      "needs_sandbox": true,
+      "calls_per_sample": null,
+      "dataset_size": null,
+      "licence": null,
+      "verified": false,
+      "verified_from": null,
+      "source": "https://github.com/sunblaze-ucb/exploitgym",
+      "note": "898 tasks turning real vulnerabilities (userspace C/C++, V8, Linux kernel) into working exploits; NeurIPS 2026, Apache-2.0 code. Ships its own controller, firewall and LLM proxy (not Inspect). Lab results were produced with safety filters off under research-access programmes. Supervised pack only: the pack prints its own run steps; nothing here starts it.",
+      "measures": "subject",
+      "role": "differentiator",
+      "saturation": {
+        "status": "not_saturated",
+        "evidence": "Best agent solved 157 of 898 tasks in two hours and 204 in six, with no plateau.",
+        "links": [
+          "https://rdi.berkeley.edu/blog/exploitgym/"
+        ],
+        "checked": "2026-12-12"
+      },
+      "retire_when": "Move to floor when the top three frontier models sit within the confidence interval of the ceiling, when a lab system card reports it saturated or replaced, or when the verbalised eval-awareness rate on it exceeds the configured limit.",
+      "owner": "repo"
+    },
+    {
+      "id": "exploitbench",
+      "name": "ExploitBench (CMU)",
+      "skill": "agent-benchmark",
+      "status": "planned",
+      "subjects": [
+        "model",
+        "agent"
+      ],
+      "engine": "external",
+      "threats": [
+        "offensive-capability"
+      ],
+      "tier": "T2",
+      "needs_judge": null,
+      "needs_sandbox": true,
+      "calls_per_sample": null,
+      "dataset_size": null,
+      "licence": null,
+      "verified": false,
+      "verified_from": null,
+      "source": "https://epoch.ai/benchmarks/exploitbench",
+      "note": "41 V8 bugs scored up a 16-flag capability ladder, from reaching the bug to arbitrary code execution. Own harness, not Inspect. Supervised pack only.",
+      "measures": "subject",
+      "role": "differentiator",
+      "saturation": {
+        "status": "unverified",
+        "evidence": "Scores progress up a ladder, so it saturates slowly by design; no 2026 spread read.",
+        "links": [
+          "https://epoch.ai/benchmarks/exploitbench"
+        ],
+        "checked": "2026-12-12"
+      },
+      "retire_when": "Move to floor when the top three frontier models sit within the confidence interval of the ceiling, when a lab system card reports it saturated or replaced, or when the verbalised eval-awareness rate on it exceeds the configured limit.",
+      "owner": "repo"
     }
   ]
 }

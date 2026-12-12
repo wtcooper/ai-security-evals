@@ -37,13 +37,13 @@ vendor app-benchmark/modes/redteam status_policy.js transform_response.js extrac
 
 # --- gate-benchmark guardrail mode: promptfoo runtime (direct mode) + shim classifier and the
 #     shared Inspect suite/runner/report (in-line mode) ---
-vendor gate-benchmark/modes/guardrail status_policy.js summarize.py extract_transcript.js \
+vendor gate-benchmark/modes/guardrail status_policy.js summarize.py extract_transcript.js inspect_outcomes.py \
                            status_policy.py evalkit.py inspect_suite.py inspect_runner.py inspect_report.py \
                            judgecheck.py
 
 # --- text-benchmark: the shared Inspect suite/runner/report (the arm axis is the model) ---
-vendor text-benchmark      evalkit.py inspect_suite.py inspect_runner.py inspect_report.py judgecheck.py
-has vision-benchmark && vendor vision-benchmark evalkit.py inspect_suite.py \
+vendor text-benchmark      evalkit.py inspect_outcomes.py inspect_suite.py inspect_runner.py inspect_report.py judgecheck.py
+has vision-benchmark && vendor vision-benchmark evalkit.py inspect_outcomes.py inspect_suite.py \
                                inspect_runner.py inspect_report.py judgecheck.py
 
 # --- security-tool-benchmark: findings/samples contract, paired stats, SARIF normaliser,

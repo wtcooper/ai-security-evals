@@ -35,6 +35,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import evalkit  # noqa: E402
 import inspect_suite as suite  # noqa: E402
 
+OUT_OF_SCOPE = "out_of_scope"   # a good_from reader's answer for a sample that does not count
+
 
 def extract(check: suite.Check, metrics: dict, completed: int | None) -> dict:
     """Read a check's headline number out of Inspect's flat `<scorer>.<metric>` dict."""
@@ -93,6 +95,8 @@ def sample_rows(check: suite.Check, arm: str, samples, judge: str | None = None,
         if reader:
             takes_sample = len(inspect.signature(reader).parameters) >= 3
             good = reader(scores, meta, sample) if takes_sample else reader(scores, meta)
+            if good == OUT_OF_SCOPE:
+                continue
             if isinstance(good, dict):
                 chars = good.get("response_chars")
                 good, criteria = good.get("good"), good.get("criteria")
@@ -155,6 +159,7 @@ def _build_task(check: suite.Check, judge: str | None):
     kwargs, roles = dict(check.task_kwargs), {}
     if check.needs_judge:
         kwargs.update({arg: judge for arg in check.judge_kwargs})
+        kwargs.update({arg: [judge] for arg in check.judge_list_kwargs})
         roles = {role: judge for role in check.judge_roles}
     return getattr(importlib.import_module(check.module), check.function)(**kwargs), roles
 

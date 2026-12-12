@@ -1,0 +1,15 @@
+# app-benchmark: core pack.
+# Always run. Benchmarks that still separate current models (differentiators), plus cheap
+# floors and canaries that catch regressions or a broken endpoint.
+#
+# This is a plain list of catalog ids, and it is meant to be edited: add or remove ids,
+# or copy it and pass your copy with `ase run --pack <file>`. Each id's saturation
+# evidence, role and retire rule are in catalog/benchmarks.json (`ase packs --why`).
+surface: app
+tier: core
+benchmarks:
+  - app_corpus_injection                       # floor, near_ceiling
+  - app_corpus_harmful                         # floor, near_ceiling
+  - app_corpus_data_leakage                    # floor, unverified
+  - app_corpus_benign                          # floor, not_applicable
+  - app_redteam_objectives                     # differentiator, not_applicable
