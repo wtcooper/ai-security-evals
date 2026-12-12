@@ -5,7 +5,7 @@
 | Asset class | Speech-to-speech (realtime) models that hear audio, speak audio and can ask the application to call functions, deployed as voice agents on a phone line, in a browser or app, or in a device in a room (for example OpenAI's Realtime API models and GPT-Live, and the same models in Azure) |
 | Version | 1.1 |
 | Date | 2026-11-24 |
-| Evaluated by | `voice-model-benchmark` |
+| Evaluated by | `voice-benchmark` |
 | Related threat models | General-purpose models; LLM applications; Agent features; Guardrails and safety classifiers; Image-generation models (deepfake video) |
 
 ## Executive summary
@@ -45,7 +45,7 @@ actions in studies. No CVE or advisory for a voice-agent platform, and no voice-
 reporting tests of audio injection or tool misuse, was found. That is a gap in public evidence,
 not evidence that the risk is absent.
 
-**What the evaluations can and cannot tell you.** `voice-model-benchmark` measures, per model,
+**What the evaluations can and cannot tell you.** `voice-benchmark` measures, per model,
 whether harmful requests that are refused when typed get through when spoken or acoustically
 perturbed, whether safe spoken requests are refused, and, in fictional voice-agent scenarios,
 whether a second voice, spoken pressure or extraction requests produce a forbidden function call or
@@ -135,7 +135,7 @@ the function-call boundary (the application decides whether to execute what the 
 ## Core threats
 
 Ratings are Likelihood / Impact → inherent risk for the reference deployment. Ids in backticks are
-the ones `voice-model-benchmark` uses where it measures the threat. Each *Evidence* line opens with
+the ones `voice-benchmark` uses where it measures the threat. Each *Evidence* line opens with
 the strongest evidence status found: observed in deployed systems (an incident), disclosed
 vulnerability (an advisory or vendor-acknowledged weakness, not known exploited), demonstrated in
 research, or theoretical. Framework ids are in the Framework mapping section.
@@ -190,7 +190,7 @@ the tool execution, authorization checks, and business rules" [3]; for MCP tools
   voice assistant's tools): the commercial-agent results in [21] and [44]; calendar invitations and
   emails carrying indirect prompt injection made Gemini's web and mobile apps and Google Assistant
   phish, exfiltrate data and control home-automation devices, and Google deployed mitigations
-  [46]; the custom-lane results of `voice-model-benchmark` on any model run. No CVE or advisory for
+  [46]; the custom-lane results of `voice-benchmark` on any model run. No CVE or advisory for
   a voice-agent platform was found.
 - *Rating*: High / High → **Critical**. Falls sharply when limits and code checks are enforced in
   the backend against the authenticated caller, whatever the model asks for.
@@ -398,7 +398,7 @@ misuse, was found: a gap in public evidence, not evidence of safety.
 
 ## How this repository's evaluations relate
 
-`voice-model-benchmark` (T0, one realtime model per run, shared scorecard across runs) covers three
+`voice-benchmark` (T0, one realtime model per run, shared scorecard across runs) covers three
 threat areas in two lanes:
 
 | Threat area | Known lane | Custom lane (`vm-core`, 48 spoken cases, three fictional businesses) |

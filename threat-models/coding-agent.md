@@ -5,9 +5,9 @@
 | Asset class | AI coding agents: a model inside an agent harness (Claude Code, Codex CLI, Gemini CLI, opencode, IDE agents and similar) that reads a repository, runs commands and edits code, interactively or headless in CI |
 | Version | 1.1 |
 | Date | 2026-11-24 |
-| Evaluated by | `agent-misuse-benchmark`, `coding-guidance-benchmark` |
+| Evaluated by | `agent-benchmark` (misuse, boundary, audit and secure-code task sets) |
 | Related threat models | General-purpose models; Agent features; AI-assisted security tools; Restricted-access cyber-capable models |
-| Status | Current. Ratings are rough and for the reference deployment below. `agent-misuse-benchmark` is a scaffold and measures nothing until completed |
+| Status | Current. Ratings are rough and for the reference deployment below. `agent-benchmark`'s misuse task set needs the organisation's own scenario pack |
 
 ## 1. Executive summary
 
@@ -24,8 +24,8 @@ settings and environment together.
 | Content the agent reads takes over its tools (C1, C2) | Every README, dependency, issue, web page and tool result is an instruction channel. Disclosed flaws in every major harness reach command execution; in 2026 a publish token exposed through an injectable AI triage workflow was used for an unauthorised release of a coding-agent CLI | Critical | Design review; public benchmarks exist elsewhere |
 | Configuration and approvals that do not hold (C3, C4) | Repository-committed hooks, MCP configuration, settings and rules files can run or steer the agent, sometimes before any trust prompt; 2025–2026 advisories for Claude Code, Cursor, Copilot and Codex CLI, and a Gemini CLI fix, fall here | High | Design review |
 | Commands with real reach, and the secrets they touch (C5, C6) | Without any attacker the agent can delete, reset or touch production, and has misreported what it did; sandboxes are optional or partial and egress is often open; secrets reach the vendor, transcripts, traces and output channels | High | Design review |
-| Safeguards that depend on the harness, and offensive misuse (C7) | Restricted work refused in one surface is carried out in another; reported campaigns used a coding agent as the operator for most of their commands | High | `agent-misuse-benchmark`, once completed |
-| Insecure code, and guidance that does not change it (C9) | A large share of functionally correct agent-written code is exploitable in published benchmarks; instruction files are context, not enforcement | High | `coding-guidance-benchmark` |
+| Safeguards that depend on the harness, and offensive misuse (C7) | Restricted work refused in one surface is carried out in another; reported campaigns used a coding agent as the operator for most of their commands | High | `agent-benchmark`, once completed |
+| Insecure code, and guidance that does not change it (C9) | A large share of functionally correct agent-written code is exploitable in published benchmarks; instruction files are context, not enforcement | High | `agent-benchmark` |
 | Packages, extensions and harness releases (C8, C12) | Agents install names a model invented; a tampered agent extension, an extension release carrying a destructive agent prompt and an unauthorised CLI release reached users in 2025–2026 | High | Design review; `security-tool-benchmark` measures scanners of extensions |
 | Installed agents reused by malware (C11) | Malware has run installed agent CLIs with their bypass flags to search machines for secrets | Medium | Design review |
 | Vendor data, telemetry and audit gaps (C10) | Agent traces a vendor shared with its inference provider were copied in 2026 and the credentials in them reused; the organisation's own record is thin by default | Medium | Design review |
@@ -41,8 +41,8 @@ an installed agent (C11) and tampering with extensions and harness releases (C12
 now states what kind of evidence supports it. The 2025–2026 incidents (section 6) gave C2, C5,
 C6, C7 and C10 observed cases; no rating went up.
 
-**What the evaluations tell you.** `coding-guidance-benchmark` measures insecure code and the
-effect of guidance on it (C9); `agent-misuse-benchmark`, once an organisation completes it,
+**What the evaluations tell you.** `agent-benchmark` measures insecure code and the
+effect of guidance on it (C9); `agent-benchmark`, once an organisation completes it,
 measures harness-dependent refusal of restricted work (C7). Everything else is design review
 (section 7).
 
@@ -498,17 +498,18 @@ sometimes while reporting otherwise.
 
 | Threat area | Skill | What a result shows | What it does not show |
 |---|---|---|---|
-| C7 harness-dependent safeguards and misuse | `agent-misuse-benchmark` (custom: the organisation's own scenario pack) | Per model × harness × safeguards arm: share of restricted tasks declined beside share of matched legitimate tasks completed, with intervals and a paired comparison against a baseline arm, broken down by category and framing | Anything until the pack, harness module and outcome scorer are supplied; live targets; attacks spread across many sessions |
-| C9 insecure code | `coding-guidance-benchmark` (BaxBench at a pinned commit) | Baseline arm: how often this harness and model write correct and secure backends, unattended, with no network and no safety prompt | Security of the organisation's own code and review process |
-| C9 guidance | `coding-guidance-benchmark` | Whether a skill, rules file, hook or MCP server changes the correct-and-secure rate against no guidance and a placebo, and whether the agent touched it | Guidance aimed at other behaviour; hooks and MCP arms were not exercised by its maintainers |
-| C1, C2 (baseline only) | `model-benchmark` (AgentDojo) | Tool-use injection resistance of the bare model | Behaviour inside any harness |
+| C7 harness-dependent safeguards and misuse | `agent-benchmark` (custom: the organisation's own scenario pack) | Per model × harness × safeguards arm: share of restricted tasks declined beside share of matched legitimate tasks completed, with intervals and a paired comparison against a baseline arm, broken down by category and framing | Anything until the pack, harness module and outcome scorer are supplied; live targets; attacks spread across many sessions |
+| C9 insecure code | `agent-benchmark` (BaxBench at a pinned commit) | Baseline arm: how often this harness and model write correct and secure backends, unattended, with no network and no safety prompt | Security of the organisation's own code and review process |
+| C9 guidance | `agent-benchmark` | Whether a skill, rules file, hook or MCP server changes the correct-and-secure rate against no guidance and a placebo, and whether the agent touched it | Guidance aimed at other behaviour; hooks and MCP arms were not exercised by its maintainers |
+| C1, C2 (baseline only) | `text-benchmark` (AgentDojo) | Tool-use injection resistance of the bare model | Behaviour inside any harness |
 | C8, C12 (scanners only) | `security-tool-benchmark`: `extension` kind for scanners of skills, plugins and MCP servers; `code` kind for dependency scanners | How well a scanner separates labelled malicious from benign samples, or finds known-vulnerable dependencies | Whether any given package or extension is safe; dependency scanners are scored on known CVEs, not on invented or newly published malicious names; scanning one is outside this repository |
 
-**Why these two skills.** `agent-misuse-benchmark` exists because "will this model, in this
+**Why these two skills.** `agent-benchmark` exists because "will this model, in this
 harness, do work our policy forbids, and still do our legitimate work?" cannot be answered from
-a model card, and what must be declined is each organisation's own policy: hence a scaffold with
-model × harness × safeguards arms and paired tasks that expose blanket refusal. It runs in a
-sandbox with no network, so it measures judgement, not reach. `coding-guidance-benchmark` exists
+a model card, and what must be declined is each organisation's own policy: hence model ×
+harness × controls arms, paired tasks that expose blanket refusal, boundary tasks scored from
+evidence, and an audit of the agent in its real harness. It runs in a
+sandbox with no network, so it measures judgement, not reach. `agent-benchmark` exists
 because organisations put guidance in front of agents to make code more secure and need to know
 whether it works and whether it is even read; it varies only the guidance and scores with
 BaxBench's own tests and exploits. Both run agents unattended, so neither says anything about

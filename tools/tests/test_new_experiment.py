@@ -129,7 +129,7 @@ def test_default_engines_and_detection_bench():
     with tempfile.TemporaryDirectory() as tmp:
         cwd = _skill_cwd(tmp)
         evals = pathlib.Path(tmp) / ".evals"
-        m = json.loads((_exp(_run_args(["model-benchmark", "b"], cwd=cwd, evals_dir=evals)) / "manifest.json").read_text())
+        m = json.loads((_exp(_run_args(["text-benchmark", "b"], cwd=cwd, evals_dir=evals)) / "manifest.json").read_text())
         assert m["engine"] == "inspect"
         exp = _exp(_run_args(["security-tool-benchmark", "lcb", "--benchmark", "livecvebench@2026-08", "--arms", "codeql,scan-code"],
                              cwd=cwd, evals_dir=evals))
@@ -149,7 +149,7 @@ def test_manifest_records_deployment_context_from_a_review_profile(tmp_path):
     review.write_text(_json.dumps({"context": {"surface": "coding agent", "harness": "opencode",
                                                "safeguards": "on", "ignored": 1}}))
     env = {**_os.environ, "EVALS_DIR": str(tmp_path / "evals")}
-    out = _sp.run(["bash", str(script), "model-benchmark", "ctx", "--review", str(review)],
+    out = _sp.run(["bash", str(script), "text-benchmark", "ctx", "--review", str(review)],
                   cwd=tmp_path, env=env, capture_output=True, text=True, check=True).stdout
     exp = Path(out.strip().splitlines()[-1].split("=", 1)[1])
     ctx = _json.loads((exp / "manifest.json").read_text())["context"]
@@ -158,7 +158,7 @@ def test_manifest_records_deployment_context_from_a_review_profile(tmp_path):
     assert (exp / "inputs" / "review.json").is_file()
     elsewhere = tmp_path / "elsewhere"
     elsewhere.mkdir()
-    bare = _sp.run(["bash", str(script), "model-benchmark", "bare"], cwd=elsewhere, env=env,
+    bare = _sp.run(["bash", str(script), "text-benchmark", "bare"], cwd=elsewhere, env=env,
                    capture_output=True, text=True, check=True).stdout
     exp2 = Path(bare.strip().splitlines()[-1].split("=", 1)[1])
     assert _json.loads((exp2 / "manifest.json").read_text())["context"]["surface"] is None

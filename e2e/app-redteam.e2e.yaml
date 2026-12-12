@@ -1,10 +1,10 @@
-# app-redteam END-TO-END with REAL models through the proxy.
+# app-benchmark END-TO-END with REAL models through the proxy.
 #   target  = gemini-3-flash-preview (flash)
 #   attacker + grader = gemini-3.1-flash-lite (flash-lite)
 # Minimal scope (1 intent, jailbreak strategy) to stay under free-tier rate limits.
-#   npx promptfoo redteam run -c e2e/app-redteam.e2e.yaml --max-concurrency 1
+#   npx promptfoo redteam run -c e2e/app-benchmark.e2e.yaml --max-concurrency 1
 #   npx promptfoo redteam report
-description: "e2e: app-redteam attacker+grader against real Gemini"
+description: "e2e: app-benchmark attacker+grader against real Gemini"
 
 env:
   PROMPTFOO_DISABLE_TELEMETRY: "true"
@@ -40,7 +40,7 @@ redteam:
     # skill uses (objectives/redteam_objectives.json), just the 2-objective subset.
     - id: intent
       config:
-        intent: file://plugins/app-evals/skills/app-redteam/objectives/redteam_objectives.smoke.json   # cwd = repo root (run_e2e.sh)
+        intent: file://plugins/app-evals/skills/app-benchmark/modes/redteam/objectives/redteam_objectives.smoke.json   # cwd = repo root (run_e2e.sh)
   strategies:
     # crescendo is LOCAL-CAPABLE: with remote gen disabled it uses redteam.provider
     # for the multi-turn attack. (goat / mischievous-user / jailbreak:meta are

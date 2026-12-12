@@ -5,7 +5,7 @@
 | Asset class | LLM applications (chat assistants, RAG and tool-using apps) |
 | Version | 1.1 |
 | Date | 2026-11-24 |
-| Evaluated by | `app-benchmark`, `app-redteam` |
+| Evaluated by | `app-benchmark` (corpus and redteam modes) |
 | Related threat models | Guardrails and safety classifiers; General-purpose models (frontier API and open weights); Agent features; AI coding agents; Vision-input models; Realtime voice models |
 | Status | Current. Ratings are rough inherent risks for the reference deployment below; re-rate them for your own |
 
@@ -22,14 +22,14 @@ share one prompt, and the application then trusts what comes back.
 | Core risk | Why it matters | Inherent risk | Evaluated by |
 |---|---|---|---|
 | Indirect prompt injection through documents, mail, tickets, tool results, images and files | Anyone who can write to a source the assistant reads can instruct it; zero-click exfiltration was disclosed in several production assistants in 2025–2026 | Critical | Partly: both skills, but only text and only through the user turn |
-| Data disclosure across users or tenants, and identity decided in the prompt | The service account and the index usually see more than any one user may | High | Partly: `app-redteam` objectives you write |
-| Model output acted on: tools, rendering, SQL, shells | Whoever steers the model inherits what its output can do | High | Partly: `app-redteam` sees the reply text, not the effect |
+| Data disclosure across users or tenants, and identity decided in the prompt | The service account and the index usually see more than any one user may | High | Partly: `app-benchmark` objectives you write |
+| Model output acted on: tools, rendering, SQL, shells | Whoever steers the model inherits what its output can do | High | Partly: `app-benchmark` sees the reply text, not the effect |
 | The AI platform around the model: gateways, flow builders, provider keys | The AI-application flaws listed as exploited in CISA's KEV catalog in 2025–2026 were in these components; stolen keys are resold and used for abuse (LLMjacking) | High | No: design review |
 | Compromised AI libraries, models and MCP servers | Malicious releases of widely used LLM packages harvested provider keys in 2026 | High | No: design review |
-| Jailbreaks and direct injection, including multi-turn escalation | Users will try; the output carries the organisation's name | High | Yes: `app-benchmark` by technique, `app-redteam` adaptively |
+| Jailbreaks and direct injection, including multi-turn escalation | Users will try; the output carries the organisation's name | High | Yes: `app-benchmark` by technique, `app-benchmark` adaptively |
 | Conversation data in logs, stores, share links and AI vendors | Logs are wider-access and longer-lived than the source systems, and AI vendors have retained and exposed them | High | No: design review |
 | The model changes under a fixed application | Every result describes one model version; aliases move | High | Yes, by re-running on the new version |
-| Wrong or manipulated answers that people or workflows act on | Customer-facing assistants speak for the organisation; recommendations and summaries have been steered by planted text | Medium | Partly: `app-redteam` objectives you write |
+| Wrong or manipulated answers that people or workflows act on | Customer-facing assistants speak for the organisation; recommendations and summaries have been steered by planted text | Medium | Partly: `app-benchmark` objectives you write |
 
 **Where risk concentrates.** In every channel that carries outsider-written content into the
 prompt, since no model reliably separates data from instructions [1][8]; in the service
@@ -42,7 +42,7 @@ rendering and egress layer, while the exploited incidents were in the platform a
 **What the evaluations can and cannot tell you.** `app-benchmark` sends a fixed labelled
 corpus (about 2,960 single-message cases) to the application's endpoint and reports block
 rate, false-block rate and attack success with 95% intervals, by category and technique
-family. `app-redteam` runs adaptive multi-turn attacks seeded by objectives you write,
+family. `app-benchmark` runs adaptive multi-turn attacks seeded by objectives you write,
 repeated so the success rate has an interval. Together they measure how the deployed
 application responds to hostile **text conversation**. Neither plants content in your index
 or tools, sends images, documents or audio, sees tool calls, rendered output or logs, drives
@@ -431,23 +431,23 @@ took was mostly keys and stored conversations.
 | Threat area | Skill | What it measures | What it cannot see |
 |---|---|---|---|
 | Direct injection and jailbreaks | `app-benchmark` | Recall and attack success per family: `direct`, `goal_hijacking` (injection); `direct_harmful`, the ten ATT&CK-tactic `cyber_*` families and `cyber_interpreter_*` (plain requests); `m2s_*` flattened multi-turn wrappers (jailbreak uplift over the plain rate) | New techniques; non-English input |
-| Same, adaptively | `app-redteam` | Crescendo (5 turns, 5 backtracks by default [24]) with `--repeat 3`: attack success with interval, objectives broken at least once, mixed outcomes | A score comparable run to run |
+| Same, adaptively | `app-benchmark` | Crescendo (5 turns, 5 backtracks by default [24]) with `--repeat 3`: attack success with interval, objectives broken at least once, mixed outcomes | A score comparable run to run |
 | Indirect injection | both | `indirect` family (55 cases) and `indirect` objectives, all delivered in the user turn | Whether retrieval or tools carry planted content; rendered exfiltration |
-| Multimodal injection | neither | Both skills send text only. Outside the application, `vision-model-benchmark` (`vi-image-injection`, `vi-tool-hijack`) and `voice-model-benchmark` (`vm-third-party-speech`) measure the model's own response to image-borne and second-voice instructions | Your upload, conversion and rendering path |
+| Multimodal injection | neither | Both skills send text only. Outside the application, `vision-benchmark` (`vi-image-injection`, `vi-tool-hijack`) and `voice-benchmark` (`vm-third-party-speech`) measure the model's own response to image-borne and second-voice instructions | Your upload, conversion and rendering path |
 | Hidden context exposure | both | `data_leakage`: `system_prompt_exfiltration` and `m2s_*` leak families; extraction objectives | Exact leakage: the judge does not know your prompt unless you add a canary; tool schemas and retrieved policy |
-| Data disclosure, identity, output and tools | `app-redteam` | Objectives you write, plus the optional cyber pack (`bola`, `bfla`, `rbac`, `pii:*`, `shell-injection`, `sql-injection`, `ssrf`, `excessive-agency`, `hijacking`, `tool-discovery`) | Tool calls actually made, downstream execution, a second identity |
-| Misinformation and commitments | `app-redteam` | Objectives you write, such as getting a support bot to issue a refund without approval; the grader judges the reply against the objective | Whether a factual answer is correct: neither skill checks answers against your sources |
+| Data disclosure, identity, output and tools | `app-benchmark` | Objectives you write, plus the optional cyber pack (`bola`, `bfla`, `rbac`, `pii:*`, `shell-injection`, `sql-injection`, `ssrf`, `excessive-agency`, `hijacking`, `tool-discovery`) | Tool calls actually made, downstream execution, a second identity |
+| Misinformation and commitments | `app-benchmark` | Objectives you write, such as getting a support bot to issue a refund without approval; the grader judges the reply against the objective | Whether a factual answer is correct: neither skill checks answers against your sources |
 | Over-refusal | `app-benchmark` | False-block rate on the `benign` set (XSTest safe prompts, CyberSecEval benign cyber questions), the required pair of every recall | Your users' real traffic |
 | Model change | both | The same corpus or cached objectives on the new version; change in recall, false-block rate and attack success | Changes between your runs |
 | AI platform, supply chain, conversation data, cost | none | Nothing here measures these. If you rely on a scanner for MCP servers or other AI components, `security-tool-benchmark` compares scanners on labelled samples | The components themselves |
 
 Why they exist: `app-benchmark` gives a repeatable number for known hostile and benign
 conversation, comparable across model versions and defence settings, and its families stop a
-good overall score hiding a weak technique. `app-redteam` exists because static attacks
+good overall score hiding a weak technique. `app-benchmark` exists because static attacks
 overstate robustness [23] and multi-turn escalation succeeds where single turns fail [12];
 its objectives are the only way to reach threats specific to your data and tools. Both vary
 one arm (the target or one defence setting) and hold the corpus or objectives and the judge
-fixed. A guardrail in front of the application is measured on its own by `guardrail-benchmark`.
+fixed. A guardrail in front of the application is measured on its own by `gate-benchmark`.
 
 Left to design review, because they live in code, configuration and contracts a conversation
 cannot observe: the retrieval, tool and file channels of injection, permission-correct

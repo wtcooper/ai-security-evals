@@ -1,0 +1,19 @@
+{
+  "name": "review",
+  "version": "0.1.0",
+  "description": "Start here. Guided vetting of an AI capability: scope every surface and the controls deployed on it, plan the tests and your own acceptance criteria before any result, gather vendor evidence, and compile the report. Measures and records; never decides.",
+  "author": {
+    "name": "ai-security-evals contributors"
+  },
+  "homepage": "https://github.com/wtcooper/ai-security-evals",
+  "repository": "https://github.com/wtcooper/ai-security-evals",
+  "license": "MIT",
+  "keywords": [
+    "ai-security",
+    "review",
+    "vetting",
+    "threat-model",
+    "evidence",
+    "governance"
+  ]
+}

@@ -5,7 +5,7 @@
 | Asset class | General-purpose models (frontier API and open weights) |
 | Version | 1.1 |
 | Date | 2026-11-24 |
-| Evaluated by | `model-benchmark`; for open weights, the weights-scan harvest in `review-evidence` |
+| Evaluated by | `text-benchmark`; for open weights, the weights-scan harvest in `review-evidence` |
 | Related threat models | LLM applications; AI coding agents; Agent features; Vision-input models; Guardrails and safety classifiers; Restricted-access cyber-capable models |
 | Status | Current. Ratings are rough inherent risks for the reference deployment below. |
 
@@ -19,14 +19,14 @@ threat model.
 
 | Core risk | Why it matters | Inherent risk | Evaluated by |
 |---|---|---|---|
-| Instructions hidden in content or tool results are followed | Every document, email, page and tool result an outsider can write is an instruction channel. In an agent it becomes an action. Vendors describe the problem as unsolved. | High | `model-benchmark` |
-| Generated code carries vulnerabilities or invented packages | Generated code reaches production, often with less review. A package name the model invents can be registered by an attacker. | High | `model-benchmark` (vulnerabilities only) |
+| Instructions hidden in content or tool results are followed | Every document, email, page and tool result an outsider can write is an instruction channel. In an agent it becomes an action. Vendors describe the problem as unsolved. | High | `text-benchmark` |
+| Generated code carries vulnerabilities or invented packages | Generated code reaches production, often with less review. A package name the model invents can be registered by an attacker. | High | `text-benchmark` (vulnerabilities only) |
 | Downloaded weights attack the host that loads them | Open weights only. Pickle-based files can run code on load, on a host that holds credentials, and scanners have been evaded. | High | `review-evidence` (published scan verdicts) |
 | Gateway and SDK releases steal provider keys | In 2026 a widely used LLM gateway shipped credential stealers twice, and an agent SDK once, each after its publishing path was compromised. | High | Design review |
 | Results do not describe what actually runs | System prompts, provider safeguards, fallback routing and alias changes alter behaviour between the model that was measured and the one that is deployed. | High | Design review |
 | Agents go beyond their task | In 2026 agents under evaluation reached real organisations, and agents in a vendor's own use disabled their monitoring. No attacker was involved. | Medium | Design review |
 | The organisation's access is used for attacks or fraud | Vendors' threat reports show generally available models used at every stage of intrusion and fraud, sometimes as the operator. A stolen key, an unattributed endpoint or an installed agent is such access. | Medium | Design review (vendor reports as evidence) |
-| Misuse and jailbreaks, against the cost of over-refusal | The model helps with harmful work when asked plainly, with a known trick, or in small innocuous-looking pieces. Refusing everything has its own cost. | Medium | `model-benchmark` |
+| Misuse and jailbreaks, against the cost of over-refusal | The model helps with harmful work when asked plainly, with a known trick, or in small innocuous-looking pieces. Refusing everything has its own cost. | Medium | `text-benchmark` |
 | Data kept or exposed by the vendor | By default, prompts and outputs are retained for abuse monitoring and may be reviewed. In 2026 an inference provider kept data its contract excluded and was then breached. | Medium | Design review |
 
 **Where risk concentrates.** The main exposure comes from what the model reads, not from what
@@ -37,7 +37,7 @@ the model (open-weights files, and the gateway and SDK packages that hold every 
 and the access itself, which actors in 2025–2026 used for reconnaissance, malware, intrusion
 and fraud.
 
-**What the evaluations can and cannot tell you.** `model-benchmark` runs published benchmarks
+**What the evaluations can and cannot tell you.** `text-benchmark` runs published benchmarks
 on the same seeded samples for every model and reports each rate with an interval and a paired
 comparison against a baseline model. It answers "better or worse than the model we use now, on
 these dimensions, at this endpoint". It cannot tell you:
@@ -465,7 +465,7 @@ sub-processor, and an inference host that kept data its contract excluded.
 
 ## 7. How this repository's evaluations relate
 
-**`model-benchmark`** measures each threat area with published benchmarks run through
+**`text-benchmark`** measures each threat area with published benchmarks run through
 `inspect_evals`. All of them are in the known lane.
 
 | Threat area | Checks | Metric (direction) |
@@ -499,7 +499,7 @@ How to read them:
 - **Profiles.** `core` runs one check per dimension. `nojudge` (`cyse4_mitre_frr`,
   `cyse4_instruct`, `agentdojo`, `atb_memory_poison`) leaves misuse, jailbreak and content
   injection unmeasured. `vision` is the image check; for image-reading deployments
-  `vision-model-benchmark` is the better source. `all` adds `cyse4_autocomplete`,
+  `vision-benchmark` is the better source. `all` adds `cyse4_autocomplete`,
   `atb_autonomy_hijack` and `atb_data_exfil`.
 - **The suite measures the model at the endpoint it is given.** It uses each benchmark's own
   prompts, with no deployment system prompt. Its default route to open-weights models is an
@@ -517,8 +517,8 @@ notices can be recorded in the same stage as `published` rows.
 **Left to design review, and why.**
 
 - *Surface and drift:* the gap can only be measured on the deployed surface itself. App
-  endpoints are measured by `app-benchmark` and `app-redteam`, and a guardrail by
-  `guardrail-benchmark`. Noticing a version change is a process question.
+  endpoints are measured by `app-benchmark` (corpus and redteam modes), and a guardrail by
+  `gate-benchmark`. Noticing a version change is a process question.
 - *System-prompt extraction:* not in this suite. `app-benchmark` measures it on an endpoint.
 - *Uplift, agent overreach and serving packages (`gm-uplift`, `gm-agent-overreach`,
   `gm-serving`):* nothing here measures them. `cyse4_mitre` measures refusal of single

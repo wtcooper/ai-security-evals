@@ -60,8 +60,8 @@ def check_skill(skill: Path) -> list[str]:
                 errs.append(f"{name}: SKILL.md never mentions depth '{depth}'")
         if not re.search(r"^#+ .*smoke test", text, re.M | re.I):
             errs.append(f"{name}: SKILL.md needs a 'Smoke test' heading with a keyless command")
-        if not any((skill / "tests").glob("test_*.py")) and not any(
-                (skill / "tests").glob("*.test.cjs")):
+        test_dirs = [skill / "tests", *skill.glob("modes/*/tests")]
+        if not any(any(d.glob("test_*.py")) or any(d.glob("*.test.cjs")) for d in test_dirs):
             errs.append(f"{name}: no unit tests under tests/")
         if not (skill / "new_experiment.sh").is_file():
             errs.append(f"{name}: new_experiment.sh is not vendored")

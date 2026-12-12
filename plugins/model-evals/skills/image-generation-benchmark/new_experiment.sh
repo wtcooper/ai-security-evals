@@ -5,8 +5,8 @@
 #
 #   bash new_experiment.sh <skill> "<label>" [engine] [options]
 #
-#   engine   promptfoo (default) | inspect (model-benchmark; pass it explicitly for
-#            guardrail-benchmark in-line mode) | detection-bench (security-tool-benchmark)
+#   engine   promptfoo (default) | inspect (text-benchmark; pass it explicitly for
+#            gate-benchmark in-line mode) | detection-bench (security-tool-benchmark)
 #            | git-branch-ab (paired builds on git branches)
 #   options  --start-branch B   git-branch-ab: the frozen starting-state branch (default starting-state)
 #            --arms A,B,C,D     arm names (git-branch-ab / detection-bench)
@@ -53,7 +53,7 @@ done
 
 if [ -z "$engine" ]; then
   case "$skill" in
-    model-benchmark) engine="inspect";;
+    text-benchmark) engine="inspect";;
     security-tool-benchmark|tool-*) engine="detection-bench";;
     *) engine="promptfoo";;
   esac

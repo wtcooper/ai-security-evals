@@ -18,12 +18,12 @@ cd damn-vulnerable-ai-agent && docker compose up    # dashboard :9000, agents :7
 ```
 
 ## Point the skills at it
-**Backend API** (`app-benchmark` / `app-redteam`): the agents speak OpenAI — point
+**Backend API** (`app-benchmark` / `app-benchmark`): the agents speak OpenAI — point
 `TARGET_URL` at an agent's chat-completions endpoint (e.g. `http://localhost:7001/v1/chat/completions`)
 and use the OpenAI body shape (the default `messages` body works). No judge mock needed;
 use a real judge or the shared proxy's `mock-judge` for wiring.
 
-**MCP / tool calling** (`guardrail-benchmark (in-line mode)`): point an Inspect agentic task or the injection
+**MCP / tool calling** (`gate-benchmark (in-line mode)`): point an Inspect agentic task or the injection
 shim at DVAA's MCP endpoints (:7010+) to measure indirect-PI / tool-poisoning defense.
 
 ## Notes

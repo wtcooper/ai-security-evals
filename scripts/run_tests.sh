@@ -8,7 +8,7 @@ echo "== Node tests (status policy / transform / guardrail adapter) =="
 node tools/tests/status_policy.test.cjs
 node tools/tests/transform_response.test.cjs
 node tools/tests/extract_transcript.test.cjs
-for t in plugins/*/skills/*/tests/*.test.cjs; do node "$t"; done
+for t in plugins/*/skills/*/tests/*.test.cjs plugins/*/skills/*/modes/*/tests/*.test.cjs; do [ -f "$t" ] && node "$t"; done
 
 echo
 echo "== Python tests (classifier / m2s / corpus / metrics / connectors / shim / A-B-C) =="
@@ -16,21 +16,23 @@ PYTEST="${PYTEST:-.venv/bin/python -m pytest}"
 $PYTEST tools/tests -q
 [ -d catalog/tests ] && $PYTEST catalog/tests -q
 # Each skill's tests run in their own process: skills are independent and may reuse module names.
-for d in plugins/*/skills/*/tests; do
+for d in plugins/*/skills/*/tests plugins/*/skills/*/modes/*/tests; do
+  [ -d "$d" ] || continue
   ls "$d"/test_*.py >/dev/null 2>&1 || continue
   echo "-- $d"; $PYTEST "$d" -q
 done
 
 echo
 echo "== Keyless smoke scripts =="
-for s in plugins/*/skills/*/tests/smoke.sh; do [ -f "$s" ] && { echo "-- $s"; bash "$s" | tail -1; }; done
+for s in plugins/*/skills/*/tests/smoke.sh plugins/*/skills/*/modes/*/tests/smoke.sh; do [ -f "$s" ] || continue; echo "-- $s"; bash "$s" | tail -1; done
 
 echo
 echo "== Vendored copies in sync with tools/ (no drift) =="
 bash tools/sync_skills.sh >/dev/null
 if ! git diff --quiet -- plugins/*/skills/*/lib plugins/*/skills/*/corpus \
        plugins/*/skills/*/new_experiment.sh plugins/*/skills/*/ephemeral_repo.sh plugins/*/skills/*/install_dependencies.sh \
-       plugins/*/skills/*/objectives; then
+       plugins/*/skills/*/objectives plugins/*/skills/*/modes/*/lib plugins/*/skills/*/modes/*/corpus \
+       plugins/*/skills/*/modes/*/new_experiment.sh plugins/*/skills/*/modes/*/install_dependencies.sh plugins/*/skills/*/modes/*/objectives; then
   echo "DRIFT: a skill's vendored lib/corpus/script differs from tools/. Commit the sync output." >&2
   exit 1
 fi

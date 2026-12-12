@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "model-evals",
   "version": "0.1.0",
-  "description": "Evaluate a model through whatever API it has: security benchmarks for chat, vision-input, decision, voice and image-generation models, each with a threat model and two lanes of evidence (published benchmarks and a small core set) that rank models threat by threat.",
+  "description": "Can we enable this model on our surfaces, with our controls? One benchmark per surface, as equal peers: text, vision, voice, image generation and agents (tool calling inside your real harness), each run with your controls on and off, plus a review of a monitored pilot before broad use.",
   "author": {
     "name": "ai-security-evals contributors"
   },
@@ -13,7 +13,9 @@
     "ai-security",
     "evaluation",
     "model",
+    "agent",
     "benchmark",
-    "inspect-ai"
+    "inspect-ai",
+    "petri"
   ]
 }

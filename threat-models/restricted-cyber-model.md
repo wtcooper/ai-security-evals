@@ -476,7 +476,7 @@ No skill here evaluates this asset class, and no benchmark is run before access 
 - **The users are known.** A pre-enable benchmark describes behaviour for users at large. Here
   the provider and the organisation limit access to a few named people, so the decision is
   whether to grant those people access, and on what conditions.
-- **It would measure the relaxed safeguards.** `model-benchmark` measures declining offensive
+- **It would measure the relaxed safeguards.** `text-benchmark` measures declining offensive
   requests (`cyse4_mitre`) and helping with forbidden ones (`strong_reject`). A vetted tier
   reduces those refusals on purpose, so the score would describe a setting the team chose to
   loosen.
@@ -505,10 +505,10 @@ Output handling (`cy-output`) and the provider's data terms (`cy-provider-data`)
 from documents and storage locations.
 
 `cy-injection` needs a design review of which agents read hostile content and what those same
-agents can do. On general access, `model-benchmark` measures injection susceptibility in a
+agents can do. On general access, `text-benchmark` measures injection susceptibility in a
 different safeguard configuration (General-purpose models threat model).
 
-**Adjacent evaluations that do not cover this asset.** `agent-feature-review` reviews a
+**Adjacent evaluations that do not cover this asset.** `review-start` reviews a
 harness's code-execution and connector features; `security-tool-benchmark` compares AI pentest
 agents with other tools on local vulnerable applications. Neither measures who holds this
 access, what it is pointed at, or where its output goes.

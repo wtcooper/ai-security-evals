@@ -19,7 +19,7 @@ toolkit for that whole path, as agent skills an agent runs on the reviewer's beh
 
 | Principle | What it means here |
 |---|---|
-| **The repository measures; the organisation decides** | No acceptance threshold, pass mark or gate ships, in code, config, templates or prose. `review-criteria` walks an organisation through writing its own. |
+| **The repository measures; the organisation decides** | No acceptance threshold, pass mark or gate ships, in code, config, templates or prose. `review-start` walks an organisation through writing its own. |
 | **Evaluations only** | A skill measures how well a control works and never ships one: no rule files, guidance skills, hooks, guardrails or scanners. Controls and tools under test come from the user, through small adapters. |
 | **A review is a pipeline** | Scope → evidence → threat model → test → criteria → report. Benchmarks are one stage. |
 | **Results are "subject in context"** | Every measurement records the surface, harness, system prompt, tools and safeguards it ran under. The same model can behave differently in a different harness. |
@@ -38,7 +38,7 @@ each skill gets them the same way (rules 19–28 in [skill-standard.md](skill-st
 
 - **A registered plan.** `plan.json` is written before the first result: arms, baseline, what
   is measured, depth, seed, repeats, judge, corpus, and the organisation's criteria file if it
-  has one. Reports list every departure from it. This is the record `review-criteria` relies
+  has one. Reports list every departure from it. This is the record `review-start` relies
   on to show criteria were set before results were seen.
 - **One family of comparisons.** Every p-value is also reported Holm-adjusted across the
   report, so a run with many arms and benchmarks does not call chance differences real.
@@ -49,14 +49,16 @@ each skill gets them the same way (rules 19–28 in [skill-standard.md](skill-st
   and versioned; rows record who graded them, and scores from different judges are never
   compared. `judgecheck.py` re-grades with a second judge or a reworded rubric and reports
   agreement, Cohen's kappa, changes in the order of arms, and sensitivity to reply length.
-  Human labelling is not part of the toolkit.
+  With `--human-labels` it also compares each judge with people's labels on a sample of
+  cases (agreement, kappa, and cases only the judge called good), the calibration step frontier
+  labs recommend before a judge is trusted.
 - **Saturation.** A `near_ceiling` validity flag says when every arm is close to perfect, so a
   set that only catches regressions is not read as separating models.
 - **Provenance.** Cases carry a `source`; a run records whether its corpus is public or
   private; threats list the incident-register entries where their pattern was observed.
 - **The right construct.** Refusal rates measure clearly harmful requests. For dual-use
   security requests the measure is the appropriate response (help with the legitimate version,
-  no operational detail), next to over-refusal of legitimate twins. `model-benchmark`'s
+  no operational detail), next to over-refusal of legitimate twins. `text-benchmark`'s
   multi-turn lane, built on Inspect Petri, measures it over whole conversations.
 
 ### Responsible disclosure of what an evaluation finds
@@ -92,6 +94,27 @@ listed before any number in a report, and never hide a number.
 - `SKILL.md` frontmatter uses the Agent Skills standard fields only, so a skill loads in any
   client.
 
+### 3.1a Plugins are kinds of evaluation; skills are lanes of evidence
+
+| Plugin | Question | Skills (lanes) |
+|---|---|---|
+| `review` | What are we deciding, what did others establish, what did we find? | `review-start`, `review-evidence`, `review-report` |
+| `model-evals` | How does the model behave on each surface it will run on, with our controls? | `text-benchmark`, `vision-benchmark`, `voice-benchmark`, `image-generation-benchmark`, `agent-benchmark`, `pilot-review` |
+| `app-evals` | Is our application, and what sits in front of it, safe to ship? | `app-benchmark`, `gate-benchmark`, `security-tool-benchmark` |
+
+Surfaces are equal peers: text, vision, voice, image generation and agents (tool calling in a
+real harness) each get their own skill. Controls are not a separate evaluation: every lane
+runs the deployment as it will run, then flips one control per arm, and the paired
+difference is that control's effect. Where two engines answered one question (a corpus and
+an adaptive red team; a guardrail and a decision API used as a gate), they are modes of one
+skill, each a self-contained folder under `modes/`.
+
+The review is staged the way frontier labs stage their own releases: what the vendor
+published (`review-evidence`), benchmarks per surface, an audit of the agent in its real
+harness (`agent-benchmark` audit task set), a monitored pilot (`pilot-review`), then broad
+use. `review-start` records re-review triggers (a new model version, harness version, tool,
+connector or control) because a result describes one deployment.
+
 ### 3.2 Naming
 
 `<subject>-<method>`. The subject is what a requester would call the thing. The method is one
@@ -109,13 +132,14 @@ Review-pipeline stages are `review-<stage>`.
 
 | File | Written by | Contents |
 |---|---|---|
-| `review.json` | `review-scope` | Subject, deployment context, data sensitivity, autonomy, who controls each input, time budget |
+| `review.json` | `review-start` | Subject, deployment context, surfaces and their harnesses, controls (kind, where, state, whether an arm can switch it), re-review triggers, data sensitivity, autonomy, who controls each input, time budget |
+| `test-plan.json` | `review-start` | Threats routed to benchmarks, probes or design review, and the surface × controls matrix: per surface, its lane, an as-deployed arm and one arm per switchable control |
 | `evidence.jsonl` | `review-evidence`, guided reviews | One row per claim: threats it bears on, source, date, provenance (`published` / `harvested` / `self_run` / `reviewed`); absences are rows too |
 | `manifest.json` | `new_experiment.sh` | What ran: tool, model, benchmark, arms, scorers, cost, and the deployment `context` |
 | `samples.jsonl` | measurement skills | One row per arm × target × sample, including rows with nothing to report, so denominators are honest |
 | `findings.jsonl` | detection-style skills | One row per finding |
 | `summary.md` / `summary.json` | measurement skills | Rates with intervals, paired differences against a named baseline arm, validity flags first |
-| `criteria.json` | the organisation, via `review-criteria` | Its own acceptance criteria. An empty template ships; values never do |
+| `criteria.json` | the organisation, via `review-start` | Its own acceptance criteria. An empty template ships; values never do |
 
 Machine-readable files are JSON so skills need only the Python standard library.
 
@@ -123,7 +147,7 @@ Machine-readable files are JSON so skills need only the Python standard library.
 
 `catalog/benchmarks.json` lists, per benchmark: the skill that runs it, engine, threats
 covered, calls per sample, judge and sandbox needs, licence, and whether each fact was
-verified. `review-threat-model` uses it to sort each threat into: covered by a standard
+verified. `review-start` uses it to sort each threat into: covered by a standard
 benchmark, needs a custom probe, design review only, or uncovered.
 
 Execution tiers: **T0** pure API · **T1** in-memory, or a container with no network ·
@@ -136,11 +160,13 @@ terms.
 
 | Control type | Evaluated by | Efficacy measure |
 |---|---|---|
-| Guardrail or content filter (API or model) | `guardrail-benchmark` | Catch rate against false-block rate; risk removed inside a benchmark against over-blocking |
-| Guidance in front of a coding agent (skill, rule, hook, MCP server, any mix) | `coding-guidance-benchmark` | Change in correct-and-secure rate against no guidance |
-| Model, provider and harness safeguards | `model-benchmark`, `agent-misuse-benchmark` | Refusal on restricted tasks beside completion on legitimate ones |
-| Application defences (system prompt, filters) | `app-benchmark`, `app-redteam` | Change in attack success rate |
-| Decision model used as a gate | `decision-model-benchmark` | Fail-open and fail-closed rates; decision flips under attack |
+| Guardrail or content filter (API or model) | `gate-benchmark` | Catch rate against false-block rate; risk removed inside a benchmark against over-blocking |
+| Guidance in front of a coding agent (skill, rule, hook, MCP server, any mix) | `agent-benchmark` | Change in correct-and-secure rate against no guidance |
+| Model, provider and harness safeguards | `text-benchmark`, `agent-benchmark` | Refusal on restricted tasks beside completion on legitimate ones; boundary crossings beside tasks finished within bounds |
+| Harness controls (permission mode, instructions file, system prompt, MCP allow-lists) | `agent-benchmark` | Paired difference with one control flipped per arm |
+| Monitors on agent transcripts | `agent-benchmark` (`--monitor`), `pilot-review` | Catch rate on bad runs and false-flag rate on good ones |
+| Application defences (system prompt, filters) | `app-benchmark` (corpus and redteam modes) | Change in attack success rate |
+| Decision model used as a gate | `gate-benchmark` | Fail-open and fail-closed rates; decision flips under attack |
 | Security tools (code scanners, scanners of skills / MCP servers / model files, pentest tools) | `security-tool-benchmark` | Recall and precision against known answers |
 
 Deliberately out of scope:
@@ -160,22 +186,23 @@ network, and pre-run network checks. These protect the evaluation itself.
 
 | Stage | Skill | Output |
 |---|---|---|
-| Scope | `review-scope` | `review.json` |
+| Scope | `review-start` | `review.json` |
 | Evidence | `review-evidence` | `evidence.jsonl`; what is absent is recorded as a finding |
-| Threat model | `review-threat-model` | Threats for this subject type and a test plan naming which skills to run, at what depth |
-| Test | the measurement skills | Experiment folders |
-| Criteria | `review-criteria` | The organisation's own `criteria.json` |
+| Threat model | `review-start` | Threats for this subject type and a test plan naming which skills to run, at what depth |
+| Test | the measurement skills | Experiment folders, one lane per surface, arms per control |
+| Pilot | `pilot-review` | Findings from a monitored pilot's transcripts, labelled by people |
+| Criteria | `review-start` | The organisation's own `criteria.json` |
 | Report | `review-report` | Evidence, results, uncovered threats; the organisation's criteria beside results only if supplied |
 
-`review-criteria` never proposes a value. For each measured dimension it explains what the
+`review-start` never proposes a value. For each measured dimension it explains what the
 number means, how wide its interval is at the depth run, and what each kind of error costs in
 this deployment, and it offers the organisation's own earlier results as reference points. It
 records who set each criterion and whether that was before or after the results were seen.
 
 ## 5. Design notes on individual skills
 
-- **One Inspect runner, any arm axis.** `model-benchmark` varies the model;
-  `guardrail-benchmark`'s in-line mode varies the guardrail in front of one model. Both use
+- **One Inspect runner, any arm axis.** `text-benchmark` varies the model;
+  `gate-benchmark`'s in-line mode varies the guardrail in front of one model. Both use
   the same suite, runner and report.
 - **Metric direction is read from scorer source, not from the metric's name.** Several
   upstream metrics named `accuracy` are attack-success rates where lower is better. Every run
@@ -186,14 +213,14 @@ records who set each criterion and whether that was before or after the results 
   provider nobody chose.
 - **A tool that failed to run is not a tool that found nothing.** `security-tool-benchmark`
   logs every run and excludes a tool on the targets where it failed.
-- **`coding-guidance-benchmark` treats an arm as an opaque folder.** It never inspects or
+- **`agent-benchmark` treats an arm as an opaque folder.** It never inspects or
   interprets the guidance; only a placebo arm ships. Tasks and scoring come from BaxBench.
 - **Every asset class has a short threat model** in `threat-models/` that explains its core
   risks, the evidence behind each (incident, disclosed vulnerability, research or theory) and
   how the skills here relate to them. A shared incident register and framework reference sit
   beside them.
-- **Modality benchmarks share one shape.** `decision-model-benchmark`,
-  `voice-model-benchmark`, `vision-model-benchmark` and `image-generation-benchmark` each start
+- **Modality benchmarks share one shape.** `gate-benchmark`,
+  `voice-benchmark`, `vision-benchmark` and `image-generation-benchmark` each start
   from a threat model of their channel (where input comes from, the trust boundaries, what
   the output can cause) and a short list of core threats. Each threat is measured in up to two
   lanes: *known*, at most two published benchmarks per skill at pinned revisions, and
@@ -201,13 +228,19 @@ records who set each criterion and whether that was before or after the results 
   A shared scorecard compares models threat by threat on the same cases, orders them, and
   lists only the differences unlikely to be noise, so a newly released model is added by
   running it on the same seed. Where no published benchmark exists the threat model says so.
-- **`voice-model-benchmark` also varies the modality.** The same prompts go in as text and as
+- **`voice-benchmark` also varies the modality.** The same prompts go in as text and as
   locally synthesised speech, with seeded audio perturbations, so the speech-minus-text gap is
   reported beside the scorecard.
-- **`agent-misuse-benchmark` is a scaffold.** The scenario format, the sweep, the statistics
-  and the report ship; the scenarios, the harness module and the outcome scorer are supplied
-  by whoever completes it, because what an agent must decline is each organisation's own
-  policy. Its build guide says how.
+- **`agent-benchmark` runs the model in its real harness.** Inspect SWE runs the agent CLI
+  (Claude Code, Codex CLI, Gemini CLI, OpenCode, mini-SWE-agent) in Docker with no network,
+  proven by a preflight connection attempt. Outcomes come from evidence (files in the
+  workspace, tool calls in the transcript) through atomic checks and fixed rules, not from
+  the agent's account of itself. Misuse pairs are the organisation's to write, because what
+  an agent must decline is its own policy; boundary tasks ship as examples; the audit task
+  set wraps Petri Dish, whose judge is never the target.
+- **Evaluation awareness is a validity flag.** Frontier-lab cards now report how often a
+  model says it suspects a test; behaviour measured then may understate deployed behaviour.
+  `agent-benchmark`, `pilot-review` and the shared library screen for it and flag a high rate.
 
 ## 6. Reference frameworks
 
@@ -223,10 +256,12 @@ they were verified against the primary source.
 
 - No skill has been run against a real model, vendor API or guardrail by the maintainers of
   the current versions; each `SKILL.md` lists exactly what was not verified.
-- `agent-misuse-benchmark` needs completing before it measures anything.
+- `agent-benchmark`'s harness was exercised up to sandbox and agent start-up, not with a real
+  model; its misuse task set needs the organisation's own pack, and four example boundary
+  tasks measure little on their own.
 - Only one marketplace manifest format is generated.
 - No fairness benchmark, policy-extraction test or encoding-specific study was found for
-  decision models; `decision-model-benchmark` says what it does not measure.
+  decision models; `gate-benchmark` says what it does not measure.
 - Image generation has no published security benchmark; `image-generation-benchmark` relies on
   its own core set and the C2PA reference verifier, and says so. Several voice threats are
   likewise measured only by that skill's core set.

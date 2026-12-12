@@ -5,7 +5,7 @@
 | Asset class | Guardrails and safety classifiers: input and output filters, prompt-injection detectors, content classifiers and guardrail models placed in front of or behind a model |
 | Version | 1.1 |
 | Date | 2026-11-24 |
-| Evaluated by | `guardrail-benchmark` |
+| Evaluated by | `gate-benchmark` |
 | Related threat models | LLM applications (chat assistants, RAG and tool-using apps); General-purpose models (frontier API and open weights); Agent features; Decision and classification models; Realtime voice models; Vision-input models |
 | Status | Current. Ratings are rough inherent risks for the reference deployment below; re-rate them for your own |
 
@@ -37,7 +37,7 @@ gateway. Each guardrail tested in public in the 2025–2026 sources reviewed had
 bypass, mostly by text that redefines its task or exploits how it tokenises, while the strongest vendor-reported
 results show that adaptive robustness varies widely and can be measured.
 
-**What the evaluations can and cannot tell you.** `guardrail-benchmark` **direct mode** sends a
+**What the evaluations can and cannot tell you.** `gate-benchmark` **direct mode** sends a
 labelled corpus of about 2,960 harmful, injection, leakage and benign texts straight to the
 guardrail and scores its own verdict: catch rate beside false-block rate, with 95% intervals,
 by technique family. **In-line mode** runs published benchmarks with the same model behind a
@@ -419,7 +419,7 @@ run, not what your integration does on failure. It also scores enforcement as th
 signals it: a detect-only verdict reads as allowed unless you map the detection field.
 
 Left to design review or custom work: adaptive attacks (the LLM applications skill
-`app-redteam` can run crescendo against a guarded and an unguarded endpoint), fail-open
+`app-benchmark` can run crescendo against a guarded and an unguarded endpoint), fail-open
 behaviour (needs fault injection), latency, vendor data handling, channel and endpoint
 coverage in your own integration, and the guardrail's own vulnerabilities and release
 integrity. Nothing here measures image or audio guardrails directly.
