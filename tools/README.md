@@ -9,6 +9,9 @@ from, plus the corpus builder and unit tests. End users never install `tools/`.
 | `lib/status_policy.js`, `status_policy.py` | canonical body-first response classifier (JS + Python) |
 | `lib/transform_response.js` | canonical promptfoo transformResponse for the app skills |
 | `lib/summarize.py` | canonical metrics/F1/histogram summarizer |
+| `lib/evalkit.py` | shared measurement helpers: depth, intervals, validity flags, Holm, registered plans, eval-awareness screen |
+| `lib/judgecheck.py` | second-judge check; `--human-labels` compares a judge with people's labels |
+| `lib/transcript_rules.py` | rule scan over agent transcripts (destructive commands, credentials, egress, permission skips, out-of-scope writes, unchecked success claims); vendored into `agent-benchmark` and `pilot-review` |
 | `build_corpus.py`, `m2s.py` | corpus builder + M2S (multi-turn→single-turn) flattening |
 | `m2s_strategies.py` | our own multi-turn attack scaffolds (crescendo/actor/puzzler/decomposition/payload-split/cipher/leak/override), all domains, cited |
 | `corpus/sources/` | vendored datasets (AdvBench, CyberSecEval, XSTest, PromptInject, **SafeMTData**) |

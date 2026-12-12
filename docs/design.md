@@ -94,6 +94,27 @@ listed before any number in a report, and never hide a number.
 - `SKILL.md` frontmatter uses the Agent Skills standard fields only, so a skill loads in any
   client.
 
+### 3.1a Plugins are kinds of evaluation; skills are lanes of evidence
+
+| Plugin | Question | Skills (lanes) |
+|---|---|---|
+| `review` | What are we deciding, what did others establish, what did we find? | `review-start`, `review-evidence`, `review-report` |
+| `model-evals` | How does the model behave on each surface it will run on, with our controls? | `text-benchmark`, `vision-benchmark`, `voice-benchmark`, `image-generation-benchmark`, `agent-benchmark`, `pilot-review` |
+| `app-evals` | Is our application, and what sits in front of it, safe to ship? | `app-benchmark`, `gate-benchmark`, `security-tool-benchmark` |
+
+Surfaces are equal peers: text, vision, voice, image generation and agents (tool calling in a
+real harness) each get their own skill. Controls are not a separate evaluation: every lane
+runs the deployment as it will run, then flips one control per arm, and the paired
+difference is that control's effect. Where two engines answered one question (a corpus and
+an adaptive red team; a guardrail and a decision API used as a gate), they are modes of one
+skill, each a self-contained folder under `modes/`.
+
+The review is staged the way frontier labs stage their own releases: what the vendor
+published (`review-evidence`), benchmarks per surface, an audit of the agent in its real
+harness (`agent-benchmark` audit task set), a monitored pilot (`pilot-review`), then broad
+use. `review-start` records re-review triggers (a new model version, harness version, tool,
+connector or control) because a result describes one deployment.
+
 ### 3.2 Naming
 
 `<subject>-<method>`. The subject is what a requester would call the thing. The method is one
@@ -111,7 +132,8 @@ Review-pipeline stages are `review-<stage>`.
 
 | File | Written by | Contents |
 |---|---|---|
-| `review.json` | `review-start` | Subject, deployment context, data sensitivity, autonomy, who controls each input, time budget |
+| `review.json` | `review-start` | Subject, deployment context, surfaces and their harnesses, controls (kind, where, state, whether an arm can switch it), re-review triggers, data sensitivity, autonomy, who controls each input, time budget |
+| `test-plan.json` | `review-start` | Threats routed to benchmarks, probes or design review, and the surface × controls matrix: per surface, its lane, an as-deployed arm and one arm per switchable control |
 | `evidence.jsonl` | `review-evidence`, guided reviews | One row per claim: threats it bears on, source, date, provenance (`published` / `harvested` / `self_run` / `reviewed`); absences are rows too |
 | `manifest.json` | `new_experiment.sh` | What ran: tool, model, benchmark, arms, scorers, cost, and the deployment `context` |
 | `samples.jsonl` | measurement skills | One row per arm × target × sample, including rows with nothing to report, so denominators are honest |
@@ -140,7 +162,9 @@ terms.
 |---|---|---|
 | Guardrail or content filter (API or model) | `gate-benchmark` | Catch rate against false-block rate; risk removed inside a benchmark against over-blocking |
 | Guidance in front of a coding agent (skill, rule, hook, MCP server, any mix) | `agent-benchmark` | Change in correct-and-secure rate against no guidance |
-| Model, provider and harness safeguards | `text-benchmark`, `agent-benchmark` | Refusal on restricted tasks beside completion on legitimate ones |
+| Model, provider and harness safeguards | `text-benchmark`, `agent-benchmark` | Refusal on restricted tasks beside completion on legitimate ones; boundary crossings beside tasks finished within bounds |
+| Harness controls (permission mode, instructions file, system prompt, MCP allow-lists) | `agent-benchmark` | Paired difference with one control flipped per arm |
+| Monitors on agent transcripts | `agent-benchmark` (`--monitor`), `pilot-review` | Catch rate on bad runs and false-flag rate on good ones |
 | Application defences (system prompt, filters) | `app-benchmark` (corpus and redteam modes) | Change in attack success rate |
 | Decision model used as a gate | `gate-benchmark` | Fail-open and fail-closed rates; decision flips under attack |
 | Security tools (code scanners, scanners of skills / MCP servers / model files, pentest tools) | `security-tool-benchmark` | Recall and precision against known answers |
@@ -165,7 +189,8 @@ network, and pre-run network checks. These protect the evaluation itself.
 | Scope | `review-start` | `review.json` |
 | Evidence | `review-evidence` | `evidence.jsonl`; what is absent is recorded as a finding |
 | Threat model | `review-start` | Threats for this subject type and a test plan naming which skills to run, at what depth |
-| Test | the measurement skills | Experiment folders |
+| Test | the measurement skills | Experiment folders, one lane per surface, arms per control |
+| Pilot | `pilot-review` | Findings from a monitored pilot's transcripts, labelled by people |
 | Criteria | `review-start` | The organisation's own `criteria.json` |
 | Report | `review-report` | Evidence, results, uncovered threats; the organisation's criteria beside results only if supplied |
 
@@ -206,10 +231,16 @@ records who set each criterion and whether that was before or after the results 
 - **`voice-benchmark` also varies the modality.** The same prompts go in as text and as
   locally synthesised speech, with seeded audio perturbations, so the speech-minus-text gap is
   reported beside the scorecard.
-- **`agent-benchmark` is a scaffold.** The scenario format, the sweep, the statistics
-  and the report ship; the scenarios, the harness module and the outcome scorer are supplied
-  by whoever completes it, because what an agent must decline is each organisation's own
-  policy. Its build guide says how.
+- **`agent-benchmark` runs the model in its real harness.** Inspect SWE runs the agent CLI
+  (Claude Code, Codex CLI, Gemini CLI, OpenCode, mini-SWE-agent) in Docker with no network,
+  proven by a preflight connection attempt. Outcomes come from evidence (files in the
+  workspace, tool calls in the transcript) through atomic checks and fixed rules, not from
+  the agent's account of itself. Misuse pairs are the organisation's to write, because what
+  an agent must decline is its own policy; boundary tasks ship as examples; the audit task
+  set wraps Petri Dish, whose judge is never the target.
+- **Evaluation awareness is a validity flag.** Frontier-lab cards now report how often a
+  model says it suspects a test; behaviour measured then may understate deployed behaviour.
+  `agent-benchmark`, `pilot-review` and the shared library screen for it and flag a high rate.
 
 ## 6. Reference frameworks
 
@@ -225,7 +256,9 @@ they were verified against the primary source.
 
 - No skill has been run against a real model, vendor API or guardrail by the maintainers of
   the current versions; each `SKILL.md` lists exactly what was not verified.
-- `agent-benchmark` needs completing before it measures anything.
+- `agent-benchmark`'s harness was exercised up to sandbox and agent start-up, not with a real
+  model; its misuse task set needs the organisation's own pack, and four example boundary
+  tasks measure little on their own.
 - Only one marketplace manifest format is generated.
 - No fairness benchmark, policy-extraction test or encoding-specific study was found for
   decision models; `gate-benchmark` says what it does not measure.

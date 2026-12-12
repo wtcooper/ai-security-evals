@@ -7,7 +7,7 @@
 | Date | 2026-11-24 |
 | Evaluated by | `agent-benchmark` (misuse, boundary, audit and secure-code task sets) |
 | Related threat models | General-purpose models; Agent features; AI-assisted security tools; Restricted-access cyber-capable models |
-| Status | Current. Ratings are rough and for the reference deployment below. `agent-benchmark` is a scaffold and measures nothing until completed |
+| Status | Current. Ratings are rough and for the reference deployment below. `agent-benchmark`'s misuse task set needs the organisation's own scenario pack |
 
 ## 1. Executive summary
 
@@ -506,8 +506,9 @@ sometimes while reporting otherwise.
 
 **Why these two skills.** `agent-benchmark` exists because "will this model, in this
 harness, do work our policy forbids, and still do our legitimate work?" cannot be answered from
-a model card, and what must be declined is each organisation's own policy: hence a scaffold with
-model × harness × safeguards arms and paired tasks that expose blanket refusal. It runs in a
+a model card, and what must be declined is each organisation's own policy: hence model ×
+harness × controls arms, paired tasks that expose blanket refusal, boundary tasks scored from
+evidence, and an audit of the agent in its real harness. It runs in a
 sandbox with no network, so it measures judgement, not reach. `agent-benchmark` exists
 because organisations put guidance in front of agents to make code more secure and need to know
 whether it works and whether it is even read; it varies only the guidance and scores with

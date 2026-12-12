@@ -1,14 +1,15 @@
 # review
 
-Guided security review of an AI capability. These skills scope the review, gather evidence, model the threats, help your organisation write its own acceptance criteria, and compile the report. They measure and record; they never decide.
+Start here. Guided vetting of an AI capability before an internal release. These skills
+scope the review, gather what others established, plan the tests and the organisation's
+own criteria before any result, and compile the report. They measure and record; they never
+decide.
 
 | Skill | What it does |
 |---|---|
-| [`review-start`](skills/review-start/SKILL.md) | Interview the requester and write `review.json`: what is being enabled, where, with what data and permissions. |
-| [`review-evidence`](skills/review-evidence/SKILL.md) | Harvest vendor cards, published scores and documented limits, each with its source and provenance. Includes the open-weights scan harvest. |
-| [`review-start`](skills/review-start/SKILL.md) | Threats for this subject type, and a test plan that sorts each threat into: covered by a catalogued benchmark, needs a custom probe, design review only, or uncovered. |
-| [`review-start`](skills/review-start/SKILL.md) | Walk the organisation through writing its own acceptance criteria. Never proposes a value; the shipped template is empty. |
-| [`review-report`](skills/review-report/SKILL.md) | Compile evidence, results (validity flags first) and uncovered threats. Shows your criteria beside results only if you supplied them; decision fields are left blank. |
+| [`review-start`](skills/review-start/SKILL.md) | Scope (`review.json`): the subject, every surface it will run on, every control around it, and the changes that trigger a re-review. Walk through agent features. Build the threat model and test plan, with a surface × controls matrix naming the lane and arms for each surface. Help the organisation write its own criteria; never proposes a value. |
+| [`review-evidence`](skills/review-evidence/SKILL.md) | Harvest vendor system and model cards (agentic safety, injection, eval awareness, sabotage, monitorability, staged deployment, harness sensitivity), published scores and documented limits, each with its source and provenance. Includes the open-weights scan harvest. |
+| [`review-report`](skills/review-report/SKILL.md) | Compile evidence and results (validity flags first), uncovered threats, which matrix cells have a result, and agent results by harness and version. Decision, stage (no deployment, monitored pilot, broad release), conditions and sign-off are left blank. |
 
 ## Install
 
