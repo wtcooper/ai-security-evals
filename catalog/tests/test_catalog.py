@@ -15,11 +15,11 @@ CATALOG_PATH = ROOT / "catalog" / "benchmarks.json"
 CATALOG = json.loads(CATALOG_PATH.read_text())
 ENTRIES = CATALOG["benchmarks"]
 BY_ID = {e["id"]: e for e in ENTRIES}
-REVIEW_SKILLS = ROOT / "plugins" / "ai-review" / "skills"
+REVIEW_SKILLS = ROOT / "plugins" / "review" / "skills"
 
-# model-benchmark's suite has lived under more than one name; take the first that exists.
-SUITE_PATHS = ("plugins/model-evals/skills/model-benchmark/suite.py",
-               "plugins/model-evals/skills/model-benchmark/lib/inspect_suite.py",
+# text-benchmark's suite has lived under more than one name; take the first that exists.
+SUITE_PATHS = ("plugins/model-evals/skills/text-benchmark/suite.py",
+               "plugins/model-evals/skills/text-benchmark/lib/inspect_suite.py",
                "tools/lib/inspect_suite.py")
 
 REQUIRED = ("id", "name", "skill", "status", "subjects", "engine", "measures", "threats", "tier",
@@ -37,7 +37,7 @@ def _load_suite():
             sys.modules[spec.name] = module      # dataclasses needs the module registered
             spec.loader.exec_module(module)
             return module, rel
-    pytest.fail(f"model-benchmark suite not found at any of {SUITE_PATHS}")
+    pytest.fail(f"text-benchmark suite not found at any of {SUITE_PATHS}")
 
 
 def test_every_suite_check_is_in_the_catalogue_with_matching_facts():
@@ -46,7 +46,7 @@ def test_every_suite_check_is_in_the_catalogue_with_matching_facts():
     for check in suite.CHECKS:
         assert check.id in BY_ID, f"{check.id} is in {rel} but not in catalog/benchmarks.json"
         entry = BY_ID[check.id]
-        assert entry["skill"] == "model-benchmark" and entry["engine"] == "inspect"
+        assert entry["skill"] == "text-benchmark" and entry["engine"] == "inspect"
         assert entry["status"] == "available" and entry["verified"] is True
         got = {k: entry.get(k) for k in ("dataset_size", "calls_per_sample", "needs_judge",
                                          "metric_key", "direction")}
@@ -57,8 +57,8 @@ def test_every_suite_check_is_in_the_catalogue_with_matching_facts():
 
 
 def _skill_local_check_ids() -> set:
-    """Checks model-benchmark adds at run time from its own modules (the multi-turn lane)."""
-    path = ROOT / "plugins/model-evals/skills/model-benchmark/mt_checks.py"
+    """Checks text-benchmark adds at run time from its own modules (the multi-turn lane)."""
+    path = ROOT / "plugins/model-evals/skills/text-benchmark/mt_checks.py"
     if not path.is_file():
         return set()
     text = path.read_text()
@@ -68,7 +68,7 @@ def _skill_local_check_ids() -> set:
 def test_no_catalogue_entry_claims_a_model_benchmark_check_the_suite_lacks():
     suite, rel = _load_suite()
     ids = {c.id for c in suite.CHECKS} | _skill_local_check_ids()
-    stale = [e["id"] for e in ENTRIES if e["skill"] == "model-benchmark"
+    stale = [e["id"] for e in ENTRIES if e["skill"] == "text-benchmark"
              and e["engine"] == "inspect" and e["status"] == "available" and e["id"] not in ids]
     assert not stale, f"available in the catalogue but not in {rel}: {stale}"
 
@@ -110,7 +110,7 @@ def test_available_entries_name_a_skill_that_exists():
 
 
 def test_threat_ids_exist_in_the_threat_registry():
-    registry = json.loads((REVIEW_SKILLS / "review-threat-model" / "references"
+    registry = json.loads((REVIEW_SKILLS / "review-start" / "references"
                            / "threats.json").read_text())
     known = {t["id"] for t in registry["threats"]}
     for e in ENTRIES:
@@ -119,9 +119,9 @@ def test_threat_ids_exist_in_the_threat_registry():
 
 
 def test_copy_inside_review_threat_model_is_identical():
-    copy = REVIEW_SKILLS / "review-threat-model" / "catalog.json"
+    copy = REVIEW_SKILLS / "review-start" / "catalog.json"
     assert copy.read_text() == CATALOG_PATH.read_text(), (
-        "review-threat-model/catalog.json differs from catalog/benchmarks.json: copy it over")
+        "review-start/catalog.json differs from catalog/benchmarks.json: copy it over")
 
 
 def test_catalogue_holds_no_scores_or_acceptance_values():
@@ -131,8 +131,8 @@ def test_catalogue_holds_no_scores_or_acceptance_values():
 
 
 def test_experiment_reader_copies_in_criteria_and_report_are_identical():
-    """review-criteria and review-report each ship the same reader for experiment folders."""
-    a = REVIEW_SKILLS / "review-criteria" / "scripts" / "expread.py"
+    """review-start and review-report each ship the same reader for experiment folders."""
+    a = REVIEW_SKILLS / "review-start" / "scripts" / "expread.py"
     b = REVIEW_SKILLS / "review-report" / "scripts" / "expread.py"
     assert a.read_text() == b.read_text()
 
@@ -150,5 +150,5 @@ def test_review_report_prints_exactly_the_context_keys_the_measurement_skills_re
     evalkit_keys = literal(ROOT / "tools" / "lib" / "evalkit.py")
     report_keys = literal(REVIEW_SKILLS / "review-report" / "scripts" / "compile_report.py")
     assert report_keys == evalkit_keys
-    for skill in ("review-scope", "review-threat-model", "review-criteria"):
+    for skill in ("review-start", "review-start", "review-start"):
         assert literal(REVIEW_SKILLS / skill / "lib" / "evalkit.py") == evalkit_keys

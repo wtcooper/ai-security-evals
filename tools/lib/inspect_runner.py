@@ -1,7 +1,7 @@
 """Run Inspect benchmarks over a set of ARMS and write the shared results contract.
 
-An arm is the one thing a run varies: a model (model-benchmark) or the same model behind a
-different guardrail (guardrail-benchmark). Every arm runs the same seeded samples.
+An arm is the one thing a run varies: a model (text-benchmark) or the same model behind a
+different guardrail (gate-benchmark). Every arm runs the same seeded samples.
 
 Written to <out>/:
   plan.json      the analysis plan, registered before the first result (evalkit.register_plan)

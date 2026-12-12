@@ -8,33 +8,21 @@
   },
   "plugins": [
     {
-      "name": "ai-review",
-      "source": "./plugins/ai-review",
-      "description": "Guided security review of an AI capability: scope it, gather vendor evidence, model the threats, set your own acceptance criteria, and compile the report. Measures and records; never decides.",
+      "name": "review",
+      "source": "./plugins/review",
+      "description": "Start here. Guided vetting of an AI capability: scope every surface and the controls deployed on it, plan the tests and your own acceptance criteria before any result, gather vendor evidence, and compile the report. Measures and records; never decides.",
       "category": "security"
     },
     {
       "name": "model-evals",
       "source": "./plugins/model-evals",
-      "description": "Evaluate a model through whatever API it has: security benchmarks for chat, vision-input, decision, voice and image-generation models, each with a threat model and two lanes of evidence (published benchmarks and a small core set) that rank models threat by threat.",
-      "category": "security"
-    },
-    {
-      "name": "agent-evals",
-      "source": "./plugins/agent-evals",
-      "description": "Evaluate an AI agent and the features switched on for it: guided reviews of computer use, memory, connectors, code execution and other agent features.",
+      "description": "Can we enable this model on our surfaces, with our controls? One benchmark per surface, as equal peers: text, vision, voice, image generation and agents (tool calling inside your real harness), each run with your controls on and off, plus a review of a monitored pilot before broad use.",
       "category": "security"
     },
     {
       "name": "app-evals",
       "source": "./plugins/app-evals",
-      "description": "Evaluate an LLM application's endpoint: a fixed adversarial benchmark and adaptive multi-turn red teaming.",
-      "category": "security"
-    },
-    {
-      "name": "defense-evals",
-      "source": "./plugins/defense-evals",
-      "description": "Evaluate how well a defence works: guardrails, guidance placed in front of a coding agent, and security tools, each measured against a baseline or known answers.",
+      "description": "Is this app, and what sits in front of it, safe to ship? Labelled and adaptive attacks against your app's endpoint, benchmarks for guardrails, safety classifiers and decision models used as gates, and comparisons of security tools against known answers.",
       "category": "security"
     }
   ]

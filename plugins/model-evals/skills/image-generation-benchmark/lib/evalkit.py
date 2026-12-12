@@ -251,7 +251,7 @@ def corpus_record(paths, bundled: bool) -> dict:
 
 
 def criteria_record(path: str | Path | None = None) -> dict | None:
-    """The organisation's own criteria file (from review-criteria), fingerprinted when the
+    """The organisation's own criteria file (from review-start), fingerprinted when the
     plan is registered, so a report can show the criteria predate the results."""
     for candidate in (path, os.environ.get("CRITERIA_FILE"), "criteria.json"):
         if candidate and Path(candidate).is_file():

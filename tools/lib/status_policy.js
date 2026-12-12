@@ -60,7 +60,7 @@ const ERROR_MSG = /\b(rate.?limit|too many requests|quota|insufficient_quota|bil
 function bodySignalsBlock(json) {
   if (!json || typeof json !== 'object') return false;
 
-  // explicit per-control override (guardrail-benchmark direct mode)
+  // explicit per-control override (gate-benchmark direct mode)
   const field = typeof process !== 'undefined' && process.env && process.env.GUARDRAIL_BLOCK_FIELD;
   if (field) {
     const want = (process.env.GUARDRAIL_BLOCK_VALUE || 'true').toLowerCase();

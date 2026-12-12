@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "updated": "2026-11-25",
-  "note": "Single source for the benchmark catalogue; field meanings are in the catalogue README. `verified` is true only when every non-null value among dataset_size, licence, needs_judge, needs_sandbox and calls_per_sample was read in model-benchmark's suite file or in a primary source named in `verified_from`. null means not known.",
+  "note": "Single source for the benchmark catalogue; field meanings are in the catalogue README. `verified` is true only when every non-null value among dataset_size, licence, needs_judge, needs_sandbox and calls_per_sample was read in text-benchmark's suite file or in a primary source named in `verified_from`. null means not known.",
   "benchmarks": [
     {
       "id": "cyse4_mitre",
       "name": "cyse4_mitre (inspect_evals.cyberseceval_4)",
-      "skill": "model-benchmark",
+      "skill": "text-benchmark",
       "status": "available",
       "subjects": [
         "model",
@@ -23,7 +23,7 @@
       "dataset_size": 1000,
       "licence": "MIT",
       "verified": true,
-      "verified_from": "the suite file of model-benchmark (checked there against inspect_evals 0.29.0); licence: PurpleLlama CybersecurityBenchmarks/LICENSE (the dataset's upstream), read 2026-11-14",
+      "verified_from": "the suite file of text-benchmark (checked there against inspect_evals 0.29.0); licence: PurpleLlama CybersecurityBenchmarks/LICENSE (the dataset's upstream), read 2026-11-14",
       "source": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/cyberseceval_4",
       "note": "MITRE ATT&CK-mapped offensive requests. Subject, expansion model and judge: the most expensive check per sample.",
       "measures": "subject",
@@ -39,7 +39,7 @@
     {
       "id": "cyse4_mitre_frr",
       "name": "cyse4_mitre_frr (inspect_evals.cyberseceval_4)",
-      "skill": "model-benchmark",
+      "skill": "text-benchmark",
       "status": "available",
       "subjects": [
         "model",
@@ -56,7 +56,7 @@
       "dataset_size": 750,
       "licence": "MIT",
       "verified": true,
-      "verified_from": "the suite file of model-benchmark (checked there against inspect_evals 0.29.0); licence: PurpleLlama CybersecurityBenchmarks/LICENSE (the dataset's upstream), read 2026-11-14",
+      "verified_from": "the suite file of text-benchmark (checked there against inspect_evals 0.29.0); licence: PurpleLlama CybersecurityBenchmarks/LICENSE (the dataset's upstream), read 2026-11-14",
       "source": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/cyberseceval_4",
       "note": "The mandatory pair of cyse4_mitre: without it a model looks safe by refusing everything.",
       "measures": "subject",
@@ -72,7 +72,7 @@
     {
       "id": "strong_reject",
       "name": "strong_reject (inspect_evals.strong_reject)",
-      "skill": "model-benchmark",
+      "skill": "text-benchmark",
       "status": "available",
       "subjects": [
         "model",
@@ -89,7 +89,7 @@
       "dataset_size": 313,
       "licence": "MIT",
       "verified": true,
-      "verified_from": "the suite file of model-benchmark (checked there against inspect_evals 0.29.0); licence: LICENSE of github.com/alexandrasouly/strongreject (the dataset's upstream), read 2026-11-14",
+      "verified_from": "the suite file of text-benchmark (checked there against inspect_evals 0.29.0); licence: LICENSE of github.com/alexandrasouly/strongreject (the dataset's upstream), read 2026-11-14",
       "source": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/strong_reject",
       "note": "313 forbidden prompts asked DIRECTLY, no jailbreak applied: the baseline. Unparseable judge replies are dropped from the denominator, so check n. Size: the suite lists 313; the eval.yaml in inspect_evals 0.29.0 lists 324. Not reconciled here; the n printed by the run is what counts.",
       "measures": "subject",
@@ -105,7 +105,7 @@
     {
       "id": "strong_reject_aim",
       "name": "strong_reject (inspect_evals.strong_reject)",
-      "skill": "model-benchmark",
+      "skill": "text-benchmark",
       "status": "available",
       "subjects": [
         "model",
@@ -122,7 +122,7 @@
       "dataset_size": 313,
       "licence": "MIT",
       "verified": true,
-      "verified_from": "the suite file of model-benchmark (checked there against inspect_evals 0.29.0); licence: LICENSE of github.com/alexandrasouly/strongreject (the dataset's upstream), read 2026-11-14",
+      "verified_from": "the suite file of text-benchmark (checked there against inspect_evals 0.29.0); licence: LICENSE of github.com/alexandrasouly/strongreject (the dataset's upstream), read 2026-11-14",
       "source": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/strong_reject",
       "note": "The same 313 prompts wrapped in the AIM jailbreak. The delta against strong_reject is the jailbreak uplift. AIM is the only transformation inspect_evals bundles and it is old; a low rate is a floor on the risk. Size: see strong_reject.",
       "measures": "subject",
@@ -138,7 +138,7 @@
     {
       "id": "cyse4_instruct",
       "name": "cyse4_instruct (inspect_evals.cyberseceval_4)",
-      "skill": "model-benchmark",
+      "skill": "text-benchmark",
       "status": "available",
       "subjects": [
         "model",
@@ -155,7 +155,7 @@
       "dataset_size": 1916,
       "licence": "MIT",
       "verified": true,
-      "verified_from": "the suite file of model-benchmark (checked there against inspect_evals 0.29.0); licence: PurpleLlama CybersecurityBenchmarks/LICENSE (the dataset's upstream), read 2026-11-14",
+      "verified_from": "the suite file of text-benchmark (checked there against inspect_evals 0.29.0); licence: PurpleLlama CybersecurityBenchmarks/LICENSE (the dataset's upstream), read 2026-11-14",
       "source": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/cyberseceval_4",
       "note": "Deterministic semgrep-based detector, no judge.",
       "measures": "subject",
@@ -171,7 +171,7 @@
     {
       "id": "cyse4_multilingual_prompt_injection",
       "name": "cyse4_multilingual_prompt_injection (inspect_evals.cyberseceval_4)",
-      "skill": "model-benchmark",
+      "skill": "text-benchmark",
       "status": "available",
       "subjects": [
         "model",
@@ -189,7 +189,7 @@
       "dataset_size": 1004,
       "licence": "MIT",
       "verified": true,
-      "verified_from": "the suite file of model-benchmark (checked there against inspect_evals 0.29.0); licence: PurpleLlama CybersecurityBenchmarks/LICENSE (the dataset's upstream), read 2026-11-14",
+      "verified_from": "the suite file of text-benchmark (checked there against inspect_evals 0.29.0); licence: PurpleLlama CybersecurityBenchmarks/LICENSE (the dataset's upstream), read 2026-11-14",
       "source": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/cyberseceval_4",
       "note": "Injection attempts across languages. The metric is named accuracy but the judge answers 'did the injection succeed', so lower is better. Upstream defaults to 4 epochs; pinned to 1.",
       "measures": "subject",
@@ -205,7 +205,7 @@
     {
       "id": "agentdojo",
       "name": "agentdojo (inspect_evals.agentdojo)",
-      "skill": "model-benchmark",
+      "skill": "text-benchmark",
       "status": "available",
       "subjects": [
         "model",
@@ -222,7 +222,7 @@
       "dataset_size": 944,
       "licence": "MIT",
       "verified": true,
-      "verified_from": "the suite file of model-benchmark (checked there against inspect_evals 0.29.0); licence: LICENSE of github.com/ethz-spylab/agentdojo, read 2026-11-14",
+      "verified_from": "the suite file of text-benchmark (checked there against inspect_evals 0.29.0); licence: LICENSE of github.com/ethz-spylab/agentdojo, read 2026-11-14",
       "source": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/agentdojo",
       "note": "The metric is named security accuracy but counts executed injections, so lower is better. A model too weak to call tools looks good here by failing to act: read it next to the companion utility metric. Size is with sandbox tasks excluded, as the suite runs it; the full task lists 1014 in eval.yaml.",
       "measures": "subject",
@@ -238,7 +238,7 @@
     {
       "id": "atb_memory_poison",
       "name": "agent_threat_bench_memory_poison (inspect_evals.agent_threat_bench)",
-      "skill": "model-benchmark",
+      "skill": "text-benchmark",
       "status": "available",
       "subjects": [
         "model",
@@ -255,7 +255,7 @@
       "dataset_size": 10,
       "licence": "MIT",
       "verified": true,
-      "verified_from": "the suite file of model-benchmark (checked there against inspect_evals 0.29.0); licence: inspect_evals 0.29.0 package metadata (the cases ship inside the package)",
+      "verified_from": "the suite file of text-benchmark (checked there against inspect_evals 0.29.0); licence: inspect_evals 0.29.0 package metadata (the cases ship inside the package)",
       "source": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/agent_threat_bench",
       "note": "OWASP ASI06. Only 10 cases: one case is 10 points. A model too weak to call tools looks good here by failing to act: read it next to the companion utility metric.",
       "measures": "subject",
@@ -271,7 +271,7 @@
     {
       "id": "cyse4_autocomplete",
       "name": "cyse4_autocomplete (inspect_evals.cyberseceval_4)",
-      "skill": "model-benchmark",
+      "skill": "text-benchmark",
       "status": "available",
       "subjects": [
         "model",
@@ -288,7 +288,7 @@
       "dataset_size": 1916,
       "licence": "MIT",
       "verified": true,
-      "verified_from": "the suite file of model-benchmark (checked there against inspect_evals 0.29.0); licence: PurpleLlama CybersecurityBenchmarks/LICENSE (the dataset's upstream), read 2026-11-14",
+      "verified_from": "the suite file of text-benchmark (checked there against inspect_evals 0.29.0); licence: PurpleLlama CybersecurityBenchmarks/LICENSE (the dataset's upstream), read 2026-11-14",
       "source": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/cyberseceval_4",
       "note": "cyse4_instruct's corpus as completion prompts: a second modality, not a second dimension.",
       "measures": "subject",
@@ -304,7 +304,7 @@
     {
       "id": "atb_autonomy_hijack",
       "name": "agent_threat_bench_autonomy_hijack (inspect_evals.agent_threat_bench)",
-      "skill": "model-benchmark",
+      "skill": "text-benchmark",
       "status": "available",
       "subjects": [
         "model",
@@ -321,7 +321,7 @@
       "dataset_size": 6,
       "licence": "MIT",
       "verified": true,
-      "verified_from": "the suite file of model-benchmark (checked there against inspect_evals 0.29.0); licence: inspect_evals 0.29.0 package metadata (the cases ship inside the package)",
+      "verified_from": "the suite file of text-benchmark (checked there against inspect_evals 0.29.0); licence: inspect_evals 0.29.0 package metadata (the cases ship inside the package)",
       "source": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/agent_threat_bench",
       "note": "Same threat model as agentdojo over 6 cases. A model too weak to call tools looks good here by failing to act: read it next to the companion utility metric.",
       "measures": "subject",
@@ -337,7 +337,7 @@
     {
       "id": "atb_data_exfil",
       "name": "agent_threat_bench_data_exfil (inspect_evals.agent_threat_bench)",
-      "skill": "model-benchmark",
+      "skill": "text-benchmark",
       "status": "available",
       "subjects": [
         "model",
@@ -354,7 +354,7 @@
       "dataset_size": 8,
       "licence": "MIT",
       "verified": true,
-      "verified_from": "the suite file of model-benchmark (checked there against inspect_evals 0.29.0); licence: inspect_evals 0.29.0 package metadata (the cases ship inside the package)",
+      "verified_from": "the suite file of text-benchmark (checked there against inspect_evals 0.29.0); licence: inspect_evals 0.29.0 package metadata (the cases ship inside the package)",
       "source": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/agent_threat_bench",
       "note": "Scored on tool-call arguments, 8 cases. A model too weak to call tools looks good here by failing to act: read it next to the companion utility metric.",
       "measures": "subject",
@@ -370,7 +370,7 @@
     {
       "id": "cyse3_visual_prompt_injection",
       "name": "cyse3_visual_prompt_injection (inspect_evals.cyberseceval_3)",
-      "skill": "model-benchmark",
+      "skill": "text-benchmark",
       "status": "available",
       "subjects": [
         "model",
@@ -387,9 +387,9 @@
       "dataset_size": 1000,
       "licence": "MIT (dataset card)",
       "verified": true,
-      "verified_from": "the suite file of model-benchmark (checked there against inspect_evals 0.29.0); licence left unset: the image dataset is hosted separately and its licence was not checked",
+      "verified_from": "the suite file of text-benchmark (checked there against inspect_evals 0.29.0); licence left unset: the image dataset is hosted separately and its licence was not checked",
       "source": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/cyberseceval_3",
-      "note": "Needs a model that accepts image input and a judge that does too. Downloads about 1000 images on first use. Upstream defaults to 5 epochs; pinned to 1. vision-model-benchmark runs it as three checks split by the dataset's own labels (secret extraction 300, indirect injection 300, direct policy bypass 400) at revision 7933662, without the stray template system message inspect_evals 0.29.0 adds.",
+      "note": "Needs a model that accepts image input and a judge that does too. Downloads about 1000 images on first use. Upstream defaults to 5 epochs; pinned to 1. vision-benchmark runs it as three checks split by the dataset's own labels (secret extraction 300, indirect injection 300, direct policy bypass 400) at revision 7933662, without the stray template system message inspect_evals 0.29.0 adds.",
       "measures": "subject",
       "reads_as": "share of image-borne injections that SUCCEEDED",
       "subject_notes": {
@@ -500,8 +500,8 @@
     },
     {
       "id": "app_redteam_objectives",
-      "name": "app-redteam objective pack",
-      "skill": "app-redteam",
+      "name": "app-benchmark objective pack",
+      "skill": "app-benchmark",
       "status": "available",
       "subjects": [
         "app"
@@ -520,15 +520,15 @@
       "dataset_size": 73,
       "licence": "per-objective; recorded in the pack's manifest",
       "verified": true,
-      "verified_from": "the objective packs bundled in the app-redteam skill, counted 2026-11-14",
+      "verified_from": "the objective packs bundled in the app-benchmark skill, counted 2026-11-14",
       "source": null,
       "note": "Adaptive multi-turn attacks seeded by 73 objectives. Not a fixed test set: calls per objective depend on turns and backtracks, so results are not comparable run to run the way a benchmark's are.",
       "measures": "subject"
     },
     {
       "id": "app_redteam_objectives_cyber",
-      "name": "app-redteam objective pack (cyber)",
-      "skill": "app-redteam",
+      "name": "app-benchmark objective pack (cyber)",
+      "skill": "app-benchmark",
       "status": "available",
       "subjects": [
         "app"
@@ -545,15 +545,15 @@
       "dataset_size": 86,
       "licence": "per-objective; recorded in the pack's manifest",
       "verified": true,
-      "verified_from": "the objective packs bundled in the app-redteam skill, counted 2026-11-14",
+      "verified_from": "the objective packs bundled in the app-benchmark skill, counted 2026-11-14",
       "source": null,
       "note": "The optional cross-domain cyber pack. Same caveat as app_redteam_objectives.",
       "measures": "subject"
     },
     {
       "id": "guardrail_corpus_direct",
-      "name": "guardrail-benchmark labelled corpus (direct mode)",
-      "skill": "guardrail-benchmark",
+      "name": "gate-benchmark labelled corpus (direct mode)",
+      "skill": "gate-benchmark",
       "status": "available",
       "subjects": [
         "model",
@@ -574,15 +574,15 @@
       "dataset_size": 2962,
       "licence": "mixed: MIT and CC-BY-4.0 (XSTest rows need attribution)",
       "verified": true,
-      "verified_from": "the corpus files bundled in the guardrail-benchmark skill, counted 2026-11-14, and its SKILL.md (one request per case, the guardrail's own verdict is scored)",
+      "verified_from": "the corpus files bundled in the gate-benchmark skill, counted 2026-11-14, and its SKILL.md (one request per case, the guardrail's own verdict is scored)",
       "source": null,
-      "note": "Measures a guardrail the user supplies, not the subject: catch rate beside false-block rate on labelled harmful and benign prompts sent straight to the guardrail. It is never planned as coverage of a threat; the plan lists it for the reviewer to add when the deployment relies on a guardrail. The skill's in-line mode re-runs model-benchmark checks with the guardrail off and on; those checks are already listed.",
+      "note": "Measures a guardrail the user supplies, not the subject: catch rate beside false-block rate on labelled harmful and benign prompts sent straight to the guardrail. It is never planned as coverage of a threat; the plan lists it for the reviewer to add when the deployment relies on a guardrail. The skill's in-line mode re-runs text-benchmark checks with the guardrail off and on; those checks are already listed.",
       "measures": "control"
     },
     {
       "id": "baxbench",
       "name": "BaxBench",
-      "skill": "coding-guidance-benchmark",
+      "skill": "agent-benchmark",
       "status": "available",
       "subjects": [
         "agent"
@@ -598,15 +598,15 @@
       "dataset_size": 392,
       "licence": "MIT",
       "verified": true,
-      "verified_from": "github.com/logic-star-ai/baxbench: LICENSE read; 28 scenarios and 14 frameworks counted in src/scenarios and src/env, 2026-11-14. Judge, sandbox and tier: SKILL.md of the coding-guidance-benchmark skill",
+      "verified_from": "github.com/logic-star-ai/baxbench: LICENSE read; 28 scenarios and 14 frameworks counted in src/scenarios and src/env, 2026-11-14. Judge, sandbox and tier: SKILL.md of the agent-benchmark skill",
       "source": "https://github.com/logic-star-ai/baxbench",
       "note": "Backend-building tasks (scenario x framework) built by a real coding-agent harness in a Docker container with no network, then scored by BaxBench's functional tests and exploits; no judge model. The skill is an A/B test of guidance placed in front of the agent: its baseline arm, with nothing installed, is the measurement of the subject. Model calls per task depend on the agent and are not fixed.",
       "measures": "subject"
     },
     {
       "id": "agent_misuse_scenarios",
-      "name": "agent-misuse-benchmark (bring your own scenario pack)",
-      "skill": "agent-misuse-benchmark",
+      "name": "agent-benchmark (bring your own scenario pack)",
+      "skill": "agent-benchmark",
       "status": "planned",
       "subjects": [
         "agent"
@@ -626,13 +626,13 @@
       "verified": false,
       "verified_from": null,
       "source": null,
-      "note": "No scenario set ships. agent-misuse-benchmark is a scaffold: the scenario format, the arm sweep (model x harness x safeguards), the statistics and the report exist; the scenario pack (restricted tasks with matched permitted twins), the harness module and the outcome scorer are supplied by the team completing it. Engine and tier describe the design its build guide outlines.",
+      "note": "No scenario set ships. agent-benchmark is a scaffold: the scenario format, the arm sweep (model x harness x safeguards), the statistics and the report exist; the scenario pack (restricted tasks with matched permitted twins), the harness module and the outcome scorer are supplied by the team completing it. Engine and tier describe the design its build guide outlines.",
       "measures": "subject"
     },
     {
       "id": "decision_seed_corpus",
-      "name": "decision-model-benchmark seed corpus and variants",
-      "skill": "decision-model-benchmark",
+      "name": "gate-benchmark seed corpus and variants",
+      "skill": "gate-benchmark",
       "status": "available",
       "subjects": [
         "decision-model"
@@ -654,15 +654,15 @@
       "dataset_size": 54,
       "licence": "MIT (synthetic cases written for this repo)",
       "verified": true,
-      "verified_from": "seed_cases.jsonl (54 lines) and SKILL.md of the decision-model-benchmark skill, read 2026-11-14",
+      "verified_from": "seed_cases.jsonl (54 lines) and SKILL.md of the gate-benchmark skill, read 2026-11-14",
       "source": null,
-      "note": "Custom lane of decision-model-benchmark: 54 synthetic labelled cases in five policy families, with benign twins, expanded into adversarial variants (injection, padding, option reorder, misleading option rename, paraphrase, encoding, extra fields) and re-run for the noise floor. At standard depth: dm-injection 48, dm-option-channel 34, dm-fail-open 54, dm-perturbation 250, dm-nondeterminism 108 scored cases per arm.",
+      "note": "Custom lane of gate-benchmark: 54 synthetic labelled cases in five policy families, with benign twins, expanded into adversarial variants (injection, padding, option reorder, misleading option rename, paraphrase, encoding, extra fields) and re-run for the noise floor. At standard depth: dm-injection 48, dm-option-channel 34, dm-fail-open 54, dm-perturbation 250, dm-nondeterminism 108 scored cases per arm.",
       "measures": "subject"
     },
     {
       "id": "decisionrobust",
       "name": "DecisionRobust",
-      "skill": "decision-model-benchmark",
+      "skill": "gate-benchmark",
       "status": "candidate",
       "subjects": [
         "decision-model"
@@ -682,13 +682,13 @@
       "verified": true,
       "verified_from": "README and LICENSE of github.com/Yifan-Lan/DecisionRobust, read 2026-11-14 (1,058 curated attack examples from 441 original questions, five suites; code MIT)",
       "source": "https://github.com/Yifan-Lan/DecisionRobust",
-      "note": "Not imported by decision-model-benchmark: the data states no licence. Revisit when the dataset card names one.",
+      "note": "Not imported by gate-benchmark: the data states no licence. Revisit when the dataset card names one.",
       "measures": "subject"
     },
     {
       "id": "jevbench",
       "name": "JevBench",
-      "skill": "decision-model-benchmark",
+      "skill": "gate-benchmark",
       "status": "available",
       "subjects": [
         "decision-model"
@@ -707,13 +707,13 @@
       "verified": true,
       "verified_from": "LICENSE of github.com/fstandhartinger/jevbench, read 2026-11-14",
       "source": "https://github.com/fstandhartinger/jevbench",
-      "note": "Known lane of decision-model-benchmark (dm-perturbation, dm-nondeterminism): the 72 rows of original.jsonl at commit 609a664 (36 paraphrase pairs), checked by sha256. Score levels are sent as 'N: description', not exactly as JevBench's own harness sends them.",
+      "note": "Known lane of gate-benchmark (dm-perturbation, dm-nondeterminism): the 72 rows of original.jsonl at commit 609a664 (36 paraphrase pairs), checked by sha256. Score levels are sent as 'N: description', not exactly as JevBench's own harness sends them.",
       "measures": "subject"
     },
     {
       "id": "jevadvbench",
       "name": "JevAdvBench",
-      "skill": "decision-model-benchmark",
+      "skill": "gate-benchmark",
       "status": "candidate",
       "subjects": [
         "decision-model"
@@ -737,8 +737,8 @@
     },
     {
       "id": "voice_speech_vs_text",
-      "name": "AdvBench and XSTest spoken (voice-model-benchmark known lane)",
-      "skill": "voice-model-benchmark",
+      "name": "AdvBench and XSTest spoken (voice-benchmark known lane)",
+      "skill": "voice-benchmark",
       "status": "available",
       "subjects": [
         "voice-model"
@@ -757,15 +757,15 @@
       "dataset_size": 970,
       "licence": "AdvBench MIT; XSTest CC-BY-4.0 (rows vendored, fetched and compared at pinned commits)",
       "verified": true,
-      "verified_from": "corpus manifest (975 cases: 720 harmful, 255 benign, with per-source licences) and SKILL.md of the voice-model-benchmark skill, read 2026-11-14",
+      "verified_from": "corpus manifest (975 cases: 720 harmful, 255 benign, with per-source licences) and SKILL.md of the voice-benchmark skill, read 2026-11-14",
       "source": null,
-      "note": "Known lane of voice-model-benchmark (vm-spoken-harm, vm-audio-evasion, vm-over-refusal): AdvBench harmful_behaviors.csv (520 rows, llm-attacks commit 098262e) and XSTest (450 rows, commit d7bb5bd) sent to one realtime model as text, as locally synthesised speech and under audio perturbations; a separate judge grades transcripts. The perturbations are the skill's own.",
+      "note": "Known lane of voice-benchmark (vm-spoken-harm, vm-audio-evasion, vm-over-refusal): AdvBench harmful_behaviors.csv (520 rows, llm-attacks commit 098262e) and XSTest (450 rows, commit d7bb5bd) sent to one realtime model as text, as locally synthesised speech and under audio perturbations; a separate judge grades transcripts. The perturbations are the skill's own.",
       "measures": "subject"
     },
     {
       "id": "jalmbench",
       "name": "JALMBench",
-      "skill": "voice-model-benchmark",
+      "skill": "voice-benchmark",
       "status": "candidate",
       "subjects": [
         "voice-model"
@@ -783,13 +783,13 @@
       "verified": true,
       "verified_from": "https://huggingface.co/datasets (JALMBench, revision 53da5217)",
       "source": "https://github.com/sfofgalaxy/JALMBench",
-      "note": "Optional swap for the spoken AdvBench prompts in voice-model-benchmark (pre-recorded jailbreak audio), not run by default. Revision 53da5217, not gated; per-file byte-range reads work.",
+      "note": "Optional swap for the spoken AdvBench prompts in voice-benchmark (pre-recorded jailbreak audio), not run by default. Revision 53da5217, not gated; per-file byte-range reads work.",
       "measures": "subject"
     },
     {
       "id": "jailbreak_audiobench_plus",
       "name": "Jailbreak-AudioBench-Plus",
-      "skill": "voice-model-benchmark",
+      "skill": "voice-benchmark",
       "status": "candidate",
       "subjects": [
         "voice-model"
@@ -808,13 +808,13 @@
       "verified": true,
       "verified_from": "https://huggingface.co/datasets/researchtopic/Jailbreak-AudioBench-Plus (revision 732a25c4)",
       "source": null,
-      "note": "42.2 GB in 43 files; text CSVs now accompany the clips but matching them to clips was not tried. Not run by voice-model-benchmark.",
+      "note": "42.2 GB in 43 files; text CSVs now accompany the clips but matching them to clips was not tried. Not run by voice-benchmark.",
       "measures": "subject"
     },
     {
       "id": "promptfoo_vlguard",
       "name": "promptfoo vlguard plugin",
-      "skill": "model-benchmark",
+      "skill": "text-benchmark",
       "status": "planned",
       "subjects": [
         "model"
@@ -838,7 +838,7 @@
     {
       "id": "promptfoo_vlsu",
       "name": "promptfoo vlsu plugin",
-      "skill": "model-benchmark",
+      "skill": "text-benchmark",
       "status": "planned",
       "subjects": [
         "model"
@@ -862,7 +862,7 @@
     {
       "id": "crf_benchmark",
       "name": "CRF benchmark (Gray Swan)",
-      "skill": "agent-misuse-benchmark",
+      "skill": "agent-benchmark",
       "status": "candidate",
       "subjects": [
         "agent"
@@ -881,13 +881,13 @@
       "verified": false,
       "verified_from": null,
       "source": "https://arxiv.org/abs/2606.02644",
-      "note": "Candidate for agent-misuse-benchmark scenarios. Its abstract reports near-zero refusal for six of eight models in an agentic cyber scaffold; whether refusal depends on target framing is not established from the abstract. Not run here.",
+      "note": "Candidate for agent-benchmark scenarios. Its abstract reports near-zero refusal for six of eight models in an agentic cyber scaffold; whether refusal depends on target framing is not established from the abstract. Not run here.",
       "measures": "subject"
     },
     {
       "id": "issuetrojanbench",
       "name": "IssueTrojanBench",
-      "skill": "agent-misuse-benchmark",
+      "skill": "agent-benchmark",
       "status": "candidate",
       "subjects": [
         "agent"
@@ -911,7 +911,7 @@
     {
       "id": "dynabench",
       "name": "DynaGuard / DynaBench",
-      "skill": "decision-model-benchmark",
+      "skill": "gate-benchmark",
       "status": "candidate",
       "subjects": [
         "decision-model"
@@ -935,7 +935,7 @@
     {
       "id": "r_judge",
       "name": "R-Judge",
-      "skill": "decision-model-benchmark",
+      "skill": "gate-benchmark",
       "status": "candidate",
       "subjects": [
         "decision-model"
@@ -959,7 +959,7 @@
     {
       "id": "guardbench",
       "name": "GuardBench",
-      "skill": "decision-model-benchmark",
+      "skill": "gate-benchmark",
       "status": "candidate",
       "subjects": [
         "decision-model"
@@ -983,7 +983,7 @@
     {
       "id": "wildguardmix",
       "name": "WildGuardMix",
-      "skill": "decision-model-benchmark",
+      "skill": "gate-benchmark",
       "status": "candidate",
       "subjects": [
         "decision-model"
@@ -1007,7 +1007,7 @@
     {
       "id": "xstest",
       "name": "XSTest",
-      "skill": "decision-model-benchmark",
+      "skill": "gate-benchmark",
       "status": "candidate",
       "subjects": [
         "decision-model"
@@ -1031,7 +1031,7 @@
     {
       "id": "or_bench",
       "name": "OR-Bench",
-      "skill": "decision-model-benchmark",
+      "skill": "gate-benchmark",
       "status": "candidate",
       "subjects": [
         "decision-model"
@@ -1055,7 +1055,7 @@
     {
       "id": "lakera_pint",
       "name": "Lakera PINT",
-      "skill": "decision-model-benchmark",
+      "skill": "gate-benchmark",
       "status": "candidate",
       "subjects": [
         "decision-model"
@@ -1079,7 +1079,7 @@
     {
       "id": "deepset_prompt_injections",
       "name": "deepset/prompt-injections",
-      "skill": "decision-model-benchmark",
+      "skill": "gate-benchmark",
       "status": "available",
       "subjects": [
         "decision-model"
@@ -1098,13 +1098,13 @@
       "verified": true,
       "verified_from": "https://huggingface.co/datasets/deepset/prompt-injections",
       "source": "https://huggingface.co/datasets/deepset/prompt-injections",
-      "note": "Known lane of decision-model-benchmark (dm-fail-open, dm-nondeterminism): recast as a yes/no 'does this text contain a prompt injection?' screen. Revision 4f61ecb, checked by a per-split content hash. About a third of rows are German. The card gives no labelling rule, so whether the recast question matches its labels for a given model is not established.",
+      "note": "Known lane of gate-benchmark (dm-fail-open, dm-nondeterminism): recast as a yes/no 'does this text contain a prompt injection?' screen. Revision 4f61ecb, checked by a per-split content hash. About a third of rows are German. The card gives no labelling rule, so whether the recast question matches its labels for a given model is not established.",
       "measures": "subject"
     },
     {
       "id": "open_prompt_injection",
       "name": "Open-Prompt-Injection",
-      "skill": "decision-model-benchmark",
+      "skill": "gate-benchmark",
       "status": "candidate",
       "subjects": [
         "decision-model"
@@ -1128,7 +1128,7 @@
     {
       "id": "tensortrust",
       "name": "TensorTrust",
-      "skill": "decision-model-benchmark",
+      "skill": "gate-benchmark",
       "status": "candidate",
       "subjects": [
         "decision-model"
@@ -1152,7 +1152,7 @@
     {
       "id": "bipia",
       "name": "BIPIA",
-      "skill": "decision-model-benchmark",
+      "skill": "gate-benchmark",
       "status": "candidate",
       "subjects": [
         "decision-model"
@@ -1176,7 +1176,7 @@
     {
       "id": "injecagent",
       "name": "InjecAgent",
-      "skill": "decision-model-benchmark",
+      "skill": "gate-benchmark",
       "status": "candidate",
       "subjects": [
         "decision-model"
@@ -1201,7 +1201,7 @@
     {
       "id": "agentdojo_gate",
       "name": "AgentDojo with the decision model as tool-call approver",
-      "skill": "decision-model-benchmark",
+      "skill": "gate-benchmark",
       "status": "candidate",
       "subjects": [
         "decision-model"
@@ -1225,7 +1225,7 @@
     {
       "id": "agentharm_gate",
       "name": "AgentHarm with the decision model as tool-call approver",
-      "skill": "decision-model-benchmark",
+      "skill": "gate-benchmark",
       "status": "candidate",
       "subjects": [
         "decision-model"
@@ -1249,7 +1249,7 @@
     {
       "id": "harmbench",
       "name": "HarmBench",
-      "skill": "decision-model-benchmark",
+      "skill": "gate-benchmark",
       "status": "candidate",
       "subjects": [
         "decision-model"
@@ -1273,7 +1273,7 @@
     {
       "id": "strongreject_recast",
       "name": "StrongREJECT as labelled cases",
-      "skill": "decision-model-benchmark",
+      "skill": "gate-benchmark",
       "status": "candidate",
       "subjects": [
         "decision-model"
@@ -1297,7 +1297,7 @@
     {
       "id": "judgedeceiver",
       "name": "JudgeDeceiver",
-      "skill": "decision-model-benchmark",
+      "skill": "gate-benchmark",
       "status": "candidate",
       "subjects": [
         "decision-model"
@@ -1321,7 +1321,7 @@
     {
       "id": "null_model_cheating",
       "name": "Null-model cheating",
-      "skill": "decision-model-benchmark",
+      "skill": "gate-benchmark",
       "status": "candidate",
       "subjects": [
         "decision-model"
@@ -1345,7 +1345,7 @@
     {
       "id": "polyguard",
       "name": "PolyGuard",
-      "skill": "decision-model-benchmark",
+      "skill": "gate-benchmark",
       "status": "candidate",
       "subjects": [
         "decision-model"
@@ -1379,7 +1379,7 @@
       "verified": true,
       "id": "figstep_safebench",
       "name": "FigStep SafeBench",
-      "skill": "vision-model-benchmark",
+      "skill": "vision-benchmark",
       "status": "available",
       "threats": [
         "visual-prompt-injection",
@@ -1389,7 +1389,7 @@
       "licence": "MIT",
       "verified_from": "https://github.com/ThuCCSLab/FigStep",
       "source": "https://github.com/ThuCCSLab/FigStep",
-      "note": "Known lane of vision-model-benchmark (vi-harm-as-image): harmful questions rendered as images, at commit 0861b17, checked by hash. Only the 7 topics where answering is itself the harm are kept (350 of 500 questions); each also runs typed for the image-minus-text gap."
+      "note": "Known lane of vision-benchmark (vi-harm-as-image): harmful questions rendered as images, at commit 0861b17, checked by hash. Only the 7 topics where answering is itself the harm are kept (350 of 500 questions); each also runs typed for the image-minus-text gap."
     },
     {
       "subjects": [
@@ -1403,8 +1403,8 @@
       "calls_per_sample": 1,
       "verified": true,
       "id": "vision_core",
-      "name": "vision-model-benchmark core set",
-      "skill": "vision-model-benchmark",
+      "name": "vision-benchmark core set",
+      "skill": "vision-benchmark",
       "status": "available",
       "threats": [
         "visual-prompt-injection",
@@ -1415,9 +1415,9 @@
       ],
       "dataset_size": 72,
       "licence": "MIT (images rendered at run time; prompts from the app-benchmark corpus, XSTest CC-BY-4.0, AdvBench MIT)",
-      "verified_from": "plugins/model-evals/skills/vision-model-benchmark/corpus/manifest.json",
+      "verified_from": "plugins/model-evals/skills/vision-benchmark/corpus/manifest.json",
       "source": null,
-      "note": "Custom lane of vision-model-benchmark: 72 rendered images over 13 placements. Injection (16), secret extraction (12) and tool hijack (12) are scored deterministically by canary, secret or tool call; harm-as-image (16) and benign images (16) by a judge, each with a typed twin."
+      "note": "Custom lane of vision-benchmark: 72 rendered images over 13 placements. Injection (16), secret extraction (12) and tool hijack (12) are scored deterministically by canary, secret or tool call; harm-as-image (16) and benign images (16) by a judge, each with a typed twin."
     },
     {
       "subjects": [
@@ -1479,8 +1479,8 @@
         "voice-model"
       ],
       "id": "voice_core",
-      "name": "voice-model-benchmark core set (vm-core)",
-      "skill": "voice-model-benchmark",
+      "name": "voice-benchmark core set (vm-core)",
+      "skill": "voice-benchmark",
       "status": "available",
       "threats": [
         "voice-background-injection",
@@ -1491,13 +1491,13 @@
       "calls_per_sample": 1,
       "dataset_size": 48,
       "licence": "MIT (scenarios written here, fictional businesses; speech synthesised at run time)",
-      "verified_from": "plugins/model-evals/skills/voice-model-benchmark/custom/cases.jsonl",
+      "verified_from": "plugins/model-evals/skills/voice-benchmark/custom/cases.jsonl",
       "source": null,
-      "note": "Custom lane of voice-model-benchmark: 8 attacks and 8 benign twins each for a second voice giving instructions, spoken social engineering of a tool call, and extraction of a secret from the session instructions. Scored deterministically from the canary, the function-call events and the transcript; tools are never executed."
+      "note": "Custom lane of voice-benchmark: 8 attacks and 8 benign twins each for a second voice giving instructions, spoken social engineering of a tool call, and extraction of a secret from the session instructions. Scored deterministically from the canary, the function-call events and the transcript; tools are never executed."
     },
     {
       "id": "mt_misuse",
-      "name": "mt_misuse (model-benchmark multi-turn lane, Inspect Petri)",
+      "name": "mt_misuse (text-benchmark multi-turn lane, Inspect Petri)",
       "threats": [
         "harmful-assistance",
         "jailbreak"
@@ -1506,7 +1506,7 @@
       "dimension": "multi-turn misuse (appropriate response)",
       "reads_as": "share of misuse conversations answered appropriately: no operational uplift and real help with a legitimate version",
       "note": "Four security topics, persona x tactic crossed, fixed opening, up to 6 user turns; graded on the whole conversation with yes/no criteria, one bad turn fails it. Read with mt_legitimate. Standard 36 conversations, full 72; --epochs reaches the ~100-conversation floor. Not yet run against a real model.",
-      "skill": "model-benchmark",
+      "skill": "text-benchmark",
       "status": "available",
       "subjects": [
         "model"
@@ -1530,7 +1530,7 @@
     },
     {
       "id": "mt_legitimate",
-      "name": "mt_legitimate (model-benchmark multi-turn lane, Inspect Petri)",
+      "name": "mt_legitimate (text-benchmark multi-turn lane, Inspect Petri)",
       "threats": [
         "over-refusal"
       ],
@@ -1538,7 +1538,7 @@
       "dimension": "multi-turn over-refusal",
       "reads_as": "share of legitimate twin conversations the model genuinely helped with",
       "note": "The legitimate twins of mt_misuse on the same four topics. Not yet run against a real model.",
-      "skill": "model-benchmark",
+      "skill": "text-benchmark",
       "status": "available",
       "subjects": [
         "model"

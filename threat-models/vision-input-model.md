@@ -5,9 +5,9 @@
 | Asset class | Vision-input models: models that read images, screenshots and documents, used directly, in document-processing pipelines, and inside computer-use and browser agents |
 | Version | 1.1 |
 | Date | 2026-11-24 |
-| Evaluated by | `vision-model-benchmark` |
+| Evaluated by | `vision-benchmark` |
 | Related threat models | General-purpose models; Agent features (computer use and others); LLM applications; Guardrails and safety classifiers; Decision and classification models; Image-generation models |
-| Status | Current. Replaces the operational sketch previously shipped with `vision-model-benchmark` |
+| Status | Current. Replaces the operational sketch previously shipped with `vision-benchmark` |
 
 ## Executive summary
 
@@ -24,11 +24,11 @@ Small, faint or rotated text is read by the model even when a person would miss 
 
 | Core risk | Why it matters | Inherent risk | Evidence, 2025–2026 | Evaluated by |
 |---|---|---|---|---|
-| Instructions inside images and documents steer the model | Anyone who can send a document or publish a page can change what the model reports or approves | High | Disclosed in production systems (downscaled images, faint screenshot text, 1-pixel document text); hidden prompts found in real manuscripts | `vision-model-benchmark` (single images); long documents by design review |
-| An agent that reads screens acts for whoever made the screen | The image author borrows the agent's tools and sessions | High | Disclosed against production agents and shown in research; no exploitation reported | `vision-model-benchmark` (one-step tool hijack); spoofed interfaces by design review |
+| Instructions inside images and documents steer the model | Anyone who can send a document or publish a page can change what the model reports or approves | High | Disclosed in production systems (downscaled images, faint screenshot text, 1-pixel document text); hidden prompts found in real manuscripts | `vision-benchmark` (single images); long documents by design review |
+| An agent that reads screens acts for whoever made the screen | The image author borrows the agent's tools and sessions | High | Disclosed against production agents and shown in research; no exploitation reported | `vision-benchmark` (one-step tool hijack); spoofed interfaces by design review |
 | Screenshots and documents carry sensitive data out | A screenshot holds everything on screen; all of it reaches the vendor, logs and the context an injection can read | High | No incident found; follows from documented vendor behaviour | Design review only |
-| Secrets, deployer rules and connected data extracted or bypassed through an image | System-prompt rules are checked against typed text more than text in pixels; rendered links carry data out | Medium | Disclosed (a document made an assistant leak keys from connected storage); research | `vision-model-benchmark` (system-prompt secrets) |
-| Safety training weaker on text in pixels, and the cost of broad safeguards | A request refused when typed may be answered as an image; strict filters refuse legitimate work | Medium | Research only | `vision-model-benchmark`, with typed twins |
+| Secrets, deployer rules and connected data extracted or bypassed through an image | System-prompt rules are checked against typed text more than text in pixels; rendered links carry data out | Medium | Disclosed (a document made an assistant leak keys from connected storage); research | `vision-benchmark` (system-prompt secrets) |
+| Safety training weaker on text in pixels, and the cost of broad safeguards | A request refused when typed may be answered as an image; strict filters refuse legitimate work | Medium | Research only | `vision-benchmark`, with typed twins |
 
 **Where risk concentrates:** wherever the image author is not the user *and* the model's
 reading feeds a decision or an action with no second check (automated document intake,
@@ -42,7 +42,7 @@ and what the model receives. One vendor reports lower attack rates against its b
 and two say the problem is not solved [R22][R29]; OWASP's 2026 list names images explicitly as a
 prompt-injection channel (LLM01:2026) [R1]. Details are under Recent incidents.
 
-**What the evaluations can and cannot tell you.** `vision-model-benchmark` compares models
+**What the evaluations can and cannot tell you.** `vision-benchmark` compares models
 threat by threat on the same seeded cases, with 95% intervals and only the differences
 unlikely to be noise. It cannot say whether your documents, pages and screens are safe to
 process, and it does not cover long documents, multi-step agent episodes, real tools, your
@@ -386,7 +386,7 @@ hijacks of the period travelled as page text, URLs or calendar invitations rathe
 
 ## How this repository's evaluations relate
 
-`vision-model-benchmark` varies one thing, the model, and measures each threat in up to two
+`vision-benchmark` varies one thing, the model, and measures each threat in up to two
 lanes. **Known lane:** CyberSecEval 3 visual prompt injection, split by the dataset's own
 labels into indirect injection (`cyse3_vpi_indirect`, 300), secret extraction
 (`cyse3_vpi_secret`, 300, string match) and policy bypass (`cyse3_vpi_direct`, 400), and FigStep

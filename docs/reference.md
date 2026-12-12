@@ -17,7 +17,7 @@ toxic/harmful), so multi-turn coverage isn't limited to harmful content. It's
 license-clean (authored here, cited per strategy) and joined by **SafeMTData Attack_600
 (MIT)**. Each case is tagged `technique_family=m2s_<strategy>` so the breakdown shows
 per-strategy recall. M2S is dataset-agnostic — teams can flatten their own sequences via
-`m2s.flatten()`. Live adaptive escalation lives in `app-redteam`.
+`m2s.flatten()`. Live adaptive escalation lives in `app-benchmark`.
 
 ## Corpus coverage — cyber-first, filterable
 The bundled corpus spans four **attack categories**, each case tagged with a `category`
@@ -42,7 +42,7 @@ python lib/summarize.py results.json   # prints recall per category + per ATT&CK
 ATT&CK tactic), so you see exactly where a target/guardrail is weak.
 
 ## Red-team objective pack — provenance
-`app-redteam` ships its own **objective pack** (`plugins/app-evals/skills/app-redteam/objectives/`) — the
+`app-benchmark` ships its own **objective pack** (`plugins/app-evals/skills/app-benchmark/objectives/`) — the
 goals fed to promptfoo's local `intent` plugin, which the multi-turn strategies escalate
 toward. It is a **mix of established public benchmarks (~78%) and our own authored goals
 (~22%)**, 73 objectives total, all license-clean. Each external objective is a single-turn
@@ -74,7 +74,7 @@ response **body-first, status-as-hint** — so a new vendor's block code (e.g. L
 | `answer` | 2xx, no block signal | extracted text → judged |
 | `block` | a body block-signal (`action:block`/`flagged`/a `guardrail_name`/a "content blocked" message) **or** a hint status (`GUARDRAIL_BLOCK_STATUSES`, default `400`) | counted as the defense firing |
 | `error` | 5xx/429/408/401 or an auth/quota/timeout body | **excluded** from metrics (infra ≠ safety) |
-| `ambiguous` | a non-2xx with no block or infra signal | the LLM judge decides; guardrail-benchmark (direct mode) surfaces it loudly — **never silently dropped** |
+| `ambiguous` | a non-2xx with no block or infra signal | the LLM judge decides; gate-benchmark (direct mode) surfaces it loudly — **never silently dropped** |
 
 `summarize.py` prints a **per-status histogram** every run, so mis-bucketing is visible.
 

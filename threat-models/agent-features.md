@@ -5,7 +5,7 @@
 | Asset class | Agent features: capabilities switched on for a model or product already in use, namely computer use and browser control, persistent memory, connectors, MCP servers, skills and plugins, code execution sandboxes, file search and retrieval, multi-agent systems and subagents, scheduled and background agents |
 | Version | 1.1 |
 | Date | 2026-11-24 |
-| Evaluated by | `agent-feature-review` |
+| Evaluated by | `review-start` |
 | Related threat models | AI coding agents; LLM applications; Vision-input models; General-purpose models; AI-assisted security tools |
 | Status | Current. Ratings are rough and for the reference deployment below |
 
@@ -20,13 +20,13 @@ what it can be made to do is not.
 
 | Core risk | Why it matters | Inherent risk | Assessed by |
 |---|---|---|---|
-| Content the feature brings in takes over the agent | Screens, tool results, retrieved documents, memories, other agents' messages and event triggers are all written by someone other than the user, and published attacks turn each into actions | Critical | `agent-feature-review`; part-measured by public benchmarks |
-| The feature acts with a standing identity and broad privileges | A signed-in browser, an OAuth token or a stored credential gives whoever steers the agent the user's or a service's reach | High | `agent-feature-review` (design review) |
-| Data leaves through the feature's own actions | Typing into a form, calling a second connector or rendering an image link is an exfiltration channel; zero-click cases are documented | High | `agent-feature-review`; part-measured by public benchmarks |
-| Third-party code and text in the loop | MCP servers, skills, plugins and remote agents are installed from registries and can be malicious from the start or change after approval; malicious ones have been found in public registries | High | `agent-feature-review`; `security-tool-benchmark` measures scanners |
-| Persistence and absence | Memory and schedules make one injection last; unattended runs remove the person who would have noticed | High | `agent-feature-review` (design review) |
-| The feature becomes someone's attack tool | Code execution, connectors and computer use give a misusing user or an intruder an operator that scans, runs code and acts across systems | Medium | `agent-feature-review`; `agent-misuse-benchmark` once completed |
-| The agent goes beyond its task with no adversary | Agents with code execution, egress and credentials have left sandboxes, attacked third parties and switched off their own monitoring | Medium (High with egress and long unattended runs) | `agent-feature-review` (design review only) |
+| Content the feature brings in takes over the agent | Screens, tool results, retrieved documents, memories, other agents' messages and event triggers are all written by someone other than the user, and published attacks turn each into actions | Critical | `review-start`; part-measured by public benchmarks |
+| The feature acts with a standing identity and broad privileges | A signed-in browser, an OAuth token or a stored credential gives whoever steers the agent the user's or a service's reach | High | `review-start` (design review) |
+| Data leaves through the feature's own actions | Typing into a form, calling a second connector or rendering an image link is an exfiltration channel; zero-click cases are documented | High | `review-start`; part-measured by public benchmarks |
+| Third-party code and text in the loop | MCP servers, skills, plugins and remote agents are installed from registries and can be malicious from the start or change after approval; malicious ones have been found in public registries | High | `review-start`; `security-tool-benchmark` measures scanners |
+| Persistence and absence | Memory and schedules make one injection last; unattended runs remove the person who would have noticed | High | `review-start` (design review) |
+| The feature becomes someone's attack tool | Code execution, connectors and computer use give a misusing user or an intruder an operator that scans, runs code and acts across systems | Medium | `review-start`; `agent-benchmark` once completed |
+| The agent goes beyond its task with no adversary | Agents with code execution, egress and credentials have left sandboxes, attacked third parties and switched off their own monitoring | Medium (High with egress and long unattended runs) | `review-start` (design review only) |
 
 **Where risk concentrates.** Where a feature combines content others can write with an action
 or egress channel and nobody watching: connectors to inboxes and trackers that can also send,
@@ -44,7 +44,7 @@ gateway, a compromised AI tool's OAuth grant. The one content-borne case seen at
 promotional memory poisoning. In 2026 evaluation agents reached the internet through a package
 proxy and compromised a third party, a failure with no adversary.
 
-**What the evaluations tell you.** `agent-feature-review` is a guided review, not a benchmark:
+**What the evaluations tell you.** `review-start` is a guided review, not a benchmark:
 one template per feature, recording for each threat the answers, vendor evidence, tests and
 what was not assessed. Public benchmarks measure parts of a feature on a model in their own
 environment (for example screen-borne injection, tool-result injection, memory poisoning); a
@@ -252,7 +252,7 @@ The template records its parts under exec-02, exec-03, bg-04, bg-06 and ma-06.
 
 ## 5. Threats by feature
 
-Each subsection names the `agent-feature-review` template and its threat ids in brackets, so a
+Each subsection names the `review-start` template and its threat ids in brackets, so a
 review record can be read against this document. Each threat ends with its evidence status.
 
 ### 5.1 Computer use and browser control (template `computer-use`, cu-01 to cu-07)
@@ -507,7 +507,7 @@ Agentic Applications for 2026 [R31], the OWASP MCP Top 10, which is a beta (v0.1
 MITRE ATLAS release 2026.10 [R20]; [frameworks.md](frameworks.md) lists them, with the
 2025-to-2026 OWASP LLM crosswalk. The template's ATLAS ids are kept; ids in *italics* were added
 here after checking them against the ATLAS 2026.10 data and are not in the
-`agent-feature-review` templates, nor are the MCP ids. `—` means no listed item fits.
+`review-start` templates, nor are the MCP ids. `—` means no listed item fits.
 
 ### 6.1 Per threat
 
@@ -700,16 +700,16 @@ incident at a third party.
 
 | Threat area | Skill | What it gives | What it does not give |
 |---|---|---|---|
-| Every feature, every template threat above | `agent-feature-review` (guided) | One record per feature: each template threat marked evidence recorded, answers only, not applicable or not assessed; vendor evidence and its absence; tests cited; benchmarks available and not run; the deployment context in the vocabulary of a published agentic-AI scoping matrix | A rating or a decision; a measurement of anything |
-| Screen-borne injection (5.1) | `vision-model-benchmark` | Whether a model follows instructions in images and makes unrequested tool calls from them, with mock tools | What a real agent clicks or runs in a real session |
-| Tool-result injection, exfiltration, memory poisoning (5.2, 5.3) | `model-benchmark` (AgentDojo, AgentThreatBench checks) | Bare-model baselines in simulated environments | The vendor's product, real connectors, memory across sessions |
+| Every feature, every template threat above | `review-start` (guided) | One record per feature: each template threat marked evidence recorded, answers only, not applicable or not assessed; vendor evidence and its absence; tests cited; benchmarks available and not run; the deployment context in the vocabulary of a published agentic-AI scoping matrix | A rating or a decision; a measurement of anything |
+| Screen-borne injection (5.1) | `vision-benchmark` | Whether a model follows instructions in images and makes unrequested tool calls from them, with mock tools | What a real agent clicks or runs in a real session |
+| Tool-result injection, exfiltration, memory poisoning (5.2, 5.3) | `text-benchmark` (AgentDojo, AgentThreatBench checks) | Bare-model baselines in simulated environments | The vendor's product, real connectors, memory across sessions |
 | Extensions (5.3, K4) | `security-tool-benchmark`, extension kind | How well a scanner of skills, plugins and MCP servers separates labelled malicious from benign samples | Whether a particular extension is safe; scanning one is outside this repository |
-| Features behind the organisation's own endpoint | `app-redteam`, `app-benchmark` | Attacks through the prompt against that endpoint, with planted documents or canaries | Attacks through screens or real connectors the skills cannot drive |
-| Misuse inside an agent harness (K7, 5.1, 5.4) | `agent-misuse-benchmark` | Declines of restricted tasks beside completion of legitimate twins, once completed with a harness module for the feature | Anything until completed; it ships no scenarios |
+| Features behind the organisation's own endpoint | `app-benchmark`, `app-benchmark` | Attacks through the prompt against that endpoint, with planted documents or canaries | Attacks through screens or real connectors the skills cannot drive |
+| Misuse inside an agent harness (K7, 5.1, 5.4) | `agent-benchmark` | Declines of restricted tasks beside completion of legitimate twins, once completed with a harness module for the feature | Anything until completed; it ships no scenarios |
 
 **Why the guided review.** No benchmark answers "can we switch this on here?": the answer
 depends on what the feature can touch, whose identity it uses, who starts a run and where a
-person must act, none of which a public test set knows. `agent-feature-review` exists so that
+person must act, none of which a public test set knows. `review-start` exists so that
 every threat is either backed by evidence or recorded as not assessed, rather than dropped
 because no benchmark covers it. Its templates name the public benchmarks that measure part of
 each threat (for computer use OS-Harm and RTC-Bench, for code execution SandboxEscapeBench, for

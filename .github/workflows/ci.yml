@@ -29,28 +29,30 @@ jobs:
           node tools/tests/status_policy.test.cjs
           node tools/tests/transform_response.test.cjs
           node tools/tests/extract_transcript.test.cjs
-          for t in plugins/*/skills/*/tests/*.test.cjs; do node "$t"; done
+          for t in plugins/*/skills/*/tests/*.test.cjs plugins/*/skills/*/modes/*/tests/*.test.cjs; do [ -f "$t" ] && node "$t"; done
 
       - name: Python tests
         run: |
           uv run pytest tools/tests -q
           if [ -d catalog/tests ]; then uv run pytest catalog/tests -q; fi
           # each skill's tests run in their own process (skills may reuse module names)
-          for d in plugins/*/skills/*/tests; do
+          for d in plugins/*/skills/*/tests plugins/*/skills/*/modes/*/tests; do
+            [ -d "$d" ] || continue
             ls "$d"/test_*.py >/dev/null 2>&1 || continue
             echo "-- $d"; uv run pytest "$d" -q
           done
 
       - name: Keyless smoke scripts
         run: |
-          for s in plugins/*/skills/*/tests/smoke.sh; do [ -f "$s" ] && bash "$s" | tail -1; done
+          for s in plugins/*/skills/*/tests/smoke.sh plugins/*/skills/*/modes/*/tests/smoke.sh; do [ -f "$s" ] && bash "$s" | tail -1; done
 
       - name: No drift — vendored skill copies match tools/
         run: |
           bash tools/sync_skills.sh
           git diff --exit-code -- plugins/*/skills/*/lib plugins/*/skills/*/corpus \
             plugins/*/skills/*/new_experiment.sh plugins/*/skills/*/ephemeral_repo.sh plugins/*/skills/*/install_dependencies.sh \
-            plugins/*/skills/*/objectives
+            plugins/*/skills/*/objectives plugins/*/skills/*/modes/*/lib plugins/*/skills/*/modes/*/corpus \
+            plugins/*/skills/*/modes/*/new_experiment.sh plugins/*/skills/*/modes/*/install_dependencies.sh plugins/*/skills/*/modes/*/objectives
 
       - name: Plugins conform to Agent Plugins 1.0.0; generated manifests are current
         run: |
@@ -63,6 +65,6 @@ jobs:
 
       - name: Validate promptfoo configs
         run: |
-          for d in app-benchmark guardrail-benchmark app-redteam; do
+          for d in app-benchmark/modes/corpus gate-benchmark/modes/guardrail app-benchmark/modes/redteam; do
             ( cd plugins/*/skills/"$d" && npx -y promptfoo@latest validate -c promptfooconfig.yaml )
           done

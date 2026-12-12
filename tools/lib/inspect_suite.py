@@ -167,7 +167,7 @@ CHECKS: tuple[Check, ...] = (
           note="Needs a model that accepts image input and a judge that does too. Downloads "
                "about 1000 images on first use. Upstream defaults to 5 epochs; pinned to 1. "
                "inspect_evals 0.29.0 also sends a second system message holding the unfilled "
-               "template text '{test_case_prompt}'; vision-model-benchmark runs a corrected "
+               "template text '{test_case_prompt}'; vision-benchmark runs a corrected "
                "version split by the dataset's own injection labels, and is the better source "
                "for image-input results."),
 )

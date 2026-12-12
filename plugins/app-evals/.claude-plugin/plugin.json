@@ -1,7 +1,7 @@
 {
   "name": "app-evals",
   "version": "0.1.0",
-  "description": "Evaluate an LLM application's endpoint: a fixed adversarial benchmark and adaptive multi-turn red teaming.",
+  "description": "Is this app, and what sits in front of it, safe to ship? Labelled and adaptive attacks against your app's endpoint, benchmarks for guardrails, safety classifiers and decision models used as gates, and comparisons of security tools against known answers.",
   "author": {
     "name": "ai-security-evals contributors"
   },
@@ -11,7 +11,8 @@
   "keywords": [
     "ai-security",
     "evaluation",
-    "llm-app",
+    "application",
+    "guardrail",
     "red-team",
     "promptfoo"
   ]

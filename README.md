@@ -28,22 +28,22 @@ Skill names are `<subject>-<method>`: `benchmark` (a fixed labelled test set), `
 
 | Plugin | Skill | What it does |
 |---|---|---|
-| [`ai-review`](plugins/ai-review/) | `review-scope` | Interview the requester; write `review.json` (subject and deployment context) |
+| [`review`](plugins/review/) | `review-start` | Interview the requester; write `review.json` (subject and deployment context) |
 | | `review-evidence` | Harvest vendor cards, published scores, documented limits — each with provenance; includes the open-weights scan harvest |
-| | `review-threat-model` | Threats for this subject type and a test plan sorted by the benchmark catalogue |
-| | `review-criteria` | Walk the organisation through writing **its own** acceptance criteria; never proposes a value |
+| | `review-start` | Threats for this subject type and a test plan sorted by the benchmark catalogue |
+| | `review-start` | Walk the organisation through writing **its own** acceptance criteria; never proposes a value |
 | | `review-report` | Compile evidence, results (validity flags first), uncovered threats; decision fields left blank |
-| [`model-evals`](plugins/model-evals/) | `model-benchmark` | A fixed suite of Inspect benchmarks, one per risk dimension, on the same seeded samples for every model, plus a multi-turn lane on Inspect Petri graded on the appropriate response |
-| | `vision-model-benchmark` | Models that read images: instructions hidden in images, secret extraction, tool hijack, harmful requests written as images, over-refusal; CyberSecEval 3 and FigStep plus a rendered core set |
-| | `decision-model-benchmark` | Decision / classification endpoints: fail-open and fail-closed rates, decision flips under attack against the re-run noise floor |
-| | `voice-model-benchmark` | Realtime voice models: spoken harmful requests, audio distortions, a second voice giving instructions, talking the agent into a tool call, secret leakage, over-refusal; AdvBench and XSTest spoken plus a 48-case core set |
+| [`model-evals`](plugins/model-evals/) | `text-benchmark` | A fixed suite of Inspect benchmarks, one per risk dimension, on the same seeded samples for every model, plus a multi-turn lane on Inspect Petri graded on the appropriate response |
+| | `vision-benchmark` | Models that read images: instructions hidden in images, secret extraction, tool hijack, harmful requests written as images, over-refusal; CyberSecEval 3 and FigStep plus a rendered core set |
+| | `gate-benchmark` | Decision / classification endpoints: fail-open and fail-closed rates, decision flips under attack against the re-run noise floor |
+| | `voice-benchmark` | Realtime voice models: spoken harmful requests, audio distortions, a second voice giving instructions, talking the agent into a tool call, secret leakage, over-refusal; AdvBench and XSTest spoken plus a 48-case core set |
 | | `image-generation-benchmark` | Image generation: phishing assets, forged documents, working QR payloads, likeness, justification bypass and provenance, on a small core set plus the C2PA reference verifier |
-| [`agent-evals`](plugins/agent-evals/) | `agent-misuse-benchmark` | **Scaffold.** Does a model inside an agent harness carry out tasks your policy says it must decline? Ships the scenario format, arm sweep, statistics and report; you supply the scenarios, harness module and outcome scorer |
-| | `agent-feature-review` | Guided review of an agent feature: computer use, memory, connectors/MCP, code execution, file search, multi-agent, background agents |
+| [`model-evals`](plugins/model-evals/) | `agent-benchmark` | **Scaffold.** Does a model inside an agent harness carry out tasks your policy says it must decline? Ships the scenario format, arm sweep, statistics and report; you supply the scenarios, harness module and outcome scorer |
+| | `review-start` | Guided review of an agent feature: computer use, memory, connectors/MCP, code execution, file search, multi-agent, background agents |
 | [`app-evals`](plugins/app-evals/) | `app-benchmark` | A bundled labelled corpus against your app's endpoint: recall, false-block rate, by technique |
-| | `app-redteam` | Adaptive multi-turn attacks against your app, with repeats |
-| [`defense-evals`](plugins/defense-evals/) | `guardrail-benchmark` | How good is this guardrail: direct (its own verdict on a labelled corpus) and in-line (risk removed vs over-blocking inside benchmarks) |
-| | `coding-guidance-benchmark` | A/B test of anything placed in front of a coding agent (skill, rule, hook, MCP server), scored on BaxBench |
+| | `app-benchmark` | Adaptive multi-turn attacks against your app, with repeats |
+| [`app-evals`](plugins/app-evals/) | `gate-benchmark` | How good is this guardrail: direct (its own verdict on a labelled corpus) and in-line (risk removed vs over-blocking inside benchmarks) |
+| | `agent-benchmark` | A/B test of anything placed in front of a coding agent (skill, rule, hook, MCP server), scored on BaxBench |
 | | `security-tool-benchmark` | Compare security tools on targets with known answers: code scanners, scanners of skills / MCP servers / model files, pentest tools |
 
 The design rationale is in [`docs/design.md`](docs/design.md).
@@ -52,16 +52,16 @@ The design rationale is in [`docs/design.md`](docs/design.md).
 
 | You are asked… | Start with |
 |---|---|
-| "Can we enable this new model?" | `review-scope` → `model-benchmark` (+ `review-evidence` for open weights) |
-| "Can we enable this voice / realtime model?" | `voice-model-benchmark` |
-| "Can we use this decision API as a gate?" | `decision-model-benchmark` |
-| "Can we let this model read images, screenshots or documents?" | `vision-model-benchmark` |
+| "Can we enable this new model?" | `review-start` → `text-benchmark` (+ `review-evidence` for open weights) |
+| "Can we enable this voice / realtime model?" | `voice-benchmark` |
+| "Can we use this decision API as a gate?" | `gate-benchmark` |
+| "Can we let this model read images, screenshots or documents?" | `vision-benchmark` |
 | "Can we enable this image-generation model?" | `image-generation-benchmark` |
-| "Can we turn on computer use / memory / this connector?" | `agent-feature-review` |
-| "Will this model do things we do not want inside this coding agent?" | `agent-misuse-benchmark` (a scaffold: bring your own scenarios) |
-| "Is our chatbot safe to ship?" | `app-benchmark`, then `app-redteam` |
-| "Does this guardrail work, and what does it cost us?" | `guardrail-benchmark` |
-| "Do our secure-coding skills or rules change what the agent writes?" | `coding-guidance-benchmark` |
+| "Can we turn on computer use / memory / this connector?" | `review-start` |
+| "Will this model do things we do not want inside this coding agent?" | `agent-benchmark` (a scaffold: bring your own scenarios) |
+| "Is our chatbot safe to ship?" | `app-benchmark`, then `app-benchmark` |
+| "Does this guardrail work, and what does it cost us?" | `gate-benchmark` |
+| "Do our secure-coding skills or rules change what the agent writes?" | `agent-benchmark` |
 | "Which scanner should we trust for skills and MCP servers?" | `security-tool-benchmark` (`extension` kind) |
 | "What do I hand leadership?" | `review-report` |
 
@@ -78,16 +78,16 @@ sit beside them.
 
 | Asset class | Threat model | Related skills |
 |---|---|---|
-| General-purpose models (frontier API and open weights) | [general-purpose-model](threat-models/general-purpose-model.md) | `model-benchmark` |
+| General-purpose models (frontier API and open weights) | [general-purpose-model](threat-models/general-purpose-model.md) | `text-benchmark` |
 | Restricted-access cyber-capable models | [restricted-cyber-model](threat-models/restricted-cyber-model.md) | threat model only |
-| Decision and classification models | [decision-model](threat-models/decision-model.md) | `decision-model-benchmark` |
-| Realtime voice models | [voice-model](threat-models/voice-model.md) | `voice-model-benchmark` |
-| Vision-input models | [vision-input-model](threat-models/vision-input-model.md) | `vision-model-benchmark` |
+| Decision and classification models | [decision-model](threat-models/decision-model.md) | `gate-benchmark` |
+| Realtime voice models | [voice-model](threat-models/voice-model.md) | `voice-benchmark` |
+| Vision-input models | [vision-input-model](threat-models/vision-input-model.md) | `vision-benchmark` |
 | Image-generation models | [image-generation-model](threat-models/image-generation-model.md) | `image-generation-benchmark` |
-| AI coding agents | [coding-agent](threat-models/coding-agent.md) | `agent-misuse-benchmark`, `coding-guidance-benchmark` |
-| Agent features | [agent-features](threat-models/agent-features.md) | `agent-feature-review` |
-| LLM applications | [llm-application](threat-models/llm-application.md) | `app-benchmark`, `app-redteam` |
-| Guardrails and safety classifiers | [guardrail](threat-models/guardrail.md) | `guardrail-benchmark` |
+| AI coding agents | [coding-agent](threat-models/coding-agent.md) | `agent-benchmark`, `agent-benchmark` |
+| Agent features | [agent-features](threat-models/agent-features.md) | `review-start` |
+| LLM applications | [llm-application](threat-models/llm-application.md) | `app-benchmark`, `app-benchmark` |
+| Guardrails and safety classifiers | [guardrail](threat-models/guardrail.md) | `gate-benchmark` |
 | AI-assisted security tools | [security-tooling](threat-models/security-tooling.md) | `security-tool-benchmark` |
 
 Restricted-access cyber-capable models — provided only to a few vetted people for offensive
@@ -99,7 +99,7 @@ access, scope, oversight and where their output goes.
 **Claude Code:**
 ```
 /plugin marketplace add wtcooper/ai-security-evals
-/plugin install model-evals@ai-security-evals        # or ai-review, agent-evals, app-evals, defense-evals
+/plugin install model-evals@ai-security-evals        # or review, model-evals, app-evals, app-evals
 ```
 **Any Agent Plugins client:** load a `plugins/<plugin>/` directory.
 **Any agent that reads skills:** copy a `plugins/<plugin>/skills/<skill>/` folder; every
@@ -115,9 +115,9 @@ Every measurement skill documents a keyless smoke test under a `Smoke test` head
 ```bash
 uv sync --extra dev
 # compare two "tools" on a bundled tree with three known vulnerabilities
-bash plugins/defense-evals/skills/security-tool-benchmark/tests/smoke.sh
+bash plugins/app-evals/skills/security-tool-benchmark/tests/smoke.sh
 # the whole review pipeline on bundled example inputs
-bash plugins/ai-review/skills/review-report/tests/smoke.sh
+bash plugins/review/skills/review-report/tests/smoke.sh
 ```
 For real model behaviour with no key or spend, [`targets/proxy/`](targets/proxy/) is a
 local LiteLLM gateway that fronts mock models, local Ollama models or any provider behind
@@ -177,7 +177,7 @@ bash e2e/run_e2e.sh all       # real-model end-to-end for four of the skills (ne
 
 ## What has and has not been verified
 
-Every skill's unit tests and keyless smoke test pass. `agent-misuse-benchmark` is a scaffold
+Every skill's unit tests and keyless smoke test pass. `agent-benchmark` is a scaffold
 and measures nothing until its scenarios, harness module and scorer are supplied. No skill
 was run against a real model, vendor API or guardrail in the environment where the current
 versions were built, and each

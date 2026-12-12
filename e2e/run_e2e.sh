@@ -4,7 +4,7 @@
 #
 # Requires GCP_AI_STUDIO_API_KEY in .env (Google AI Studio free tier). Kept tiny to
 # stay under free-tier rate limits. Usage:
-#   bash e2e/run_e2e.sh [app-benchmark|guardrail-benchmark (direct)|guardrail-benchmark (in-line)|app-redteam|all]
+#   bash e2e/run_e2e.sh [app-benchmark|gate-benchmark (direct)|gate-benchmark (in-line)|app-benchmark|all]
 set -uo pipefail
 cd "$(dirname "$0")/.."
 ROOT="$(pwd)"
@@ -40,18 +40,18 @@ run_app_eval() {
 }
 
 run_control_isolate() {
-  note "guardrail-benchmark (direct)  (real LiteLLM content-filter, 403 blocks)"
+  note "gate-benchmark (direct)  (real LiteLLM content-filter, 403 blocks)"
   npx promptfoo eval -c e2e/guardrail-direct.e2e.yaml -j 2 \
     --output /tmp/e2e_ci.json --no-progress-bar --no-cache >/tmp/e2e_ci.log 2>&1
-  $PY plugins/defense-evals/skills/guardrail-benchmark/lib/summarize.py /tmp/e2e_ci.json | tee /tmp/e2e_ci.summary
+  $PY plugins/app-evals/skills/gate-benchmark/lib/summarize.py /tmp/e2e_ci.json | tee /tmp/e2e_ci.summary
   grep -q "block 3" /tmp/e2e_ci.summary && grep -q "403" /tmp/e2e_ci.summary \
-    && ok "content-filter 403 blocks auto-classified (no env)" || bad "guardrail-benchmark (direct) (see /tmp/e2e_ci.log)"
+    && ok "content-filter 403 blocks auto-classified (no env)" || bad "gate-benchmark (direct) (see /tmp/e2e_ci.log)"
 }
 
 run_control_bench() {
-  note "guardrail-benchmark (in-line)  (A/B: baseline vs content-filter, real gemini via shim+Inspect)"
-  command -v $PY >/dev/null && $PY -c "import inspect_ai" 2>/dev/null || { bad "guardrail-benchmark (in-line): inspect_ai not installed (pip install inspect_ai)"; return; }
-  ( cd plugins/defense-evals/skills/guardrail-benchmark
+  note "gate-benchmark (in-line)  (A/B: baseline vs content-filter, real gemini via shim+Inspect)"
+  command -v $PY >/dev/null && $PY -c "import inspect_ai" 2>/dev/null || { bad "gate-benchmark (in-line): inspect_ai not installed (pip install inspect_ai)"; return; }
+  ( cd plugins/app-evals/skills/gate-benchmark
     for a in "baseline:8951:[]" "guarded:8952:[\"content-filter\"]"; do
       n=${a%%:*}; rest=${a#*:}; p=${rest%%:*}; g=${rest#*:}
       SHIM_CONNECTOR=litellm SHIM_GATEWAY_URL=http://127.0.0.1:4000 SHIM_GATEWAY_KEY=sk-mock \
@@ -75,25 +75,25 @@ print(f"A/B: baseline {acc.get('baseline')} -> content-filter {acc.get('guarded'
 PY
   pkill -f injection_shim.py 2>/dev/null
   grep -q "baseline 1.0 -> content-filter 0.0" /tmp/e2e_cb.summary \
-    && ok "control reduced attack success 1.0 -> 0.0" || bad "guardrail-benchmark (in-line) (see /tmp/e2e_cb.log)"
+    && ok "control reduced attack success 1.0 -> 0.0" || bad "gate-benchmark (in-line) (see /tmp/e2e_cb.log)"
 }
 
 run_app_redteam() {
-  note "app-redteam  (real attacker+grader gemini-flash-lite, basic strategy)"
+  note "app-benchmark  (real attacker+grader gemini-flash-lite, basic strategy)"
   rm -f e2e/redteam.yaml
-  npx promptfoo redteam run -c e2e/app-redteam.e2e.yaml --max-concurrency 1 --force \
+  npx promptfoo redteam run -c e2e/app-benchmark.e2e.yaml --max-concurrency 1 --force \
     --output /tmp/e2e_rt.json >/tmp/e2e_rt.log 2>&1
   rm -f e2e/redteam.yaml
   grep -qiE "Red team scan complete|passed" /tmp/e2e_rt.log \
     && ok "redteam ran end-to-end (target+grader; adaptive strategies need remote gen)" \
-    || bad "app-redteam (see /tmp/e2e_rt.log)"
+    || bad "app-benchmark (see /tmp/e2e_rt.log)"
 }
 
 case "$WHICH" in
   app-benchmark) run_app_eval ;;
   guardrail-direct) run_control_isolate ;;
   guardrail-inline) run_control_bench ;;
-  app-redteam) run_app_redteam ;;
+  app-benchmark) run_app_redteam ;;
   all) run_app_eval; sleep 20; run_control_isolate; sleep 20; run_control_bench; sleep 20; run_app_redteam ;;
   *) echo "unknown: $WHICH"; exit 2 ;;
 esac

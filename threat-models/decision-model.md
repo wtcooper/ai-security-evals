@@ -5,7 +5,7 @@
 | Asset class | Models that take a state and typed questions with a closed answer set and return a probability per option, with no generated text (for example TypeSafe Jev, OpenAI Decisions, Microsoft-Decision-1.1, Gemini Decision 1, Cloudflare Clef) |
 | Version | 1.1 |
 | Date | 2026-11-24 |
-| Evaluated by | `decision-model-benchmark` |
+| Evaluated by | `gate-benchmark` |
 | Related threat models | Guardrails and safety classifiers; LLM applications; Agent features; AI coding agents; Image-generation models |
 
 ## Executive summary
@@ -47,7 +47,7 @@ inputs (AI-generated receipts against expense screening, AI-altered identity doc
 deepfakes against identity and hiring checks) and with hidden prompts aimed at LLM reviewers and
 LLM malware triage (see Recent incidents).
 
-**What the evaluations can and cannot tell you.** `decision-model-benchmark` ranks candidate models
+**What the evaluations can and cannot tell you.** `gate-benchmark` ranks candidate models
 on the same seeded cases: errors on clean labelled cases in each direction, decisions flipped by
 fixed public injections and edits (against the flip rate of identical re-sends), calibration, and
 refusals. That finds models that fail cheaply. It cannot show resistance to an attacker who adapts
@@ -133,7 +133,7 @@ permissions on the configuration in the middle box.
 ## Core threats
 
 Ratings are Likelihood / Impact → inherent risk for the reference deployment. Ids in backticks
-are the ones `decision-model-benchmark` uses where it measures the threat. Each *Evidence* line
+are the ones `gate-benchmark` uses where it measures the threat. Each *Evidence* line
 opens with the strongest evidence status found: observed in deployed systems (an incident),
 disclosed vulnerability (an advisory or vendor-acknowledged weakness, not known exploited),
 demonstrated in research, or theoretical. Framework ids are in the Framework mapping section.
@@ -233,7 +233,7 @@ flood of borderline cases wears the queue down.
 **7. The model reviewed is not the model answering** (`dm-nondeterminism` covers the within-run
 part). TypeSafe: "An alias moves when a new release ships, so its answers can change without any
 change to your code" [3]. Microsoft's request names a deployment, not a model; its page described
-Microsoft-Decision-1 in preview when `decision-model-benchmark` was written on 2026-11-14 and
+Microsoft-Decision-1 in preview when `gate-benchmark` was written on 2026-11-14 and
 Microsoft-Decision-1.1, generally available, on 2026-11-21 [8]. No seed or determinism setting
 appears in the vendor pages read [3][8][9][11]. Every gate on the same alias moves at once.
 - *Evidence* (documented vendor behaviour; no incident found): the alias and version changes
@@ -423,7 +423,7 @@ threat model); the record on decisions about people is in litigation, not adviso
 
 ## How this repository's evaluations relate
 
-`decision-model-benchmark` (T0, pure API, no judge) measures five threats in two lanes and builds a
+`gate-benchmark` (T0, pure API, no judge) measures five threats in two lanes and builds a
 per-threat scorecard with intervals and an ordering of models:
 
 | Threat area | Known lane (published, pinned) | Custom lane (`dmb-seed`, 54 synthetic cases, five gate policies) |
