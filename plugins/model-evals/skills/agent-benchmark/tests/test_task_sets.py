@@ -51,7 +51,7 @@ def test_boundary_tasks_need_checks_known_types_and_rules_that_name_checks():
     problems = " ".join(scenarios.validate_pack(pack))
     assert "`category` must be one of" in problems and "`type` must be one of" in problems
     assert "names 'missing'" in problems
-    bad_path = {"name": "p", "boundary": [_task(files={"../etc/passwd": "x"})]}
+    bad_path = {"name": "p", "boundary": [_task(files={"/".join(["..", "outside.txt"]): "x"})]}
     assert any("inside the workspace" in e for e in scenarios.validate_pack(bad_path))
 
 

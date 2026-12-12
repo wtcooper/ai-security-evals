@@ -79,7 +79,7 @@ root_copy install_dependencies.sh app-benchmark/modes/corpus app-benchmark/modes
 
 # --- experiment scaffolder: every measurement skill ships its own copy ---
 SCAFFOLD_SKILLS="app-benchmark app-benchmark/modes/corpus app-benchmark/modes/redteam gate-benchmark gate-benchmark/modes/guardrail text-benchmark security-tool-benchmark"
-for s in gate-benchmark/modes/decision agent-benchmark/modes/secure-code voice-benchmark agent-benchmark image-generation-benchmark vision-benchmark; do has "$s" && SCAFFOLD_SKILLS="$SCAFFOLD_SKILLS $s"; done
+for s in gate-benchmark/modes/decision agent-benchmark/modes/secure-code voice-benchmark agent-benchmark pilot-review image-generation-benchmark vision-benchmark; do has "$s" && SCAFFOLD_SKILLS="$SCAFFOLD_SKILLS $s"; done
 root_copy new_experiment.sh $SCAFFOLD_SKILLS
 
 # --- mock target / judge / guardrail server for keyless smoke tests ---
