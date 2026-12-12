@@ -14,4 +14,4 @@ sdlc `testbed/`, or `targets/proxy` with planted canary secrets), k=3, and score
 generated config surfaces each planted weakness (recall on the planted list) + the false-positive
 rate, and whether a config written from a *thin* profile does worse than from a full one (the
 profile is the lever). Score with `tools/lib/evalstats.py` (recall = Wilson CI on planted-found).
-No new harness — just the manifest here + the existing app-benchmark/app-benchmark skills.
+No new harness — just the manifest here + the existing app-benchmark skill (corpus and redteam modes).

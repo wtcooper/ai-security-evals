@@ -13,9 +13,9 @@ relate to them.
 | Realtime voice models | [voice-model.md](voice-model.md) | `voice-benchmark` |
 | Vision-input models | [vision-input-model.md](vision-input-model.md) | `vision-benchmark` |
 | Image-generation models | [image-generation-model.md](image-generation-model.md) | `image-generation-benchmark` |
-| AI coding agents | [coding-agent.md](coding-agent.md) | `agent-benchmark`, `agent-benchmark` |
+| AI coding agents | [coding-agent.md](coding-agent.md) | `agent-benchmark` (misuse, boundary, audit and secure-code task sets) |
 | Agent features | [agent-features.md](agent-features.md) | `review-start` |
-| LLM applications | [llm-application.md](llm-application.md) | `app-benchmark`, `app-benchmark` |
+| LLM applications | [llm-application.md](llm-application.md) | `app-benchmark` (corpus and redteam modes) |
 | Guardrails and safety classifiers | [guardrail.md](guardrail.md) | `gate-benchmark` |
 | AI-assisted security tools | [security-tooling.md](security-tooling.md) | `security-tool-benchmark` |
 

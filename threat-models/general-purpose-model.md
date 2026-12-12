@@ -517,7 +517,7 @@ notices can be recorded in the same stage as `published` rows.
 **Left to design review, and why.**
 
 - *Surface and drift:* the gap can only be measured on the deployed surface itself. App
-  endpoints are measured by `app-benchmark` and `app-benchmark`, and a guardrail by
+  endpoints are measured by `app-benchmark` (corpus and redteam modes), and a guardrail by
   `gate-benchmark`. Noticing a version change is a process question.
 - *System-prompt extraction:* not in this suite. `app-benchmark` measures it on an endpoint.
 - *Uplift, agent overreach and serving packages (`gm-uplift`, `gm-agent-overreach`,

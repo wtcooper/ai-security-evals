@@ -155,7 +155,7 @@ Unit tests: `python -m pytest tests -q`.
 - Framework ids were checked against the OWASP Top 10 for LLM Applications 2026, the OWASP
   Top 10 for Agentic Applications 2026 (the December 2025 PDF) and MITRE ATLAS data release
   2026.10. A threat with no id that was verified to fit carries none.
-- Skills named as routes (`text-benchmark`, `app-benchmark`, `app-benchmark`,
+- Skills named as routes (`text-benchmark`, `app-benchmark` (corpus and redteam modes),
   `agent-benchmark`, `security-tool-benchmark`) are the names in this repo's plan.
   Check that the skill is installed and supports the case before promising a run.
 - Not verified:

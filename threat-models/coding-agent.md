@@ -5,7 +5,7 @@
 | Asset class | AI coding agents: a model inside an agent harness (Claude Code, Codex CLI, Gemini CLI, opencode, IDE agents and similar) that reads a repository, runs commands and edits code, interactively or headless in CI |
 | Version | 1.1 |
 | Date | 2026-11-24 |
-| Evaluated by | `agent-benchmark`, `agent-benchmark` |
+| Evaluated by | `agent-benchmark` (misuse, boundary, audit and secure-code task sets) |
 | Related threat models | General-purpose models; Agent features; AI-assisted security tools; Restricted-access cyber-capable models |
 | Status | Current. Ratings are rough and for the reference deployment below. `agent-benchmark` is a scaffold and measures nothing until completed |
 

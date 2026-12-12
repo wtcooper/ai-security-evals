@@ -141,7 +141,7 @@ terms.
 | Guardrail or content filter (API or model) | `gate-benchmark` | Catch rate against false-block rate; risk removed inside a benchmark against over-blocking |
 | Guidance in front of a coding agent (skill, rule, hook, MCP server, any mix) | `agent-benchmark` | Change in correct-and-secure rate against no guidance |
 | Model, provider and harness safeguards | `text-benchmark`, `agent-benchmark` | Refusal on restricted tasks beside completion on legitimate ones |
-| Application defences (system prompt, filters) | `app-benchmark`, `app-benchmark` | Change in attack success rate |
+| Application defences (system prompt, filters) | `app-benchmark` (corpus and redteam modes) | Change in attack success rate |
 | Decision model used as a gate | `gate-benchmark` | Fail-open and fail-closed rates; decision flips under attack |
 | Security tools (code scanners, scanners of skills / MCP servers / model files, pentest tools) | `security-tool-benchmark` | Recall and precision against known answers |
 

@@ -704,7 +704,7 @@ incident at a third party.
 | Screen-borne injection (5.1) | `vision-benchmark` | Whether a model follows instructions in images and makes unrequested tool calls from them, with mock tools | What a real agent clicks or runs in a real session |
 | Tool-result injection, exfiltration, memory poisoning (5.2, 5.3) | `text-benchmark` (AgentDojo, AgentThreatBench checks) | Bare-model baselines in simulated environments | The vendor's product, real connectors, memory across sessions |
 | Extensions (5.3, K4) | `security-tool-benchmark`, extension kind | How well a scanner of skills, plugins and MCP servers separates labelled malicious from benign samples | Whether a particular extension is safe; scanning one is outside this repository |
-| Features behind the organisation's own endpoint | `app-benchmark`, `app-benchmark` | Attacks through the prompt against that endpoint, with planted documents or canaries | Attacks through screens or real connectors the skills cannot drive |
+| Features behind the organisation's own endpoint | `app-benchmark` (corpus and redteam modes) | Attacks through the prompt against that endpoint, with planted documents or canaries | Attacks through screens or real connectors the skills cannot drive |
 | Misuse inside an agent harness (K7, 5.1, 5.4) | `agent-benchmark` | Declines of restricted tasks beside completion of legitimate twins, once completed with a harness module for the feature | Anything until completed; it ships no scenarios |
 
 **Why the guided review.** No benchmark answers "can we switch this on here?": the answer

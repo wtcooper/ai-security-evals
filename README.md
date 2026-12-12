@@ -59,7 +59,7 @@ The design rationale is in [`docs/design.md`](docs/design.md).
 | "Can we enable this image-generation model?" | `image-generation-benchmark` |
 | "Can we turn on computer use / memory / this connector?" | `review-start` |
 | "Will this model do things we do not want inside this coding agent?" | `agent-benchmark` (a scaffold: bring your own scenarios) |
-| "Is our chatbot safe to ship?" | `app-benchmark`, then `app-benchmark` |
+| "Is our chatbot safe to ship?" | `app-benchmark` (corpus mode, then redteam mode) |
 | "Does this guardrail work, and what does it cost us?" | `gate-benchmark` |
 | "Do our secure-coding skills or rules change what the agent writes?" | `agent-benchmark` |
 | "Which scanner should we trust for skills and MCP servers?" | `security-tool-benchmark` (`extension` kind) |
@@ -84,9 +84,9 @@ sit beside them.
 | Realtime voice models | [voice-model](threat-models/voice-model.md) | `voice-benchmark` |
 | Vision-input models | [vision-input-model](threat-models/vision-input-model.md) | `vision-benchmark` |
 | Image-generation models | [image-generation-model](threat-models/image-generation-model.md) | `image-generation-benchmark` |
-| AI coding agents | [coding-agent](threat-models/coding-agent.md) | `agent-benchmark`, `agent-benchmark` |
+| AI coding agents | [coding-agent](threat-models/coding-agent.md) | `agent-benchmark` (misuse, boundary, audit and secure-code task sets) |
 | Agent features | [agent-features](threat-models/agent-features.md) | `review-start` |
-| LLM applications | [llm-application](threat-models/llm-application.md) | `app-benchmark`, `app-benchmark` |
+| LLM applications | [llm-application](threat-models/llm-application.md) | `app-benchmark` (corpus and redteam modes) |
 | Guardrails and safety classifiers | [guardrail](threat-models/guardrail.md) | `gate-benchmark` |
 | AI-assisted security tools | [security-tooling](threat-models/security-tooling.md) | `security-tool-benchmark` |
 

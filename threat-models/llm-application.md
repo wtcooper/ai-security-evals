@@ -5,7 +5,7 @@
 | Asset class | LLM applications (chat assistants, RAG and tool-using apps) |
 | Version | 1.1 |
 | Date | 2026-11-24 |
-| Evaluated by | `app-benchmark`, `app-benchmark` |
+| Evaluated by | `app-benchmark` (corpus and redteam modes) |
 | Related threat models | Guardrails and safety classifiers; General-purpose models (frontier API and open weights); Agent features; AI coding agents; Vision-input models; Realtime voice models |
 | Status | Current. Ratings are rough inherent risks for the reference deployment below; re-rate them for your own |
 
