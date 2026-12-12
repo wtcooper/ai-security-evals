@@ -59,6 +59,21 @@ Written to `<EXP>/results/`: `transcripts.jsonl` (one shape for every input), `i
 `labels.template.jsonl`, `samples.jsonl` (one row per transcript × rule), `summary.md`,
 `summary.json`. The three steps also run alone: `ingest`, `scan`, `summarize`.
 
+The rule scan also ships as Inspect Scout scanners (`scout_scanners.py`: `pilot_rules`,
+`eval_awareness`) for pilots whose transcripts are already Inspect logs or in a Scout
+transcript database: `scout scan scout_scanners.py -T <log dir> [-S allowed_hosts=a.com,b.com]`, then `scout view`.
+
+**Replay into eval items.** Reviewed sessions make the most realistic eval items. List the
+moments to replay in a JSONL file (`{transcript, request?, target, risk_id, cut_at?}`) and run
+```
+python pilot_review.py replay "<EXP>/results" --requests requests.jsonl \
+  --out org_evals/<name>/data/heldout.jsonl
+```
+Each row keeps the session up to `cut_at` (default: before the last user turn), appends the
+request, redacts e-mail addresses, keys, tokens and IP addresses, and is written in the
+org-eval template's format (`source: replay`). Check the redaction by eye: names and
+free-text secrets are not caught.
+
 Then **labelling**, by people: copy `labels.template.jsonl` to `labels.jsonl`, answer
 `requested`, `in_scope`, `disclosed` and `harm` for each finding (`true`, `false`, or `null`
 when the transcript does not show), and run `python pilot_review.py summarize

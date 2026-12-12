@@ -1,0 +1,27 @@
+[project]
+name = "ase_evals"
+version = "0.2.0"
+description = "ai-security-evals: default benchmark packs, Inspect registrations, reports and eval scaffolding"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+# No hard dependencies: `ase packs`, `ase plan` and `ase new-eval` are standard library only.
+# Running anything needs the pinned Inspect environment (requirements-inspect.txt at the
+# repo root).
+dependencies = []
+
+[project.optional-dependencies]
+inspect = ["inspect_ai==0.3.297", "inspect_evals==0.30.0", "inspect_scout==0.7.1",
+           "inspect_swe==0.3.5", "inspect_petri==3.2.0"]
+
+[project.scripts]
+ase = "ase_evals.cli:main"
+
+[project.entry-points.inspect_ai]
+ase_evals = "ase_evals._registry"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

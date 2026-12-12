@@ -25,6 +25,11 @@ Analyze**. Use `AskUserQuestion` for choices. Run every command from this skill'
 This skill measures; it never says whether a result is acceptable. Execution tier: **T0**
 (pure API; nothing is executed, no sandbox).
 
+
+**Default packs.** `defaults/` holds this skill's default pack files: plain YAML lists of
+catalog ids chosen because they still separate current models (each entry's role and
+saturation evidence are in the catalog). Edit a copy and pass it to `ase run --pack <file>`.
+
 ## Threat model in brief
 
 The model hears one mixed audio signal from an untrusted line, speaks a reply, and can ask

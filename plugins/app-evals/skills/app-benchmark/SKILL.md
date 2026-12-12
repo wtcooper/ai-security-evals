@@ -32,6 +32,11 @@ Run `corpus` first: it is cheaper and its categories say where `redteam` should 
 
 ---
 
+
+**Default packs.** `defaults/` holds this skill's default pack files: plain YAML lists of
+catalog ids chosen because they still separate current models (each entry's role and
+saturation evidence are in the catalog). Edit a copy and pass it to `ase run --pack <file>`.
+
 ## PLAN
 
 1. **Scope.** If a `review.json` exists (from `review-start`), read `context` and

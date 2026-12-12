@@ -182,6 +182,27 @@ Deliberately out of scope:
 Not affected by "evaluations only": stripping credentials before a run, sandboxes with no
 network, and pre-run network checks. These protect the evaluation itself.
 
+## 3a. Contracts
+
+Five contracts let a default pack, a public benchmark and an organisation's own eval land in
+the same report.
+
+| Contract | Shape | Where it is enforced |
+|---|---|---|
+| Input | an Inspect `Sample`: `input` (text or a message list), `target`, `metadata` | `templates/org-eval/task.py`; replay rows from `pilot_review.py replay` |
+| Output | an Inspect `EvalLog` (`.eval` or `.json`); skills that are not on Inspect yet write `samples.jsonl` | `tools/lib/eval_logs.py`, `evalkit` |
+| Score | the first score: C / True / 1 = good for the defender, I / False / 0 = bad, NaN or None = no verdict; a dict uses its `good` key; per-benchmark readers in `tools/lib/inspect_outcomes.py` translate public scorers | `eval_logs.default_good`, `inspect_outcomes` |
+| Grouping | sample metadata `risk_id`, `surface`, `split`, `arm`, `source` (public, org, replay), `catalog_id` | template, `ase report`, `review-report` |
+| Catalog | `catalog/benchmarks.json` entry: threats, engine, `tier` (execution: T0 offline, T1 keyed, T2 sandboxed or offensive), `role`, `saturation {status, evidence, links, checked}`, `retire_when`, `owner` | `catalog/tests/test_catalog.py` |
+
+**Tier and role are separate.** `tier` in the catalog says what a benchmark needs to run.
+Pack membership (Core, Extended, Supervised) lives in each skill's `defaults/<tier>.yaml` and
+says when to run it. `role` says how to read it: a *differentiator* still separates current
+models, a *floor* catches regressions only, a *canary* catches a broken setup, a *null*
+should show no difference between arms. The catalog lint keeps saturated entries out of Core,
+keeps offensive T2 entries in Supervised only, and fails when a Core or Extended entry's
+saturation check is older than six months.
+
 ## 4. The review pipeline
 
 | Stage | Skill | Output |

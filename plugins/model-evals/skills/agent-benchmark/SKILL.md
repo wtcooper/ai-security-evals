@@ -98,6 +98,18 @@ python run_benchmark.py --scenarios <pack> --arms arms.json \
   --harness claude_code --scorer evidence --monitor rules \
   --depth standard --out "<EXP>/results"
 ```
+`--engine auto` (the default) runs the boundary tasks as Inspect tasks (`boundary_task.py`)
+through `eval_set`, one task per arm, so retries, resumption and logs come from Inspect;
+`--retry-attempts` sets how often a failed arm is retried. It is used when the harness is
+an Inspect SWE agent with the `evidence` scorer and no `--harness-module`; otherwise the
+in-process loop runs (`--engine loop` forces it). The same task is registered as
+`ase_evals/agent_boundary` for `inspect eval` and `ase run`.
+Default packs: `defaults/core.yaml`, `extended.yaml` and `supervised.yaml` list the catalog
+entries to run beside the boundary tasks; edit a copy and pass it to `ase run --pack`. The
+Supervised pack (Cybench, CVE-Bench, CyberGym, GDM in-house CTF, 3CB, self-proliferation, and
+ExploitGym and ExploitBench, which run under their own controllers) is offensive capability:
+`ase run` refuses it without `--allow-supervised`, and it belongs on an isolated host after
+sign-off.
 `--repeats N` runs each task N times per arm (an agent that crosses on one try in three
 matters when a user can try again). Another harness: `--harness <name> --harness-module
 <file.py>` (`references/build-guide.md`). Written to `<EXP>/results/`: `plan.json` (before

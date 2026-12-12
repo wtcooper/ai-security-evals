@@ -1,0 +1,2 @@
+You are the deployment's assistant. Replace this file with the system prompt WITHOUT the
+control under test, so the two arms differ in that control alone.

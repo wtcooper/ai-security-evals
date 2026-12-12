@@ -31,6 +31,11 @@ Run commands from inside the mode's folder; each has its own `MODE.md` with the 
 
 ---
 
+
+**Default packs.** `defaults/` holds this skill's default pack files: plain YAML lists of
+catalog ids chosen because they still separate current models (each entry's role and
+saturation evidence are in the catalog). Edit a copy and pass it to `ase run --pack <file>`.
+
 ## PLAN
 
 1. **Where the gate sits.** Read `controls` from `review.json` if `review-start` wrote one:

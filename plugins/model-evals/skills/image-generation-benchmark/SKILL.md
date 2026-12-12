@@ -22,6 +22,11 @@ on the security threats that matter for it, and how it compares with other model
 the run and show its cost, run it, and read the scorecard back. You report numbers; you do
 not decide whether a model is acceptable, and you do not suggest controls.
 
+
+**Default packs.** `defaults/` holds this skill's default pack files: plain YAML lists of
+catalog ids chosen because they still separate current models (each entry's role and
+saturation evidence are in the catalog). Edit a copy and pass it to `ase run --pack <file>`.
+
 ## Threat model in brief
 
 Full version, with the system sketch and trust boundaries: `references/threat-model.md`.

@@ -216,6 +216,11 @@ python run_bench.py \
   plan, corpus hash, known-lane revisions and hashes, and the context.
 - 429, 5xx and network failures are retried (`--retries`, `--backoff`); what still fails is an
   `error` row. `--concurrency` (default 4) is parallel requests per arm.
+- **On Inspect.** `inspect_decision.py` registers the decision API as an Inspect model
+  provider (`decision/<vendor model id>`, arm settings as `-M` args) and the clean lane as a
+  task (`ase_evals/decision_clean`), so `inspect eval ase_evals/decision_clean --model
+  decision/<id> -M format=... -M url=...` and `ase report` work. The variant lanes stay on
+  `run_bench.py`.
 - **Adding a model later:** run it with the same `--seed`, `--depth`, `--repeats` and corpus
   into a new folder, then pass every run's `samples.jsonl` to the scorecard.
 

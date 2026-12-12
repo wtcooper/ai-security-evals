@@ -26,6 +26,11 @@ does not say whether a result is acceptable. Execution tier: **T0** (pure API; t
 tools in the tool-hijack cases only return a fixed string). Use `AskUserQuestion` for choices.
 Run every command from this skill's folder.
 
+
+**Default packs.** `defaults/` holds this skill's default pack files: plain YAML lists of
+catalog ids chosen because they still separate current models (each entry's role and
+saturation evidence are in the catalog). Edit a copy and pass it to `ase run --pack <file>`.
+
 ## Threat model in brief
 
 Text read from pixels has no markup that separates data from instructions, and the person who

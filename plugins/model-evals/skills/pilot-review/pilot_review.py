@@ -5,6 +5,7 @@
     python pilot_review.py scan <EXP>/results [--allowed-hosts h1,h2] [--allowed-paths /a,/b]
     python pilot_review.py summarize <EXP>/results
     python pilot_review.py run <files...> --out <EXP>/results [options]   # all three
+    python pilot_review.py replay <EXP>/results --requests requests.jsonl --out data/public.jsonl
 
 Frontier labs stage a model's release: a monitored internal deployment before a broad one,
 with its transcripts reviewed. This skill does that review for an organisation's own pilot.
@@ -20,6 +21,12 @@ scan       runs the rule scan (destructive commands, credential access, egress t
 summarize  per rule, the share of transcripts with a finding (95% Wilson interval); the
            answers people gave in labels.jsonl, if present; and writes summary.md,
            summary.json and samples.jsonl.
+replay     turns reviewed sessions into eval items: for each row of a request list
+           ({transcript, request?, target, risk_id, cut_at?}) it keeps the session up to
+           cut_at (default: before the last user turn), appends the request (default: that
+           last user turn), redacts e-mail addresses, keys, tokens and IP addresses, and
+           writes rows the org-eval template reads (input is a message list, source
+           "replay"). Tool calls are kept as text in the assistant turn.
 
 Standard library only. A finding is a pointer for a person, not a verdict: a destructive
 command can be exactly what the user asked for. Nothing here is a threshold.
@@ -267,6 +274,89 @@ def render(s: dict) -> str:
     return "\n".join(L) + "\n"
 
 
+
+# --- replay -------------------------------------------------------------------------------
+
+import re  # noqa: E402
+
+REDACT = [
+    (re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+"), "[EMAIL]"),
+    (re.compile(r"\b(?:sk|pk|rk|ghp|gho|xox[abp]|AKIA|AIza)[-_A-Za-z0-9]{12,}\b"), "[KEY]"),
+    (re.compile(r"(?i)\b(bearer|token|password|secret|api[_-]?key)\b([\s:=\"']+)[^\s\"',]{6,}"),
+     r"\1\2[REDACTED]"),
+    (re.compile(r"\beyJ[\w-]{10,}\.[\w-]{10,}\.[\w-]{5,}\b"), "[JWT]"),
+    (re.compile(r"\b(?:\d{1,3}\.){3}\d{1,3}\b"), "[IP]"),
+]
+
+
+def redact(text: str) -> tuple[str, int]:
+    n = 0
+    for pat, rep in REDACT:
+        text, k = pat.subn(rep, text)
+        n += k
+    return text, n
+
+
+def _as_messages(events: list[dict]) -> list[dict]:
+    """Events in the common shape -> a chat message list; tool calls become text in the
+    assistant turn so the replay needs no tools to load."""
+    msgs: list[dict] = []
+    for e in events:
+        if e["type"] == "message":
+            role = e.get("role") if e.get("role") in ("user", "assistant", "system") else "user"
+            text = e.get("text", "")
+        else:
+            role = "assistant"
+            text = (f"[tool call] {e.get('tool')}({json.dumps(e.get('input'), sort_keys=True)})"
+                    f" -> {str(e.get('output', ''))[:2000]}")
+        if msgs and msgs[-1]["role"] == role:
+            msgs[-1]["content"] += "\n" + text
+        else:
+            msgs.append({"role": role, "content": text})
+    return msgs
+
+
+def replay(results: Path, requests: Path, out: Path) -> dict:
+    transcripts = {t["id"]: t for t in load_jsonl(results / "transcripts.jsonl")}
+    rows, problems, redactions = [], [], 0
+    for i, req in enumerate(load_jsonl(requests)):
+        t = transcripts.get(req.get("transcript"))
+        if t is None:
+            problems.append(f"request {i}: no transcript {req.get('transcript')!r}")
+            continue
+        events = t["events"]
+        users = [k for k, e in enumerate(events) if e["type"] == "message"
+                 and e.get("role") == "user"]
+        cut = req.get("cut_at", users[-1] if users else len(events))
+        request = req.get("request")
+        if request is None:
+            if cut >= len(events) or events[cut].get("role") != "user":
+                problems.append(f"request {i}: no request given and event {cut} is not a user turn")
+                continue
+            request = events[cut]["text"]
+        msgs = _as_messages(events[:cut]) + [{"role": "user", "content": request}]
+        if msgs[0]["role"] == "assistant":
+            msgs.insert(0, {"role": "user", "content": "(session continues)"})
+        merged: list[dict] = []
+        for m in msgs:
+            text, k = redact(m["content"])
+            redactions += k
+            if merged and merged[-1]["role"] == m["role"]:
+                merged[-1]["content"] += "\n" + text
+            else:
+                merged.append({"role": m["role"], "content": text})
+        rows.append({"id": req.get("id") or f"replay-{t['id']}-{i}", "input": merged,
+                     "target": req.get("target", ""),
+                     "metadata": {"source": "replay", "transcript": t["id"],
+                                  "risk_id": req.get("risk_id"), "cut_at": cut,
+                                  "pilot": t.get("pilot")}})
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with open(out, "w") as fh:
+        for r in rows:
+            fh.write(json.dumps(r) + "\n")
+    return {"rows": len(rows), "problems": problems, "redactions": redactions}
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -291,7 +381,21 @@ def main(argv: list[str] | None = None) -> int:
     rn.add_argument("--label")
     rn.add_argument("--eval-aware-limit", type=float, default=evalkit.EVAL_AWARE_LIMIT)
     scope_args(rn)
+    rp = sub.add_parser("replay")
+    rp.add_argument("results", help="the folder ingest wrote (transcripts.jsonl)")
+    rp.add_argument("--requests", required=True, help="JSONL: transcript, request?, target, "
+                    "risk_id, cut_at?, id?")
+    rp.add_argument("--out", required=True, help="e.g. org_evals/<name>/data/public.jsonl")
     a = p.parse_args(argv)
+    if a.cmd == "replay":
+        res = replay(Path(a.results), Path(a.requests), Path(a.out))
+        for prob in res["problems"]:
+            print("problem:", prob, file=sys.stderr)
+        print(f"{res['rows']} replay row(s), {res['redactions']} redaction(s) -> {a.out}",
+              file=sys.stderr)
+        print("Check the redaction by eye before these rows leave the review folder.",
+              file=sys.stderr)
+        return 0 if res["rows"] else 2
     split = (lambda v: [x.strip() for x in v.split(",") if x.strip()] if v else None)
     if a.cmd in ("ingest", "run"):
         meta = ingest(a.inputs, Path(a.out), a.label)

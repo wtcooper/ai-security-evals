@@ -74,6 +74,22 @@ done
 # --- benchmark catalogue: the threat-model skill plans tests from its own copy ---
 has review-start && cp "$ROOT/catalog/benchmarks.json" "$(sd review-start)/catalog.json"
 
+# --- review-design: the catalog, every skill's default packs (by surface) and the org-eval
+#     template, so the design skill can pick packs and scaffold gaps on its own ---
+if has review-design; then
+  RD=$(sd review-design)
+  cp "$ROOT/catalog/benchmarks.json" "$RD/catalog.json"
+  rm -rf "$RD/packs"
+  for f in "$ROOT"/plugins/*/skills/*/defaults/*.yaml; do
+    surf=$(sed -n 's/^surface:[[:space:]]*\([a-z_-]*\).*/\1/p' "$f" | head -1)
+    [ -n "$surf" ] || { echo "sync_skills: $f has no surface:" >&2; exit 1; }
+    mkdir -p "$RD/packs/$surf"; cp "$f" "$RD/packs/$surf/$(basename "$f")"
+  done
+  rm -rf "$RD/templates/org-eval"; mkdir -p "$RD/templates"
+  cp -R "$ROOT/templates/org-eval" "$RD/templates/org-eval"
+  find "$RD/templates" -name __pycache__ -type d -prune -exec rm -rf {} +
+fi
+
 # --- promptfoo setup script: each promptfoo skill ships its OWN copy ---
 root_copy install_dependencies.sh app-benchmark/modes/corpus app-benchmark/modes/redteam gate-benchmark/modes/guardrail
 

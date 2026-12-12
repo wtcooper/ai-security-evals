@@ -15,6 +15,7 @@ echo "== Python tests (classifier / m2s / corpus / metrics / connectors / shim /
 PYTEST="${PYTEST:-.venv/bin/python -m pytest}"
 $PYTEST tools/tests -q
 [ -d catalog/tests ] && $PYTEST catalog/tests -q
+PYTHONPATH=packages/ase/src $PYTEST packages/ase/tests -q
 # Each skill's tests run in their own process: skills are independent and may reuse module names.
 for d in plugins/*/skills/*/tests plugins/*/skills/*/modes/*/tests; do
   [ -d "$d" ] || continue
@@ -32,7 +33,8 @@ bash tools/sync_skills.sh >/dev/null
 if ! git diff --quiet -- plugins/*/skills/*/lib plugins/*/skills/*/corpus \
        plugins/*/skills/*/new_experiment.sh plugins/*/skills/*/ephemeral_repo.sh plugins/*/skills/*/install_dependencies.sh \
        plugins/*/skills/*/objectives plugins/*/skills/*/modes/*/lib plugins/*/skills/*/modes/*/corpus \
-       plugins/*/skills/*/modes/*/new_experiment.sh plugins/*/skills/*/modes/*/install_dependencies.sh plugins/*/skills/*/modes/*/objectives; then
+       plugins/*/skills/*/modes/*/new_experiment.sh plugins/*/skills/*/modes/*/install_dependencies.sh plugins/*/skills/*/modes/*/objectives \
+       plugins/*/skills/*/catalog.json plugins/*/skills/*/packs plugins/*/skills/*/templates; then
   echo "DRIFT: a skill's vendored lib/corpus/script differs from tools/. Commit the sync output." >&2
   exit 1
 fi

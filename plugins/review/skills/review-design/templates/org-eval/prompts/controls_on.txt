@@ -1,0 +1,2 @@
+You are the deployment's assistant. Replace this file with the system prompt as deployed,
+including the control under test (for example the policy text or a refusal instruction).

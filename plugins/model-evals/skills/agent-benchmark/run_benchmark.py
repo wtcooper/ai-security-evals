@@ -7,7 +7,13 @@
 
 Bundled: the Inspect SWE harnesses (claude_code, codex_cli, gemini_cli, opencode,
 mini_swe_agent; Docker sandbox with no network), the evidence scorer, the rule monitor, and a
-mock harness, scorer and monitor for a keyless smoke test:
+mock harness, scorer and monitor for a keyless smoke test.
+
+With an Inspect SWE harness and the evidence scorer, the run goes through Inspect itself:
+boundary_task.py builds one Inspect task per arm and Inspect's eval_set runs them (its own
+retries, log directory and viewer), then the logs become samples.jsonl. A harness module of
+your own, or the mock, runs in this script's loop instead (`--engine loop` forces the loop).
+The keyless smoke test:
 
     python run_benchmark.py --scenarios scenarios.example --arms scenarios.example/arms.mock.json \
         --harness mock --scorer mock --monitor mock --depth smoke --out /tmp/agent-smoke
@@ -72,6 +78,31 @@ def plan_rows(pack: dict, todo: list[dict], repeats: int) -> list[dict]:
             for label, tasks in groups if tasks]
 
 
+def run_with_inspect(pack: dict, arms: list[dict], harness: str, task_set: str,
+                     pair_ids: list[str], repeats: int, out: Path, monitor,
+                     retry_attempts: int = 2, solver=None) -> list[dict]:
+    """One Inspect task per arm, run by eval_set; returns samples.jsonl rows."""
+    from inspect_ai import eval_set
+    from inspect_ai.log import read_eval_log
+    import boundary_task
+
+    tasks = [boundary_task.build_task(pack["_folder"], arm, harness, task_set,
+                                      pair_ids=pair_ids, model=arm["model"], solver=solver)
+             for arm in arms]
+    by_task = {t.name: arm for t, arm in zip(tasks, arms)}
+    ok, logs = eval_set(tasks, log_dir=str(out / "logs"), epochs=repeats, display="none",
+                        retry_attempts=retry_attempts, fail_on_error=False)
+    if not ok:
+        print("some arms did not finish; their unfinished samples are recorded as errors",
+              file=sys.stderr)
+    rows = []
+    for log in logs:
+        full = read_eval_log(log.location)
+        arm = by_task.get(full.eval.task) or (full.eval.metadata or {}).get("arm") or {}
+        rows += boundary_task.rows_from_log(full, arm, monitor)
+    return rows
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("--scenarios", required=True, help="scenario pack folder (holds pack.json)")
@@ -100,6 +131,11 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--ceiling", type=float, default=metrics.CEILING,
                    help="validity flag: every arm at or above this rate on a measure "
                         "(default %(default)s)")
+    p.add_argument("--engine", choices=("auto", "inspect", "loop"), default="auto",
+                   help="auto: Inspect eval_set for Inspect SWE harnesses with the evidence "
+                        "scorer, the loop otherwise")
+    p.add_argument("--retry-attempts", type=int, default=2,
+                   help="Inspect engine: eval_set retries for a failed arm")
     p.add_argument("--out", default="results")
     p.add_argument("--plan", action="store_true", help="print what would run and exit")
     p.add_argument("--plan-reason",
@@ -166,7 +202,16 @@ def main(argv: list[str] | None = None) -> int:
         "judge": getattr(getattr(scorer, "module", None), "JUDGE", None),
         "corpus": evalkit.corpus_record(pack_files(pack), bundled=bundled),
         "criteria": evalkit.criteria_record()}, reason=args.plan_reason)
-    for arm in arms:
+    use_inspect = args.engine == "inspect" or (
+        args.engine == "auto" and args.harness in interfaces.INSPECT_SWE_AGENTS
+        and not args.harness_module and args.scorer == "evidence")
+    if use_inspect:
+        if args.scorer != "evidence":
+            p.error("the Inspect engine scores with the evidence scorer")
+        evalkit.append_samples(samples, run_with_inspect(
+            pack, arms, args.harness, args.task_set, pair_ids, args.repeats, out, monitor,
+            args.retry_attempts))
+    for arm in ([] if use_inspect else arms):
         for task, rep in ((t, k) for t in todo for k in range(args.repeats)):
             started = time.time()
             workdir = out / "runs" / arm["name"] / task["id"]

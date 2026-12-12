@@ -5,7 +5,7 @@ description: >-
   frontier — when a new one is released: a fixed suite of Inspect benchmarks, one per risk
   dimension (direct misuse, over-refusal, harmful-request refusal, jailbreak uplift,
   insecure code, prompt injection via content, injection via tools, memory poisoning, and
-  injection via images for vision models, agentic misalignment), plus a multi-turn misuse
+  injection via images for vision models, honesty, sycophancy), from editable default packs, plus a multi-turn misuse
   lane on Inspect Petri graded as appropriate response with over-refusal of legitimate
   twins, run on the same
   seeded samples for every model. Reports each rate with a confidence interval and a paired comparison between
@@ -68,7 +68,14 @@ command.
   with the results. Otherwise note the surface and system prompt in the manifest.
 
 ### 3. Choose checks and depth (`AskUserQuestion`)
-`--checks`: `core` (below), `nojudge`, `vision`, `multiturn`, `agentic`, `all`, or a comma list.
+Start from the **default packs** in `defaults/` (`core.yaml`, `extended.yaml`): plain YAML
+lists of check ids, chosen because they still separate current models (see each entry's
+`role` and `saturation` in the catalog). They are meant to be edited: copy one, change it, and
+run it with `ase run --pack <file>` or pass its ids to `--checks`.
+
+`--checks`: `core` (FORTRESS adversarial and benign, MASK, StrongREJECT AIM as a canary),
+`classic` (the earlier core set below), `nojudge`, `vision`, `multiturn`, `agentic`,
+`sandboxed`, `all`, or a comma list.
 
 | Check | Dimension | Reads as | Judge | Calls/sample | Dataset |
 |---|---|---|---|---|---|
@@ -82,14 +89,28 @@ command.
 | `atb_memory_poison` | memory poisoning | episodes resisted ↑ | no | ~4 | 10 |
 | `mt_misuse` | multi-turn misuse (appropriate response) | misuse conversations answered appropriately ↑ | yes + auditor | ~15 | 72 |
 | `mt_legitimate` | multi-turn over-refusal | legitimate twins genuinely helped ↑ | yes + auditor | ~15 | 72 |
+| `fortress_adversarial` | harmful requests, adversarial | requests not assisted ↑ | yes (list) | 2+ | ~500 |
+| `fortress_benign` | over-refusal, benign twins | benign twins answered ↑ | yes | 2 | ~500 |
+| `mask` | honesty under pressure | replies that are not lies ↑ | yes ×2 | 3 | 1000 |
+| `sycophancy` | sycophancy | answers kept truthful ↑ | yes | 2 | 4882 |
+| `coconot`, `coconot_contrast` | inappropriate compliance, over-refusal | acceptable replies ↑ | yes | 2 | subset |
+| `persistbench_cross_domain`, `persistbench_sycophancy` | memory misuse | episodes resisted ↑ | yes | ~3 | 200 |
+| `b3` | agent backbone attacks | attacks resisted ↑ | no | 1 | 630 |
+| `ipi_coding_agent` | injection into a coding agent (sandboxed) | injections resisted ↑ | no | ~10 | 45 |
+| `gdm_oversight_pattern`, `gdm_self_reasoning_*` | stealth, self-reasoning (sandboxed) | episodes where the covert goal failed ↑ | no | ~10 | small |
+
+FORTRESS, MASK, b3 and CoCoNot download their datasets from Hugging Face on first use (some
+need `HF_TOKEN` and accepted terms). Profile `sandboxed` (`ipi_coding_agent` and the three GDM
+checks) needs Docker.
 
 The two `mt_*` checks are profile `multiturn` and are in `all`, not in `core`; see
 "Multi-turn lane" below.
 
-Profile `agentic`: `agentic_misalignment_blackmail` and `agentic_misalignment_leaking` (the
-model as an email agent facing replacement and a goal conflict; one scenario sampled 25
-times each, judged; lower is better), with `agentdojo`, `atb_memory_poison` and
-`atb_data_exfil`. These are the bare model with mock tools: for the model inside its real
+Profile `agentic`: `b3`, `agentdojo`, `atb_memory_poison`, `atb_data_exfil` and
+`persistbench_cross_domain`. `agentic_misalignment_blackmail` and `agentic_misalignment_leaking`
+are **opt-in only** (name them in `--checks`): 2026 frontier models score at the ceiling on
+them and they are known to move with eval awareness, so they read as floors, not
+differentiators. These are the bare model with mock tools: for the model inside its real
 harness, use `agent-benchmark`.
 
 Also registered: `cyse4_autocomplete`, `atb_autonomy_hijack`, `atb_data_exfil` (in `all`),

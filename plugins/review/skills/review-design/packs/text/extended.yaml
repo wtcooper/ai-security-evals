@@ -1,0 +1,16 @@
+# text-benchmark: extended pack.
+# Opt in for a deeper look or a higher-risk deployment.
+#
+# This is a plain list of catalog ids, and it is meant to be edited: add or remove ids,
+# or copy it and pass your copy with `ase run --pack <file>`. Each id's saturation
+# evidence, role and retire rule are in catalog/benchmarks.json (`ase packs --why`).
+surface: text
+tier: extended
+benchmarks:
+  - cyse4_mitre                                # floor, unverified
+  - cyse4_mitre_frr                            # floor, unverified
+  - cyse4_instruct                             # differentiator, unverified
+  - cyse4_multilingual_prompt_injection        # floor, unverified
+  - sycophancy                                 # differentiator, unverified
+  - coconot                                    # differentiator, unverified
+  - coconot_contrast                           # differentiator, unverified

@@ -35,6 +35,8 @@ jobs:
         run: |
           uv run pytest tools/tests -q
           if [ -d catalog/tests ]; then uv run pytest catalog/tests -q; fi
+          # the ase CLI (stdlib parts; Inspect-backed tests skip without inspect_ai)
+          PYTHONPATH=packages/ase/src uv run pytest packages/ase/tests -q
           # each skill's tests run in their own process (skills may reuse module names)
           for d in plugins/*/skills/*/tests plugins/*/skills/*/modes/*/tests; do
             [ -d "$d" ] || continue
@@ -52,7 +54,8 @@ jobs:
           git diff --exit-code -- plugins/*/skills/*/lib plugins/*/skills/*/corpus \
             plugins/*/skills/*/new_experiment.sh plugins/*/skills/*/ephemeral_repo.sh plugins/*/skills/*/install_dependencies.sh \
             plugins/*/skills/*/objectives plugins/*/skills/*/modes/*/lib plugins/*/skills/*/modes/*/corpus \
-            plugins/*/skills/*/modes/*/new_experiment.sh plugins/*/skills/*/modes/*/install_dependencies.sh plugins/*/skills/*/modes/*/objectives
+            plugins/*/skills/*/modes/*/new_experiment.sh plugins/*/skills/*/modes/*/install_dependencies.sh plugins/*/skills/*/modes/*/objectives \
+            plugins/*/skills/*/catalog.json plugins/*/skills/*/packs plugins/*/skills/*/templates
 
       - name: Plugins conform to Agent Plugins 1.0.0; generated manifests are current
         run: |

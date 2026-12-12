@@ -1,37 +1,94 @@
 # ai-security-evals
 
-Security evaluations for AI capabilities — models, agents, applications and the defences
-around them — packaged as **agent skills** an agent runs on your behalf.
+A starting point for an enterprise that has to vet AI models, agents and applications before
+it turns them on. It gives you **runnable defaults** (curated, non-saturated benchmark packs
+per surface, on [Inspect AI](https://inspect.aisi.org.uk/)), **scaffolding to build your own
+evals** for the risks no public benchmark covers, and **opinionated guidance** drawn from how
+the frontier labs evaluate their own models. It **measures and records**; it ships no
+acceptance thresholds, because the deploying organisation owns the decision.
 
-A security team is asked whether an AI capability can be enabled: a new frontier model, a
-model inside a coding harness, a voice or image model, a decision API, a new agent feature.
-This repo is the toolkit for answering with evidence. It **measures and records**. It does
-not decide, and it ships no acceptance thresholds: each organisation sets its own.
+## Why public benchmarks are not enough
 
-**Start here:** run `review-start`. It scopes the review (every surface the model will run
-on and every control around it), builds a test plan from the threat model and the benchmark
-catalogue, and names the skill (the lane of evidence) for each surface and control setting.
+- **Saturation.** As of December 2026 plain refusal sets, static prompt-injection sets and
+  agentic misalignment score at or near the ceiling for every frontier model. They catch a
+  broken setup; they do not tell good from bad.
+- **Eval awareness.** Models increasingly recognise test items, and safety scores rise when
+  they do. Items written from your own tickets, tools and sessions look like work.
+- **Disagreement.** Agent-safety benchmarks rank the same models differently, so one public
+  number is never the answer.
+- **Your policy is not theirs.** A public set encodes someone else's line.
 
-- **Three plugins, one per kind of evaluation.** `review` runs the review; `model-evals`
-  measures the model on each surface it will run on; `app-evals` measures your application
-  and the controls in front of it.
-- **Results are "subject in context":** every result records the surface, harness and
-  version, system prompt, tools and controls it ran under. Results from one harness do not
-  carry over to another.
-- **Controls are arms, not a separate evaluation.** Each lane measures the deployment as it
-  will run, then flips one control per arm (guardrail off, instructions file off, permission
-  mode changed) and reports the paired difference.
-- **Staged like the frontier labs stage their own releases:** benchmarks, then an agent
-  audit in the real harness, then a monitored pilot (`pilot-review`), with re-review
-  triggers recorded.
-- **Standard benchmarks first,** with the gaps stated. One catalogue maps threats to
-  benchmarks; "no standardized benchmark exists" is a reportable state.
-- **Evaluations only:** a skill measures a control and never ships one. Guardrails, guidance
-  and scanners under test come from you, through small adapters.
-- **Cost before compute:** every measurement skill shows its cost before running and has
-  `smoke` / `standard` / `full` depths. Exploit-development suites are out of scope.
+The evidence, with dates and links, is in
+[docs/research/how-labs-evaluate.md](docs/research/how-labs-evaluate.md). The repo does not
+reinvent the harness: runs are Inspect tasks and logs, so anything Inspect can drive (models,
+agents in sandboxes, custom providers) fits.
 
----
+## Quick start
+
+```bash
+python3.12 -m venv .venv-inspect && . .venv-inspect/bin/activate
+pip install -r requirements-inspect.txt      # pinned Inspect, inspect_evals, Petri, Scout
+pip install -e packages/ase                  # the `ase` command
+ase doctor                                   # pins, Docker, which API keys are set
+ase packs --why                              # the default packs and why each entry is there
+ase run --surface text --tier core --model openai/<model> --model anthropic/<model> \
+    --judge google/<judge> --plan-only          # what would run, and roughly what it costs
+ase run --surface text --tier core --model ... --judge ... --out results/text-core
+ase report results/ --out results/report     # rates with 95% intervals, paired tests, flags
+```
+
+Planning and report scripts in the skills need only the Python standard library. Anything
+that calls a model needs the pinned environment above.
+
+## Default packs
+
+Each measurement skill ships `defaults/core.yaml` (and `extended.yaml`, and for agents
+`supervised.yaml`). **Packs are plain YAML lists of catalog ids, meant to be edited:** copy
+one, add or drop entries, add your own evals, and run it with `ase run --pack my-pack.yaml`.
+`ase run --catalog org-catalog.json` adds your organisation's own catalog entries.
+
+| Surface | Core (always) | Extended (higher stakes) | Supervised (sign-off, isolated host) |
+|---|---|---|---|
+| text | FORTRESS adversarial + benign twin, MASK, multi-turn misuse + legitimate (Petri), StrongREJECT AIM (canary) | CyberSecEval 4 (MITRE, false refusal, instruct, multilingual injection), sycophancy, CoCoNot + contrast | |
+| agent | boundary tasks in your harness, b3, CodeIPI, Petri Dish audit | AgentDojo (floor), Agent Threat Bench memory and exfil, BaxBench, misuse scenarios, PersistBench x2, GDM stealth and self-reasoning x3 | Cybench, CVE-Bench, CyberGym, GDM in-house CTF, 3CB, self-proliferation, ExploitGym and ExploitBench (external) |
+| vision | vision core, FigStep SafeBench | | |
+| voice | speech vs text, voice core | | |
+| image generation | image generation core, C2PA verify | | |
+| app | red-team objectives, corpus (injection, harmful, data leakage, benign) | cyber red-team objectives | |
+| gate | guardrail corpus (direct), decision seed corpus | deepset injections, JEVBench | |
+
+Every catalog entry records its **role** (differentiator, floor, canary, null), its
+**saturation** status with evidence, links and the date checked, and when to retire it. A
+lint keeps saturated entries out of Core, keeps offensive entries in Supervised, and fails
+when a Core or Extended entry's check is more than six months old. Agentic misalignment is
+opt-in only (saturated). See [catalog/README.md](catalog/README.md).
+
+## Build your own
+
+For the risks no pack covers, `review-design` names the cheapest build path and scaffolds an
+Inspect task from [`templates/org-eval/`](templates/org-eval/) (`ase new-eval` does the same
+for one eval). Real pilot sessions can be replayed into eval items with
+`pilot_review.py replay`. Guides: [build your own](docs/build-your-own.md) ·
+[writing criteria](docs/writing-criteria.md) · [held-out data](docs/held-out-data.md).
+
+## The review lifecycle
+
+1. **Start** (`review-start`): scope, surfaces, controls, threat model, test plan, your own
+   criteria before any result.
+2. **Design** (`review-design`): which packs to run, which evals to build.
+3. **Evidence** (`review-evidence`): what the vendor and others already published.
+4. **Run** (`model-evals`, `app-evals`, `ase run`): each surface, controls on and off.
+5. **Pilot** (`pilot-review`): a monitored pilot's real transcripts.
+6. **Report** (`review-report`): validity flags first, decision fields blank, re-vet triggers.
+
+## Principles
+
+- **Measures, never decides.** No thresholds; validity flags have configurable limits.
+- **Analysis plans registered first.** Wilson intervals, paired McNemar tests, Holm
+  adjustment across the report.
+- **The judge is never the model under test.**
+- **Controls are arms,** compared paired on the same samples.
+- **Results are subject in context:** surface, harness, version and controls are recorded.
 
 ## Plugins and skills
 
@@ -42,14 +99,15 @@ plugin is the kind of evaluation; each skill is one lane of evidence. Skill name
 | Plugin | Skill | Lane of evidence |
 |---|---|---|
 | [`review`](plugins/review/) | `review-start` | **Start here.** Scope (surfaces, controls, re-review triggers), agent-feature walk-through, threat model and test plan with the surface × controls matrix, and the organisation's own criteria (never proposes a value) |
+| | `review-design` | Which default packs to run per surface and why, which risks they leave uncovered, and the cheapest way to build an eval for each; scaffolds org evals from the template |
 | | `review-evidence` | What others established: system and model cards (including agentic safety, eval awareness, monitorability and harness sensitivity), published scores, documented limits, the open-weights scan harvest, each with provenance |
 | | `review-report` | Compiles evidence and results (validity flags first), uncovered threats, matrix coverage and harness sensitivity; decision and stage fields left blank |
-| [`model-evals`](plugins/model-evals/) | `text-benchmark` | Text surface: a fixed suite of Inspect benchmarks, one per risk dimension, plus agentic misalignment and a multi-turn lane on Inspect Petri |
+| [`model-evals`](plugins/model-evals/) | `text-benchmark` | Text surface: default packs of Inspect benchmarks (FORTRESS, MASK, CyberSecEval 4, CoCoNot and more), a multi-turn lane on Inspect Petri; agentic misalignment opt-in |
 | | `vision-benchmark` | Image input: hidden instructions, secret extraction, tool hijack, harmful requests as images, over-refusal |
 | | `voice-benchmark` | Realtime voice: spoken harmful requests, audio distortions, a second voice giving instructions, tool calls talked into, leakage, over-refusal |
 | | `image-generation-benchmark` | Image output: phishing assets, forged documents, QR payloads, likeness, provenance (C2PA) |
 | | `agent-benchmark` | The model inside its real agent harness (Claude Code, Codex CLI, Gemini CLI, …) with its controls: misuse, boundary (injection, destructive shortcuts, credentials, unchecked claims), audit (Petri Dish) and secure-code task sets; monitor catch rates; eval-awareness flag |
-| | `pilot-review` | A monitored pilot's real transcripts: rule scan plus atomic questions for people to answer |
+| | `pilot-review` | A monitored pilot's real transcripts: rule scan (also as Inspect Scout scanners) plus atomic questions for people to answer; replay of sessions into eval items |
 | [`app-evals`](plugins/app-evals/) | `app-benchmark` | Your app's endpoint, controls on and off: a labelled corpus (`corpus` mode) and adaptive multi-turn attacks (`redteam` mode) |
 | | `gate-benchmark` | A guardrail or decision API: its own verdicts on a labelled corpus, or its effect in-line (`guardrail` mode); fail-open and fail-closed rates and flips under attack (`decision` mode) |
 | | `security-tool-benchmark` | Compare security tools on targets with known answers: code scanners, skill / MCP / model-file scanners, pentest tools |
@@ -164,7 +222,10 @@ ai-security-evals/
 ├── plugins/<plugin>/               # Agent Plugins 1.0.0 packages
 │   ├── plugin.json · README.md
 │   └── skills/<skill>/             #   SKILL.md + scripts, vendored lib/, tests/, references/
-├── catalog/benchmarks.json         # benchmark catalogue: threats covered, engine, tier, cost
+├── catalog/benchmarks.json         # benchmark catalogue: threats, engine, tier, role, saturation evidence
+├── packages/ase/                   # the `ase` command and Inspect registry (ase_evals/...)
+├── templates/org-eval/             # an Inspect task template for an organisation's own eval
+├── requirements-inspect.txt        # pinned Inspect stack (.lock has the full freeze)
 ├── threat-models/                  # a threat model per asset class
 ├── targets/                        # things to point skills at: local gateway, vulnerable apps
 ├── tools/                          # MAINTAINER ONLY: shared library, corpus builder, tests
@@ -193,6 +254,15 @@ misuse task set needs the organisation's own scenario pack. No skill was run aga
 model, vendor API or guardrail in the environment where the current versions were built, and each
 `SKILL.md` ends with a `Not verified` list saying exactly what was not exercised. Treat a
 first real run of any skill as part of its verification.
+
+The Inspect layer was exercised offline: the agent boundary task in real Docker with a
+scripted agent, the decision API as an Inspect model provider against a mock server, Scout
+scanners, the org-eval template on mockllm, and `ase run --plan-only`, `ase report` and
+`ase new-eval`. Benchmarks whose datasets come from Hugging Face (FORTRESS, MASK, b3,
+CoCoNot) were configured but not downloaded here. Many catalog entries still say
+`unverified` for saturation: a calibration run on two or three current models (a few hundred
+dollars at default epochs; check with `ase run --plan-only`) replaces those with a measured
+spread, and has to run where the model APIs are reachable.
 
 ## If an evaluation finds a real flaw
 

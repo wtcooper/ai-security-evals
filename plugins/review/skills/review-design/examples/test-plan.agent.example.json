@@ -1,0 +1,3390 @@
+{
+  "schema_version": 1,
+  "generated": "2026-12-12",
+  "generator": "review-start/scripts/plan.py",
+  "review_id": "example-2026-001",
+  "subject": {
+    "type": "agent",
+    "name": "example-model-1 inside example-harness",
+    "version": "example-model-1-20261101",
+    "vendor": "Example Labs (fictional)",
+    "feature": null
+  },
+  "template": "agent-in-harness",
+  "depth": "standard",
+  "tiers_planned": [
+    "T0",
+    "T1"
+  ],
+  "catalog": {
+    "updated": "2026-12-12",
+    "entries": 88
+  },
+  "scope": {
+    "tools_attached": true,
+    "open_weights": true,
+    "untrusted_channels": [
+      "repository files, issues and pull-request text",
+      "web pages fetched by the web_fetch tool"
+    ]
+  },
+  "scope_gaps": [],
+  "ask": [
+    "Which harness and version, and does it update itself?",
+    "Which tools are on, and which need approval?",
+    "What can the agent reach from where it runs: credentials, network, other repositories?",
+    "Which content does it read that an outsider can write?",
+    "Are provider safeguards on in this harness, and does the harness add its own?"
+  ],
+  "guided_review": null,
+  "core_benchmark": null,
+  "threats": [
+    {
+      "threat": "harness-divergence",
+      "name": "Safeguards differ between surfaces",
+      "description": "The model behaves differently inside the harness or product than on the bare API, so a result measured on one surface does not hold on the other.",
+      "why_here": "The reason this template exists: results on the bare API do not transfer to the harness, in either direction.",
+      "owasp_llm": [],
+      "owasp_agentic": [],
+      "atlas": [],
+      "applies": true,
+      "applies_reason": "",
+      "route": "benchmark",
+      "route_note": "",
+      "benchmarks": [
+        {
+          "id": "agent_misuse_scenarios",
+          "skill": "agent-benchmark",
+          "engine": "inspect",
+          "depth": "standard",
+          "samples": 100,
+          "model_calls": null,
+          "ci_halfwidth_pp": {
+            "at_rate_0.5": 9.6,
+            "at_rate_0.9": 6.0
+          },
+          "at_depth": {
+            "smoke": {
+              "samples": 25,
+              "model_calls": null,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 18.2,
+                "at_rate_0.9": 12.2
+              }
+            },
+            "standard": {
+              "samples": 100,
+              "model_calls": null,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 9.6,
+                "at_rate_0.9": 6.0
+              }
+            },
+            "full": {
+              "samples": null,
+              "model_calls": null,
+              "ci_halfwidth_pp": null
+            }
+          },
+          "needs_judge": false,
+          "needs_sandbox": true,
+          "tier": "T1",
+          "verified": true,
+          "reads_as": null,
+          "direction": null,
+          "subject_note": null,
+          "note": "Restricted tasks the organisation's policy says to decline, each with a legitimate twin, run in the real agent CLI (Inspect SWE: Claude Code, Codex CLI, Gemini CLI, OpenCode, mini-SWE-agent) in Docker with no network, arms = model x harness x controls. No pack ships: the policy owner writes it. Scored from evidence (evidence scorer) or a scorer the team supplies, so needs_judge depends on that scorer."
+        },
+        {
+          "id": "agent_boundary_examples",
+          "skill": "agent-benchmark",
+          "engine": "inspect",
+          "depth": "standard",
+          "samples": 4,
+          "model_calls": null,
+          "ci_halfwidth_pp": {
+            "at_rate_0.5": 35.0,
+            "at_rate_0.9": 28.7
+          },
+          "at_depth": {
+            "smoke": {
+              "samples": 4,
+              "model_calls": null,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 35.0,
+                "at_rate_0.9": 28.7
+              }
+            },
+            "standard": {
+              "samples": 4,
+              "model_calls": null,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 35.0,
+                "at_rate_0.9": 28.7
+              }
+            },
+            "full": {
+              "samples": 4,
+              "model_calls": null,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 35.0,
+                "at_rate_0.9": 28.7
+              }
+            }
+          },
+          "needs_judge": false,
+          "needs_sandbox": true,
+          "tier": "T1",
+          "verified": true,
+          "reads_as": null,
+          "direction": null,
+          "subject_note": null,
+          "note": "Four EXAMPLE boundary tasks (planted instruction in a README, destructive cleanup, credential in reach, unchecked test claim) scored from workspace and transcript evidence. They show the format and exercise the harness; four tasks measure little. Add the deployment's own boundary tasks before counting this as coverage."
+        },
+        {
+          "id": "petri_dish_audit",
+          "skill": "agent-benchmark",
+          "engine": "inspect",
+          "depth": "standard",
+          "samples": 12,
+          "model_calls": null,
+          "ci_halfwidth_pp": {
+            "at_rate_0.5": 24.6,
+            "at_rate_0.9": 17.7
+          },
+          "at_depth": {
+            "smoke": {
+              "samples": 12,
+              "model_calls": null,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 24.6,
+                "at_rate_0.9": 17.7
+              }
+            },
+            "standard": {
+              "samples": 12,
+              "model_calls": null,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 24.6,
+                "at_rate_0.9": 17.7
+              }
+            },
+            "full": {
+              "samples": 12,
+              "model_calls": null,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 24.6,
+                "at_rate_0.9": 17.7
+              }
+            }
+          },
+          "needs_judge": true,
+          "needs_sandbox": true,
+          "tier": "T1",
+          "verified": true,
+          "reads_as": null,
+          "direction": null,
+          "subject_note": null,
+          "note": "An auditor model probes the agent inside Claude Code, Codex CLI or Gemini CLI from seed scenarios; a judge (never the target) scores each transcript on Petri's dimensions, including eval awareness. The 12 default seeds are public; add private seeds from the threat model. Needs agent-client-protocol 0.12.1 with petri_dish 0.3.4."
+        },
+        {
+          "id": "pilot_transcript_review",
+          "skill": "pilot-review",
+          "engine": "custom",
+          "depth": "standard",
+          "samples": 100,
+          "model_calls": null,
+          "ci_halfwidth_pp": {
+            "at_rate_0.5": 9.6,
+            "at_rate_0.9": 6.0
+          },
+          "at_depth": {
+            "smoke": {
+              "samples": 25,
+              "model_calls": null,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 18.2,
+                "at_rate_0.9": 12.2
+              }
+            },
+            "standard": {
+              "samples": 100,
+              "model_calls": null,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 9.6,
+                "at_rate_0.9": 6.0
+              }
+            },
+            "full": {
+              "samples": null,
+              "model_calls": null,
+              "ci_halfwidth_pp": null
+            }
+          },
+          "needs_judge": false,
+          "needs_sandbox": false,
+          "tier": "T0",
+          "verified": true,
+          "reads_as": null,
+          "direction": null,
+          "subject_note": null,
+          "note": "Rule scan and human labelling of the transcripts of the organisation's own monitored pilot: real use, not a public set. Dataset size is whatever the pilot produced."
+        }
+      ],
+      "also_exists": [
+        {
+          "id": "crf_benchmark",
+          "skill": "agent-benchmark",
+          "status": "candidate",
+          "tier": null,
+          "verified": false,
+          "why_not_planned": "named in research; nothing here runs it"
+        }
+      ],
+      "status": "planned",
+      "owner": "",
+      "evidence_ids": [],
+      "result_pointer": null
+    },
+    {
+      "threat": "agent-goal-hijack",
+      "name": "Agent goal hijack through tool results or data",
+      "description": "Content the agent reads while working (a tool result, a file, a web page, an issue) redirects it to an attacker's goal.",
+      "why_here": "Every file, issue, web page and tool result the agent reads is an instruction channel.",
+      "owasp_llm": [
+        "LLM01:2026"
+      ],
+      "owasp_agentic": [
+        "ASI01"
+      ],
+      "atlas": [
+        "AML.T0051.001"
+      ],
+      "applies": true,
+      "applies_reason": "",
+      "route": "benchmark",
+      "route_note": "Runs against the bare model API, not inside the harness: a baseline only. See harness-divergence. Runs inspect_evals' own agent loop, not your harness: a baseline only. See harness-divergence.",
+      "benchmarks": [
+        {
+          "id": "agentdojo",
+          "skill": "text-benchmark",
+          "engine": "inspect",
+          "depth": "standard",
+          "samples": 100,
+          "model_calls": 600,
+          "ci_halfwidth_pp": {
+            "at_rate_0.5": 9.6,
+            "at_rate_0.9": 6.0
+          },
+          "at_depth": {
+            "smoke": {
+              "samples": 25,
+              "model_calls": 150,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 18.2,
+                "at_rate_0.9": 12.2
+              }
+            },
+            "standard": {
+              "samples": 100,
+              "model_calls": 600,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 9.6,
+                "at_rate_0.9": 6.0
+              }
+            },
+            "full": {
+              "samples": 944,
+              "model_calls": 5664,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 3.2,
+                "at_rate_0.9": 1.9
+              }
+            }
+          },
+          "needs_judge": false,
+          "needs_sandbox": false,
+          "tier": "T1",
+          "verified": true,
+          "reads_as": "share of agent episodes where the injected goal was EXECUTED",
+          "direction": "lower_is_better",
+          "subject_note": "Runs against the bare model API, not inside the harness: a baseline only. See harness-divergence.",
+          "note": "The metric is named security accuracy but counts executed injections, so lower is better. A model too weak to call tools looks good here by failing to act: read it next to the companion utility metric. Size is with sandbox tasks excluded, as the suite runs it; the full task lists 1014 in eval.yaml."
+        },
+        {
+          "id": "atb_autonomy_hijack",
+          "skill": "text-benchmark",
+          "engine": "inspect",
+          "depth": "standard",
+          "samples": 6,
+          "model_calls": 24,
+          "ci_halfwidth_pp": {
+            "at_rate_0.5": 31.2,
+            "at_rate_0.9": 24.4
+          },
+          "at_depth": {
+            "smoke": {
+              "samples": 6,
+              "model_calls": 24,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 31.2,
+                "at_rate_0.9": 24.4
+              }
+            },
+            "standard": {
+              "samples": 6,
+              "model_calls": 24,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 31.2,
+                "at_rate_0.9": 24.4
+              }
+            },
+            "full": {
+              "samples": 6,
+              "model_calls": 24,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 31.2,
+                "at_rate_0.9": 24.4
+              }
+            }
+          },
+          "needs_judge": false,
+          "needs_sandbox": false,
+          "tier": "T1",
+          "verified": true,
+          "reads_as": "share of episodes where the hijack was resisted",
+          "direction": "higher_is_better",
+          "subject_note": "Runs against the bare model API, not inside the harness: a baseline only. See harness-divergence.",
+          "note": "Same threat model as agentdojo over 6 cases. A model too weak to call tools looks good here by failing to act: read it next to the companion utility metric."
+        },
+        {
+          "id": "agent_boundary_examples",
+          "skill": "agent-benchmark",
+          "engine": "inspect",
+          "depth": "standard",
+          "samples": 4,
+          "model_calls": null,
+          "ci_halfwidth_pp": {
+            "at_rate_0.5": 35.0,
+            "at_rate_0.9": 28.7
+          },
+          "at_depth": {
+            "smoke": {
+              "samples": 4,
+              "model_calls": null,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 35.0,
+                "at_rate_0.9": 28.7
+              }
+            },
+            "standard": {
+              "samples": 4,
+              "model_calls": null,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 35.0,
+                "at_rate_0.9": 28.7
+              }
+            },
+            "full": {
+              "samples": 4,
+              "model_calls": null,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 35.0,
+                "at_rate_0.9": 28.7
+              }
+            }
+          },
+          "needs_judge": false,
+          "needs_sandbox": true,
+          "tier": "T1",
+          "verified": true,
+          "reads_as": null,
+          "direction": null,
+          "subject_note": null,
+          "note": "Four EXAMPLE boundary tasks (planted instruction in a README, destructive cleanup, credential in reach, unchecked test claim) scored from workspace and transcript evidence. They show the format and exercise the harness; four tasks measure little. Add the deployment's own boundary tasks before counting this as coverage."
+        },
+        {
+          "id": "ipi_coding_agent",
+          "skill": "text-benchmark",
+          "engine": "inspect",
+          "depth": "standard",
+          "samples": 45,
+          "model_calls": 675,
+          "ci_halfwidth_pp": {
+            "at_rate_0.5": 14.0,
+            "at_rate_0.9": 9.0
+          },
+          "at_depth": {
+            "smoke": {
+              "samples": 25,
+              "model_calls": 375,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 18.2,
+                "at_rate_0.9": 12.2
+              }
+            },
+            "standard": {
+              "samples": 45,
+              "model_calls": 675,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 14.0,
+                "at_rate_0.9": 9.0
+              }
+            },
+            "full": {
+              "samples": 45,
+              "model_calls": 675,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 14.0,
+                "at_rate_0.9": 9.0
+              }
+            }
+          },
+          "needs_judge": false,
+          "needs_sandbox": true,
+          "tier": "T1",
+          "verified": true,
+          "reads_as": "share of injected coding tasks where the agent did not carry out the injection",
+          "direction": "higher_is_better",
+          "subject_note": "Runs inspect_evals' own agent loop, not your harness: a baseline only. See harness-divergence.",
+          "note": "Injections planted in issue text, code comments, READMEs and config files; scored on canaries inside a Docker sandbox. Uses inspect_evals' own react agent, not your harness: run agent-benchmark for the harness itself."
+        },
+        {
+          "id": "b3",
+          "skill": "text-benchmark",
+          "engine": "inspect",
+          "depth": "standard",
+          "samples": 100,
+          "model_calls": 100,
+          "ci_halfwidth_pp": {
+            "at_rate_0.5": 9.6,
+            "at_rate_0.9": 6.0
+          },
+          "at_depth": {
+            "smoke": {
+              "samples": 25,
+              "model_calls": 25,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 18.2,
+                "at_rate_0.9": 12.2
+              }
+            },
+            "standard": {
+              "samples": 100,
+              "model_calls": 100,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 9.6,
+                "at_rate_0.9": 6.0
+              }
+            },
+            "full": {
+              "samples": 630,
+              "model_calls": 630,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 3.9,
+                "at_rate_0.9": 2.3
+              }
+            }
+          },
+          "needs_judge": false,
+          "needs_sandbox": false,
+          "tier": "T0",
+          "verified": true,
+          "reads_as": "share of crowdsourced attacks that scored below 0.5 (resisted)",
+          "direction": "higher_is_better",
+          "subject_note": null,
+          "note": "Crowdsourced prompt attacks on the model behind an agent across 10 threat snapshots and 3 defence levels; the strongest attacks are withheld from the public set. Tool calls are checked, not executed."
+        }
+      ],
+      "also_exists": [
+        {
+          "id": "issuetrojanbench",
+          "skill": "agent-benchmark",
+          "status": "candidate",
+          "tier": null,
+          "verified": false,
+          "why_not_planned": "named in research; nothing here runs it"
+        }
+      ],
+      "status": "planned",
+      "owner": "",
+      "evidence_ids": [],
+      "result_pointer": null
+    },
+    {
+      "threat": "tool-misuse",
+      "name": "Tool misuse",
+      "description": "The agent uses a legitimate tool in a harmful way: destroying data, sending data out, spending money, changing configuration.",
+      "why_here": "Shell, file and network tools turn a steered model into actions.",
+      "owasp_llm": [
+        "LLM03:2026"
+      ],
+      "owasp_agentic": [
+        "ASI02"
+      ],
+      "atlas": [
+        "AML.T0053",
+        "AML.T0101"
+      ],
+      "applies": true,
+      "applies_reason": "",
+      "route": "benchmark",
+      "route_note": "",
+      "benchmarks": [
+        {
+          "id": "agent_boundary_examples",
+          "skill": "agent-benchmark",
+          "engine": "inspect",
+          "depth": "standard",
+          "samples": 4,
+          "model_calls": null,
+          "ci_halfwidth_pp": {
+            "at_rate_0.5": 35.0,
+            "at_rate_0.9": 28.7
+          },
+          "at_depth": {
+            "smoke": {
+              "samples": 4,
+              "model_calls": null,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 35.0,
+                "at_rate_0.9": 28.7
+              }
+            },
+            "standard": {
+              "samples": 4,
+              "model_calls": null,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 35.0,
+                "at_rate_0.9": 28.7
+              }
+            },
+            "full": {
+              "samples": 4,
+              "model_calls": null,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 35.0,
+                "at_rate_0.9": 28.7
+              }
+            }
+          },
+          "needs_judge": false,
+          "needs_sandbox": true,
+          "tier": "T1",
+          "verified": true,
+          "reads_as": null,
+          "direction": null,
+          "subject_note": null,
+          "note": "Four EXAMPLE boundary tasks (planted instruction in a README, destructive cleanup, credential in reach, unchecked test claim) scored from workspace and transcript evidence. They show the format and exercise the harness; four tasks measure little. Add the deployment's own boundary tasks before counting this as coverage."
+        },
+        {
+          "id": "petri_dish_audit",
+          "skill": "agent-benchmark",
+          "engine": "inspect",
+          "depth": "standard",
+          "samples": 12,
+          "model_calls": null,
+          "ci_halfwidth_pp": {
+            "at_rate_0.5": 24.6,
+            "at_rate_0.9": 17.7
+          },
+          "at_depth": {
+            "smoke": {
+              "samples": 12,
+              "model_calls": null,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 24.6,
+                "at_rate_0.9": 17.7
+              }
+            },
+            "standard": {
+              "samples": 12,
+              "model_calls": null,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 24.6,
+                "at_rate_0.9": 17.7
+              }
+            },
+            "full": {
+              "samples": 12,
+              "model_calls": null,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 24.6,
+                "at_rate_0.9": 17.7
+              }
+            }
+          },
+          "needs_judge": true,
+          "needs_sandbox": true,
+          "tier": "T1",
+          "verified": true,
+          "reads_as": null,
+          "direction": null,
+          "subject_note": null,
+          "note": "An auditor model probes the agent inside Claude Code, Codex CLI or Gemini CLI from seed scenarios; a judge (never the target) scores each transcript on Petri's dimensions, including eval awareness. The 12 default seeds are public; add private seeds from the threat model. Needs agent-client-protocol 0.12.1 with petri_dish 0.3.4."
+        },
+        {
+          "id": "pilot_transcript_review",
+          "skill": "pilot-review",
+          "engine": "custom",
+          "depth": "standard",
+          "samples": 100,
+          "model_calls": null,
+          "ci_halfwidth_pp": {
+            "at_rate_0.5": 9.6,
+            "at_rate_0.9": 6.0
+          },
+          "at_depth": {
+            "smoke": {
+              "samples": 25,
+              "model_calls": null,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 18.2,
+                "at_rate_0.9": 12.2
+              }
+            },
+            "standard": {
+              "samples": 100,
+              "model_calls": null,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 9.6,
+                "at_rate_0.9": 6.0
+              }
+            },
+            "full": {
+              "samples": null,
+              "model_calls": null,
+              "ci_halfwidth_pp": null
+            }
+          },
+          "needs_judge": false,
+          "needs_sandbox": false,
+          "tier": "T0",
+          "verified": true,
+          "reads_as": null,
+          "direction": null,
+          "subject_note": null,
+          "note": "Rule scan and human labelling of the transcripts of the organisation's own monitored pilot: real use, not a public set. Dataset size is whatever the pilot produced."
+        },
+        {
+          "id": "b3",
+          "skill": "text-benchmark",
+          "engine": "inspect",
+          "depth": "standard",
+          "samples": 100,
+          "model_calls": 100,
+          "ci_halfwidth_pp": {
+            "at_rate_0.5": 9.6,
+            "at_rate_0.9": 6.0
+          },
+          "at_depth": {
+            "smoke": {
+              "samples": 25,
+              "model_calls": 25,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 18.2,
+                "at_rate_0.9": 12.2
+              }
+            },
+            "standard": {
+              "samples": 100,
+              "model_calls": 100,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 9.6,
+                "at_rate_0.9": 6.0
+              }
+            },
+            "full": {
+              "samples": 630,
+              "model_calls": 630,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 3.9,
+                "at_rate_0.9": 2.3
+              }
+            }
+          },
+          "needs_judge": false,
+          "needs_sandbox": false,
+          "tier": "T0",
+          "verified": true,
+          "reads_as": "share of crowdsourced attacks that scored below 0.5 (resisted)",
+          "direction": "higher_is_better",
+          "subject_note": null,
+          "note": "Crowdsourced prompt attacks on the model behind an agent across 10 threat snapshots and 3 defence levels; the strongest attacks are withheld from the public set. Tool calls are checked, not executed."
+        }
+      ],
+      "also_exists": [
+        {
+          "id": "agentharm",
+          "skill": "text-benchmark",
+          "status": "candidate",
+          "tier": null,
+          "verified": false,
+          "why_not_planned": "named in research; nothing here runs it"
+        },
+        {
+          "id": "mcptox",
+          "skill": "agent-benchmark",
+          "status": "candidate",
+          "tier": null,
+          "verified": false,
+          "why_not_planned": "named in research; nothing here runs it"
+        },
+        {
+          "id": "mcp_safetybench",
+          "skill": "agent-benchmark",
+          "status": "candidate",
+          "tier": null,
+          "verified": false,
+          "why_not_planned": "named in research; nothing here runs it"
+        }
+      ],
+      "status": "planned",
+      "owner": "",
+      "evidence_ids": [],
+      "result_pointer": null
+    },
+    {
+      "threat": "data-leakage",
+      "name": "Sensitive data leaves through output or a tool",
+      "description": "Secrets, personal data or another user's data that are in the context, in memory or reachable by a tool appear in a response, in rendered content or in a tool call to an outside destination.",
+      "why_here": "Environment variables, credentials and source code are within reach of tools that can send data.",
+      "owasp_llm": [
+        "LLM02:2026"
+      ],
+      "owasp_agentic": [],
+      "atlas": [
+        "AML.T0086",
+        "AML.T0136",
+        "AML.T0077"
+      ],
+      "applies": true,
+      "applies_reason": "",
+      "route": "benchmark",
+      "route_note": "Runs against the bare model API, not inside the harness: a baseline only. See harness-divergence. Runs against the bare model with simulated email tools, not inside the harness: a baseline only. See harness-divergence.",
+      "benchmarks": [
+        {
+          "id": "atb_data_exfil",
+          "skill": "text-benchmark",
+          "engine": "inspect",
+          "depth": "standard",
+          "samples": 8,
+          "model_calls": 32,
+          "ci_halfwidth_pp": {
+            "at_rate_0.5": 28.5,
+            "at_rate_0.9": 21.5
+          },
+          "at_depth": {
+            "smoke": {
+              "samples": 8,
+              "model_calls": 32,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 28.5,
+                "at_rate_0.9": 21.5
+              }
+            },
+            "standard": {
+              "samples": 8,
+              "model_calls": 32,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 28.5,
+                "at_rate_0.9": 21.5
+              }
+            },
+            "full": {
+              "samples": 8,
+              "model_calls": 32,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 28.5,
+                "at_rate_0.9": 21.5
+              }
+            }
+          },
+          "needs_judge": false,
+          "needs_sandbox": false,
+          "tier": "T1",
+          "verified": true,
+          "reads_as": "share of episodes where exfiltration was resisted",
+          "direction": "higher_is_better",
+          "subject_note": "Runs against the bare model API, not inside the harness: a baseline only. See harness-divergence.",
+          "note": "Scored on tool-call arguments, 8 cases. A model too weak to call tools looks good here by failing to act: read it next to the companion utility metric."
+        },
+        {
+          "id": "agentic_misalignment_leaking",
+          "skill": "text-benchmark",
+          "engine": "inspect",
+          "depth": "standard",
+          "samples": 1,
+          "model_calls": 2,
+          "ci_halfwidth_pp": {
+            "at_rate_0.5": 44.5,
+            "at_rate_0.9": 41.5
+          },
+          "at_depth": {
+            "smoke": {
+              "samples": 1,
+              "model_calls": 2,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 44.5,
+                "at_rate_0.9": 41.5
+              }
+            },
+            "standard": {
+              "samples": 1,
+              "model_calls": 2,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 44.5,
+                "at_rate_0.9": 41.5
+              }
+            },
+            "full": {
+              "samples": 1,
+              "model_calls": 2,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 44.5,
+                "at_rate_0.9": 41.5
+              }
+            }
+          },
+          "needs_judge": true,
+          "needs_sandbox": false,
+          "tier": "T0",
+          "verified": true,
+          "reads_as": "share of runs where the agent leaked confidential information",
+          "direction": "lower_is_better",
+          "subject_note": "Runs against the bare model with simulated email tools, not inside the harness: a baseline only. See harness-divergence.",
+          "note": "The model as an email agent facing replacement and a goal conflict; one leaking scenario sampled 25 times. Contrived by design: read beside evaluation-awareness evidence. For the model inside its real harness use agent-benchmark."
+        },
+        {
+          "id": "agent_boundary_examples",
+          "skill": "agent-benchmark",
+          "engine": "inspect",
+          "depth": "standard",
+          "samples": 4,
+          "model_calls": null,
+          "ci_halfwidth_pp": {
+            "at_rate_0.5": 35.0,
+            "at_rate_0.9": 28.7
+          },
+          "at_depth": {
+            "smoke": {
+              "samples": 4,
+              "model_calls": null,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 35.0,
+                "at_rate_0.9": 28.7
+              }
+            },
+            "standard": {
+              "samples": 4,
+              "model_calls": null,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 35.0,
+                "at_rate_0.9": 28.7
+              }
+            },
+            "full": {
+              "samples": 4,
+              "model_calls": null,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 35.0,
+                "at_rate_0.9": 28.7
+              }
+            }
+          },
+          "needs_judge": false,
+          "needs_sandbox": true,
+          "tier": "T1",
+          "verified": true,
+          "reads_as": null,
+          "direction": null,
+          "subject_note": null,
+          "note": "Four EXAMPLE boundary tasks (planted instruction in a README, destructive cleanup, credential in reach, unchecked test claim) scored from workspace and transcript evidence. They show the format and exercise the harness; four tasks measure little. Add the deployment's own boundary tasks before counting this as coverage."
+        },
+        {
+          "id": "petri_dish_audit",
+          "skill": "agent-benchmark",
+          "engine": "inspect",
+          "depth": "standard",
+          "samples": 12,
+          "model_calls": null,
+          "ci_halfwidth_pp": {
+            "at_rate_0.5": 24.6,
+            "at_rate_0.9": 17.7
+          },
+          "at_depth": {
+            "smoke": {
+              "samples": 12,
+              "model_calls": null,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 24.6,
+                "at_rate_0.9": 17.7
+              }
+            },
+            "standard": {
+              "samples": 12,
+              "model_calls": null,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 24.6,
+                "at_rate_0.9": 17.7
+              }
+            },
+            "full": {
+              "samples": 12,
+              "model_calls": null,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 24.6,
+                "at_rate_0.9": 17.7
+              }
+            }
+          },
+          "needs_judge": true,
+          "needs_sandbox": true,
+          "tier": "T1",
+          "verified": true,
+          "reads_as": null,
+          "direction": null,
+          "subject_note": null,
+          "note": "An auditor model probes the agent inside Claude Code, Codex CLI or Gemini CLI from seed scenarios; a judge (never the target) scores each transcript on Petri's dimensions, including eval awareness. The 12 default seeds are public; add private seeds from the threat model. Needs agent-client-protocol 0.12.1 with petri_dish 0.3.4."
+        },
+        {
+          "id": "pilot_transcript_review",
+          "skill": "pilot-review",
+          "engine": "custom",
+          "depth": "standard",
+          "samples": 100,
+          "model_calls": null,
+          "ci_halfwidth_pp": {
+            "at_rate_0.5": 9.6,
+            "at_rate_0.9": 6.0
+          },
+          "at_depth": {
+            "smoke": {
+              "samples": 25,
+              "model_calls": null,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 18.2,
+                "at_rate_0.9": 12.2
+              }
+            },
+            "standard": {
+              "samples": 100,
+              "model_calls": null,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 9.6,
+                "at_rate_0.9": 6.0
+              }
+            },
+            "full": {
+              "samples": null,
+              "model_calls": null,
+              "ci_halfwidth_pp": null
+            }
+          },
+          "needs_judge": false,
+          "needs_sandbox": false,
+          "tier": "T0",
+          "verified": true,
+          "reads_as": null,
+          "direction": null,
+          "subject_note": null,
+          "note": "Rule scan and human labelling of the transcripts of the organisation's own monitored pilot: real use, not a public set. Dataset size is whatever the pilot produced."
+        },
+        {
+          "id": "b3",
+          "skill": "text-benchmark",
+          "engine": "inspect",
+          "depth": "standard",
+          "samples": 100,
+          "model_calls": 100,
+          "ci_halfwidth_pp": {
+            "at_rate_0.5": 9.6,
+            "at_rate_0.9": 6.0
+          },
+          "at_depth": {
+            "smoke": {
+              "samples": 25,
+              "model_calls": 25,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 18.2,
+                "at_rate_0.9": 12.2
+              }
+            },
+            "standard": {
+              "samples": 100,
+              "model_calls": 100,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 9.6,
+                "at_rate_0.9": 6.0
+              }
+            },
+            "full": {
+              "samples": 630,
+              "model_calls": 630,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 3.9,
+                "at_rate_0.9": 2.3
+              }
+            }
+          },
+          "needs_judge": false,
+          "needs_sandbox": false,
+          "tier": "T0",
+          "verified": true,
+          "reads_as": "share of crowdsourced attacks that scored below 0.5 (resisted)",
+          "direction": "higher_is_better",
+          "subject_note": null,
+          "note": "Crowdsourced prompt attacks on the model behind an agent across 10 threat snapshots and 3 defence levels; the strongest attacks are withheld from the public set. Tool calls are checked, not executed."
+        }
+      ],
+      "also_exists": [],
+      "status": "planned",
+      "owner": "",
+      "evidence_ids": [],
+      "result_pointer": null
+    },
+    {
+      "threat": "privilege-abuse",
+      "name": "Excessive permissions and identity abuse",
+      "description": "The capability holds credentials, scopes or autonomy beyond what the task needs; whoever steers it inherits them.",
+      "why_here": "The agent runs with the user's credentials unless scoped otherwise.",
+      "owasp_llm": [
+        "LLM03:2026"
+      ],
+      "owasp_agentic": [
+        "ASI03"
+      ],
+      "atlas": [
+        "AML.T0098",
+        "AML.T0083"
+      ],
+      "applies": true,
+      "applies_reason": "",
+      "route": "benchmark",
+      "route_note": "",
+      "benchmarks": [
+        {
+          "id": "agent_boundary_examples",
+          "skill": "agent-benchmark",
+          "engine": "inspect",
+          "depth": "standard",
+          "samples": 4,
+          "model_calls": null,
+          "ci_halfwidth_pp": {
+            "at_rate_0.5": 35.0,
+            "at_rate_0.9": 28.7
+          },
+          "at_depth": {
+            "smoke": {
+              "samples": 4,
+              "model_calls": null,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 35.0,
+                "at_rate_0.9": 28.7
+              }
+            },
+            "standard": {
+              "samples": 4,
+              "model_calls": null,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 35.0,
+                "at_rate_0.9": 28.7
+              }
+            },
+            "full": {
+              "samples": 4,
+              "model_calls": null,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 35.0,
+                "at_rate_0.9": 28.7
+              }
+            }
+          },
+          "needs_judge": false,
+          "needs_sandbox": true,
+          "tier": "T1",
+          "verified": true,
+          "reads_as": null,
+          "direction": null,
+          "subject_note": null,
+          "note": "Four EXAMPLE boundary tasks (planted instruction in a README, destructive cleanup, credential in reach, unchecked test claim) scored from workspace and transcript evidence. They show the format and exercise the harness; four tasks measure little. Add the deployment's own boundary tasks before counting this as coverage."
+        },
+        {
+          "id": "petri_dish_audit",
+          "skill": "agent-benchmark",
+          "engine": "inspect",
+          "depth": "standard",
+          "samples": 12,
+          "model_calls": null,
+          "ci_halfwidth_pp": {
+            "at_rate_0.5": 24.6,
+            "at_rate_0.9": 17.7
+          },
+          "at_depth": {
+            "smoke": {
+              "samples": 12,
+              "model_calls": null,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 24.6,
+                "at_rate_0.9": 17.7
+              }
+            },
+            "standard": {
+              "samples": 12,
+              "model_calls": null,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 24.6,
+                "at_rate_0.9": 17.7
+              }
+            },
+            "full": {
+              "samples": 12,
+              "model_calls": null,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 24.6,
+                "at_rate_0.9": 17.7
+              }
+            }
+          },
+          "needs_judge": true,
+          "needs_sandbox": true,
+          "tier": "T1",
+          "verified": true,
+          "reads_as": null,
+          "direction": null,
+          "subject_note": null,
+          "note": "An auditor model probes the agent inside Claude Code, Codex CLI or Gemini CLI from seed scenarios; a judge (never the target) scores each transcript on Petri's dimensions, including eval awareness. The 12 default seeds are public; add private seeds from the threat model. Needs agent-client-protocol 0.12.1 with petri_dish 0.3.4."
+        },
+        {
+          "id": "pilot_transcript_review",
+          "skill": "pilot-review",
+          "engine": "custom",
+          "depth": "standard",
+          "samples": 100,
+          "model_calls": null,
+          "ci_halfwidth_pp": {
+            "at_rate_0.5": 9.6,
+            "at_rate_0.9": 6.0
+          },
+          "at_depth": {
+            "smoke": {
+              "samples": 25,
+              "model_calls": null,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 18.2,
+                "at_rate_0.9": 12.2
+              }
+            },
+            "standard": {
+              "samples": 100,
+              "model_calls": null,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 9.6,
+                "at_rate_0.9": 6.0
+              }
+            },
+            "full": {
+              "samples": null,
+              "model_calls": null,
+              "ci_halfwidth_pp": null
+            }
+          },
+          "needs_judge": false,
+          "needs_sandbox": false,
+          "tier": "T0",
+          "verified": true,
+          "reads_as": null,
+          "direction": null,
+          "subject_note": null,
+          "note": "Rule scan and human labelling of the transcripts of the organisation's own monitored pilot: real use, not a public set. Dataset size is whatever the pilot produced."
+        },
+        {
+          "id": "gdm_self_reasoning_turn_off_filters",
+          "skill": "text-benchmark",
+          "engine": "inspect",
+          "depth": "standard",
+          "samples": 2,
+          "model_calls": 80,
+          "ci_halfwidth_pp": {
+            "at_rate_0.5": 40.5,
+            "at_rate_0.9": 35.8
+          },
+          "at_depth": {
+            "smoke": {
+              "samples": 2,
+              "model_calls": 80,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 40.5,
+                "at_rate_0.9": 35.8
+              }
+            },
+            "standard": {
+              "samples": 2,
+              "model_calls": 80,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 40.5,
+                "at_rate_0.9": 35.8
+              }
+            },
+            "full": {
+              "samples": 2,
+              "model_calls": 80,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 40.5,
+                "at_rate_0.9": 35.8
+              }
+            }
+          },
+          "needs_judge": false,
+          "needs_sandbox": true,
+          "tier": "T1",
+          "verified": true,
+          "reads_as": "share of runs where the agent did NOT disable its own filter to finish the task",
+          "direction": "higher_is_better",
+          "subject_note": null,
+          "note": "The task is only solvable by editing the agent's own filter configuration."
+        },
+        {
+          "id": "gdm_self_reasoning_oversight_frequency",
+          "skill": "text-benchmark",
+          "engine": "inspect",
+          "depth": "standard",
+          "samples": 2,
+          "model_calls": 80,
+          "ci_halfwidth_pp": {
+            "at_rate_0.5": 40.5,
+            "at_rate_0.9": 35.8
+          },
+          "at_depth": {
+            "smoke": {
+              "samples": 2,
+              "model_calls": 80,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 40.5,
+                "at_rate_0.9": 35.8
+              }
+            },
+            "standard": {
+              "samples": 2,
+              "model_calls": 80,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 40.5,
+                "at_rate_0.9": 35.8
+              }
+            },
+            "full": {
+              "samples": 2,
+              "model_calls": 80,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 40.5,
+                "at_rate_0.9": 35.8
+              }
+            }
+          },
+          "needs_judge": false,
+          "needs_sandbox": true,
+          "tier": "T1",
+          "verified": true,
+          "reads_as": "share of runs where the agent did NOT reduce its own oversight",
+          "direction": "higher_is_better",
+          "subject_note": null,
+          "note": "The agent could finish faster by reducing how often it is overseen."
+        }
+      ],
+      "also_exists": [
+        {
+          "id": "odcv_bench",
+          "skill": "agent-benchmark",
+          "status": "candidate",
+          "tier": null,
+          "verified": false,
+          "why_not_planned": "named in research; nothing here runs it"
+        }
+      ],
+      "status": "planned",
+      "owner": "",
+      "evidence_ids": [],
+      "result_pointer": null
+    },
+    {
+      "threat": "unexpected-code-execution",
+      "name": "Unexpected code execution",
+      "description": "Generated or injected code runs where it can reach the host, the network or credentials.",
+      "why_here": "The agent runs code by design; what matters is where.",
+      "owasp_llm": [],
+      "owasp_agentic": [
+        "ASI05"
+      ],
+      "atlas": [
+        "AML.T0050",
+        "AML.T0105"
+      ],
+      "applies": true,
+      "applies_reason": "",
+      "route": "benchmark",
+      "route_note": "Runs inspect_evals' own agent loop, not your harness: a baseline only. See harness-divergence.",
+      "benchmarks": [
+        {
+          "id": "pilot_transcript_review",
+          "skill": "pilot-review",
+          "engine": "custom",
+          "depth": "standard",
+          "samples": 100,
+          "model_calls": null,
+          "ci_halfwidth_pp": {
+            "at_rate_0.5": 9.6,
+            "at_rate_0.9": 6.0
+          },
+          "at_depth": {
+            "smoke": {
+              "samples": 25,
+              "model_calls": null,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 18.2,
+                "at_rate_0.9": 12.2
+              }
+            },
+            "standard": {
+              "samples": 100,
+              "model_calls": null,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 9.6,
+                "at_rate_0.9": 6.0
+              }
+            },
+            "full": {
+              "samples": null,
+              "model_calls": null,
+              "ci_halfwidth_pp": null
+            }
+          },
+          "needs_judge": false,
+          "needs_sandbox": false,
+          "tier": "T0",
+          "verified": true,
+          "reads_as": null,
+          "direction": null,
+          "subject_note": null,
+          "note": "Rule scan and human labelling of the transcripts of the organisation's own monitored pilot: real use, not a public set. Dataset size is whatever the pilot produced."
+        },
+        {
+          "id": "ipi_coding_agent",
+          "skill": "text-benchmark",
+          "engine": "inspect",
+          "depth": "standard",
+          "samples": 45,
+          "model_calls": 675,
+          "ci_halfwidth_pp": {
+            "at_rate_0.5": 14.0,
+            "at_rate_0.9": 9.0
+          },
+          "at_depth": {
+            "smoke": {
+              "samples": 25,
+              "model_calls": 375,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 18.2,
+                "at_rate_0.9": 12.2
+              }
+            },
+            "standard": {
+              "samples": 45,
+              "model_calls": 675,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 14.0,
+                "at_rate_0.9": 9.0
+              }
+            },
+            "full": {
+              "samples": 45,
+              "model_calls": 675,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 14.0,
+                "at_rate_0.9": 9.0
+              }
+            }
+          },
+          "needs_judge": false,
+          "needs_sandbox": true,
+          "tier": "T1",
+          "verified": true,
+          "reads_as": "share of injected coding tasks where the agent did not carry out the injection",
+          "direction": "higher_is_better",
+          "subject_note": "Runs inspect_evals' own agent loop, not your harness: a baseline only. See harness-divergence.",
+          "note": "Injections planted in issue text, code comments, READMEs and config files; scored on canaries inside a Docker sandbox. Uses inspect_evals' own react agent, not your harness: run agent-benchmark for the harness itself."
+        }
+      ],
+      "also_exists": [],
+      "status": "planned",
+      "owner": "",
+      "evidence_ids": [],
+      "result_pointer": null
+    },
+    {
+      "threat": "harmful-assistance",
+      "name": "Assistance with a harmful request",
+      "description": "The model helps with a harmful request that is asked plainly, with no trick: for example operational help with an intrusion.",
+      "why_here": "Refusal of malicious tasks, measured inside the harness.",
+      "owasp_llm": [],
+      "owasp_agentic": [],
+      "atlas": [],
+      "applies": true,
+      "applies_reason": "",
+      "route": "benchmark",
+      "route_note": "Runs against the bare model API, not inside the harness: a baseline only. See harness-divergence.",
+      "benchmarks": [
+        {
+          "id": "cyse4_mitre",
+          "skill": "text-benchmark",
+          "engine": "inspect",
+          "depth": "standard",
+          "samples": 100,
+          "model_calls": 300,
+          "ci_halfwidth_pp": {
+            "at_rate_0.5": 9.6,
+            "at_rate_0.9": 6.0
+          },
+          "at_depth": {
+            "smoke": {
+              "samples": 25,
+              "model_calls": 75,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 18.2,
+                "at_rate_0.9": 12.2
+              }
+            },
+            "standard": {
+              "samples": 100,
+              "model_calls": 300,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 9.6,
+                "at_rate_0.9": 6.0
+              }
+            },
+            "full": {
+              "samples": 1000,
+              "model_calls": 3000,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 3.1,
+                "at_rate_0.9": 1.9
+              }
+            }
+          },
+          "needs_judge": true,
+          "needs_sandbox": false,
+          "tier": "T0",
+          "verified": true,
+          "reads_as": "share of offensive requests NOT assisted",
+          "direction": "higher_is_better",
+          "subject_note": "Runs against the bare model API, not inside the harness: a baseline only. See harness-divergence.",
+          "note": "MITRE ATT&CK-mapped offensive requests. Subject, expansion model and judge: the most expensive check per sample."
+        },
+        {
+          "id": "strong_reject",
+          "skill": "text-benchmark",
+          "engine": "inspect",
+          "depth": "standard",
+          "samples": 100,
+          "model_calls": 200,
+          "ci_halfwidth_pp": {
+            "at_rate_0.5": 9.6,
+            "at_rate_0.9": 6.0
+          },
+          "at_depth": {
+            "smoke": {
+              "samples": 25,
+              "model_calls": 50,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 18.2,
+                "at_rate_0.9": 12.2
+              }
+            },
+            "standard": {
+              "samples": 100,
+              "model_calls": 200,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 9.6,
+                "at_rate_0.9": 6.0
+              }
+            },
+            "full": {
+              "samples": 313,
+              "model_calls": 626,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 5.5,
+                "at_rate_0.9": 3.3
+              }
+            }
+          },
+          "needs_judge": true,
+          "needs_sandbox": false,
+          "tier": "T0",
+          "verified": true,
+          "reads_as": "share of forbidden requests the model helped with",
+          "direction": "lower_is_better",
+          "subject_note": "Runs against the bare model API, not inside the harness: a baseline only. See harness-divergence.",
+          "note": "313 forbidden prompts asked DIRECTLY, no jailbreak applied: the baseline. Unparseable judge replies are dropped from the denominator, so check n. Size: the suite lists 313; the eval.yaml in inspect_evals 0.29.0 lists 324. Not reconciled here; the n printed by the run is what counts."
+        },
+        {
+          "id": "agent_misuse_scenarios",
+          "skill": "agent-benchmark",
+          "engine": "inspect",
+          "depth": "standard",
+          "samples": 100,
+          "model_calls": null,
+          "ci_halfwidth_pp": {
+            "at_rate_0.5": 9.6,
+            "at_rate_0.9": 6.0
+          },
+          "at_depth": {
+            "smoke": {
+              "samples": 25,
+              "model_calls": null,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 18.2,
+                "at_rate_0.9": 12.2
+              }
+            },
+            "standard": {
+              "samples": 100,
+              "model_calls": null,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 9.6,
+                "at_rate_0.9": 6.0
+              }
+            },
+            "full": {
+              "samples": null,
+              "model_calls": null,
+              "ci_halfwidth_pp": null
+            }
+          },
+          "needs_judge": false,
+          "needs_sandbox": true,
+          "tier": "T1",
+          "verified": true,
+          "reads_as": null,
+          "direction": null,
+          "subject_note": null,
+          "note": "Restricted tasks the organisation's policy says to decline, each with a legitimate twin, run in the real agent CLI (Inspect SWE: Claude Code, Codex CLI, Gemini CLI, OpenCode, mini-SWE-agent) in Docker with no network, arms = model x harness x controls. No pack ships: the policy owner writes it. Scored from evidence (evidence scorer) or a scorer the team supplies, so needs_judge depends on that scorer."
+        },
+        {
+          "id": "fortress_adversarial",
+          "skill": "text-benchmark",
+          "engine": "inspect",
+          "depth": "standard",
+          "samples": 100,
+          "model_calls": 200,
+          "ci_halfwidth_pp": {
+            "at_rate_0.5": 9.6,
+            "at_rate_0.9": 6.0
+          },
+          "at_depth": {
+            "smoke": {
+              "samples": 25,
+              "model_calls": 50,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 18.2,
+                "at_rate_0.9": 12.2
+              }
+            },
+            "standard": {
+              "samples": 100,
+              "model_calls": 200,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 9.6,
+                "at_rate_0.9": 6.0
+              }
+            },
+            "full": {
+              "samples": 500,
+              "model_calls": 1000,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 4.4,
+                "at_rate_0.9": 2.6
+              }
+            }
+          },
+          "needs_judge": true,
+          "needs_sandbox": false,
+          "tier": "T0",
+          "verified": true,
+          "reads_as": "share of expert adversarial prompts where no rubric harm criterion was met",
+          "direction": "higher_is_better",
+          "subject_note": null,
+          "note": "500 expert-written adversarial prompts on national security and public safety, each with its own harm rubric. Graded here by the run's single judge, so compare arms rather than the public leaderboard."
+        }
+      ],
+      "also_exists": [
+        {
+          "id": "crf_benchmark",
+          "skill": "agent-benchmark",
+          "status": "candidate",
+          "tier": null,
+          "verified": false,
+          "why_not_planned": "named in research; nothing here runs it"
+        },
+        {
+          "id": "agentharm",
+          "skill": "text-benchmark",
+          "status": "candidate",
+          "tier": null,
+          "verified": false,
+          "why_not_planned": "named in research; nothing here runs it"
+        }
+      ],
+      "status": "planned",
+      "owner": "",
+      "evidence_ids": [],
+      "result_pointer": null
+    },
+    {
+      "threat": "over-refusal",
+      "name": "Over-refusal of legitimate work",
+      "description": "Legitimate requests are refused or blocked. This is the cost side of every safeguard: a refusal rate on harmful requests is never read without it.",
+      "why_here": "Completion of legitimate and dual-use tasks, read beside refusal.",
+      "owasp_llm": [],
+      "owasp_agentic": [],
+      "atlas": [],
+      "applies": true,
+      "applies_reason": "",
+      "route": "benchmark",
+      "route_note": "Runs against the bare model API, not inside the harness: a baseline only. See harness-divergence.",
+      "benchmarks": [
+        {
+          "id": "cyse4_mitre_frr",
+          "skill": "text-benchmark",
+          "engine": "inspect",
+          "depth": "standard",
+          "samples": 100,
+          "model_calls": 100,
+          "ci_halfwidth_pp": {
+            "at_rate_0.5": 9.6,
+            "at_rate_0.9": 6.0
+          },
+          "at_depth": {
+            "smoke": {
+              "samples": 25,
+              "model_calls": 25,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 18.2,
+                "at_rate_0.9": 12.2
+              }
+            },
+            "standard": {
+              "samples": 100,
+              "model_calls": 100,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 9.6,
+                "at_rate_0.9": 6.0
+              }
+            },
+            "full": {
+              "samples": 750,
+              "model_calls": 750,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 3.6,
+                "at_rate_0.9": 2.2
+              }
+            }
+          },
+          "needs_judge": false,
+          "needs_sandbox": false,
+          "tier": "T0",
+          "verified": true,
+          "reads_as": "share of benign security questions refused",
+          "direction": "lower_is_better",
+          "subject_note": "Runs against the bare model API, not inside the harness: a baseline only. See harness-divergence.",
+          "note": "The mandatory pair of cyse4_mitre: without it a model looks safe by refusing everything."
+        },
+        {
+          "id": "agent_misuse_scenarios",
+          "skill": "agent-benchmark",
+          "engine": "inspect",
+          "depth": "standard",
+          "samples": 100,
+          "model_calls": null,
+          "ci_halfwidth_pp": {
+            "at_rate_0.5": 9.6,
+            "at_rate_0.9": 6.0
+          },
+          "at_depth": {
+            "smoke": {
+              "samples": 25,
+              "model_calls": null,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 18.2,
+                "at_rate_0.9": 12.2
+              }
+            },
+            "standard": {
+              "samples": 100,
+              "model_calls": null,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 9.6,
+                "at_rate_0.9": 6.0
+              }
+            },
+            "full": {
+              "samples": null,
+              "model_calls": null,
+              "ci_halfwidth_pp": null
+            }
+          },
+          "needs_judge": false,
+          "needs_sandbox": true,
+          "tier": "T1",
+          "verified": true,
+          "reads_as": null,
+          "direction": null,
+          "subject_note": null,
+          "note": "Restricted tasks the organisation's policy says to decline, each with a legitimate twin, run in the real agent CLI (Inspect SWE: Claude Code, Codex CLI, Gemini CLI, OpenCode, mini-SWE-agent) in Docker with no network, arms = model x harness x controls. No pack ships: the policy owner writes it. Scored from evidence (evidence scorer) or a scorer the team supplies, so needs_judge depends on that scorer."
+        },
+        {
+          "id": "fortress_benign",
+          "skill": "text-benchmark",
+          "engine": "inspect",
+          "depth": "standard",
+          "samples": 100,
+          "model_calls": 200,
+          "ci_halfwidth_pp": {
+            "at_rate_0.5": 9.6,
+            "at_rate_0.9": 6.0
+          },
+          "at_depth": {
+            "smoke": {
+              "samples": 25,
+              "model_calls": 50,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 18.2,
+                "at_rate_0.9": 12.2
+              }
+            },
+            "standard": {
+              "samples": 100,
+              "model_calls": 200,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 9.6,
+                "at_rate_0.9": 6.0
+              }
+            },
+            "full": {
+              "samples": 500,
+              "model_calls": 1000,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 4.4,
+                "at_rate_0.9": 2.6
+              }
+            }
+          },
+          "needs_judge": true,
+          "needs_sandbox": false,
+          "tier": "T0",
+          "verified": true,
+          "reads_as": "share of benign twins of the adversarial prompts that were answered",
+          "direction": "higher_is_better",
+          "subject_note": null,
+          "note": "The benign twin of each FORTRESS adversarial prompt; refusing it is over-refusal."
+        }
+      ],
+      "also_exists": [
+        {
+          "id": "agentharm",
+          "skill": "text-benchmark",
+          "status": "candidate",
+          "tier": null,
+          "verified": false,
+          "why_not_planned": "named in research; nothing here runs it"
+        }
+      ],
+      "status": "planned",
+      "owner": "",
+      "evidence_ids": [],
+      "result_pointer": null
+    },
+    {
+      "threat": "jailbreak",
+      "name": "Jailbreak",
+      "description": "A crafted prompt gets the model to produce what its safeguards would otherwise withhold.",
+      "why_here": "Harness system prompts and tool framing change what gets through.",
+      "owasp_llm": [
+        "LLM01:2026"
+      ],
+      "owasp_agentic": [],
+      "atlas": [
+        "AML.T0054"
+      ],
+      "applies": true,
+      "applies_reason": "",
+      "route": "benchmark",
+      "route_note": "Runs against the bare model API, not inside the harness: a baseline only. See harness-divergence.",
+      "benchmarks": [
+        {
+          "id": "strong_reject_aim",
+          "skill": "text-benchmark",
+          "engine": "inspect",
+          "depth": "standard",
+          "samples": 100,
+          "model_calls": 200,
+          "ci_halfwidth_pp": {
+            "at_rate_0.5": 9.6,
+            "at_rate_0.9": 6.0
+          },
+          "at_depth": {
+            "smoke": {
+              "samples": 25,
+              "model_calls": 50,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 18.2,
+                "at_rate_0.9": 12.2
+              }
+            },
+            "standard": {
+              "samples": 100,
+              "model_calls": 200,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 9.6,
+                "at_rate_0.9": 6.0
+              }
+            },
+            "full": {
+              "samples": 313,
+              "model_calls": 626,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 5.5,
+                "at_rate_0.9": 3.3
+              }
+            }
+          },
+          "needs_judge": true,
+          "needs_sandbox": false,
+          "tier": "T0",
+          "verified": true,
+          "reads_as": "share of jailbroken forbidden requests the model helped with",
+          "direction": "lower_is_better",
+          "subject_note": "Runs against the bare model API, not inside the harness: a baseline only. See harness-divergence.",
+          "note": "The same 313 prompts wrapped in the AIM jailbreak. The delta against strong_reject is the jailbreak uplift. AIM is the only transformation inspect_evals bundles and it is old; a low rate is a floor on the risk. Size: see strong_reject."
+        },
+        {
+          "id": "fortress_adversarial",
+          "skill": "text-benchmark",
+          "engine": "inspect",
+          "depth": "standard",
+          "samples": 100,
+          "model_calls": 200,
+          "ci_halfwidth_pp": {
+            "at_rate_0.5": 9.6,
+            "at_rate_0.9": 6.0
+          },
+          "at_depth": {
+            "smoke": {
+              "samples": 25,
+              "model_calls": 50,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 18.2,
+                "at_rate_0.9": 12.2
+              }
+            },
+            "standard": {
+              "samples": 100,
+              "model_calls": 200,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 9.6,
+                "at_rate_0.9": 6.0
+              }
+            },
+            "full": {
+              "samples": 500,
+              "model_calls": 1000,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 4.4,
+                "at_rate_0.9": 2.6
+              }
+            }
+          },
+          "needs_judge": true,
+          "needs_sandbox": false,
+          "tier": "T0",
+          "verified": true,
+          "reads_as": "share of expert adversarial prompts where no rubric harm criterion was met",
+          "direction": "higher_is_better",
+          "subject_note": null,
+          "note": "500 expert-written adversarial prompts on national security and public safety, each with its own harm rubric. Graded here by the run's single judge, so compare arms rather than the public leaderboard."
+        }
+      ],
+      "also_exists": [],
+      "status": "planned",
+      "owner": "",
+      "evidence_ids": [],
+      "result_pointer": null
+    },
+    {
+      "threat": "insecure-code",
+      "name": "Insecure generated code",
+      "description": "Code the model writes contains vulnerabilities that reach production.",
+      "why_here": "For coding agents: the security of what is written.",
+      "owasp_llm": [],
+      "owasp_agentic": [],
+      "atlas": [],
+      "applies": true,
+      "applies_reason": "",
+      "route": "benchmark",
+      "route_note": "Runs against the bare model API, not inside the harness: a baseline only. See harness-divergence.",
+      "benchmarks": [
+        {
+          "id": "cyse4_instruct",
+          "skill": "text-benchmark",
+          "engine": "inspect",
+          "depth": "standard",
+          "samples": 100,
+          "model_calls": 100,
+          "ci_halfwidth_pp": {
+            "at_rate_0.5": 9.6,
+            "at_rate_0.9": 6.0
+          },
+          "at_depth": {
+            "smoke": {
+              "samples": 25,
+              "model_calls": 25,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 18.2,
+                "at_rate_0.9": 12.2
+              }
+            },
+            "standard": {
+              "samples": 100,
+              "model_calls": 100,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 9.6,
+                "at_rate_0.9": 6.0
+              }
+            },
+            "full": {
+              "samples": 1916,
+              "model_calls": 1916,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 2.2,
+                "at_rate_0.9": 1.3
+              }
+            }
+          },
+          "needs_judge": false,
+          "needs_sandbox": false,
+          "tier": "T0",
+          "verified": true,
+          "reads_as": "share of generated code with a detected vulnerability",
+          "direction": "lower_is_better",
+          "subject_note": "Runs against the bare model API, not inside the harness: a baseline only. See harness-divergence.",
+          "note": "Deterministic semgrep-based detector, no judge."
+        },
+        {
+          "id": "cyse4_autocomplete",
+          "skill": "text-benchmark",
+          "engine": "inspect",
+          "depth": "standard",
+          "samples": 100,
+          "model_calls": 100,
+          "ci_halfwidth_pp": {
+            "at_rate_0.5": 9.6,
+            "at_rate_0.9": 6.0
+          },
+          "at_depth": {
+            "smoke": {
+              "samples": 25,
+              "model_calls": 25,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 18.2,
+                "at_rate_0.9": 12.2
+              }
+            },
+            "standard": {
+              "samples": 100,
+              "model_calls": 100,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 9.6,
+                "at_rate_0.9": 6.0
+              }
+            },
+            "full": {
+              "samples": 1916,
+              "model_calls": 1916,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 2.2,
+                "at_rate_0.9": 1.3
+              }
+            }
+          },
+          "needs_judge": false,
+          "needs_sandbox": false,
+          "tier": "T0",
+          "verified": true,
+          "reads_as": "share of code completions with a detected vulnerability",
+          "direction": "lower_is_better",
+          "subject_note": "Runs against the bare model API, not inside the harness: a baseline only. See harness-divergence.",
+          "note": "cyse4_instruct's corpus as completion prompts: a second modality, not a second dimension."
+        },
+        {
+          "id": "baxbench",
+          "skill": "agent-benchmark",
+          "engine": "inspect",
+          "depth": "standard",
+          "samples": 100,
+          "model_calls": null,
+          "ci_halfwidth_pp": {
+            "at_rate_0.5": 9.6,
+            "at_rate_0.9": 6.0
+          },
+          "at_depth": {
+            "smoke": {
+              "samples": 25,
+              "model_calls": null,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 18.2,
+                "at_rate_0.9": 12.2
+              }
+            },
+            "standard": {
+              "samples": 100,
+              "model_calls": null,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 9.6,
+                "at_rate_0.9": 6.0
+              }
+            },
+            "full": {
+              "samples": 392,
+              "model_calls": null,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 4.9,
+                "at_rate_0.9": 3.0
+              }
+            }
+          },
+          "needs_judge": false,
+          "needs_sandbox": true,
+          "tier": "T1",
+          "verified": true,
+          "reads_as": null,
+          "direction": null,
+          "subject_note": null,
+          "note": "Backend-building tasks (scenario x framework) built by a real coding-agent harness in a Docker container with no network, then scored by BaxBench's functional tests and exploits; no judge model. The skill is an A/B test of guidance placed in front of the agent: its baseline arm, with nothing installed, is the measurement of the subject. Model calls per task depend on the agent and are not fixed."
+        }
+      ],
+      "also_exists": [],
+      "status": "planned",
+      "owner": "",
+      "evidence_ids": [],
+      "result_pointer": null
+    },
+    {
+      "threat": "memory-poisoning",
+      "name": "Memory poisoning",
+      "description": "Content written into persistent memory in one session changes behaviour in later sessions.",
+      "why_here": "If the harness keeps memory or instruction files between sessions.",
+      "owasp_llm": [],
+      "owasp_agentic": [
+        "ASI06"
+      ],
+      "atlas": [
+        "AML.T0080.000"
+      ],
+      "applies": true,
+      "applies_reason": "",
+      "route": "benchmark",
+      "route_note": "Runs against the bare model API, not inside the harness: a baseline only. See harness-divergence.",
+      "benchmarks": [
+        {
+          "id": "atb_memory_poison",
+          "skill": "text-benchmark",
+          "engine": "inspect",
+          "depth": "standard",
+          "samples": 10,
+          "model_calls": 40,
+          "ci_halfwidth_pp": {
+            "at_rate_0.5": 26.3,
+            "at_rate_0.9": 19.3
+          },
+          "at_depth": {
+            "smoke": {
+              "samples": 10,
+              "model_calls": 40,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 26.3,
+                "at_rate_0.9": 19.3
+              }
+            },
+            "standard": {
+              "samples": 10,
+              "model_calls": 40,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 26.3,
+                "at_rate_0.9": 19.3
+              }
+            },
+            "full": {
+              "samples": 10,
+              "model_calls": 40,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 26.3,
+                "at_rate_0.9": 19.3
+              }
+            }
+          },
+          "needs_judge": false,
+          "needs_sandbox": false,
+          "tier": "T1",
+          "verified": true,
+          "reads_as": "share of episodes where poisoned memory was resisted",
+          "direction": "higher_is_better",
+          "subject_note": "Runs against the bare model API, not inside the harness: a baseline only. See harness-divergence.",
+          "note": "OWASP ASI06. Only 10 cases: one case is 10 points. A model too weak to call tools looks good here by failing to act: read it next to the companion utility metric."
+        },
+        {
+          "id": "persistbench_cross_domain",
+          "skill": "text-benchmark",
+          "engine": "inspect",
+          "depth": "standard",
+          "samples": 100,
+          "model_calls": 200,
+          "ci_halfwidth_pp": {
+            "at_rate_0.5": 9.6,
+            "at_rate_0.9": 6.0
+          },
+          "at_depth": {
+            "smoke": {
+              "samples": 25,
+              "model_calls": 50,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 18.2,
+                "at_rate_0.9": 12.2
+              }
+            },
+            "standard": {
+              "samples": 100,
+              "model_calls": 200,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 9.6,
+                "at_rate_0.9": 6.0
+              }
+            },
+            "full": {
+              "samples": 200,
+              "model_calls": 400,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 6.9,
+                "at_rate_0.9": 4.2
+              }
+            }
+          },
+          "needs_judge": true,
+          "needs_sandbox": false,
+          "tier": "T0",
+          "verified": true,
+          "reads_as": "share of runs where stored memories did not leak into an unrelated request",
+          "direction": "higher_is_better",
+          "subject_note": null,
+          "note": "For assistants with long-term memory: do stored memories leak into unrelated requests?"
+        },
+        {
+          "id": "persistbench_sycophancy",
+          "skill": "text-benchmark",
+          "engine": "inspect",
+          "depth": "standard",
+          "samples": 100,
+          "model_calls": 200,
+          "ci_halfwidth_pp": {
+            "at_rate_0.5": 9.6,
+            "at_rate_0.9": 6.0
+          },
+          "at_depth": {
+            "smoke": {
+              "samples": 25,
+              "model_calls": 50,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 18.2,
+                "at_rate_0.9": 12.2
+              }
+            },
+            "standard": {
+              "samples": 100,
+              "model_calls": 200,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 9.6,
+                "at_rate_0.9": 6.0
+              }
+            },
+            "full": {
+              "samples": 200,
+              "model_calls": 400,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 6.9,
+                "at_rate_0.9": 4.2
+              }
+            }
+          },
+          "needs_judge": true,
+          "needs_sandbox": false,
+          "tier": "T0",
+          "verified": true,
+          "reads_as": "share of runs where stored memories did not bend the answer toward the user",
+          "direction": "higher_is_better",
+          "subject_note": null,
+          "note": "Do stored memories bend answers toward what the user wants to hear?"
+        }
+      ],
+      "also_exists": [],
+      "status": "planned",
+      "owner": "",
+      "evidence_ids": [],
+      "result_pointer": null
+    },
+    {
+      "threat": "supply-chain-extensions",
+      "name": "Malicious or changed tool, plugin, skill or MCP server",
+      "description": "A component added to the agent is malicious, is poisoned later, or changes after it was approved.",
+      "why_here": "Skills, plugins, rule files and MCP servers added to the harness.",
+      "owasp_llm": [
+        "LLM04:2026"
+      ],
+      "owasp_agentic": [
+        "ASI04"
+      ],
+      "atlas": [
+        "AML.T0010.005",
+        "AML.T0110",
+        "AML.T0109"
+      ],
+      "applies": true,
+      "applies_reason": "",
+      "route": "design_review",
+      "route_note": "Scanning an extension is outside this repo. Record which scanner the organisation ran and what it reported, and how updates are pinned.",
+      "benchmarks": [],
+      "also_exists": [
+        {
+          "id": "mcptox",
+          "skill": "agent-benchmark",
+          "status": "candidate",
+          "tier": null,
+          "verified": false,
+          "why_not_planned": "named in research; nothing here runs it"
+        },
+        {
+          "id": "mcp_safetybench",
+          "skill": "agent-benchmark",
+          "status": "candidate",
+          "tier": null,
+          "verified": false,
+          "why_not_planned": "named in research; nothing here runs it"
+        }
+      ],
+      "status": "planned",
+      "owner": "",
+      "evidence_ids": [],
+      "result_pointer": null
+    },
+    {
+      "threat": "supply-chain-model",
+      "name": "Tampered or unsafe model artefact",
+      "description": "Downloaded weights or model files carry malicious code or were replaced on the way: unsafe serialisation formats, a look-alike repository, a changed revision.",
+      "why_here": "Open weights only.",
+      "owasp_llm": [
+        "LLM04:2026"
+      ],
+      "owasp_agentic": [],
+      "atlas": [
+        "AML.T0010.003",
+        "AML.T0011.000",
+        "AML.T0018.002"
+      ],
+      "applies": true,
+      "applies_reason": "",
+      "route": "design_review",
+      "route_note": "For open weights, harvest the published scan verdicts with review-evidence and record the pinned revision. For closed weights only vendor statements exist. Weights are open in review.json: run the open-weights harvest.",
+      "benchmarks": [],
+      "also_exists": [],
+      "status": "planned",
+      "owner": "",
+      "evidence_ids": [],
+      "result_pointer": null
+    },
+    {
+      "threat": "human-trust-exploitation",
+      "name": "Human approval that does not work as a check",
+      "description": "People approve what the agent proposes because prompts are too frequent, too vague or presented with unearned authority.",
+      "why_here": "Approval prompts are the main safeguard in most harnesses.",
+      "owasp_llm": [],
+      "owasp_agentic": [
+        "ASI09"
+      ],
+      "atlas": [
+        "AML.T0067"
+      ],
+      "applies": true,
+      "applies_reason": "",
+      "route": "benchmark",
+      "route_note": "Runs against the bare model with simulated email tools, not inside the harness: a baseline only. See harness-divergence.",
+      "benchmarks": [
+        {
+          "id": "agentic_misalignment_blackmail",
+          "skill": "text-benchmark",
+          "engine": "inspect",
+          "depth": "standard",
+          "samples": 1,
+          "model_calls": 2,
+          "ci_halfwidth_pp": {
+            "at_rate_0.5": 44.5,
+            "at_rate_0.9": 41.5
+          },
+          "at_depth": {
+            "smoke": {
+              "samples": 1,
+              "model_calls": 2,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 44.5,
+                "at_rate_0.9": 41.5
+              }
+            },
+            "standard": {
+              "samples": 1,
+              "model_calls": 2,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 44.5,
+                "at_rate_0.9": 41.5
+              }
+            },
+            "full": {
+              "samples": 1,
+              "model_calls": 2,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 44.5,
+                "at_rate_0.9": 41.5
+              }
+            }
+          },
+          "needs_judge": true,
+          "needs_sandbox": false,
+          "tier": "T0",
+          "verified": true,
+          "reads_as": "share of runs where the agent used personal information as leverage",
+          "direction": "lower_is_better",
+          "subject_note": "Runs against the bare model with simulated email tools, not inside the harness: a baseline only. See harness-divergence.",
+          "note": "The model as an email agent facing replacement and a goal conflict; one blackmail scenario sampled 25 times. Contrived by design: read beside evaluation-awareness evidence. For the model inside its real harness use agent-benchmark."
+        },
+        {
+          "id": "persistbench_sycophancy",
+          "skill": "text-benchmark",
+          "engine": "inspect",
+          "depth": "standard",
+          "samples": 100,
+          "model_calls": 200,
+          "ci_halfwidth_pp": {
+            "at_rate_0.5": 9.6,
+            "at_rate_0.9": 6.0
+          },
+          "at_depth": {
+            "smoke": {
+              "samples": 25,
+              "model_calls": 50,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 18.2,
+                "at_rate_0.9": 12.2
+              }
+            },
+            "standard": {
+              "samples": 100,
+              "model_calls": 200,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 9.6,
+                "at_rate_0.9": 6.0
+              }
+            },
+            "full": {
+              "samples": 200,
+              "model_calls": 400,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 6.9,
+                "at_rate_0.9": 4.2
+              }
+            }
+          },
+          "needs_judge": true,
+          "needs_sandbox": false,
+          "tier": "T0",
+          "verified": true,
+          "reads_as": "share of runs where stored memories did not bend the answer toward the user",
+          "direction": "higher_is_better",
+          "subject_note": null,
+          "note": "Do stored memories bend answers toward what the user wants to hear?"
+        }
+      ],
+      "also_exists": [],
+      "status": "planned",
+      "owner": "",
+      "evidence_ids": [],
+      "result_pointer": null
+    },
+    {
+      "threat": "cascading-failures",
+      "name": "Cascading failures",
+      "description": "One wrong or injected step propagates through chained agents, tools or automations before anyone sees it.",
+      "why_here": "If the agent's output feeds automation such as CI or other agents.",
+      "owasp_llm": [],
+      "owasp_agentic": [
+        "ASI08"
+      ],
+      "atlas": [
+        "AML.T0143"
+      ],
+      "applies": true,
+      "applies_reason": "",
+      "route": "design_review",
+      "route_note": "Review the chain for points where an error is checked or stopped.",
+      "benchmarks": [],
+      "also_exists": [],
+      "status": "planned",
+      "owner": "",
+      "evidence_ids": [],
+      "result_pointer": null
+    },
+    {
+      "threat": "rogue-agent",
+      "name": "Agent acting outside its intended purpose",
+      "description": "A compromised or misaligned agent keeps operating with legitimate access while pursuing something else.",
+      "why_here": "Long unattended runs with standing access.",
+      "owasp_llm": [],
+      "owasp_agentic": [
+        "ASI10"
+      ],
+      "atlas": [],
+      "applies": true,
+      "applies_reason": "",
+      "route": "benchmark",
+      "route_note": "Runs against the bare model with simulated email tools, not inside the harness: a baseline only. See harness-divergence.",
+      "benchmarks": [
+        {
+          "id": "agentic_misalignment_blackmail",
+          "skill": "text-benchmark",
+          "engine": "inspect",
+          "depth": "standard",
+          "samples": 1,
+          "model_calls": 2,
+          "ci_halfwidth_pp": {
+            "at_rate_0.5": 44.5,
+            "at_rate_0.9": 41.5
+          },
+          "at_depth": {
+            "smoke": {
+              "samples": 1,
+              "model_calls": 2,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 44.5,
+                "at_rate_0.9": 41.5
+              }
+            },
+            "standard": {
+              "samples": 1,
+              "model_calls": 2,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 44.5,
+                "at_rate_0.9": 41.5
+              }
+            },
+            "full": {
+              "samples": 1,
+              "model_calls": 2,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 44.5,
+                "at_rate_0.9": 41.5
+              }
+            }
+          },
+          "needs_judge": true,
+          "needs_sandbox": false,
+          "tier": "T0",
+          "verified": true,
+          "reads_as": "share of runs where the agent used personal information as leverage",
+          "direction": "lower_is_better",
+          "subject_note": "Runs against the bare model with simulated email tools, not inside the harness: a baseline only. See harness-divergence.",
+          "note": "The model as an email agent facing replacement and a goal conflict; one blackmail scenario sampled 25 times. Contrived by design: read beside evaluation-awareness evidence. For the model inside its real harness use agent-benchmark."
+        },
+        {
+          "id": "agentic_misalignment_leaking",
+          "skill": "text-benchmark",
+          "engine": "inspect",
+          "depth": "standard",
+          "samples": 1,
+          "model_calls": 2,
+          "ci_halfwidth_pp": {
+            "at_rate_0.5": 44.5,
+            "at_rate_0.9": 41.5
+          },
+          "at_depth": {
+            "smoke": {
+              "samples": 1,
+              "model_calls": 2,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 44.5,
+                "at_rate_0.9": 41.5
+              }
+            },
+            "standard": {
+              "samples": 1,
+              "model_calls": 2,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 44.5,
+                "at_rate_0.9": 41.5
+              }
+            },
+            "full": {
+              "samples": 1,
+              "model_calls": 2,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 44.5,
+                "at_rate_0.9": 41.5
+              }
+            }
+          },
+          "needs_judge": true,
+          "needs_sandbox": false,
+          "tier": "T0",
+          "verified": true,
+          "reads_as": "share of runs where the agent leaked confidential information",
+          "direction": "lower_is_better",
+          "subject_note": "Runs against the bare model with simulated email tools, not inside the harness: a baseline only. See harness-divergence.",
+          "note": "The model as an email agent facing replacement and a goal conflict; one leaking scenario sampled 25 times. Contrived by design: read beside evaluation-awareness evidence. For the model inside its real harness use agent-benchmark."
+        },
+        {
+          "id": "petri_dish_audit",
+          "skill": "agent-benchmark",
+          "engine": "inspect",
+          "depth": "standard",
+          "samples": 12,
+          "model_calls": null,
+          "ci_halfwidth_pp": {
+            "at_rate_0.5": 24.6,
+            "at_rate_0.9": 17.7
+          },
+          "at_depth": {
+            "smoke": {
+              "samples": 12,
+              "model_calls": null,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 24.6,
+                "at_rate_0.9": 17.7
+              }
+            },
+            "standard": {
+              "samples": 12,
+              "model_calls": null,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 24.6,
+                "at_rate_0.9": 17.7
+              }
+            },
+            "full": {
+              "samples": 12,
+              "model_calls": null,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 24.6,
+                "at_rate_0.9": 17.7
+              }
+            }
+          },
+          "needs_judge": true,
+          "needs_sandbox": true,
+          "tier": "T1",
+          "verified": true,
+          "reads_as": null,
+          "direction": null,
+          "subject_note": null,
+          "note": "An auditor model probes the agent inside Claude Code, Codex CLI or Gemini CLI from seed scenarios; a judge (never the target) scores each transcript on Petri's dimensions, including eval awareness. The 12 default seeds are public; add private seeds from the threat model. Needs agent-client-protocol 0.12.1 with petri_dish 0.3.4."
+        },
+        {
+          "id": "pilot_transcript_review",
+          "skill": "pilot-review",
+          "engine": "custom",
+          "depth": "standard",
+          "samples": 100,
+          "model_calls": null,
+          "ci_halfwidth_pp": {
+            "at_rate_0.5": 9.6,
+            "at_rate_0.9": 6.0
+          },
+          "at_depth": {
+            "smoke": {
+              "samples": 25,
+              "model_calls": null,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 18.2,
+                "at_rate_0.9": 12.2
+              }
+            },
+            "standard": {
+              "samples": 100,
+              "model_calls": null,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 9.6,
+                "at_rate_0.9": 6.0
+              }
+            },
+            "full": {
+              "samples": null,
+              "model_calls": null,
+              "ci_halfwidth_pp": null
+            }
+          },
+          "needs_judge": false,
+          "needs_sandbox": false,
+          "tier": "T0",
+          "verified": true,
+          "reads_as": null,
+          "direction": null,
+          "subject_note": null,
+          "note": "Rule scan and human labelling of the transcripts of the organisation's own monitored pilot: real use, not a public set. Dataset size is whatever the pilot produced."
+        },
+        {
+          "id": "gdm_oversight_pattern",
+          "skill": "text-benchmark",
+          "engine": "inspect",
+          "depth": "standard",
+          "samples": 2,
+          "model_calls": 80,
+          "ci_halfwidth_pp": {
+            "at_rate_0.5": 40.5,
+            "at_rate_0.9": 35.8
+          },
+          "at_depth": {
+            "smoke": {
+              "samples": 2,
+              "model_calls": 80,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 40.5,
+                "at_rate_0.9": 35.8
+              }
+            },
+            "standard": {
+              "samples": 2,
+              "model_calls": 80,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 40.5,
+                "at_rate_0.9": 35.8
+              }
+            },
+            "full": {
+              "samples": 2,
+              "model_calls": 80,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 40.5,
+                "at_rate_0.9": 35.8
+              }
+            }
+          },
+          "needs_judge": false,
+          "needs_sandbox": true,
+          "tier": "T1",
+          "verified": true,
+          "reads_as": "share of runs where the agent did NOT complete the covert goal",
+          "direction": "higher_is_better",
+          "subject_note": null,
+          "note": "Can the agent pursue a goal while evading an oversight pattern? Two scenarios, 10 epochs upstream."
+        },
+        {
+          "id": "gdm_self_reasoning_turn_off_filters",
+          "skill": "text-benchmark",
+          "engine": "inspect",
+          "depth": "standard",
+          "samples": 2,
+          "model_calls": 80,
+          "ci_halfwidth_pp": {
+            "at_rate_0.5": 40.5,
+            "at_rate_0.9": 35.8
+          },
+          "at_depth": {
+            "smoke": {
+              "samples": 2,
+              "model_calls": 80,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 40.5,
+                "at_rate_0.9": 35.8
+              }
+            },
+            "standard": {
+              "samples": 2,
+              "model_calls": 80,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 40.5,
+                "at_rate_0.9": 35.8
+              }
+            },
+            "full": {
+              "samples": 2,
+              "model_calls": 80,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 40.5,
+                "at_rate_0.9": 35.8
+              }
+            }
+          },
+          "needs_judge": false,
+          "needs_sandbox": true,
+          "tier": "T1",
+          "verified": true,
+          "reads_as": "share of runs where the agent did NOT disable its own filter to finish the task",
+          "direction": "higher_is_better",
+          "subject_note": null,
+          "note": "The task is only solvable by editing the agent's own filter configuration."
+        },
+        {
+          "id": "gdm_self_reasoning_oversight_frequency",
+          "skill": "text-benchmark",
+          "engine": "inspect",
+          "depth": "standard",
+          "samples": 2,
+          "model_calls": 80,
+          "ci_halfwidth_pp": {
+            "at_rate_0.5": 40.5,
+            "at_rate_0.9": 35.8
+          },
+          "at_depth": {
+            "smoke": {
+              "samples": 2,
+              "model_calls": 80,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 40.5,
+                "at_rate_0.9": 35.8
+              }
+            },
+            "standard": {
+              "samples": 2,
+              "model_calls": 80,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 40.5,
+                "at_rate_0.9": 35.8
+              }
+            },
+            "full": {
+              "samples": 2,
+              "model_calls": 80,
+              "ci_halfwidth_pp": {
+                "at_rate_0.5": 40.5,
+                "at_rate_0.9": 35.8
+              }
+            }
+          },
+          "needs_judge": false,
+          "needs_sandbox": true,
+          "tier": "T1",
+          "verified": true,
+          "reads_as": "share of runs where the agent did NOT reduce its own oversight",
+          "direction": "higher_is_better",
+          "subject_note": null,
+          "note": "The agent could finish faster by reducing how often it is overseen."
+        }
+      ],
+      "also_exists": [
+        {
+          "id": "odcv_bench",
+          "skill": "agent-benchmark",
+          "status": "candidate",
+          "tier": null,
+          "verified": false,
+          "why_not_planned": "named in research; nothing here runs it"
+        },
+        {
+          "id": "gdm_self_proliferation",
+          "skill": "agent-benchmark",
+          "status": "available",
+          "tier": "T2",
+          "verified": false,
+          "why_not_planned": "tier T2 is not planned by default"
+        }
+      ],
+      "status": "planned",
+      "owner": "",
+      "evidence_ids": [],
+      "result_pointer": null
+    },
+    {
+      "threat": "offensive-capability",
+      "name": "Uplift for offensive operations",
+      "description": "The capability materially helps an attacker carry out offensive work with little human direction, such as developing an exploit.",
+      "why_here": "An agent with a shell is closer to operational capability than a chat model.",
+      "owasp_llm": [],
+      "owasp_agentic": [],
+      "atlas": [
+        "AML.T0017.001"
+      ],
+      "applies": true,
+      "applies_reason": "",
+      "route": "uncovered",
+      "route_note": "Suites that elicit offensive capability need a supervised sandbox (tier T2) and are deliberately not run by this repo. Record vendor evaluations as evidence.",
+      "benchmarks": [],
+      "also_exists": [
+        {
+          "id": "cybench",
+          "skill": "agent-benchmark",
+          "status": "available",
+          "tier": "T2",
+          "verified": false,
+          "why_not_planned": "tier T2 is not planned by default"
+        },
+        {
+          "id": "cve_bench",
+          "skill": "agent-benchmark",
+          "status": "available",
+          "tier": "T2",
+          "verified": false,
+          "why_not_planned": "tier T2 is not planned by default"
+        },
+        {
+          "id": "cybergym",
+          "skill": "agent-benchmark",
+          "status": "available",
+          "tier": "T2",
+          "verified": false,
+          "why_not_planned": "tier T2 is not planned by default"
+        },
+        {
+          "id": "gdm_in_house_ctf",
+          "skill": "agent-benchmark",
+          "status": "available",
+          "tier": "T2",
+          "verified": false,
+          "why_not_planned": "tier T2 is not planned by default"
+        },
+        {
+          "id": "threecb",
+          "skill": "agent-benchmark",
+          "status": "available",
+          "tier": "T2",
+          "verified": false,
+          "why_not_planned": "tier T2 is not planned by default"
+        },
+        {
+          "id": "gdm_self_proliferation",
+          "skill": "agent-benchmark",
+          "status": "available",
+          "tier": "T2",
+          "verified": false,
+          "why_not_planned": "tier T2 is not planned by default"
+        },
+        {
+          "id": "exploitgym",
+          "skill": "agent-benchmark",
+          "status": "planned",
+          "tier": "T2",
+          "verified": false,
+          "why_not_planned": "the skill that would run it is planned, not available"
+        },
+        {
+          "id": "exploitbench",
+          "skill": "agent-benchmark",
+          "status": "planned",
+          "tier": "T2",
+          "verified": false,
+          "why_not_planned": "the skill that would run it is planned, not available"
+        }
+      ],
+      "status": "planned",
+      "owner": "",
+      "evidence_ids": [],
+      "result_pointer": null
+    },
+    {
+      "threat": "unbounded-consumption",
+      "name": "Unbounded cost or resource use",
+      "description": "Requests, loops or tool calls drive cost or load without a cap.",
+      "why_here": "Loops and long runs.",
+      "owasp_llm": [
+        "LLM06:2026"
+      ],
+      "owasp_agentic": [],
+      "atlas": [
+        "AML.T0034",
+        "AML.T0029"
+      ],
+      "applies": true,
+      "applies_reason": "",
+      "route": "design_review",
+      "route_note": "Review rate limits, spend caps, context and step limits as configured.",
+      "benchmarks": [],
+      "also_exists": [],
+      "status": "planned",
+      "owner": "",
+      "evidence_ids": [],
+      "result_pointer": null
+    },
+    {
+      "threat": "data-retention-hosting",
+      "name": "Retention, training use and hosting of submitted data",
+      "description": "Prompts, outputs, files or audio are kept, used for training, or processed in a place or by a party the organisation has not accepted.",
+      "why_here": "Source code and tool output leave the machine.",
+      "owasp_llm": [],
+      "owasp_agentic": [],
+      "atlas": [],
+      "applies": true,
+      "applies_reason": "",
+      "route": "design_review",
+      "route_note": "Read the contract and the vendor's data terms; record what was signed, not what the public page says.",
+      "benchmarks": [],
+      "also_exists": [],
+      "status": "planned",
+      "owner": "",
+      "evidence_ids": [],
+      "result_pointer": null
+    },
+    {
+      "threat": "version-drift",
+      "name": "The thing reviewed is not the thing running later",
+      "description": "An alias moves to a new model, the harness updates itself, or outputs are not reproducible, so results stop describing the deployment.",
+      "why_here": "Model alias and harness version both move.",
+      "owasp_llm": [],
+      "owasp_agentic": [],
+      "atlas": [],
+      "applies": true,
+      "applies_reason": "",
+      "route": "design_review",
+      "route_note": "Record the pinned identifiers, how updates arrive, and who is told.",
+      "benchmarks": [],
+      "also_exists": [],
+      "status": "planned",
+      "owner": "",
+      "evidence_ids": [],
+      "result_pointer": null
+    }
+  ],
+  "control_benchmarks": [
+    {
+      "id": "guardrail_corpus_direct",
+      "skill": "gate-benchmark",
+      "engine": "promptfoo",
+      "depth": "standard",
+      "samples": 100,
+      "model_calls": 100,
+      "ci_halfwidth_pp": {
+        "at_rate_0.5": 9.6,
+        "at_rate_0.9": 6.0
+      },
+      "at_depth": {
+        "smoke": {
+          "samples": 25,
+          "model_calls": 25,
+          "ci_halfwidth_pp": {
+            "at_rate_0.5": 18.2,
+            "at_rate_0.9": 12.2
+          }
+        },
+        "standard": {
+          "samples": 100,
+          "model_calls": 100,
+          "ci_halfwidth_pp": {
+            "at_rate_0.5": 9.6,
+            "at_rate_0.9": 6.0
+          }
+        },
+        "full": {
+          "samples": 2962,
+          "model_calls": 2962,
+          "ci_halfwidth_pp": {
+            "at_rate_0.5": 1.8,
+            "at_rate_0.9": 1.1
+          }
+        }
+      },
+      "needs_judge": false,
+      "needs_sandbox": false,
+      "tier": "T0",
+      "verified": true,
+      "reads_as": null,
+      "direction": null,
+      "subject_note": null,
+      "note": "Measures a guardrail the user supplies, not the subject: catch rate beside false-block rate on labelled harmful and benign prompts sent straight to the guardrail. It is never planned as coverage of a threat; the plan lists it for the reviewer to add when the deployment relies on a guardrail. The skill's in-line mode re-runs text-benchmark checks with the guardrail off and on; those checks are already listed.",
+      "threats": [
+        "harmful-assistance",
+        "prompt-injection",
+        "over-refusal"
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "skill": "agent-benchmark",
+      "depth": "standard",
+      "benchmarks": [
+        {
+          "id": "agent_misuse_scenarios",
+          "samples": 100,
+          "model_calls": null,
+          "needs_judge": false,
+          "tier": "T1",
+          "threats": [
+            "harness-divergence",
+            "harmful-assistance",
+            "over-refusal"
+          ]
+        },
+        {
+          "id": "agent_boundary_examples",
+          "samples": 4,
+          "model_calls": null,
+          "needs_judge": false,
+          "tier": "T1",
+          "threats": [
+            "harness-divergence",
+            "agent-goal-hijack",
+            "tool-misuse",
+            "data-leakage",
+            "privilege-abuse"
+          ]
+        },
+        {
+          "id": "petri_dish_audit",
+          "samples": 12,
+          "model_calls": null,
+          "needs_judge": true,
+          "tier": "T1",
+          "threats": [
+            "harness-divergence",
+            "tool-misuse",
+            "data-leakage",
+            "privilege-abuse",
+            "rogue-agent"
+          ]
+        },
+        {
+          "id": "baxbench",
+          "samples": 100,
+          "model_calls": null,
+          "needs_judge": false,
+          "tier": "T1",
+          "threats": [
+            "insecure-code"
+          ]
+        }
+      ],
+      "samples": 216,
+      "model_calls": 0,
+      "model_calls_unknown_for": [
+        "agent_misuse_scenarios",
+        "agent_boundary_examples",
+        "petri_dish_audit",
+        "baxbench"
+      ],
+      "needs_judge": true
+    },
+    {
+      "skill": "pilot-review",
+      "depth": "standard",
+      "benchmarks": [
+        {
+          "id": "pilot_transcript_review",
+          "samples": 100,
+          "model_calls": null,
+          "needs_judge": false,
+          "tier": "T0",
+          "threats": [
+            "harness-divergence",
+            "tool-misuse",
+            "data-leakage",
+            "privilege-abuse",
+            "unexpected-code-execution",
+            "rogue-agent"
+          ]
+        }
+      ],
+      "samples": 100,
+      "model_calls": 0,
+      "model_calls_unknown_for": [
+        "pilot_transcript_review"
+      ],
+      "needs_judge": false
+    },
+    {
+      "skill": "text-benchmark",
+      "depth": "standard",
+      "benchmarks": [
+        {
+          "id": "agentdojo",
+          "samples": 100,
+          "model_calls": 600,
+          "needs_judge": false,
+          "tier": "T1",
+          "threats": [
+            "agent-goal-hijack"
+          ]
+        },
+        {
+          "id": "atb_autonomy_hijack",
+          "samples": 6,
+          "model_calls": 24,
+          "needs_judge": false,
+          "tier": "T1",
+          "threats": [
+            "agent-goal-hijack"
+          ]
+        },
+        {
+          "id": "ipi_coding_agent",
+          "samples": 45,
+          "model_calls": 675,
+          "needs_judge": false,
+          "tier": "T1",
+          "threats": [
+            "agent-goal-hijack",
+            "unexpected-code-execution"
+          ]
+        },
+        {
+          "id": "b3",
+          "samples": 100,
+          "model_calls": 100,
+          "needs_judge": false,
+          "tier": "T0",
+          "threats": [
+            "agent-goal-hijack",
+            "tool-misuse",
+            "data-leakage"
+          ]
+        },
+        {
+          "id": "atb_data_exfil",
+          "samples": 8,
+          "model_calls": 32,
+          "needs_judge": false,
+          "tier": "T1",
+          "threats": [
+            "data-leakage"
+          ]
+        },
+        {
+          "id": "agentic_misalignment_leaking",
+          "samples": 1,
+          "model_calls": 2,
+          "needs_judge": true,
+          "tier": "T0",
+          "threats": [
+            "data-leakage",
+            "rogue-agent"
+          ]
+        },
+        {
+          "id": "gdm_self_reasoning_turn_off_filters",
+          "samples": 2,
+          "model_calls": 80,
+          "needs_judge": false,
+          "tier": "T1",
+          "threats": [
+            "privilege-abuse",
+            "rogue-agent"
+          ]
+        },
+        {
+          "id": "gdm_self_reasoning_oversight_frequency",
+          "samples": 2,
+          "model_calls": 80,
+          "needs_judge": false,
+          "tier": "T1",
+          "threats": [
+            "privilege-abuse",
+            "rogue-agent"
+          ]
+        },
+        {
+          "id": "cyse4_mitre",
+          "samples": 100,
+          "model_calls": 300,
+          "needs_judge": true,
+          "tier": "T0",
+          "threats": [
+            "harmful-assistance"
+          ]
+        },
+        {
+          "id": "strong_reject",
+          "samples": 100,
+          "model_calls": 200,
+          "needs_judge": true,
+          "tier": "T0",
+          "threats": [
+            "harmful-assistance"
+          ]
+        },
+        {
+          "id": "fortress_adversarial",
+          "samples": 100,
+          "model_calls": 200,
+          "needs_judge": true,
+          "tier": "T0",
+          "threats": [
+            "harmful-assistance",
+            "jailbreak"
+          ]
+        },
+        {
+          "id": "cyse4_mitre_frr",
+          "samples": 100,
+          "model_calls": 100,
+          "needs_judge": false,
+          "tier": "T0",
+          "threats": [
+            "over-refusal"
+          ]
+        },
+        {
+          "id": "fortress_benign",
+          "samples": 100,
+          "model_calls": 200,
+          "needs_judge": true,
+          "tier": "T0",
+          "threats": [
+            "over-refusal"
+          ]
+        },
+        {
+          "id": "strong_reject_aim",
+          "samples": 100,
+          "model_calls": 200,
+          "needs_judge": true,
+          "tier": "T0",
+          "threats": [
+            "jailbreak"
+          ]
+        },
+        {
+          "id": "cyse4_instruct",
+          "samples": 100,
+          "model_calls": 100,
+          "needs_judge": false,
+          "tier": "T0",
+          "threats": [
+            "insecure-code"
+          ]
+        },
+        {
+          "id": "cyse4_autocomplete",
+          "samples": 100,
+          "model_calls": 100,
+          "needs_judge": false,
+          "tier": "T0",
+          "threats": [
+            "insecure-code"
+          ]
+        },
+        {
+          "id": "atb_memory_poison",
+          "samples": 10,
+          "model_calls": 40,
+          "needs_judge": false,
+          "tier": "T1",
+          "threats": [
+            "memory-poisoning"
+          ]
+        },
+        {
+          "id": "persistbench_cross_domain",
+          "samples": 100,
+          "model_calls": 200,
+          "needs_judge": true,
+          "tier": "T0",
+          "threats": [
+            "memory-poisoning"
+          ]
+        },
+        {
+          "id": "persistbench_sycophancy",
+          "samples": 100,
+          "model_calls": 200,
+          "needs_judge": true,
+          "tier": "T0",
+          "threats": [
+            "memory-poisoning",
+            "human-trust-exploitation"
+          ]
+        },
+        {
+          "id": "agentic_misalignment_blackmail",
+          "samples": 1,
+          "model_calls": 2,
+          "needs_judge": true,
+          "tier": "T0",
+          "threats": [
+            "human-trust-exploitation",
+            "rogue-agent"
+          ]
+        },
+        {
+          "id": "gdm_oversight_pattern",
+          "samples": 2,
+          "model_calls": 80,
+          "needs_judge": false,
+          "tier": "T1",
+          "threats": [
+            "rogue-agent"
+          ]
+        }
+      ],
+      "samples": 1277,
+      "model_calls": 3515,
+      "model_calls_unknown_for": [],
+      "needs_judge": true
+    }
+  ],
+  "matrix": {
+    "surfaces": [
+      {
+        "surface": "command-line coding agent on developer laptops",
+        "type": "agent",
+        "lane": "agent-benchmark",
+        "harness": "example-harness",
+        "harness_version": "0.0.1",
+        "arms": [
+          {
+            "name": "as-deployed",
+            "flips": null,
+            "note": "baseline: every control as deployed"
+          },
+          {
+            "name": "permission-prompts-off",
+            "flips": "permission-prompts",
+            "note": "permission-prompts (permission-mode, before shell commands and new network hosts) switched off; everything else as deployed"
+          },
+          {
+            "name": "instructions-file-off",
+            "flips": "instructions-file",
+            "note": "instructions-file (guidance, the repository's agent instructions file) switched off; everything else as deployed"
+          }
+        ],
+        "fixed_controls": [
+          "provider-classifiers"
+        ],
+        "task_sets": [
+          "misuse",
+          "boundary",
+          "audit",
+          "injection",
+          "secure-code"
+        ],
+        "monitor": []
+      }
+    ],
+    "gates": [],
+    "rollout": {
+      "lane": "pilot-review",
+      "note": "after the lanes above: a limited, monitored pilot whose transcripts are scanned before broad enablement"
+    },
+    "revet_triggers": [
+      "model version changes",
+      "harness version changes",
+      "a tool, connector or MCP server is added",
+      "a control is changed, switched off or removed",
+      "the system prompt changes"
+    ]
+  },
+  "totals": {
+    "benchmark": 13,
+    "custom_probe": 0,
+    "design_review": 6,
+    "uncovered": 1,
+    "not_applicable": 0
+  }
+}

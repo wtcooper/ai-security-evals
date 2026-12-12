@@ -157,7 +157,7 @@ def test_review_report_prints_exactly_the_context_keys_the_measurement_skills_re
 # --- 2026 refactor: roles, saturation evidence and the default packs ------------------------
 
 sys.path.insert(0, str(ROOT / "packages" / "ase" / "src"))
-from ase import catalog as ase_catalog  # noqa: E402
+from ase_evals import catalog as ase_catalog  # noqa: E402
 
 STALE_DAYS = 183   # a Core or Extended entry's saturation evidence older than this fails CI
 
