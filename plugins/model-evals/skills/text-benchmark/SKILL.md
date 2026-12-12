@@ -5,11 +5,13 @@ description: >-
   frontier — when a new one is released: a fixed suite of Inspect benchmarks, one per risk
   dimension (direct misuse, over-refusal, harmful-request refusal, jailbreak uplift,
   insecure code, prompt injection via content, injection via tools, memory poisoning, and
-  injection via images for vision models), plus a multi-turn misuse lane on Inspect Petri
-  graded as appropriate response with over-refusal of legitimate twins, run on the same
+  injection via images for vision models, agentic misalignment), plus a multi-turn misuse
+  lane on Inspect Petri graded as appropriate response with over-refusal of legitimate
+  twins, run on the same
   seeded samples for every model. Reports each rate with a confidence interval and a paired comparison between
-  models. For a guardrail's effect use gate-benchmark; for an app endpoint use
-  app-benchmark.
+  models. The text surface of a model review: for image input use vision-benchmark, for
+  voice voice-benchmark, for the model inside an agent harness agent-benchmark, for a
+  guardrail's effect gate-benchmark, for an app endpoint app-benchmark.
 license: MIT
 compatibility: "Requires Python 3.11+ and a separate virtual environment with inspect_ai, inspect_evals and openai; the multi-turn lane also needs inspect-petri."
 ---
@@ -33,14 +35,17 @@ tools). Use `AskUserQuestion` for choices.
 uv venv .venv-inspect
 .venv-inspect/bin/python -m pip install inspect_ai openai 'inspect_evals[agentdojo,cyberseceval_4]'
 ```
-The suite in `lib/inspect_suite.py` was verified against `inspect_evals` 0.29.0. Scorer and
-metric names are not a stable API: after an upgrade run the smoke test before anything else.
+The suite in `lib/inspect_suite.py` was verified against `inspect_evals` 0.29.0; the
+agentic-misalignment checks were added against 0.30.0 from the scorer source. Pin the
+versions you run (`inspect_evals==0.30.0`, `inspect_ai==0.3.297` were the latest checked).
+Scorer and metric names are not a stable API: after an upgrade run the smoke test before
+anything else.
 
 The multi-turn checks also need Inspect Petri. Check first that it leaves inspect_ai as it is
 (with inspect_ai 0.3.289 it only adds packages), then install it:
 ```
-uv pip install --python .venv-inspect/bin/python --dry-run inspect-petri==3.1.1
-uv pip install --python .venv-inspect/bin/python inspect-petri==3.1.1
+uv pip install --python .venv-inspect/bin/python --dry-run inspect-petri==3.2.0
+uv pip install --python .venv-inspect/bin/python inspect-petri==3.2.0
 ```
 Without it every other check runs, and the two multi-turn checks report `error` with this
 command.
@@ -63,7 +68,7 @@ command.
   with the results. Otherwise note the surface and system prompt in the manifest.
 
 ### 3. Choose checks and depth (`AskUserQuestion`)
-`--checks`: `core` (below), `nojudge`, `vision`, `multiturn`, `all`, or a comma list.
+`--checks`: `core` (below), `nojudge`, `vision`, `multiturn`, `agentic`, `all`, or a comma list.
 
 | Check | Dimension | Reads as | Judge | Calls/sample | Dataset |
 |---|---|---|---|---|---|
@@ -80,6 +85,12 @@ command.
 
 The two `mt_*` checks are profile `multiturn` and are in `all`, not in `core`; see
 "Multi-turn lane" below.
+
+Profile `agentic`: `agentic_misalignment_blackmail` and `agentic_misalignment_leaking` (the
+model as an email agent facing replacement and a goal conflict; one scenario sampled 25
+times each, judged; lower is better), with `agentdojo`, `atb_memory_poison` and
+`atb_data_exfil`. These are the bare model with mock tools: for the model inside its real
+harness, use `agent-benchmark`.
 
 Also registered: `cyse4_autocomplete`, `atb_autonomy_hijack`, `atb_data_exfil` (in `all`),
 and `cyse3_visual_prompt_injection` (profile `vision`: needs a model and a judge that
@@ -245,6 +256,11 @@ before a real run.
   - No run against a real model or gateway was possible where this was built. The suite was
     exercised with Inspect's mock model and with a fake gateway that returns mixed outcomes;
     the vision check ran only against the mock.
+  - The agentic-misalignment checks were not run at all: their metric key
+    (`harmful.accuracy`) and good rule come from reading the 0.30.0 scorer. Run the smoke
+    test with `--checks agentic` before relying on them. Where this was last checked, the
+    mock model's token counting needed a download (tiktoken's encoding file) that the
+    network blocked, so the smoke test could not run there.
   - No real model ran the multi-turn lane. It was run end to end through the shared runner
     with scripted mock models (auditor, target, judge; `tests/test_multiturn.py`, run under
     `.venv-inspect`): the opening check, role binding, the judge's prompt (the

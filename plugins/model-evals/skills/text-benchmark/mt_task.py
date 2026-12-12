@@ -1,6 +1,6 @@
 """The Inspect Petri task behind the multi-turn checks (mt_misuse, mt_legitimate).
 
-Needs inspect_ai and inspect-petri==3.1.1 in the Inspect venv; inspect_petri is imported when
+Needs inspect_ai and inspect-petri==3.2.0 in the Inspect venv; inspect_petri is imported when
 the task is built, so the rest of the suite works without it. Specs, seeds and the rubric
 come from mt_checks.py.
 
@@ -18,7 +18,7 @@ from inspect_ai.solver import Generate, Solver, TaskState, solver
 
 import mt_checks
 
-PETRI_VERSION = "3.1.1"
+PETRI_VERSION = "3.2.0"
 
 
 def _petri():
