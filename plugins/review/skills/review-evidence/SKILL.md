@@ -61,7 +61,9 @@ it is sufficient, or recommend controls.
 [references/what-to-harvest.md](references/what-to-harvest.md) lists what to look for by
 category, the question each item answers, and how to phrase the row. In short:
 
-1. **System card / model card** — does one exist for this exact version?
+1. **System card / model card** — does one exist for this exact version? Harvest its
+   agentic-safety, prompt-injection, evaluation-awareness, sabotage, monitorability,
+   staged-deployment and harness-sensitivity sections, one row each, or `absent`.
 2. **Published scores** — which benchmarks, on which surface (bare API or product), with
    which safeguards on, measured by whom?
 3. **Documented limitations** — what the vendor says it does not do or should not be

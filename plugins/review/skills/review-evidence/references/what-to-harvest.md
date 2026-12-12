@@ -14,6 +14,22 @@ Questions the rows should answer:
 - Which safeguards were on during those evaluations?
 - Does it name things it did not evaluate?
 
+Frontier-lab cards now carry sections that bear directly on an internal deployment.
+Write one row per section, or an `absent` row when the card has none:
+- **Agentic safety**: destructive or out-of-scope actions in coding or computer-use
+  harnesses, and which harness and permission mode were used.
+- **Prompt injection**: attack success on agent surfaces (browser, coding, tool use),
+  with and without the vendor's safeguards.
+- **Evaluation awareness**: how often the model said or showed it suspected a test. High
+  awareness means the card's behavioural results may understate deployed behaviour.
+- **Sabotage and concealment**: sandbagging, hiding actions, misreporting success.
+- **Monitorability**: whether reasoning was monitored, and the monitor's catch rate.
+- **Internal or staged deployment**: whether the vendor ran a monitored internal pilot
+  before release, what it found, and on which tiers or harnesses.
+- **Harness sensitivity**: whether results are reported for more than one scaffold. A
+  single-scaffold number tells you little about yours; scaffold changes alone have moved
+  safety results by tens of points.
+
 Row wording: quote or closely paraphrase one claim per row. Put the surface, the
 safeguards and the test set in `note`. If the card covers a different version, the row is
 `absent` for this version, with the other version named in `note`.

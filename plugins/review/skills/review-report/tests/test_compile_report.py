@@ -413,3 +413,42 @@ def test_cli_fails_only_when_review_json_is_unreadable(tmp_path, capsys):
                                         ({"k": False}, "k: no")])
 def test_show_never_hides_an_absent_value(value, text):
     assert cr.show(value) == text
+
+
+# --- surfaces, harnesses and stages -----------------------------------------------------------------
+
+def _agent_review():
+    return {"subject": {"name": "m", "version": "1"},
+            "surfaces": [{"name": "IDE agent", "type": "agent", "harness": "h", "harness_version": "2"}],
+            "controls": [{"id": "prompts", "kind": "permission-mode", "where": "harness",
+                          "state": "on", "toggle": True}],
+            "revet_triggers": ["model version changes"]}
+
+
+def _exp(arms, harness="h", version="2"):
+    return {"skill": "agent-benchmark", "label": "run1", "manifest": {"arms": arms, "model": {"id": "m"}},
+            "context": {"harness": harness, "harness_version": version}, "metrics": []}
+
+
+def test_matrix_coverage_marks_each_arm():
+    matrix = {"surfaces": [{"surface": "IDE agent", "lane": "agent-benchmark", "harness": "h",
+                            "arms": [{"name": "as-deployed"}, {"name": "prompts-off"}]}]}
+    text = "\n".join(cr.matrix_coverage(matrix, [_exp(["as-deployed"])]))
+    assert "`as-deployed` | `run1`" in text
+    assert "`prompts-off` | no result" in text
+    assert "no surface × controls matrix" in cr.matrix_coverage({}, [])[0]
+
+
+def test_harness_sensitivity_names_an_unmeasured_harness_version():
+    text = "\n".join(cr.harness_sensitivity(_agent_review(), [_exp([], version="1")]))
+    assert "No experiment in harness h 2" in text
+    ok = "\n".join(cr.harness_sensitivity(_agent_review(), [_exp([])]))
+    assert "Every agent surface" in ok
+
+
+def test_decision_has_blank_stage_and_lists_revet_triggers():
+    decision = "\n".join(cr.sections_for_people(_agent_review())[0][1])
+    stage = next(ln for ln in decision.split("\n") if ln.startswith("- Stage"))
+    assert stage.endswith(": ")
+    assert "- model version changes" in decision
+    assert "IDE agent" in decision

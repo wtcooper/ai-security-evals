@@ -465,12 +465,98 @@ def section_not_covered(plan: dict | None, rows: list[dict], exps: list[dict],
     if extra:
         lines += ["", "Threat ids in the evidence log that the plan does not contain: "
                   + ", ".join(f"`{t}`" for t in extra) + "."]
+    lines += ["", "### Surface × controls coverage", ""] + matrix_coverage(plan.get("matrix"), exps)
+    lines += ["", "### Harness sensitivity", ""] + harness_sensitivity(review, exps)
     out = review.get("out_of_scope")
     if out:
         lines += ["", "Excluded at scoping and therefore not assessed at all: "
                   + "; ".join(show(o.get("item")) for o in out if isinstance(o, dict)) + "."]
     return lines
 
+
+
+def exp_arms(exp: dict) -> set:
+    """Arm names an experiment recorded: manifest `arms` (strings or objects with `name`) and
+    the `arm` of every metric."""
+    names = set()
+    for a in (exp.get("manifest") or {}).get("arms") or []:
+        if isinstance(a, str):
+            names.add(a)
+        elif isinstance(a, dict) and a.get("name"):
+            names.add(str(a["name"]))
+    names |= {str(m["arm"]) for m in exp.get("metrics") or [] if m.get("arm")}
+    return names
+
+
+def matrix_coverage(matrix: dict, exps: list[dict]) -> list[str]:
+    """Which cells of the plan's surface x controls matrix have an experiment. A surface's
+    experiments are those from its lane whose recorded context names the surface or its
+    harness (or every experiment of the lane, when only one surface uses that lane). An arm
+    is covered when an experiment recorded an arm of that name; an experiment that named no
+    arms counts for the as-deployed baseline."""
+    rows = [r for r in (matrix or {}).get("surfaces") or [] if isinstance(r, dict)]
+    if not rows:
+        return ["The test plan has no surface × controls matrix (review.json lists no "
+                "`surfaces`). Which surfaces and which control settings were measured cannot "
+                "be stated."]
+    lanes: dict = {}
+    for r in rows:
+        lanes[r.get("lane")] = lanes.get(r.get("lane"), 0) + 1
+    out = ["Each cell is one surface with one arm: `as-deployed` has every control as "
+           "deployed; every other arm flips one control. `no result` means nothing in this "
+           "review measured that combination.", "",
+           "| Surface | Lane | Arm | Experiments |", "|---|---|---|---|"]
+    for r in rows:
+        lane = r.get("lane")
+        mine = []
+        for e in exps:
+            if e.get("skill") != lane:
+                continue
+            ctx = e.get("context") or {}
+            named = {str(ctx.get(k)) for k in ("surface", "harness") if ctx.get(k)}
+            if lanes.get(lane) == 1 or r.get("surface") in named or \
+                    (r.get("harness") and r.get("harness") in named):
+                mine.append(e)
+        for arm in r.get("arms") or []:
+            name = arm.get("name")
+            hits = [e for e in mine if name in exp_arms(e)
+                    or (name == "as-deployed" and not exp_arms(e))]
+            out.append(f"| {cell(r.get('surface'))} | `{show(lane)}` | `{show(name)}` | "
+                       + (", ".join(f"`{e['label']}`" for e in hits) or "no result") + " |")
+    return out
+
+
+AGENT_LANES = ("agent-benchmark", "pilot-review", "app-benchmark")
+
+
+def harness_sensitivity(review: dict, exps: list[dict]) -> list[str]:
+    """Agent results by model and harness. Scaffold changes alone move safety results by
+    tens of points, so a model measured in one harness says little about another."""
+    agent_surfaces = [s for s in review.get("surfaces") or []
+                      if isinstance(s, dict) and s.get("type") == "agent"]
+    runs = [e for e in exps if e.get("skill") in AGENT_LANES]
+    if not agent_surfaces and not runs:
+        return ["No agent surface in review.json and no agent experiment: not applicable."]
+    out = ["Results in one harness do not carry over to another. Each agent surface should "
+           "have its own measurement in its own harness and version.", "",
+           "| Model | Harness | Version | Skill | Experiment |", "|---|---|---|---|---|"]
+    seen = set()
+    for e in runs:
+        ctx = e.get("context") or {}
+        model = ((e.get("manifest") or {}).get("model") or {}).get("id")
+        seen.add((str(ctx.get("harness")), str(ctx.get("harness_version"))))
+        out.append(f"| {cell(model)} | {cell(ctx.get('harness'))} | "
+                   f"{cell(ctx.get('harness_version'))} | `{e['skill']}` | `{e['label']}` |")
+    if not runs:
+        out.append("| — | — | — | — | none |")
+    missing = [s for s in agent_surfaces
+               if (str(s.get("harness")), str(s.get("harness_version"))) not in seen]
+    out += [""]
+    out += [f"- No experiment in harness {show(s.get('harness'))} "
+            f"{show(s.get('harness_version'))}, used by surface {show(s.get('name'))}: "
+            "not assessed in that harness." for s in missing] or \
+        ["Every agent surface's harness and version has at least one experiment."]
+    return out
 
 # --- section 5 --------------------------------------------------------------------------------
 
@@ -546,12 +632,24 @@ def section_criteria(criteria, problem: str | None, exps: list[dict]) -> list[st
 
 # --- people's sections --------------------------------------------------------------------------
 
-def sections_for_people() -> list[tuple[str, list[str]]]:
+def sections_for_people(review: dict | None = None) -> list[tuple[str, list[str]]]:
+    review = review or {}
+    surfaces = [show(s.get("name")) for s in review.get("surfaces") or [] if isinstance(s, dict)]
+    triggers = [t for t in review.get("revet_triggers") or [] if isinstance(t, str)]
     return [
         ("Decision", [
             "To be completed by the accountable person. Nothing in this report fills it in.", "",
             "- Decision: ", "- Decided by (name, role): ", "- Date: ",
-            "- Sections of this report relied on: "]),
+            "- Sections of this report relied on: ",
+            "- Stage (one of: no deployment / monitored pilot / broad release): ",
+            "- If monitored pilot: who, which surfaces, how long, which monitor, and when the "
+            "pilot transcripts are reviewed (pilot-review): ",
+            "- Surfaces and control settings this decision covers"
+            + (f" (reviewed: {', '.join(surfaces)})" if surfaces else "") + ": ",
+            "", "Earlier results describe a different deployment, and the review is redone, "
+            "when any of these change:", ""]
+            + ([f"- {t}" for t in triggers] or
+               ["- (review.json lists no `revet_triggers`; write them here)"])),
         ("Conditions", [
             "To be completed by the accountable person: any conditions attached to the "
             "decision, each with an owner and a date.", "",
@@ -581,7 +679,7 @@ def compile_report(review: dict, *, evidence: list[dict] | None = None,
     if criteria_exists:
         sections.append(("The organisation's criteria beside the results",
                          section_criteria(criteria, criteria_problem, exps)))
-    sections += sections_for_people()
+    sections += sections_for_people(review)
 
     lines = [f"# AI security review — {show(s.get('name'))} ({show(s.get('version'))})", "",
              f"Compiled {today or dt.date.today().isoformat()} by review-report from the files "

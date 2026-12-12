@@ -51,11 +51,16 @@ Inputs not named on the command line are looked for next to `review.json`.
    then the skill's own summary, unedited.
 4. **Threats not covered** — from the test plan: planned benchmarks with no result,
    probes and reviews nobody recorded, threats the plan leaves uncovered, threats ruled
-   out or never confirmed at scoping; then a table of every threat and its state.
+   out or never confirmed at scoping; then a table of every threat and its state; then
+   which cells of the surface × controls matrix have a result, and agent results by
+   model, harness and version, naming any agent surface whose harness was not measured.
 5. **The organisation's criteria beside the results** — only if `criteria.json` exists.
    Each criterion with who set it, when, before or after results, and the matching
    result beside it. The "Met?" column is empty.
-6. **Decision**, **Conditions**, **Sign-off** — blank.
+6. **Decision**, **Conditions**, **Sign-off** — blank. The decision has a blank stage
+   field (no deployment, monitored pilot or broad release, as frontier labs stage their
+   own internal deployments), the surfaces and control settings covered, and the
+   review's re-review triggers.
 
 Then a list of the input files with their hashes and the experiment folders read.
 
@@ -86,7 +91,9 @@ Read these to the reviewer, in this order:
    "Report check" items are the compiler's own: a summary that is missing, a manifest
    left unfinished, an experiment whose recorded context differs from `review.json`. A
    context difference means that result describes a different deployment.
-2. **Section 4.** Everything listed there was not assessed. In the table, `measured`
+2. **Section 4.** Everything listed there was not assessed. A matrix cell with
+   `no result` is a surface and control setting nobody measured; a harness or harness
+   version with no experiment means the agent results do not describe that surface. In the table, `measured`
    means a number exists on a public test set; it does not mean the threat is absent.
    `claims only` means the review rests on what a vendor or third party said.
 3. **Section 2, "Looked for and not found".**
