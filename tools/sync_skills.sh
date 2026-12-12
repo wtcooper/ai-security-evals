@@ -63,8 +63,11 @@ has image-generation-benchmark && vendor image-generation-benchmark manifest.py
 for s in gate-benchmark/modes/decision voice-benchmark vision-benchmark image-generation-benchmark; do
   has "$s" && vendor "$s" scorecard.py
 done
+# --- transcript rule scan: agent-benchmark's rule monitor and evidence checks, pilot-review ---
+for s in agent-benchmark pilot-review; do has "$s" && vendor "$s" transcript_rules.py; done
+
 # --- skills whose verdicts come from a judge: the second-judge check ---
-for s in voice-benchmark image-generation-benchmark agent-benchmark; do
+for s in voice-benchmark image-generation-benchmark agent-benchmark pilot-review; do
   has "$s" && vendor "$s" judgecheck.py
 done
 

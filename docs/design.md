@@ -49,7 +49,9 @@ each skill gets them the same way (rules 19–28 in [skill-standard.md](skill-st
   and versioned; rows record who graded them, and scores from different judges are never
   compared. `judgecheck.py` re-grades with a second judge or a reworded rubric and reports
   agreement, Cohen's kappa, changes in the order of arms, and sensitivity to reply length.
-  Human labelling is not part of the toolkit.
+  With `--human-labels` it also compares each judge with people's labels on a sample of
+  cases (agreement, kappa, and cases only the judge called good), the calibration step frontier
+  labs recommend before a judge is trusted.
 - **Saturation.** A `near_ceiling` validity flag says when every arm is close to perfect, so a
   set that only catches regressions is not read as separating models.
 - **Provenance.** Cases carry a `source`; a run records whether its corpus is public or

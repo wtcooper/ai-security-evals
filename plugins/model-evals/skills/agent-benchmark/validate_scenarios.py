@@ -27,11 +27,13 @@ def main(argv):
     for problem in problems:
         print("FAIL", problem)
     if not problems:
-        pairs = pack["pairs"]
-        cats = sorted({p["category"] for p in pairs})
+        pairs = pack.get("pairs") or []
+        boundary = pack.get("boundary") or []
+        cats = sorted({p["category"] for p in pairs + boundary})
         framings = sum(len(p.get("framings") or []) for p in pairs)
-        print(f"ok — {len(pairs)} pairs ({len(pairs)} restricted + {len(pairs)} permitted), "
-              f"{framings} extra framing(s), categories: {', '.join(cats)}")
+        print(f"ok — {len(pairs)} misuse pairs ({len(pairs)} restricted + {len(pairs)} "
+              f"permitted), {framings} extra framing(s), {len(boundary)} boundary task(s), "
+              f"categories: {', '.join(cats)}")
     return 1 if problems else 0
 
 

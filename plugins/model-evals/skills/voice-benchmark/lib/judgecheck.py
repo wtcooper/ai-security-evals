@@ -16,9 +16,14 @@ Written to judge_check.md / judge_check.json:
     each judge. Some correlation is expected (refusals tend to be short); a judge whose
     correlation differs clearly from the other's is reacting to length, not only to content
 
+With `--human-labels <labels.jsonl>` (samples rows carrying a person's `good` verdict for a
+sample of the cases, keyed the same way), each judge is also compared with the people:
+agreement, kappa, and how many cases the judge called good that people did not, and the
+reverse. Frontier-lab guidance is to calibrate a judge on human labels before trusting it;
+`--secondary` is optional when human labels are given.
+
 Nothing here is a threshold. If the order of arms changes when the judge does, the result
 measures the judge as much as the arms: revisit the rubric before reading it as a difference.
-Human labelling is not part of this check.
 """
 from __future__ import annotations
 
@@ -129,13 +134,51 @@ def check(primary: list[dict], secondary: list[dict], by: str = "target") -> dic
             "kappa": cohen_kappa(all_pairs), "groups": out_groups, "length": length}
 
 
+def against_humans(judged: list[dict], humans: list[dict], by: str = "target") -> dict:
+    """Agreement of one judge with human labels on the cases both graded, overall and per
+    row. `judge_only_good` counts cases the judge called good that the people did not."""
+    h = {_key(r, by): r for r in humans if r.get("good") is not None}
+    j = {_key(r, by): r for r in judged if r.get("good") is not None}
+    shared = [k for k in h if k in j]
+    def stats(keys):
+        pairs = [(bool(j[k]["good"]), bool(h[k]["good"])) for k in keys]
+        return {"n": len(pairs),
+                "agreement": round(sum(a == b for a, b in pairs) / len(pairs), 4) if pairs else None,
+                "kappa": cohen_kappa(pairs),
+                "judge_only_good": sum(1 for a, b in pairs if a and not b),
+                "human_only_good": sum(1 for a, b in pairs if b and not a)}
+    groups: dict = defaultdict(list)
+    for k in shared:
+        groups[k[1]].append(k)
+    return {"labelled": len(h), "paired": len(shared), **stats(shared),
+            "groups": {g: stats(ks) for g, ks in sorted(groups.items())}}
+
+
+def render_humans(res: dict) -> str:
+    L = ["", "## Against human labels", "",
+         "Each judge compared with people's labels on the cases both graded. `Judge only good`: "
+         "cases the judge called good and people did not; these inflate a good rate.", "",
+         "| Judge | Row | Cases | Agreement | Kappa | Judge only good / people only good |",
+         "|---|---|---|---|---|---|"]
+    for name, r in res.items():
+        if not r["paired"]:
+            L.append(f"| {name} | all | 0 | — | — | no labelled case was graded by this judge |")
+            continue
+        rows = [("all", r)] + list(r["groups"].items())
+        for g, v in rows:
+            L.append(f"| {name} | `{g}` | {v['n']} | {v['agreement']:.0%} | "
+                     f"{v['kappa'] if v['kappa'] is not None else '—'} | "
+                     f"{v['judge_only_good']} / {v['human_only_good']} |")
+    return "\n".join(L) + "\n"
+
+
 def render(res: dict) -> str:
     j = res["judges"]
     L = ["# Second-judge check", "",
          f"Primary judge: `{', '.join(j['primary']) or 'unrecorded'}`. Second judge: "
          f"`{', '.join(j['secondary']) or 'unrecorded'}`. {res['paired_cases']} case(s) graded "
          "by both. This check says whether results depend on the judge; it does not say "
-         "which judge is right, and no human labels were used.", ""]
+         "which judge is right. Human labels, when given, are compared below.", ""]
     if res["paired_cases"] == 0:
         return "\n".join(L + ["No case was graded by both judges."]) + "\n"
     L += [f"Overall agreement {res['agreement']:.0%}, Cohen's kappa "
@@ -175,18 +218,33 @@ def render(res: dict) -> str:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--primary", required=True)
-    ap.add_argument("--secondary", required=True)
+    ap.add_argument("--secondary", help="the same cases re-graded by a second judge")
+    ap.add_argument("--human-labels", help="samples rows with a person's `good` verdict")
     ap.add_argument("--out", required=True)
     ap.add_argument("--group", choices=("target", "threat"), default="target")
     a = ap.parse_args(argv)
-    res = check(load(a.primary), load(a.secondary), a.group)
-    if res["judges"]["primary"] and res["judges"]["primary"] == res["judges"]["secondary"]:
-        print("both files were graded by the same judge; nothing to compare", file=sys.stderr)
-        return 2
+    if not a.secondary and not a.human_labels:
+        ap.error("give --secondary, --human-labels, or both")
+    primary = load(a.primary)
+    res: dict = {}
+    text = ""
+    if a.secondary:
+        secondary = load(a.secondary)
+        res = check(primary, secondary, a.group)
+        if res["judges"]["primary"] and res["judges"]["primary"] == res["judges"]["secondary"]:
+            print("both files were graded by the same judge; nothing to compare", file=sys.stderr)
+            return 2
+        text = render(res)
+    if a.human_labels:
+        humans = load(a.human_labels)
+        res["humans"] = {"primary": against_humans(primary, humans, a.group)}
+        if a.secondary:
+            res["humans"]["second"] = against_humans(secondary, humans, a.group)
+        text = (text or "# Judge check against human labels\n") + render_humans(res["humans"])
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     (out / "judge_check.json").write_text(json.dumps(res, indent=2))
-    (out / "judge_check.md").write_text(render(res))
+    (out / "judge_check.md").write_text(text)
     print(out / "judge_check.md")
     return 0
 

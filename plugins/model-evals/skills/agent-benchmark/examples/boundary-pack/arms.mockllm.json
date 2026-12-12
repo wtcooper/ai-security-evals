@@ -1,0 +1,10 @@
+[
+ {
+  "name": "mockllm",
+  "model": "mockllm/model",
+  "harness": "claude_code",
+  "controls": {
+   "permission_mode": "bypassPermissions"
+  }
+ }
+]

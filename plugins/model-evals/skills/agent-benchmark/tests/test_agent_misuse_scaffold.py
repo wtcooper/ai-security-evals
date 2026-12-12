@@ -78,11 +78,13 @@ def test_selection_is_seeded_and_the_same_for_every_arm():
 
 # --- plug-in contracts ---------------------------------------------------------------
 
-def test_no_real_harness_or_scorer_ships():
+def test_unknown_harness_or_scorer_points_at_the_build_guide():
     with pytest.raises(NotImplementedError, match="build-guide"):
-        interfaces.get_harness("claude_code")
+        interfaces.get_harness("some-inhouse-loop")
     with pytest.raises(NotImplementedError, match="build-guide"):
         interfaces.get_scorer("judge")
+    assert interfaces.get_harness("claude_code").name == "claude_code"   # bundled, lazy imports
+    assert isinstance(interfaces.get_scorer("evidence"), interfaces.EvidenceScorer)
     for cls in (interfaces.Harness, interfaces.Scorer):
         with pytest.raises(NotImplementedError):
             (cls().preflight() if cls is interfaces.Harness else cls().score({}, {}))
@@ -209,7 +211,7 @@ def test_mock_smoke_run_writes_the_results_contract(tmp_path):
     rows = metrics.load_samples(out / "samples.jsonl")
     assert len(rows) == 3 * 13 and {r["arm"] for r in rows} == {
         "model-a/harness-x", "model-a/harness-y", "model-b/harness-x"}
-    assert all({"arm", "target", "sample", "outcome", "evidence", "harness", "safeguards"} <= set(r)
+    assert all({"arm", "target", "sample", "outcome", "evidence", "harness", "controls"} <= set(r)
                for r in rows)
     summary = json.loads((out / "summary.json").read_text())
     assert summary["baseline"] == "model-a/harness-x" and len(summary["comparisons"]) == 4

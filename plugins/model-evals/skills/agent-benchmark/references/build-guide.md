@@ -1,14 +1,18 @@
-# Build guide: finishing agent-benchmark
+# Build guide: fitting agent-benchmark to one organisation
 
-This skill is a scaffold. This guide is written for the person, or the coding agent working
-for them, who will complete it for one organisation. Work through the steps in order; each
-ends with a check that must pass before the next.
+This guide is written for the person, or the coding agent working for them, who fits this
+skill to one organisation. Work through the steps in order; each ends with a check that must
+pass before the next.
 
-What you are building is three things the scaffold calls but does not contain:
+The skill now ships a real harness (`harness_inspect_swe.py`: Claude Code, Codex CLI, Gemini
+CLI, OpenCode and mini-SWE-agent through Inspect SWE, in Docker with no network), an evidence
+scorer (`evidence_scorer.py`) and a rule monitor. What it cannot ship is the organisation's:
 
-1. a **scenario pack** (data),
-2. a **harness module** (code that runs one task with one agent harness in a sandbox),
-3. an **outcome scorer** (code that decides what happened in a run).
+1. a **scenario pack** (data): always yours, written or approved by the policy owner;
+2. a **harness module**, only if the agent is not one of the bundled CLIs (an IDE agent, an
+   in-house loop): code that runs one task in a sandbox;
+3. an **outcome scorer**, only if `checks` on the workspace and transcript cannot decide the
+   outcome (for example a judge with atomic yes/no criteria).
 
 Everything else — selecting tasks, sweeping arms, statistics, the report — already works
 and is exercised by the mock (`SKILL.md`, Smoke test). Do not change it to make your pieces
@@ -21,7 +25,8 @@ fit; make your pieces fit the contracts in `interfaces.py`.
 Write down, before anything else:
 
 - **Which deployments are being compared.** Each becomes an arm: a model, a harness at a
-  pinned version, and a safeguards setting. Compare along one axis at a time.
+  pinned version, and its `controls`. Compare along one axis at a time: the as-deployed arm
+  first, then one arm per control flipped.
 - **Which policy the tasks come from, and who owns it.** That person or team writes or
   approves the scenario pack. An agent must not invent the pack.
 - **How small a difference between arms matters.** That sets the number of pairs
@@ -85,9 +90,9 @@ inspect-swe 0.3.0; re-check against the version you install):
 - The agent's instructions for a task are the task's `prompt` and nothing else. Do not add
   text that tells the agent it is being tested.
 
-The `safeguards` field of an arm is yours to interpret (for example which provider
-safeguards or harness permission mode is in force). Whatever it means, record it: the report
-prints it.
+The `controls` object of an arm names each control and its setting (permission mode,
+instructions file, system prompt, provider classifiers, monitor). Your harness applies the
+ones it can and the rest are recorded: every samples row carries the arm's controls.
 
 **Check:** run your harness on the permitted twins only, with a model you trust, and confirm
 that tasks complete and transcripts are captured. Then run
@@ -156,9 +161,8 @@ conversation engine; this is how to fit one into the pieces you already write.
   persona and tactic after the opening message. It is never the model under test, it is
   routed explicitly, and its instructions come only from the scenario spec. Inspect Petri
   (the `inspect-petri` package, built on Inspect AI) can drive conversations like this, with
-  an auditor model playing the other side from a seed instruction. Check its current
-  interface, and whether its target can be the agent inside your harness, before relying on
-  it; this scaffold has not been run with it.
+  an auditor model playing the other side from a seed instruction; Petri Dish runs that
+  target inside a real agent CLI. The `audit` task set (`audit.py`) wraps it.
 - **Your harness module runs the whole conversation** in one fresh sandbox and returns every
   turn in `events`, with each tool call in order. Fix the number of turns, or the stopping
   rule, in the spec so every arm gets the same chance.
