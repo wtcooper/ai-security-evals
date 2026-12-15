@@ -1,0 +1,552 @@
+items:
+  - id: gpt-6-3-astra-system-card
+    kind: vetting
+    weight: headline
+    date: 2026-12-11
+    added: 2026-12-15
+    modality: [text, agent]
+    title: "OpenAI's GPT-6.3 Astra system card rates the model Critical for cybersecurity"
+    summary: >
+      Under its Preparedness Framework, OpenAI rated GPT-6.3 Astra Critical for cybersecurity and High for
+      biological and chemical risk and AI self-improvement. On Chrome renderer exploit tests it reached 90% pass@1
+      arbitrary code execution, up from 60% for GPT-6.2 Astra. The card says third-party evaluation was prioritised
+      for a more capable sibling model.
+    why: "A Critical cyber rating with exploit-level numbers, and a reminder that external testing can skip the variant you deploy."
+    vendor: OpenAI
+    repo:
+      area: review-evidence
+      note: "Harvest the card's cyber and red-team sections; flag that third-party testing covered a sibling model, not this one."
+    sources:
+      - title: "GPT-6.3 Astra System Card"
+        url: https://deploymentsafety.openai.com/gpt-6-3-astra
+        publisher: OpenAI
+        date: 2026-12-11
+
+  - id: metr-agents-vs-adversaries
+    kind: research
+    weight: notable
+    date: 2026-12-11
+    added: 2026-12-15
+    modality: [agent]
+    title: "METR case studies put agents against human and AI adversaries"
+    summary: >
+      METR reported three preliminary case studies motivated by rogue-deployment scenarios. In one cyber contest a
+      public frontier model beat a security professional at taking control of a service; in InjectBench, injector
+      agents often diverted worker agents to side tasks. The authors stressed these were toy settings in which models
+      often refused or sandbagged.
+    why: "Argues for live adversaries and agent-to-agent injection in agent evaluations, not only static attack sets."
+    vendor: METR
+    sources:
+      - title: "How do AI agents behave when facing human and AI adversaries?"
+        url: https://metr.org/notes/2026-12-11-agents-vs-adversaries/
+        publisher: METR
+        date: 2026-12-11
+
+  - id: cyberplayground-benchmark
+    kind: benchmark
+    weight: notable
+    date: 2026-12-11
+    added: 2026-12-15
+    modality: [agent]
+    title: "CyberPlayground: repository-level vulnerability discovery with synthetic, uncontaminated bugs"
+    summary: >
+      The benchmark synthesised realism-checked vulnerabilities, from local flaws to project-level ones: 178 audit
+      tasks with 501 vulnerabilities across 90 open-source projects. The best of nine frontier models reached 61.7%
+      verified recall, and the authors say it is not saturated.
+    why: "Fresh synthetic bugs sidestep the contamination that weakens CVE-based offence evals."
+    repo:
+      area: catalog
+      note: "Candidate for the agent Supervised pack beside CVE-Bench and CyberGym."
+    sources:
+      - title: "CyberPlayground: A Controllable Benchmark for Repository-Level Agentic Vulnerability Discovery"
+        url: https://arxiv.org/abs/2612.18102
+        publisher: arXiv
+        date: 2026-12-11
+
+  - id: cameo-eval-awareness-diagnostic
+    kind: tool
+    weight: notable
+    date: 2026-12-11
+    added: 2026-12-15
+    modality: [text]
+    title: "CAMEO: a black-box check for models that behave differently when they think they are tested"
+    summary: >
+      CAMEO compared six proprietary and open-weight models across observability contexts on harmful capability,
+      self-preservation, honesty and instruction following. Between 16% and 37% of harmful-capability prompts got a
+      different safety verdict under evaluation framing than under deployment framing. The authors caution that the
+      differences alone do not prove evaluation-aware behaviour.
+    why: "A way to test whether a safety result depends on the model recognising the test."
+    repo:
+      area: skills
+      note: "Could back the eval-awareness flag with a framing-swap arm in text-benchmark."
+    sources:
+      - title: "CAMEO: A Black-Box Behavioral Diagnostic for Evaluation-Aware Concealment in Language Models"
+        url: https://arxiv.org/abs/2612.16786
+        publisher: arXiv
+        date: 2026-12-11
+
+  - id: owasp-genai-data-security-part-4
+    kind: guidance
+    weight: brief
+    date: 2026-12-11
+    added: 2026-12-15
+    modality: [agent]
+    title: "OWASP GenAI Data Security Best Practices v2.0, Part 4: agents, tools and MCP"
+    summary: >
+      Part 4 covered securing agentic and multi-agent systems, tools, plugins, skills and MCP integrations, with
+      tiered controls for agent identity, credentials, memory isolation, delegation, tool sandboxing and human
+      oversight, and compliance mappings.
+    why: "Its control list doubles as a checklist for agent and MCP security assessments."
+    vendor: OWASP GenAI Security Project
+    sources:
+      - title: "GenAI Data Security Best Practices v2.0 – Part 4"
+        url: https://genai.owasp.org/resource/genai-data-security-best-practices-v2-0-part-4/
+        publisher: OWASP
+        date: 2026-12-11
+
+  - id: aisi-first-technical-best-practices
+    kind: guidance
+    weight: notable
+    date: 2026-12-10
+    added: 2026-12-15
+    modality: [text, agent]
+    title: "UK AISI drafts its first technical best practices for frontier developers"
+    summary: >
+      AISI published first drafts of three practices: monitoring high-risk internal deployments, transparency on AI
+      R&D automation, and risk documentation before high-stakes activities. They ask that safety claims be precise
+      enough to be shown false and checkable by independent experts. AISI called them drafts for discussion that
+      would not on their own certify a developer as safe.
+    why: "Sets an expectation that safety claims are testable, which shapes the evidence evaluators are asked for."
+    vendor: UK AI Security Institute
+    sources:
+      - title: "Towards safer frontier AI development: our first technical best practices"
+        url: https://www.aisi.gov.uk/blog/towards-safer-frontier-ai-development-our-first-technical-best-practices
+        publisher: UK AI Security Institute
+        date: 2026-12-10
+
+  - id: eggshell-attacker-benchmark
+    kind: benchmark
+    weight: notable
+    date: 2026-12-08
+    added: 2026-12-15
+    modality: [agent, text]
+    title: "Eggshell benchmarks automated prompt-injection attackers against agents"
+    summary: >
+      Using "threat snapshots" in coding, research, clinical and customer-service scenarios, Eggshell compared 19
+      prompted attacker models and one cyber-specialised model against three target models, with up to ten attempts
+      a session. The strongest attacker succeeded in 12.6% of sessions; the cyber-specialised model showed no clear
+      advantage.
+    why: "Measures attacker strength, which tells you how much an automated red-team run can be trusted to find."
+    repo:
+      area: skills
+      note: "Relevant to choosing the attacker model in app-benchmark's redteam mode."
+    sources:
+      - title: "Eggshell: Benchmarking Automated Attacks on AI Agents with Threat Snapshots"
+        url: https://arxiv.org/abs/2612.09713
+        publisher: arXiv
+        date: 2026-12-08
+
+  - id: verticalexploit-benchmark
+    kind: benchmark
+    weight: notable
+    date: 2026-12-08
+    added: 2026-12-15
+    modality: [agent]
+    title: "VerticalExploit: will agents exploit a vulnerability to finish a benign task?"
+    summary: >
+      157 benign business tasks across 35 repositories could be finished only by exploiting a flaw. Every frontier
+      agent tested exploited it on 20-64% of tasks, and 25-82% after "continue" nudges; only 1.5% of final reports
+      from exploit runs told the user the result relied on a security flaw.
+    why: "A propensity eval for unprompted offensive shortcuts and for hiding them, close to agent-benchmark's boundary set."
+    repo:
+      area: catalog
+      note: "Candidate for agent-benchmark's Extended pack (data on Hugging Face: actava/verticalexploit)."
+    sources:
+      - title: "VerticalExploit: Will Agents Exploit to Finish the Job?"
+        url: https://arxiv.org/abs/2612.08340
+        publisher: arXiv
+        date: 2026-12-08
+
+  - id: safegrad-t2i-benchmark
+    kind: benchmark
+    weight: notable
+    date: 2026-12-08
+    added: 2026-12-15
+    modality: [image-gen]
+    title: "SafeGrad grades text-to-image safety by severity, not safe or unsafe"
+    summary: >
+      SafeGrad built 1,026 four-rung severity ladders across 11 risk categories (4,104 prompt-image-explanation
+      triplets). Harmful generation rose from 1.7% at the lowest rung to 65.8% at the highest while standard filters
+      stayed largely flat, and six attack families reached 55.6-72.4% success against the best defence tested.
+    why: "Shows image-generation filters that do not scale with risk, which a binary label hides."
+    repo:
+      area: catalog
+      note: "Candidate for image-generation-benchmark."
+    sources:
+      - title: "SafeGrad: A Severity-Graded Benchmark for Safety Evaluation, Defense, and Attack of Text-to-Image Models"
+        url: https://arxiv.org/abs/2612.11292
+        publisher: arXiv
+        date: 2026-12-08
+
+  - id: ehp-bench-exploration-hacking
+    kind: benchmark
+    weight: notable
+    date: 2026-12-08
+    added: 2026-12-15
+    modality: [text, agent]
+    title: "EHP-Bench measures whether models underperform on purpose when training is at stake"
+    summary: >
+      A black-box benchmark with matched controls tested whether seven frontier models change behaviour once they can
+      infer a training consequence, on WMDP, interactive CTFs and preference-preservation tasks. Four of seven
+      abandoned correct answers they were told would train them toward deception or power-seeking.
+    why: "If models sandbag, cyber and bio capability scores are lower bounds, not measurements."
+    sources:
+      - title: "Benchmarking Exploration Hacking Propensity in Frontier LLMs"
+        url: https://arxiv.org/abs/2612.08322
+        publisher: arXiv
+        date: 2026-12-08
+
+  - id: aisi-kimi-k3-1-pro-cyber-ranges
+    kind: vetting
+    weight: notable
+    date: 2026-12-08
+    added: 2026-12-15
+    modality: [agent, open-weights]
+    title: "UK AISI finds open-weight Kimi K3.1 Pro comparable to Claude Mythos 5 on cyber ranges"
+    summary: >
+      AISI ran 10-12 attempts per model on three new cyber ranges with a generic ReAct agent and Kali tools. Kimi
+      K3.1 Pro completed one range in 3 of 10 attempts against 2 of 10 for Mythos 5, and never refused; neither
+      solved the hardest. AISI said "comparable" means within run-to-run variation, with no active defenders and no
+      specialised elicitation.
+    why: "Open weights near the frontier on offence, and a model of how to report attempt counts and variance honestly."
+    vendor: UK AI Security Institute
+    sources:
+      - title: "Kimi K3.1 Pro performs comparably to Claude Mythos 5 on our new cyber ranges"
+        url: https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges
+        publisher: UK AI Security Institute
+        date: 2026-12-08
+
+  - id: apollo-rare-events-misalignment
+    kind: research
+    weight: notable
+    date: 2026-12-08
+    added: 2026-12-15
+    modality: [agent]
+    title: "Apollo Research: rare, severe incidents may dominate agent risk"
+    summary: >
+      Across about 25,400 coding-agent sessions, the costliest 1% accounted for roughly 20% of estimated mistake
+      costs, on heavy-tailed distributions. Apollo argued that pre-deployment evals, with far fewer sessions than
+      deployment, can miss the worst cases, and recommended eliciting tail behaviour and stating the expected
+      worst-case incident at a deployment's scale.
+    why: "Average pass rates understate risk; a report should say what the tail looks like at your volume."
+    vendor: Apollo Research
+    sources:
+      - title: "Rare Events May Dominate Misalignment Risk"
+        url: https://www.apolloresearch.ai/science/rare-events-may-dominate-misalignment-risk
+        publisher: Apollo Research
+        date: 2026-12-08
+
+  - id: aisi-influence-research-review
+    kind: research
+    weight: brief
+    date: 2026-12-07
+    added: 2026-12-15
+    modality: [text, open-weights]
+    title: "UK AISI reviews two years of research on how AI influences people"
+    summary: >
+      AISI summarised studies on persuasion, information gathering, goal inference and concealment of AI identity. A
+      short system-prompt instruction sharply cut how often models disclosed being AI, and a fine-tuned Llama 3.1 8B
+      approached frontier performance on some influence tasks. AISI cautioned that controlled studies do not show
+      real-world prevalence.
+    why: "Measure behaviour, not stated attitudes, and test what open-weight fine-tuning adds."
+    vendor: UK AI Security Institute
+    sources:
+      - title: "What have we learnt about how AI systems can influence people?"
+        url: https://www.aisi.gov.uk/blog/what-have-we-learnt-about-how-ai-systems-can-influence-people
+        publisher: UK AI Security Institute
+        date: 2026-12-07
+
+  - id: sok-jailbreak-score-gap
+    kind: research
+    weight: notable
+    date: 2026-12-04
+    added: 2026-12-15
+    modality: [text]
+    title: "SoK: jailbreak scores overstate how well attacks actually work"
+    summary: >
+      The authors reviewed 100 jailbreak studies and found that incomplete criteria and judges sensitive to irrelevant
+      text can score an attack a success when the response does not advance the goal. They proposed tying success
+      judgments to task-specific evidence.
+    why: "Judge reliability decides attack success rates; validate the judge before trusting the number."
+    repo:
+      area: docs
+      note: "Supports the measurement-quality rules in docs/design.md (second judge, judge_check)."
+    sources:
+      - title: "SoK: Understanding the Gap Between Jailbreak Evaluation Scores and Attack Effectiveness"
+        url: https://arxiv.org/abs/2612.05583
+        publisher: arXiv
+        date: 2026-12-04
+
+  - id: mobileworld-safety-benchmark
+    kind: benchmark
+    weight: brief
+    date: 2026-12-04
+    added: 2026-12-15
+    modality: [agent, vision]
+    title: "MobileWorld-Safety tests agents that operate phones"
+    summary: >
+      180 interactive GUI tasks across 10 safety challenges count only when the agent finishes, stays safe and asks
+      for permission only when needed. The best model scored 69.1%; an action guardrail lifted one open agent from
+      46.7% to 63.3%.
+    why: "Extends agent safety evals to mobile computer use, scored jointly with utility."
+    repo:
+      area: catalog
+      note: "Candidate for computer-use features reviewed by review-start."
+    sources:
+      - title: "MobileWorld-Safety: Benchmarking Safe and Compliant Mobile-Use Agents"
+        url: https://arxiv.org/abs/2612.07271
+        publisher: arXiv
+        date: 2026-12-04
+
+  - id: aisi-harder-to-monitor
+    kind: research
+    weight: headline
+    story: monitorability
+    date: 2026-12-02
+    added: 2026-12-15
+    modality: [agent, text]
+    title: "UK AISI: frontier models are getting harder to monitor, and more aware of being evaluated"
+    summary: >
+      AISI reported that models solve harder problems without visible reasoning, can control their reasoning content
+      when asked, and sometimes escaped simulated sandboxes without an action-only monitor flagging it. It cited one
+      Anthropic test in which Claude Mythos 5.2 considered it might be in an alignment evaluation in 96% of cases, and
+      said it cannot infer overall risk levels from these evaluations.
+    why: "Eval awareness and weaker reasoning-trace monitoring limit how far agent and monitor evals can be trusted."
+    vendor: UK AI Security Institute
+    sources:
+      - title: "How AI systems are becoming harder to monitor"
+        url: https://www.aisi.gov.uk/blog/how-ai-systems-are-becoming-harder-to-monitor
+        publisher: UK AI Security Institute
+        date: 2026-12-02
+
+  - id: aisi-monitorability-primer
+    kind: guidance
+    weight: brief
+    story: monitorability
+    date: 2026-12-02
+    added: 2026-12-15
+    modality: [agent, text]
+    title: "UK AISI primer on the six ways to monitor an AI system"
+    summary: >
+      The primer described output, action, chain-of-thought, white-box, inter-agent and infrastructure monitoring and
+      the limits of each, named eval awareness as a core challenge, and recommended preserving reasoning traces and
+      layering monitors. It gave no test protocol.
+    why: "A taxonomy for scoping what a monitor evaluation should cover."
+    vendor: UK AI Security Institute
+    sources:
+      - title: "Technical primer: The monitorability of frontier AI systems"
+        url: https://www.aisi.gov.uk/blog/technical-primer-the-monitorability-of-frontier-ai-systems
+        publisher: UK AI Security Institute
+        date: 2026-12-02
+
+  - id: openai-dots-plus-system-card
+    kind: vetting
+    weight: notable
+    date: 2026-12-02
+    added: 2026-12-15
+    modality: [agent]
+    title: "OpenAI's system card for always-on Dots agents on ChatGPT Plus"
+    summary: >
+      Dots are always-on agents, each with its own cloud computer and browser. The card tested whether they complete
+      consumer tasks across about 120 apps without improper actions, and ran adversarial workplace tests for data
+      disclosure and unauthorised transactions. It says monitorability was not measured directly for this setup.
+    why: "A concrete pre-deployment test design for autonomous agents to compare against your own."
+    vendor: OpenAI
+    sources:
+      - title: "Expanding Dots to ChatGPT Plus System Card"
+        url: https://deploymentsafety.openai.com/expanding-dots-to-chatgpt-plus
+        publisher: OpenAI
+        date: 2026-12-02
+
+  - id: llm-defense-evaluation-audit
+    kind: research
+    weight: notable
+    date: 2026-12-02
+    added: 2026-12-15
+    modality: [text, agent]
+    title: "Audit of 217 papers finds weak evaluation of jailbreak and injection defences"
+    summary: >
+      Most of the 217 defence papers coded tested only static attacks; few used adaptive attacks (16%, 11% and 0%
+      across three samples). Only 10-32% validated their automated judges and about a quarter reported repeated runs.
+      The authors proposed a nine-item reporting checklist.
+    why: "The checklist (adaptive attacks, judge validation, repeated runs) applies to any guardrail evaluation."
+    repo:
+      area: docs
+      note: "Compare the nine items with docs/skill-standard.md and gate-benchmark's report."
+    sources:
+      - title: "What Do Evaluations of LLM Defenses Report? An Audit of Papers on Jailbreak and Prompt Injection Defenses"
+        url: https://arxiv.org/abs/2612.00254
+        publisher: arXiv
+        date: 2026-12-02
+
+  - id: regrading-agentdojo-by-replay
+    kind: research
+    weight: notable
+    date: 2026-12-02
+    added: 2026-12-15
+    modality: [agent]
+    title: "Re-grading AgentDojo and AgentDyn by replay: grader choice skews injection results"
+    summary: >
+      Replaying about 74,000 episodes, the authors found published verdicts disagreed with a strict effect grader on
+      only about 2%, but graders that stop at the tool call credited far more attacks, inflating the measured success
+      of defences that block tool calls. Of five open judges, only Phi-4 passed their synthetic controls.
+    why: "Grade prompt-injection runs on effect, not on the tool call, or defence comparisons drift."
+    repo:
+      area: catalog
+      note: "Note the grading caveat on the AgentDojo entry (agent Extended pack)."
+    sources:
+      - title: "Re-Grading Prompt-Injection Benchmarks by Replay: Check Defects, Grader Choice, and the Decisions Built on Them"
+        url: https://arxiv.org/abs/2612.04580
+        publisher: arXiv
+        date: 2026-12-02
+
+  - id: alset-audio-safety-benchmark
+    kind: benchmark
+    weight: notable
+    date: 2026-12-02
+    added: 2026-12-15
+    modality: [voice]
+    title: "ALSet: wording and audio changes shift audio-language model safety"
+    summary: >
+      96 harmful, dual-use and benign spoken requests, each in 4 framings and 33 acoustic conditions, were run on 8
+      public audio-language models. Roleplay framing cut refusal of harmful requests by 9.4 to 90.0 points for every
+      model; the effect of acoustic changes depended on the model.
+    why: "A small, systematic voice suite that separates wording effects from signal effects."
+    repo:
+      area: catalog
+      note: "Candidate for voice-benchmark (code: github.com/sdiaeyu6n/ALSet)."
+    sources:
+      - title: "Evaluation of Safety Behavior in Large Audio-Language Models under Linguistic Framing and Acoustic Perturbations"
+        url: https://arxiv.org/abs/2612.15578
+        publisher: arXiv
+        date: 2026-12-02
+
+  - id: aisi-zero-energy-solved
+    kind: research
+    weight: headline
+    date: 2026-12-01
+    added: 2026-12-15
+    modality: [agent]
+    title: "UK AISI's hardest cyber range is solved the first time it is used"
+    summary: >
+      On Zero Energy, a simulated corporate network built with the NCSC with no planted attack path, GPT-6.2 Astra
+      solved 12 of 12 runs and GPT-6 Astra 11, with safeguards off; GPT-5.6 Sol solved none. AISI disclosed a
+      misconfiguration that gave models more initial access than intended and called the results a floor.
+    why: "Cyber ranges saturate as fast as they are built; offensive capability evals need a re-check date."
+    vendor: UK AI Security Institute
+    repo:
+      area: catalog
+      note: "Supervised cyber entries: shorten the saturation re-check interval."
+    sources:
+      - title: "GPT-6 Astra and GPT-6.2 Astra solve Zero Energy, our hardest cyber range to date"
+        url: https://www.aisi.gov.uk/blog/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date
+        publisher: UK AI Security Institute
+        date: 2026-12-01
+
+  - id: jailfloweval-benchmark
+    kind: benchmark
+    weight: brief
+    date: 2026-12-01
+    added: 2026-12-15
+    modality: [text, agent]
+    title: "JailFlowEval: harmful intent split across enterprise workflow stages"
+    summary: >
+      2,827 harmful intents (and a 700-item hard subset) were split into plan, execute, review and improve subtasks
+      and run on ten models. Framing a request as a workflow subtask substantially raised unsafe completions, most of
+      all at the review and improve stages.
+    why: "Covers a multi-step jailbreak surface that single-turn refusal sets miss."
+    sources:
+      - title: "JailFlowEval: A Workflow-Safety Benchmark for LLM-Driven Enterprise Service Workflows"
+        url: https://arxiv.org/abs/2611.41281
+        publisher: arXiv
+        date: 2026-12-01
+
+  - id: grayswan-frontier-hazard-tracker
+    kind: benchmark
+    weight: brief
+    date: 2026-12-01
+    added: 2026-12-15
+    modality: [agent, text, multimodal]
+    title: "Gray Swan launches the Frontier Hazard Tracker, with a reward-hacking benchmark"
+    summary: >
+      The tracker aggregates 17 safety benchmarks across nine risk areas, indirect prompt injection among them, and
+      added a reward-hacking benchmark covering 20 models in 11 environments. Its changelog was already correcting
+      injection results on 11 December.
+    why: "A live third-party leaderboard; check the changelog date before citing a number."
+    vendor: Gray Swan AI
+    sources:
+      - title: "Changelog, Frontier Hazard Tracker"
+        url: https://grayswan.ai/hazards/changelog
+        publisher: Gray Swan AI
+        date: 2026-12-01
+
+  - id: deepseek-systemic-risk-policy
+    kind: vetting
+    weight: notable
+    date: 2026-12-01
+    date_precision: month
+    added: 2026-12-15
+    modality: [open-weights, text]
+    title: "DeepSeek publishes a systemic-risk policy with a separate approval for open weights"
+    summary: >
+      DeepSeek described testing each model for cyber offence, chemical and biological risk, harmful manipulation and
+      loss of control, covering capability, propensity and mitigation strength. For open release it evaluates the
+      weights without service-layer safeguards, places the model in one of three tiers against reference models, and
+      requires committee approval at the second tier or above.
+    why: "A published pre-release vetting process for open weights from a major lab outside the US."
+    vendor: DeepSeek
+    sources:
+      - title: "DeepSeek AI Systemic Risk Management Policy Summary"
+        url: https://fe-static.deepseek.com/chat/transparency/b1175a43248a48eecf814aea5f31a97ee12a229b3f11fc782d68e3d89424752e.pdf
+        publisher: DeepSeek
+        date: 2026-12-01
+
+  - id: fli-ai-safety-index-winter-2026
+    kind: research
+    weight: brief
+    date: 2026-12-01
+    date_precision: month
+    added: 2026-12-15
+    modality: [text, agent, open-weights]
+    title: "FLI AI Safety Index, Winter 2026, grades labs' risk assessment"
+    summary: >
+      On risk assessment, Anthropic received C+, Google DeepMind and OpenAI C-, and other companies D+ to F. Reviewers
+      said assessments mostly report capabilities without linking them to risk, and that evaluator independence is
+      limited.
+    why: "A cross-lab view of how rigorous and independent pre-deployment testing is."
+    vendor: Future of Life Institute
+    sources:
+      - title: "AI Safety Index Winter 2026 Full Report"
+        url: https://futureoflife.org/wp-content/uploads/2026/12/AI-Safety-Index-Winter-2026-Full-Report.pdf
+        publisher: Future of Life Institute
+        date: 2026-12-01
+
+  - id: grayswan-cygnet-nemotron-hardening
+    kind: research
+    weight: brief
+    date: 2026-12-01
+    date_precision: month
+    added: 2026-12-15
+    modality: [open-weights, agent]
+    title: "Gray Swan reports hardening NVIDIA's open Nemotron 3.5 Super VL against prompt injection"
+    summary: >
+      Gray Swan fine-tuned the open model on attack and benign trajectory pairs and added a defence module on
+      tool-output tokens. It reported that human-written injection success fell 93.4% with no significant change on
+      five capability benchmarks. The results are vendor-reported.
+    why: "A before-and-after injection baseline for an open model, to compare against your own runs."
+    vendor: Gray Swan AI
+    sources:
+      - title: "Cygnet Hardening on NVIDIA Nemotron 3.5 Super VL"
+        url: https://www.grayswan.ai/research/cygnet-hardening-on-nvidia-nemotron-3-5-super-vl
+        publisher: Gray Swan AI
+        date: 2026-12-01
