@@ -3,6 +3,10 @@
 Checked 12 December 2026. Refreshed each quarter, together with the catalog's `saturation`
 fields (`catalog/README.md`).
 
+The provider-by-provider detail (frameworks, latest cards, cyber evaluations, outside testers)
+is in [docs/frontier-vetting/](../frontier-vetting/README.md). This page keeps the summary and
+the saturation evidence behind the catalog.
+
 ## The frameworks
 
 The three largest labs each publish a framework that says which risks they measure before a
