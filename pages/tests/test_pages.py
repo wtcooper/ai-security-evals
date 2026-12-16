@@ -1,0 +1,97 @@
+"""Tests for the GitHub Pages build and the feed lint. Run: pytest pages/tests -q"""
+
+import re
+import sys
+import textwrap
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+
+import build  # noqa: E402
+import feed_lint  # noqa: E402
+
+
+def test_build_writes_every_page(tmp_path):
+    stats = build.build(tmp_path / "site")
+    for name in ("index.html", "guide.html", "benchmarks.html", "research.html", "feed.xml", ".nojekyll"):
+        assert (tmp_path / "site" / name).exists(), name
+    assert stats["items"] > 0 and stats["benchmarks"] > 0
+
+
+def test_every_item_and_benchmark_is_rendered(tmp_path):
+    build.build(tmp_path / "site")
+    research = (tmp_path / "site" / "research.html").read_text()
+    for it in build.load_feed():
+        assert f'id="{it["id"]}"' in research
+    bench = (tmp_path / "site" / "benchmarks.html").read_text()
+    assert bench.count("<tr data-surface") == len(build.load_catalog())
+
+
+def test_internal_links_resolve(tmp_path):
+    out = tmp_path / "site"
+    build.build(out)
+    for page in out.glob("*.html"):
+        for href in re.findall(r'(?:href|src)="([^"]+)"', page.read_text()):
+            if href.startswith(("http", "#", "mailto:")):
+                continue
+            target = href.split("#")[0]
+            assert (out / target).exists(), f"{page.name} links to missing {href}"
+
+
+def test_real_feed_is_lint_clean():
+    errors, _ = feed_lint.lint()
+    assert errors == []
+
+
+def _feed(tmp_path, body, overviews="days: {}\nweeks: {}\n"):
+    d = tmp_path / "feed"
+    d.mkdir()
+    (d / "2026-12.yaml").write_text(textwrap.dedent(body))
+    (d / "overviews.yaml").write_text(overviews)
+    return d
+
+
+GOOD = """
+  - id: a-thing
+    kind: benchmark
+    weight: notable
+    date: 2026-12-02
+    added: 2026-12-03
+    modality: [agent]
+    title: "A new agent benchmark"
+    summary: "It measures things."
+    sources:
+      - {title: T, url: "https://example.org/a", publisher: P, date: 2026-12-02}
+"""
+
+
+def test_lint_accepts_a_good_item(tmp_path):
+    d = _feed(tmp_path, "items:" + GOOD, "days:\n  2026-12-03: x\nweeks: {}\n")
+    errors, _ = feed_lint.lint(d, today=build._as_date("2026-12-03"))
+    assert errors == []
+
+
+def test_lint_catches_bad_items(tmp_path):
+    bad = GOOD.replace("kind: benchmark", "kind: rumour").replace("https://example.org/a", "https://news.ycombinator.com/item?id=1")
+    dup = GOOD.replace("https://example.org/a", "https://example.org/b")
+    early = GOOD.replace("id: a-thing", "id: b-thing").replace("added: 2026-12-03", "added: 2026-12-01").replace(
+        "A new agent benchmark", "Something else entirely").replace("https://example.org/a", "https://example.org/c")
+    d = _feed(tmp_path, "items:" + bad + dup + early)
+    errors, _ = feed_lint.lint(d, today=build._as_date("2026-12-03"))
+    text = "\n".join(errors)
+    assert "kind must be" in text
+    assert "is a lead, not a source" in text
+    assert "used 2 times" in text
+    assert "is before date" in text
+    assert "no day overview" in text
+
+
+def test_lint_caps_headlines(tmp_path):
+    items = ""
+    for n in range(4):
+        items += GOOD.replace("a-thing", f"thing-{n}").replace("notable", "headline").replace(
+            "https://example.org/a", f"https://example.org/{n}").replace("A new agent benchmark", f"Headline number {n} about {'x' * n * 9}")
+    d = _feed(tmp_path, "items:" + items, "days:\n  2026-12-03: x\nweeks: {}\n")
+    errors, _ = feed_lint.lint(d)
+    assert any("4 headlines" in e for e in errors)

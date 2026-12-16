@@ -23,6 +23,32 @@ The evidence, with dates and links, is in
 reinvent the harness: runs are Inspect tasks and logs, so anything Inspect can drive (models,
 agents in sandboxes, custom providers) fits.
 
+## How frontier labs vet models, and what this repo borrows
+
+Before a release, the larger labs follow much the same process: a published framework with
+risk domains (chemical and biological, cyber, AI R&D, loss of control) and capability
+thresholds; cheap screening, then deeper tests when it trips; capability measured with
+safeguards off and the safeguards tested separately; a cyber ladder from knowledge questions
+through CTFs to real-vulnerability and end-to-end scenarios; human and automated
+red-teaming; alignment and agentic-safety audits; outside testers such as UK AISI, US CAISI,
+METR and Apollo; and a system card recording the decision. Smaller and open-weight
+providers publish much less.
+
+This repo copies the parts that fit an enterprise's question ("is *this deployment*
+acceptable to us?"): per-surface packs as tiers of screening, controls on and off as paired
+arms, adaptive red-teaming, agent boundary and audit tests, eval-awareness flags, vendor
+cards read as evidence, and the measurement rules from Anthropic's November 2026
+[*Building strong safety evaluations*](https://www.anthropic.com/research/building-strong-safety-evaluations).
+It leaves out thresholds and organises by surface, not risk domain.
+
+| Read | For |
+|---|---|
+| [Overview and comparison](docs/frontier-vetting/README.md) | The common pattern, a side-by-side table, the mapping to this repo, and gaps |
+| [Anthropic](docs/frontier-vetting/anthropic.md) · [OpenAI](docs/frontier-vetting/openai.md) · [Google DeepMind](docs/frontier-vetting/google-deepmind.md) · [Meta](docs/frontier-vetting/meta.md) · [xAI](docs/frontier-vetting/xai.md) · [Microsoft](docs/frontier-vetting/microsoft.md) · [Amazon](docs/frontier-vetting/amazon.md) | Each lab's framework, latest card, cyber evaluations, red-teaming and outside testers |
+| [Mistral, Cohere, NVIDIA, DeepSeek, Qwen](docs/frontier-vetting/other-providers.md) | Providers that publish less, and what that means for a review |
+| [Government and third-party evaluators](docs/frontier-vetting/third-party-evaluators.md) | UK AISI, CAISI, METR, Apollo, Irregular, Gray Swan, Frontier Model Forum, EU Code of Practice |
+| [Anthropic on building evaluations](docs/frontier-vetting/anthropic-building-evals.md) | The ten November 2026 recommendations, Anvil and Siren, mapped to this repo |
+
 ## Quick start
 
 ```bash

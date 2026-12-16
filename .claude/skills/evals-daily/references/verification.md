@@ -1,0 +1,28 @@
+# Verifier checklist
+
+You are checking feed items before they are published. You were given only the items and
+this checklist. For **every item**, open **every source** yourself with the fetch tool (never
+rely on memory) and check:
+
+1. **Exists and matches.** The URL opens, the page is what the source `title` says, and the
+   `publisher` is right.
+2. **Date.** The item's `date` is the publication or first-release date the page shows
+   (`date_precision: month` only when the page gives no day), and it falls within the run's
+   window. For arXiv, the v1 date. For a repo or tool, its first release, not a later one.
+3. **Every claim.** Each fact, number and name in `title`, `summary` and `why` is on the page.
+   Nothing is stated more strongly than the source states it; hedges are kept; vendor-reported
+   results are labelled as such.
+4. **Placement.** `kind`, `modality` and `weight` fit `bar.md`'s definitions. No item
+   duplicates another in the batch or an existing feed item.
+5. **Repo suggestion.** If present, it follows from the item.
+
+Return JSON only:
+
+```json
+{"verifier": "independent",
+ "items": [{"id": "...", "verdict": "pass|fix|drop",
+            "findings": [{"field": "summary", "problem": "...", "evidence": "quote or fact from the page", "fix": "..."}]}]}
+```
+
+`fix` means a specific correction makes it right; `drop` means the item should not be published
+(source unreachable, outside the window, claim unsupported, duplicate).

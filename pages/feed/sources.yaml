@@ -1,0 +1,29 @@
+# Where the daily sweep looks. Leads (newsletters, aggregators, Hacker News) are for finding
+# things only; items cite the primary page. Add or drop entries freely.
+vetting:
+  - {name: OpenAI deployment safety hub, url: "https://deploymentsafety.openai.com/"}
+  - {name: Anthropic system cards, url: "https://www.anthropic.com/system-cards"}
+  - {name: Google DeepMind model cards, url: "https://deepmind.google/models/model-cards/"}
+  - {name: Meta AI safety, url: "https://ai.meta.com/"}
+  - {name: UK AI Security Institute, url: "https://www.aisi.gov.uk/blog"}
+  - {name: US CAISI (NIST), url: "https://www.nist.gov/caisi"}
+  - {name: METR, url: "https://metr.org/"}
+  - {name: Apollo Research, url: "https://www.apolloresearch.ai/"}
+  - {name: Irregular, url: "https://www.irregular.com/"}
+guidance:
+  - {name: OWASP GenAI Security Project, url: "https://genai.owasp.org/"}
+  - {name: MITRE ATLAS, url: "https://atlas.mitre.org/"}
+  - {name: NIST AI, url: "https://www.nist.gov/artificial-intelligence"}
+  - {name: CoSAI, url: "https://www.coalitionforsecureai.org/"}
+  - {name: Microsoft AI Red Team, url: "https://www.microsoft.com/en-us/security/blog/"}
+  - {name: Google Security Blog, url: "https://security.googleblog.com/"}
+benchmarks:
+  - {name: arXiv cs.CR recent, url: "https://arxiv.org/list/cs.CR/recent"}
+  - {name: inspect_evals, url: "https://github.com/UKGovernmentBEIS/inspect_evals"}
+  - {name: Hugging Face datasets, url: "https://huggingface.co/datasets"}
+  - {name: Gray Swan hazard tracker, url: "https://grayswan.ai/hazards/changelog"}
+tools:
+  - {name: Inspect AI releases, url: "https://github.com/UKGovernmentBEIS/inspect_ai/releases"}
+  - {name: promptfoo releases, url: "https://github.com/promptfoo/promptfoo/releases"}
+  - {name: PyRIT releases, url: "https://github.com/Azure/PyRIT/releases"}
+  - {name: garak releases, url: "https://github.com/NVIDIA/garak/releases"}

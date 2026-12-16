@@ -250,3 +250,6 @@ tools/corpus/sources/raw/mhj_multiturn.csv
 # per-skill secrets
 skills/**/.env
 .env
+
+# GitHub Pages build output (pages/build.py)
+_site/

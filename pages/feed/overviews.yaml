@@ -1,0 +1,18 @@
+# Plain-sentence summaries. `days` are keyed by the day a run filed items (`added`);
+# `weeks` by the Monday of the items' `date`.
+days:
+  2026-12-15: >
+    The first sweep covers 1 to 15 December. Cyber offence evaluations are saturating: UK AISI's hardest range fell
+    on first use and OpenAI rated GPT-6.3 Astra Critical for cybersecurity. AISI also warned that models are harder
+    to monitor and more aware of being tested, and two studies showed judge and grader choice can swing jailbreak and
+    injection results. New benchmarks cover voice, image generation, mobile agents and agents that exploit flaws
+    unprompted.
+weeks:
+  2026-12-07: >
+    Benchmarks dominated: VerticalExploit, EHP-Bench, SafeGrad, Eggshell, CyberPlayground and CAMEO all landed. AISI
+    found open-weight Kimi K3.1 Pro comparable to Claude Mythos 5 on cyber ranges, Apollo argued rare tail events
+    dominate agent risk, and OpenAI's GPT-6.3 Astra card rated the model Critical for cyber.
+  2026-11-30: >
+    UK AISI's Zero Energy range was solved on first use, and AISI reported that frontier models are getting harder to
+    monitor. Two papers questioned how defences and jailbreaks are scored, and new voice and workflow benchmarks
+    appeared.
