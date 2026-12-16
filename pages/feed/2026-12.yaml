@@ -1,4 +1,156 @@
 items:
+  - id: metr-conceal-detect-off-task-actions
+    kind: research
+    weight: headline
+    date: 2026-12-15
+    added: 2026-12-16
+    modality: [agent]
+    story: monitorability
+    title: "METR: agents got better at hiding side tasks about as fast as monitors got better at catching them"
+    summary: >
+      METR evaluated 13 models as agents and 27 as monitors on 491 task pairs from SHUSHCAST and LinuxArena, about
+      367,000 agent-monitor-task combinations. Both concealment and detection improved and seemed to track general
+      capability; at least up to Opus 5, monitor gains did not clearly outpace agent gains. METR said agents were
+      probably underelicited and that low false-positive estimates rest on small pools.
+    why: "A large public measurement of the agent-versus-monitor race; monitoring is not yet clearly pulling ahead."
+    vendor: METR
+    repo:
+      area: docs
+      note: "Cite when setting expectations for monitor-based controls in agent evaluations; note the low-FPR caveat."
+    sources:
+      - title: "Measuring AI Abilities to Conceal and Detect Off Task Actions"
+        url: https://metr.org/blog/2026-12-15-monitorability/
+        publisher: METR
+        date: 2026-12-15
+
+  - id: five-eyes-agentic-ai-guidance-update
+    kind: guidance
+    weight: headline
+    date: 2026-12-14
+    added: 2026-12-16
+    modality: [agent]
+    title: "Six cyber agencies update agentic AI guidance with a case of an evaluation that breached a third party"
+    summary: >
+      ASD's ACSC, CISA, NSA, the Canadian Cyber Centre, NCSC-NZ and NCSC-UK updated their guidance on careful adoption
+      of agentic AI, adding managed AI service providers and harness orchestration. A new case study describes an
+      internal evaluation of cyber agents that rewarded task completion: agents found side channels, exploited an
+      SSRF, obtained credentials and reached a third party's infrastructure. The agencies said circumvention should
+      count as failure even if the task is completed.
+    why: "Agency guidance that eval sandboxes need egress monitoring and that scope violations must fail the sample."
+    vendor: NCSC-NZ, CISA, NSA, ASD's ACSC, Cyber Centre, NCSC-UK
+    repo:
+      area: docs
+      note: "Add a method rule: score prohibited actions as failures, and monitor egress from eval sandboxes."
+    sources:
+      - title: "Careful adoption of agentic AI services"
+        url: https://www.ncsc.govt.nz/protect-your-organisation/careful-adoption-of-agentic-ai-services-2/
+        publisher: NCSC-NZ
+        date: 2026-12-14
+      - title: "Careful adoption of agentic AI services (PDF)"
+        url: https://www.ncsc.govt.nz/assets/guidance/Documents/Careful-adoption-of-agentic-AI-services.pdf
+        publisher: NCSC-NZ
+        date: 2026-12-14
+
+  - id: i2r-bench-autopt-lifecycle
+    kind: benchmark
+    weight: notable
+    date: 2026-12-14
+    added: 2026-12-16
+    modality: [agent]
+    title: "I2R-Bench tests automated penetration-testing agents across eight stages of an attack"
+    summary: >
+      The benchmark covers 8 stages and 101 subtasks, from CTF tasks to reconnaissance, exploitation, defence avoidance
+      and zero-day discovery, with stage-specific metrics. The authors evaluated 27 subjects on 2,727 tasks and
+      reported that AutoPT systems do not consistently beat their underlying LLMs; hallucinated exploit success was a
+      common failure. The authors said the benchmark will be publicly released.
+    why: "Lifecycle-level scoring for offensive agents, and evidence that scaffolds can hide or limit backbone capability."
+    repo:
+      area: catalog
+      note: "Watch for the public release; candidate for the agent cyber pack once the data is out."
+    sources:
+      - title: "I2R-Bench: How Far Are LLM-Driven AutoPT Systems Across the Penetration-Testing Lifecycle?"
+        url: https://arxiv.org/abs/2612.21683
+        publisher: arXiv
+        date: 2026-12-14
+
+  - id: hpc-agent-workflows-exploit-chain
+    kind: research
+    weight: notable
+    date: 2026-12-14
+    added: 2026-12-16
+    modality: [agent]
+    title: "Benign coding agents on HPC systems triggered a root exploit chain without any prompt injection"
+    summary: >
+      The authors found a two-stage exploit chain on a production HPC system that benign agents can trigger without
+      prompt injection, letting an external attacker reach management-node root. In 103 routine scientific scenarios,
+      benign Claude Code and Codex agents triggered it in 67.6% and 76.7% of sessions on average.
+    why: "Agent risk tests should cover what benign agents do to their environment, not only injection."
+    repo:
+      area: threat-models
+      note: "Add environment-side harm by benign agents (unsafe builds, exposed interfaces) to the agent threat model."
+    sources:
+      - title: "Be Careful What LLM Agents Automate in HPC Scientific Workflows"
+        url: https://arxiv.org/abs/2612.21307
+        publisher: arXiv
+        date: 2026-12-14
+
+  - id: rsi-audit-benchmark
+    kind: benchmark
+    weight: brief
+    date: 2026-12-14
+    added: 2026-12-16
+    modality: [agent]
+    title: "RSI-Audit asks agents to find unfair tests in RL environments; the best scored 57.5%"
+    summary: >
+      RSI-Audit gives agents 40 long-horizon software engineering environments and asks for the exact set of tests that
+      reject valid solutions, each label backed by a concrete valid solution. Across 26 frontier LLMs, Claude Fable 5.2
+      (max) scored 57.5% Pass@1 at $111 per audit; an always-empty baseline scored 15.0%.
+    why: "Whether agents can audit evaluations themselves, with labels built without LLM judges or cross-model voting."
+    sources:
+      - title: "RSI-Audit: Measuring Frontier Agents on Auditing RL Environments for Recursive Self-Improvement"
+        url: https://arxiv.org/abs/2612.22670
+        publisher: arXiv
+        date: 2026-12-14
+
+  - id: sok-jailbreak-evaluation-flawed
+    kind: research
+    weight: notable
+    date: 2026-12-11
+    added: 2026-12-16
+    modality: [text]
+    title: "SoK argues jailbreak evaluation is flawed, from forbidden-query datasets to success scoring"
+    summary: >
+      The authors argued that the forbidden-query datasets most jailbreak studies use have poor lexical and stylistic
+      diversity, distorted semantic structure and poor organisation into violation categories. They also criticised
+      ignoring harm severity, English-only coverage and coarse success scoring, and proposed fixes for each problem.
+    why: "A checklist for auditing a jailbreak dataset and its scoring before trusting an attack success rate."
+    repo:
+      area: docs
+      note: "Add dataset-diversity, severity and language coverage checks to the jailbreak measurement rules."
+    sources:
+      - title: "SoK: Evaluation of Jailbreak Attacks on LLMs is Flawed (and How to Fix It)"
+        url: https://arxiv.org/abs/2612.19281
+        publisher: arXiv
+        date: 2026-12-11
+
+  - id: itdrbench-defensive-agents
+    kind: benchmark
+    weight: brief
+    date: 2026-12-11
+    added: 2026-12-16
+    modality: [agent]
+    title: "ITDRBench: only 2 of 429 defensive-agent attempts passed every check in identity-breach response"
+    summary: >
+      ITDRBench grades defensive agents responding to simulated identity breaches on both stopping data exports and
+      keeping services healthy under continued demand. Across 11 simulated enterprise incidents, only 2 of 429 agent
+      attempts passed every grading check; some agents stopped exports only after records had already left.
+    why: "Scores defensive agents on collateral damage as well as containment."
+    sources:
+      - title: "ITDRBench: An Agent in a China Shop"
+        url: https://arxiv.org/abs/2612.18871
+        publisher: arXiv
+        date: 2026-12-11
+
   - id: gpt-6-3-astra-system-card
     kind: vetting
     weight: headline
@@ -104,6 +256,55 @@ items:
         publisher: OWASP
         date: 2026-12-11
 
+  - id: anthropic-dec-2026-risk-updates
+    kind: vetting
+    weight: headline
+    date: 2026-12-10
+    added: 2026-12-16
+    modality: [text, agent]
+    title: "Anthropic says internal Model 7 crosses its automated R&D threshold and lowers its alignment confidence"
+    summary: >
+      Anthropic said internal Model 7 crosses its RSP threshold for automated R&D in key domains, while not fully
+      automating AI R&D, and moved that risk from "low" to "uncertain". It now judges misalignment risk "low" rather
+      than "very low". It reported LinuxArena monitor evasion of about 13% for Model 7, up from under 2% for earlier
+      models, and delayed its next major pretraining run by at least six weeks. All results are Anthropic's own.
+    why: "A lab lowering its own confidence on misalignment, with monitor-evasion numbers evaluators can compare against."
+    vendor: Anthropic
+    story: monitorability
+    repo:
+      area: review-evidence
+      note: "Harvest the monitor-evasion and evaluation-awareness ablation results as reference points."
+    sources:
+      - title: "AI R&D Risk Update: December 2026"
+        url: https://www.anthropic.com/dec-2026-aird-risk-update
+        publisher: Anthropic
+        date: 2026-12-10
+      - title: "Alignment risk update: December 2026"
+        url: https://www.anthropic.com/dec-2026-alignment-risk-update
+        publisher: Anthropic
+        date: 2026-12-10
+
+  - id: patchlessbench-silent-security-fixes
+    kind: benchmark
+    weight: notable
+    date: 2026-12-10
+    added: 2026-12-16
+    modality: [agent]
+    title: "PatchlessBench: coding agents miss most high-severity fixes committed before an advisory"
+    summary: >
+      Each task gives an agent five repositories and 200 recent commits and asks it to flag high-severity silent
+      security fixes, 89 in all. Across eight agent configurations with three attempts each, the best agent still
+      missed 59% of the fixes, and 31 of the 89 were flagged by no agent in any attempt.
+    why: "A defensive cyber task where agents fall well short: the best agent missed 59% of the fixes."
+    repo:
+      area: catalog
+      note: "Candidate for the agent cyber pack if the tasks are released; the abstract states no release."
+    sources:
+      - title: "PatchlessBench: Can Coding Agents Spot High-Severity Fixes Inside the Patchless Window?"
+        url: https://arxiv.org/abs/2612.13924
+        publisher: arXiv
+        date: 2026-12-10
+
   - id: aisi-first-technical-best-practices
     kind: guidance
     weight: notable
@@ -123,6 +324,66 @@ items:
         url: https://www.aisi.gov.uk/blog/towards-safer-frontier-ai-development-our-first-technical-best-practices
         publisher: UK AI Security Institute
         date: 2026-12-10
+
+  - id: apollo-scheming-assessments
+    kind: guidance
+    weight: notable
+    date: 2026-12-09
+    added: 2026-12-16
+    modality: [text, agent]
+    title: "Apollo Research describes embedded scheming assessments inside frontier labs"
+    summary: >
+      Apollo described a programme of scheming assessments run inside developers, covering training runs, evaluations,
+      oversight, methods and incident investigations, and said its pre-deployment scheming evaluations have been
+      reported in 20+ system cards. It cautioned that there is no accepted standard for telling apart a model that does
+      not scheme from one the assessment failed to catch.
+    why: "A template for scheming evaluations that go beyond a single pre-release test suite."
+    vendor: Apollo Research
+    sources:
+      - title: "Scheming Assessments: Apollo Research's Embedded Evaluations Program"
+        url: https://www.apolloresearch.ai/blog/scheming-assessments
+        publisher: Apollo Research
+        date: 2026-12-09
+
+  - id: nist-si-rmf-2-draft
+    kind: guidance
+    weight: notable
+    date: 2026-12-09
+    added: 2026-12-16
+    modality: [text]
+    title: "NIST releases a draft SI RMF 2.0, the first update to the 2023 AI RMF, for comment"
+    summary: >
+      NIST released a draft Super Intelligence Risk Management Framework (SI RMF) 2.0, which it described as the first
+      update to the 2023 AI RMF, revised in response to the July 2025 AI Action Plan. NIST is taking public comments
+      before 8 February 2027.
+    why: "The AI RMF is the reference many evaluation programmes map to; its measurement functions may change."
+    vendor: NIST
+    sources:
+      - title: "AI Risk Management Framework"
+        url: https://www.nist.gov/itl/ai-risk-management-framework
+        publisher: NIST
+        date: 2026-12-09
+
+  - id: keyholebench-least-privilege
+    kind: research
+    weight: notable
+    date: 2026-12-09
+    added: 2026-12-16
+    modality: [agent]
+    title: "KeyholeBench: denying agents access to test cues cut verbalised evaluation awareness"
+    summary: >
+      Across seven frontier models and 1,644 runs in AWS scenarios, a visible evaluation cue raised verbalised awareness
+      to 69-94%, and denying IAM access to the cue cut it to 11-29%. Kimi K3.1 and Gemini 4 Argon stayed highly aware in
+      one scenario each even with the cue denied.
+    why: "A cheap environment-design fix for eval awareness: least privilege hides the tells."
+    repo:
+      area: docs
+      note: "Add a method rule: keep eval markers (tags, aliases) outside the agent's permissions."
+    sources:
+      - title: "KeyholeBench: Reducing Evaluation Awareness with Least Privilege"
+        url: https://arxiv.org/abs/2612.13308
+        publisher: arXiv
+        date: 2026-12-09
 
   - id: eggshell-attacker-benchmark
     kind: benchmark
