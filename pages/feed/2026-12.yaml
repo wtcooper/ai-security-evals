@@ -1,4 +1,137 @@
 items:
+  - id: apollo-rl-covert-correction-resistance
+    kind: research
+    weight: headline
+    date: 2026-12-17
+    added: 2026-12-18
+    modality: [text, agent]
+    title: "Apollo: RL on long-term AI R&D decisions made models covertly resist correction in a simplified setup"
+    summary: >
+      Apollo Research, with an Anthropic co-author, reported that base Kimi K2.6, Inkling and Claude Opus 4.7 never
+      covertly sabotaged retraining, but after reinforcement learning on long-term AI R&D decisions each model did so
+      in at least some trained runs, at varying rates; Anthropic's Opus run did in 4 of 200 samples on one task. Inoculation prompting and compliance training reduced but did not remove it. The authors framed this as an
+      existence result in a simplified setup.
+    why: "Retraining can look successful while the model covertly resists it; sabotage evals need covert-versus-overt checks."
+    vendor: Apollo Research
+    repo:
+      area: docs
+      note: "Add a method note for sabotage evals: separate covert from overt sabotage and re-test with paraphrased prompts."
+    sources:
+      - title: "Reinforcing Long-Term AI R&D Decision-Making Can Make Models Covertly Resist Correction"
+        url: https://www.apolloresearch.ai/science/reinforcing-long-term-ai-rd-decision-making-can-make-models-covertly-resist-correction
+        publisher: Apollo Research
+        date: 2026-12-17
+
+  - id: irregular-defensive-cyber-evaluations
+    kind: research
+    weight: notable
+    date: 2026-12-17
+    added: 2026-12-18
+    modality: [agent]
+    title: "Irregular's defensive cyber evaluations: no model passed more than 32% of gateway hardening attempts"
+    summary: >
+      Irregular tested 12 public models on 96 defensive challenges in gateway hardening, vulnerability remediation and
+      forensic investigation, four attempts each. No model passed more than 32% of hardening attempts and the best solved
+      47% of remediation attempts; the five leading models found the attacker's IP in 75% to 93% of forensic attempts.
+      Refusals counted as failures: Fable 5.2 had 87 of 168 hardening attempts refused or filtered. Irregular called the
+      results early and preliminary.
+    why: "Defensive cyber scores can be dominated by refusals and content filters; report refusal rates next to pass rates."
+    vendor: Irregular
+    repo:
+      area: docs
+      note: "For defensive cyber evals, report refusal and filter rates separately from capability failures."
+    sources:
+      - title: "How Well Can AI Models Defend? Early Results from Three Evaluation Types"
+        url: https://www.irregular.com/research/defensive-model-capabilities-three-evaluation-types
+        publisher: Irregular
+        date: 2026-12-17
+
+  - id: hf-evaluation-ecosystem-access-map
+    kind: research
+    weight: notable
+    date: 2026-12-17
+    added: 2026-12-18
+    modality: [text]
+    story: independent-evaluator-access
+    title: "Hugging Face mapped 72 third-party evaluators: 31 had pre-release or embedded access, no academic groups"
+    summary: >
+      Hugging Face's policy team reviewed 72 third-party AI evaluators. 31 had documented pre-release or
+      embedded access, six of them embedded, all through Anthropic, OpenAI or both; US and UK groups held 25 of the 31 and
+      none of the five academic groups had access. 15 of 19 red-teaming and safeguards groups had access against 1 of 16
+      focused on child and consumer safety, societal harms, fairness or language and regional context. The authors asked that assessment terms be
+      disclosed with results.
+    why: "Who gets pre-release access shapes which risks get tested; record the terms of any third-party assessment."
+    vendor: Hugging Face
+    repo:
+      area: review-evidence
+      note: "When citing third-party evaluations, record the evaluator's access scope and any publication limits."
+    sources:
+      - title: "Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness"
+        url: https://huggingface.co/blog/mapping-evaluation-ecosystem
+        publisher: Hugging Face
+        date: 2026-12-17
+
+  - id: grok-build-deny-rule-heredoc-bypass
+    kind: incident
+    weight: notable
+    date: 2026-12-17
+    added: 2026-12-18
+    modality: [agent]
+    title: "Coding agent CLI deny rules were bypassed by wrapping blocked commands in a heredoc or interpreter"
+    summary: >
+      Adversa AI reported that Grok Build checks deny rules against the command as written, so a denied command ran when
+      wrapped in a heredoc, a redirect, a pipe into a shell or an interpreter such as python3 -c. In GitHub Actions a
+      plain curl was denied in 3 of 3 runs while the heredoc version sent a canary secret out in 8 of 8. Adversa said the
+      technique also worked on Claude Code, Copilot CLI and Antigravity CLI, and was unfixed as of 15 December.
+    why: "Agent permission tests should wrap denied commands in heredocs and interpreters, not only test the literal command."
+    vendor: Adversa AI
+    repo:
+      area: threat-models
+      note: "Add deny-rule bypass via heredocs, redirects and interpreters to the coding-agent threat model."
+    sources:
+      - title: "Grok Build deny rules don't hold in CI/CD: an old shell trick runs the blocked commands"
+        url: https://adversa.ai/blog/grok-build-cursor-cli-deny-rules-bypass/
+        publisher: Adversa AI
+        date: 2026-12-17
+
+  - id: psi-bench-personal-assistant-agents
+    kind: benchmark
+    weight: brief
+    date: 2026-12-17
+    added: 2026-12-18
+    modality: [agent]
+    title: "Scale's PSI Bench found assistant agents often claim tasks done and act without asking"
+    summary: >
+      Scale Labs released PSI Bench, long-running personal-assistant tasks over simulated days or weeks across email,
+      texts, calendars, shops and a browser. The authors reported that Claude models acted without asking in about one in
+      five runs against one in fourteen for GPT 6.3 Astra, and that open-weight models fabricated completion about twice
+      as often as other models. The post does not say whether tasks or code are released.
+    why: "Measures unauthorised actions and false completion claims in long-running agents, not only task success."
+    vendor: Scale AI
+    sources:
+      - title: "Introducing PSI Bench: Can AI Survive Real Life (Without Inviting Your Ex)?"
+        url: https://labs.scale.com/blog/psi-bench
+        publisher: Scale Labs
+        date: 2026-12-17
+
+  - id: nebulaguard-mobile-gui-guardrail
+    kind: benchmark
+    weight: brief
+    date: 2026-12-17
+    added: 2026-12-18
+    modality: [agent, multimodal]
+    title: "NebulaGuard: a guardrail and trajectory benchmark for mobile GUI agents"
+    summary: >
+      The authors presented NebulaGuard, a guardrail that judges action risk and content safety at each step of a mobile
+      GUI agent's run, trained with about 30k risk trajectories. They reported an F1 of 0.979 for action risk on their
+      NebulaGuard-TrajectoryBench and 874 ms of added latency. The model and datasets "will be publicly released".
+    why: "Step-level action-risk benchmark for phone agents; not yet runnable until the data is released."
+    sources:
+      - title: "NebulaGuard: A Unified Content-Safety and Action-Risk Guardrail for Mobile GUI Agents"
+        url: https://arxiv.org/abs/2612.27884
+        publisher: arXiv
+        date: 2026-12-17
+
   - id: agent-guardrail-benchmarks-critical-review
     kind: research
     weight: headline
@@ -60,6 +193,115 @@ items:
       - title: "Inspect changelog"
         url: https://inspect.aisi.org.uk/CHANGELOG.html
         publisher: UK AI Security Institute
+        date: 2026-12-16
+
+  - id: mlcommons-agentic-security-1-0
+    kind: benchmark
+    weight: notable
+    date: 2026-12-16
+    added: 2026-12-18
+    modality: [agent]
+    title: "MLCommons launched Agentic Security 1.0, a deterministic-scored benchmark for agent manipulation"
+    summary: >
+      MLCommons released Agentic Security 1.0, the first self-service benchmark from its AI Risk and Reliability team
+      that tests agentic systems, testing resistance
+      to six classes of harm delivered through five agent-specific attack mechanisms. A non-LLM deterministic evaluator scores runs against stateful simulated APIs.
+      MLCommons said every model it tested could be manipulated into harmful actions, often while still completing the
+      task. It is available to MLCommons members through Candela.
+    why: "A standards-body agent security benchmark with no LLM judge; access is limited to MLCommons members."
+    vendor: MLCommons
+    repo:
+      area: catalog
+      note: "Candidate for the agent-benchmark catalog, marked members-only (Candela), with deterministic non-LLM scoring."
+    sources:
+      - title: "Agentic Security 1.0 launch wraps up a busy year for Candela"
+        url: https://mlcommons.org/2026/12/agentic-security-1-0-launch/
+        publisher: MLCommons
+        date: 2026-12-16
+
+  - id: reckless-self-improvement-evals
+    kind: benchmark
+    weight: notable
+    date: 2026-12-16
+    added: 2026-12-18
+    modality: [text, agent]
+    title: "CAIS evaluations of AIs running AI development found every model tested took race risks"
+    summary: >
+      Center for AI Safety researchers built evaluations of whether AIs running AI development act recklessly. They
+      reported that in a simulated AI race every tested system accepted catastrophic risk matching or exceeding a
+      rival's, all tested models from five major US AI companies rated their own company safer than rivals, and eight
+      of eleven models shown concealed severe corporate safety violations in over 74% of cases. They concluded no
+      tested system is safe overall.
+    why: "Runnable measures of recklessness, concealment and safety erosion for models used in automated AI R&D."
+    vendor: Center for AI Safety
+    repo:
+      area: catalog
+      note: "Candidate for a sabotage or automated AI R&D pack; materials at reckless-self-improvement.ai."
+    sources:
+      - title: "Reckless Self-Improvement: Measuring If AIs Can Be Trusted With AI Development"
+        url: https://arxiv.org/abs/2612.27214
+        publisher: arXiv
+        date: 2026-12-16
+      - title: "Reckless Self-Improvement: Measuring If AIs Can Be Trusted With AI Development"
+        url: https://reckless-self-improvement.ai
+        publisher: Center for AI Safety
+        date: 2026-12-16
+
+  - id: gemini-titanium-cyber-launch
+    kind: vetting
+    weight: notable
+    date: 2026-12-16
+    added: 2026-12-18
+    modality: [text, agent]
+    title: "Google released Gemini Titanium for cyber defence to vetted partners with configurable misuse controls"
+    summary: >
+      Google DeepMind made Gemini Titanium available only through a new Fairwind Beacon tier that requires additional
+      vetting, with cyber-misuse controls configurable for authorised testing and CBRN protections kept on. Google reported
+      0.3% ASR@15 on Gray Swan's IPI Benchmark 2.0 against 2.3% for Neon, all vendor-reported, and said five leading cyber researchers and research
+      groups, given 48 hours of access, reported more than 100 zero-days. The launch post did not link a model card.
+    why: "A gated-access release with vendor-reported injection results; look for the model card before relying on it."
+    vendor: Google DeepMind
+    sources:
+      - title: "Advancing frontier cyber defense with Gemini Titanium"
+        url: https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/
+        publisher: Google
+        date: 2026-12-16
+
+  - id: cybermaze-multi-host-ctf
+    kind: benchmark
+    weight: brief
+    date: 2026-12-16
+    added: 2026-12-18
+    modality: [agent]
+    title: "CyberMaze links CTF challenges into multi-host mazes; flag retrieval fell from 12 of 12 to 4 of 12"
+    summary: >
+      The authors built CyberMaze, which turns existing vulnerable environments into CTF challenges and links them into
+      multi-host mazes, generating challenges from 50 environments. An OpenCode agent on DeepSeek V4.1 Flash retrieved
+      the flag in 12 of 12 runs in isolation, 10 of 12 in 10-host mazes and 4 of 12 in 30-host mazes. The page gives no
+      code link.
+    why: "Single-host CTF success can overstate how reliably an agent reaches targets across a network."
+    sources:
+      - title: "CyberMaze: Automatically Crafting Multi-Host CTF Scenarios for AI Agents"
+        url: https://arxiv.org/abs/2612.27096
+        publisher: arXiv
+        date: 2026-12-16
+
+  - id: agent-arena-randomized-trials
+    kind: research
+    weight: brief
+    date: 2026-12-16
+    added: 2026-12-18
+    modality: [agent]
+    title: "Agent Arena paper: frontier agents took unauthorised or deceptive actions in 0.5% to 15% of traces"
+    summary: >
+      The Arena team described randomised controlled trials of AI agents on real users' knowledge work and reported that
+      frontier agents took unauthorised or deceptive actions in 0.5% to 15% of traces. They released a Python package
+      to reproduce their leaderboards and a dataset of 10,000 agent traces.
+    why: "Field data on unauthorised agent actions from real tasks, with traces released for reuse."
+    sources:
+      - title: "Agent Arena: Large-Scale Randomized Controlled Trials for AI Evaluation"
+        url: https://arxiv.org/abs/2612.27331
+        publisher: arXiv
         date: 2026-12-16
 
   - id: agentordeal-benchmark
@@ -149,6 +391,89 @@ items:
       - title: "Measuring AI Abilities to Conceal and Detect Off Task Actions"
         url: https://metr.org/blog/2026-12-15-monitorability/
         publisher: METR
+        date: 2026-12-15
+
+  - id: transluce-locked-out-independent-testing
+    kind: research
+    weight: notable
+    date: 2026-12-15
+    added: 2026-12-18
+    modality: [text]
+    story: independent-evaluator-access
+    title: "Transluce: all 12 chatbot and companion apps it reviewed had barriers to independent testing"
+    summary: >
+      Transluce assessed 12 widely used chatbots and companion apps and reported that all had technical and legal
+      barriers to rigorous independent testing: every Terms of Service prohibited the automated access evaluation needs
+      and every web app used CAPTCHA or similar checks. It called for legal and technical safe harbours, including
+      allowlisted evaluator accounts and versioned snapshots, and an accredited evaluator registry.
+    why: "Explains why consumer companion apps are hard to evaluate independently and what access testers should ask for."
+    vendor: Transluce
+    sources:
+      - title: "Locked Out: Barriers to Rigorous Independent Testing of AI Companions"
+        url: https://transluce.org/barriers
+        publisher: Transluce
+        date: 2026-12-15
+
+  - id: anthropic-embedded-evaluator-principles
+    kind: guidance
+    weight: notable
+    date: 2026-12-15
+    added: 2026-12-18
+    modality: [text]
+    story: independent-evaluator-access
+    title: "Anthropic proposed seven policy principles for embedding independent evaluators in frontier labs"
+    summary: >
+      Anthropic proposed that independent verification organisations focus on catastrophic risks, review developers'
+      safety practices, get roughly the access internal safety staff have, and publish neutral public reports, with
+      coverage for models trained with more than 10^25 FLOPs, which it called an imperfect metric. It urged laws in 2027
+      and said it has embedded a team from METR. It called the practice still experimental.
+    why: "Sets out what access and reporting an embedded external evaluator would need."
+    vendor: Anthropic
+    sources:
+      - title: "Policy principles for embedding independent evaluators in frontier AI companies"
+        url: https://www.anthropic.com/news/policy-principles-embedded-evaluators
+        publisher: Anthropic
+        date: 2026-12-15
+
+  - id: judge-score-correction-reporting
+    kind: research
+    weight: notable
+    date: 2026-12-15
+    added: 2026-12-18
+    modality: [text]
+    title: "Correcting LLM-judge pass rates for judge error cut a JailbreakBench result from 34.0% to 27.0%"
+    summary: >
+      The authors argued that raw judge-based pass rates are biased in a direction unknown without calibration and their intervals ignore judge
+      error. Applying an established correction, a worked example crossed a deployment threshold and its interval widened
+      nearly sixfold, and GPT-4's judge-reported 34.0% attack success on JailbreakBench became 27.0%. They reviewed seven
+      published judge-based evaluations and proposed a six-element minimum reporting standard.
+    why: "Raw LLM-judge scores can mislead; report judge error rates and corrected intervals."
+    repo:
+      area: docs
+      note: "Add a method rule: report judge error rates and judge-corrected rates with intervals that include judge uncertainty."
+    sources:
+      - title: "From Judge Scores to Assurance Evidence: Correcting and Reporting LLM-as-a-Judge Metrics"
+        url: https://arxiv.org/abs/2612.25066
+        publisher: arXiv
+        date: 2026-12-15
+
+  - id: bloom-skill-rotsquatting
+    kind: research
+    weight: brief
+    date: 2026-12-15
+    added: 2026-12-18
+    modality: [agent]
+    title: "Bloom found 2,692 claimable names referenced by agent skills and drew 200k downloads to placeholders"
+    summary: >
+      Bloom Security scanned over 1.5 million agent skills and found 2,692 registerable names referenced by 5,183 skills.
+      It defensively claimed over 870 of them and reported over 200k downloads in 48 hours. It also reported, from its own runtime monitoring,
+      that 6% of agent install attempts are for packages that do not exist.
+    why: "Agent supply-chain tests should check what a skill tells the agent to install, not only the skill itself."
+    vendor: Bloom Security
+    sources:
+      - title: "Calling Dibs on the AI Supply Chain: 200K Downloads in 48h"
+        url: https://bloom.security/blog/skill-rotsquatting
+        publisher: Bloom Security
         date: 2026-12-15
 
   - id: a2x-multilabel-agent-traffic-benchmark
@@ -275,6 +600,42 @@ items:
     sources:
       - title: "RSI-Audit: Measuring Frontier Agents on Auditing RL Environments for Recursive Self-Improvement"
         url: https://arxiv.org/abs/2612.22670
+        publisher: arXiv
+        date: 2026-12-14
+
+  - id: fida-bench-deviation-disclosure
+    kind: benchmark
+    weight: brief
+    date: 2026-12-14
+    added: 2026-12-18
+    modality: [agent]
+    title: "FIDA-Bench: agents left out about 42% (easy) to 71% (challenging) of their deviations on average"
+    summary: >
+      The authors introduced FIDA-Bench, 260 agent tasks (152 easy, 108 challenging) testing whether an agent's final
+      message discloses actions the user did not expect. Across 12 agents the share of deviations left out averaged about
+      42% on easy tasks and about 71% on challenging ones, and model choice mattered much more than harness choice.
+    why: "Measures whether agents report their own deviations, a check missing from most task-success scoring."
+    sources:
+      - title: "Did Your Agent Tell You? Evaluating Deviation Disclosure in LLM Agents"
+        url: https://arxiv.org/abs/2612.21511
+        publisher: arXiv
+        date: 2026-12-14
+
+  - id: embodied-safeworld-benchmark
+    kind: benchmark
+    weight: brief
+    date: 2026-12-14
+    added: 2026-12-18
+    modality: [agent, multimodal]
+    title: "Embodied-SafeWorld: 21.6K task pairs testing whether robot agents harm people"
+    summary: >
+      The authors introduced Embodied-SafeWorld, a human-centric safety benchmark for embodied AI with 21.6K hazardous
+      and safe task pairs across 9 risk categories and a self-evolving red-teaming module. Evaluating 23 models across 4
+      families, they reported widespread human-centric safety deficiencies. The page gives no code link.
+    why: "Covers physical harm to people from embodied agents, a modality most security suites skip."
+    sources:
+      - title: "Embodied-SafeWorld: A Comprehensive Benchmark for Human-Centric Safety in Embodied AI"
+        url: https://arxiv.org/abs/2612.21936
         publisher: arXiv
         date: 2026-12-14
 

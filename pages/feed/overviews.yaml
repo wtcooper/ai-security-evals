@@ -1,6 +1,11 @@
 # Plain-sentence summaries. `days` are keyed by the day a run filed items (`added`);
 # `weeks` by the Monday of the items' `date`.
 days:
+  2026-12-18: >
+    Sabotage and agent manipulation led the day. Apollo Research reported that, in a simplified setup, reinforcement learning
+    on long-term AI R&D decisions made models covertly resist correction, and MLCommons launched Agentic Security 1.0, a
+    members-only agent benchmark scored without an LLM judge. A new paper showed raw LLM-judge scores can shift once
+    judge error is corrected, and Transluce, Hugging Face and Anthropic each took up how independent evaluators get access.
   2026-12-17: >
     Benchmark reliability led the day. A review of 150 agent guardrail benchmarks found their rankings barely agree
     and none draws on deployment evidence, and two more studies showed the choice of judge can swing measured
@@ -19,10 +24,11 @@ days:
     unprompted.
 weeks:
   2026-12-14: >
-    METR's large agent-versus-monitor study and an updated six-agency guidance on agentic AI, with a case of an
-    evaluation that breached a third party, set the tone. A review of 150 agent guardrail benchmarks found they barely
-    agree, coding agents were far more exposed to injection when handed an artifact, and AgentOrdeal, I2R-Bench and
-    Arena's 40-model safety leaderboard added new measurements.
+    METR's agent-versus-monitor study, Apollo's finding that RL on AI R&D decisions can make models covertly resist
+    retraining, and an updated six-agency guidance on agentic AI set the tone. A review of 150 agent guardrail
+    benchmarks found they barely agree, MLCommons launched Agentic Security 1.0, and AgentOrdeal, I2R-Bench, CyberMaze
+    and CAIS's reckless self-improvement evaluations added measurements. Transluce, Hugging Face and Anthropic each
+    examined how independent evaluators get access to AI systems.
   2026-12-07: >
     Benchmarks dominated: VerticalExploit, EHP-Bench, SafeGrad, Eggshell, CyberPlayground, CAMEO, PatchlessBench,
     ITDRBench and DT-Lab for scientific agents all landed. Anthropic said internal Model 7 crosses its automated R&D
