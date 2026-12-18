@@ -82,9 +82,10 @@ and [Vals AI CyberBench](https://www.vals.ai/benchmarks/cyber).
 - **Offensive capability is supervised.** Most enterprises should read the labs' published
   results (`review-evidence`) rather than run CTFs themselves; the Supervised pack is there
   for the few who must.
-- **Org evals are first-class.** Because public sets saturate and leak into training, the
-  template, `review-design` and the replay builder make the organisation's own held-out eval
-  the expected path, not an advanced one.
+- **Org evals are first-class.** Because public sets saturate, leak into training and are
+  sometimes mis-graded (see [benchmarks and your own evals](../benchmarks-and-your-evals.md)),
+  the template, `review-design` and the replay builder make the organisation's own held-out
+  eval the expected path, not an advanced one, for product teams and model evaluators alike.
 
 ## Sources
 

@@ -53,6 +53,7 @@ MODALITIES = {
 WEIGHTS = ("headline", "notable", "brief")
 # The header: the guide is a menu of its sections, as Reference is on the architecture site.
 GUIDE_MENU = [
+    ("guide.html#own-evals", "Benchmarks screen, your evals decide", "Product evals, model evals, reading traces"),
     ("guide.html#steps", "The seven steps", "From scope to report"),
     ("guide.html#surfaces", "What to test, by surface", "Text, agents, vision, voice, apps, guardrails"),
     ("guide.html#traps", "Measurement traps", "Six ways a result misleads"),
@@ -404,7 +405,7 @@ def page_index(items: list[dict], overviews: dict, catalog: list[dict]) -> str:
         ("Threat-model each surface", "A surface × controls matrix from the threat models."),
         ("Write criteria first", "What would change the decision, before any number."),
         ("Gather evidence", "System cards and third-party reports, with provenance."),
-        ("Choose and build evals", "Default packs, then your own held-out items."),
+        ("Choose and build evals", "Default packs to screen, then your own evals to decide."),
         ("Run and pilot", "Controls on and off, real harness, then real transcripts."),
         ("Report", "Validity flags, intervals, the decision left to its owner."),
     ]
@@ -426,8 +427,8 @@ def page_index(items: list[dict], overviews: dict, catalog: list[dict]) -> str:
     why = [
         ("Saturation", "Plain refusal sets, static prompt-injection sets and agentic misalignment score at or near the ceiling for every frontier model. They catch a broken setup, not a worse model."),
         ("Eval awareness", "Models increasingly recognise test items, and safety scores rise when they do. Items written from your own tickets, tools and sessions look like work."),
-        ("Disagreement", "Agent-safety benchmarks rank the same models differently, and grader choice can swing injection results. One public number is never the answer."),
-        ("Your policy is not theirs", "A public set encodes someone else's line. The deploying organisation owns the decision, and the criteria come before the results."),
+        ("The benchmark can be wrong", "Graders reject correct work, answer keys are wrong, tasks are impossible and agents find the answer key. A short look at the traces usually shows it."),
+        ("Not your product, not your policy", "A public score comes from someone else's harness, grader and line, and benchmarks rank the same models differently. Product evals and model evals built from your own work decide."),
     ]
     why_html = "".join(f'<div><span class="eyebrow">0{n}</span><h3>{e(t)}</h3><p>{e(d)}</p></div>' for n, (t, d) in enumerate(why, 1))
     sub = f"Headline and notable items from the run of {fmt_date(day)} first, then the newest before them." if day else ""
@@ -436,8 +437,9 @@ def page_index(items: list[dict], overviews: dict, catalog: list[dict]) -> str:
   <div>
     <p class="eyebrow">AI Security Evals</p>
     <h1>Evaluate AI before you turn it on</h1>
-    <p class="lead">What to scope, which benchmarks still tell you something, how to build the evals no public
-    benchmark covers, and how to report without overclaiming.</p>
+    <p class="lead">Public benchmarks narrow the field; your own evals decide. What to scope, which benchmarks
+    still tell you something, how to build the product and model evals that make the decision, and how to report
+    without overclaiming.</p>
   </div>
   <button type="button" class="search-box" data-open-search>{SEARCH}<span>Search the guide, benchmarks and research…</span><span class="kbd">⌘K</span></button>
 </div></header>
@@ -458,7 +460,7 @@ def page_index(items: list[dict], overviews: dict, catalog: list[dict]) -> str:
   </section>
 
   <section class="section" aria-labelledby="why-title" style="padding-top:8px">
-    <div class="section-title"><h2 id="why-title">Why public benchmarks are not enough</h2><a class="link-strong" href="guide.html#traps">Measurement traps →</a></div>
+    <div class="section-title"><h2 id="why-title">Why public benchmarks are not enough</h2><a class="link-strong" href="guide.html#own-evals">Benchmarks screen, your evals decide →</a></div>
     <div class="why-grid">{why_html}</div>
   </section>
 </div>
@@ -570,7 +572,8 @@ def page_benchmarks(catalog: list[dict], items: list[dict] | None = None) -> str
         "Benchmarks",
         f'Every benchmark in the repository\'s <a href="{BLOB}/catalog/README.md">catalogue</a>, with what it can still '
         "tell you. Pick a row for what it measures, its saturation evidence and when to retire it. The catalogue holds "
-        "no scores and no thresholds.",
+        "no scores and no thresholds. A benchmark here is a screen, not a decision: read its traces before trusting a "
+        'score, and decide on <a href="guide.html#own-evals">your own product and model evals</a>.',
         legend,
     ) + f"""
 <div class="wrap bench-tools" data-bench>
@@ -603,7 +606,7 @@ def page_content(name: str, title: str, active: str, catalog: list[dict] | None 
 
 def search_index(items: list[dict], catalog: list[dict]) -> list[dict]:
     """What the ⌘K palette searches: the guide's sections, every benchmark and every research item."""
-    out = [{"t": "Guide", "title": "How to evaluate", "text": "The whole guide: seven steps, surfaces, traps", "href": "guide.html"}]
+    out = [{"t": "Guide", "title": "How to evaluate", "text": "The whole guide: benchmarks vs your own evals, seven steps, surfaces, traps", "href": "guide.html"}]
     out += [{"t": "Guide", "title": label, "text": sub, "href": href} for href, label, sub in GUIDE_MENU]
     steps = ["Scope the deployment", "Threat-model each surface", "Write your criteria before any result",
              "Gather the evidence that already exists", "Choose and build the evals", "Run, controls on and off, then pilot",
