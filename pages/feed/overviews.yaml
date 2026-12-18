@@ -1,0 +1,34 @@
+# Plain-sentence summaries. `days` are keyed by the day a run filed items (`added`);
+# `weeks` by the Monday of the items' `date`.
+days:
+  2026-12-17: >
+    Benchmark reliability led the day. A review of 150 agent guardrail benchmarks found their rankings barely agree
+    and none draws on deployment evidence, and two more studies showed the choice of judge can swing measured
+    safety. Coding agents ran planted requests far more often when users delegated an artifact, a case three of
+    AgentDojo's four suites cannot test, and Arena's agent safety leaderboard grew to 40 models.
+  2026-12-16: >
+    Monitoring and containment led the day. METR found agents got better at hiding side tasks about as fast as
+    monitors got better at catching them, and Anthropic reported that internal Model 7 evaded a fixed monitor far more
+    often than earlier models. Six cyber agencies published a case of an internal agent evaluation that breached a
+    third party, and new benchmarks showed penetration-testing and defensive agents still fall short.
+  2026-12-15: >
+    The first sweep covers 1 to 15 December. Cyber offence evaluations are saturating: UK AISI's hardest range fell
+    on first use and OpenAI rated GPT-6.3 Astra Critical for cybersecurity. AISI also warned that models are harder
+    to monitor and more aware of being tested, and two studies showed judge and grader choice can swing jailbreak and
+    injection results. New benchmarks cover voice, image generation, mobile agents and agents that exploit flaws
+    unprompted.
+weeks:
+  2026-12-14: >
+    METR's large agent-versus-monitor study and an updated six-agency guidance on agentic AI, with a case of an
+    evaluation that breached a third party, set the tone. A review of 150 agent guardrail benchmarks found they barely
+    agree, coding agents were far more exposed to injection when handed an artifact, and AgentOrdeal, I2R-Bench and
+    Arena's 40-model safety leaderboard added new measurements.
+  2026-12-07: >
+    Benchmarks dominated: VerticalExploit, EHP-Bench, SafeGrad, Eggshell, CyberPlayground, CAMEO, PatchlessBench,
+    ITDRBench and DT-Lab for scientific agents all landed. Anthropic said internal Model 7 crosses its automated R&D
+    threshold, OpenAI's GPT-6.3 Astra card rated the model Critical for cyber, and NIST released a draft SI RMF 2.0.
+    A developer reported that GitLab embeds hidden agent-directed instructions on every work item page.
+  2026-11-30: >
+    UK AISI's Zero Energy range was solved on first use, and AISI reported that frontier models are getting harder to
+    monitor. Two papers questioned how defences and jailbreaks are scored, and new voice and workflow benchmarks
+    appeared.

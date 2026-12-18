@@ -1,0 +1,52 @@
+name: pages
+
+# Builds the GitHub Pages site (pages/) and deploys it from main. Pull requests
+# build and test only. The daily research run pushes feed updates to main, which redeploys.
+on:
+  push:
+    branches: [main]
+    paths: ["pages/**", "catalog/benchmarks.json", ".github/workflows/pages.yml"]
+  pull_request:
+    paths: ["pages/**", "catalog/benchmarks.json", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "pyyaml>=6,<7" "pytest>=8,<10"
+      - name: Feed lint
+        run: python pages/scripts/feed_lint.py
+      - name: Tests
+        run: python -m pytest pages/tests -q -p no:cacheprovider -c /dev/null
+      - name: Build
+        run: python pages/build.py --out _site --site-url "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}"
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
