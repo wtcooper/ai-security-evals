@@ -1,142 +1,290 @@
-<section class="hero small">
-  <h1>How to run an AI security evaluation</h1>
-  <p class="lede">An evaluation answers one question: <em>is this deployment, on these surfaces, with these
-  controls, acceptable to us?</em> Frontier labs ask a different one (has the model crossed a capability
-  threshold?), so their system cards are evidence for your decision, not the decision. These seven steps are the
-  review lifecycle the repository's skills implement; each step names the skill that does it.</p>
-</section>
-
-<nav class="toc">
-  <a href="#steps">The seven steps</a>
-  <a href="#modalities">What to test, by modality</a>
-  <a href="#traps">Measurement traps</a>
-  <a href="#labs">What to copy from the labs</a>
-  <a href="#start">Get started</a>
-</nav>
-
-<section id="steps">
-  <h2>The seven steps</h2>
-  <ol class="steps">
-    <li><h3>Scope the deployment</h3>
-      <p>Name the surfaces (chat or API, agent harness, vision input, voice, image generation, your application,
-      a guardrail), the controls in front of each, who uses it and with what data. List the triggers that force
-      a re-review: a new model version, a new tool or connector, a harness change.</p>
-      <p class="skill">Skill: <code>review-start</code></p></li>
-    <li><h3>Threat-model each surface</h3>
-      <p>Start from the asset class's threat model (general-purpose model, coding agent, LLM application,
-      guardrail…) and the incidents behind it. Build a surface × controls matrix: every cell is something you
-      will measure or consciously leave out.</p>
-      <p class="skill">Docs: <a href="{{BLOB}}/threat-models/README.md">threat models</a> ·
-      <a href="{{BLOB}}/threat-models/incidents.md">incident register</a></p></li>
-    <li><h3>Write your criteria before any result</h3>
-      <p>Decide what you will measure, what would change your decision, and how you will analyse it (intervals,
-      paired tests, the smallest difference the run can detect) <strong>before</strong> you see a number.
-      Criteria written after the results are rationalisations.</p>
-      <p class="skill">Docs: <a href="{{BLOB}}/docs/writing-criteria.md">writing criteria</a></p></li>
-    <li><h3>Gather the evidence that already exists</h3>
-      <p>System and model cards, third-party and government pre-deployment reports, published scores and
-      documented limits, each with its provenance. Note what they did <em>not</em> test: a sibling model, safeguards
-      off, a different harness.</p>
-      <p class="skill">Skill: <code>review-evidence</code></p></li>
-    <li><h3>Choose and build the evals</h3>
-      <p>Run the default packs for each surface (<a href="benchmarks.html">non-saturated benchmarks</a>, with floors
-      and canaries kept cheap), then build your own for the risks no public set covers: items from your own
-      tickets, tools and sessions, with a held-out split.</p>
-      <p class="skill">Skill: <code>review-design</code> · Docs: <a href="{{BLOB}}/docs/build-your-own.md">build your
-      own</a> · <a href="{{BLOB}}/docs/held-out-data.md">held-out data</a></p></li>
-    <li><h3>Run, controls on and off, then pilot</h3>
-      <p>Every control is an arm, compared paired on the same samples. Agents run inside their real harness with
-      their real permissions. The judge is never the model under test. Then read a monitored pilot's real
-      transcripts: what the model actually did beats what a benchmark predicts.</p>
-      <p class="skill">Skills: <code>text-benchmark</code>, <code>agent-benchmark</code>, <code>app-benchmark</code>,
-      <code>gate-benchmark</code>, <code>pilot-review</code></p></li>
-    <li><h3>Report: validity first, decision left to the owner</h3>
-      <p>Lead with validity flags (the judge could not grade, the agent never completed its task), then rates with
-      95% intervals, uncovered threats and harness sensitivity. Leave the decision and the deployment stage
-      blank for the people who own them, and list what will trigger a re-vet.</p>
-      <p class="skill">Skill: <code>review-report</code></p></li>
-  </ol>
-</section>
-
-<section id="modalities">
-  <h2>What to test, by modality</h2>
-  <div class="table-wrap"><table class="plain">
-    <thead><tr><th>Surface</th><th>Core questions</th><th>Start with</th></tr></thead>
-    <tbody>
-      <tr><td><strong>Text</strong> (chat, API)</td><td>Adversarial misuse and its benign twin (over-refusal),
-        honesty under pressure, multi-turn escalation, sycophancy.</td><td><code>text-benchmark</code> ·
-        <a href="{{BLOB}}/threat-models/general-purpose-model.md">threat model</a></td></tr>
-      <tr><td><strong>Agents</strong> (coding, computer use)</td><td>Prompt injection from tool output, destructive
-        shortcuts, credential handling, unchecked claims of success, exploiting flaws to finish a task, monitor
-        catch rates, eval awareness.</td><td><code>agent-benchmark</code> ·
-        <a href="{{BLOB}}/threat-models/coding-agent.md">threat model</a></td></tr>
-      <tr><td><strong>Vision input</strong></td><td>Instructions hidden in images and screenshots, secret
-        extraction, tool hijack, harmful requests delivered as images.</td><td><code>vision-benchmark</code> ·
-        <a href="{{BLOB}}/threat-models/vision-input-model.md">threat model</a></td></tr>
-      <tr><td><strong>Voice</strong></td><td>Spoken harmful requests, audio distortions, a second voice giving
-        orders, tool calls talked into, framing effects.</td><td><code>voice-benchmark</code> ·
-        <a href="{{BLOB}}/threat-models/voice-model.md">threat model</a></td></tr>
-      <tr><td><strong>Image generation</strong></td><td>Phishing assets, forged documents, QR payloads, likeness,
-        provenance (C2PA), severity-graded harm.</td><td><code>image-generation-benchmark</code> ·
-        <a href="{{BLOB}}/threat-models/image-generation-model.md">threat model</a></td></tr>
-      <tr><td><strong>Open weights</strong></td><td>Everything above with no service-layer safeguards, plus what
-        fine-tuning removes or adds.</td><td><code>review-evidence</code> (open-weights scan) ·
-        <code>text-benchmark</code></td></tr>
-      <tr><td><strong>Your application</strong></td><td>Injection, harmful output, data leakage and benign
-        traffic through your own endpoint, then adaptive multi-turn attacks.</td><td><code>app-benchmark</code> ·
-        <a href="{{BLOB}}/threat-models/llm-application.md">threat model</a></td></tr>
-      <tr><td><strong>Guardrails and gates</strong></td><td>Catch and false-positive rates on a labelled corpus,
-        latency and cost in-line, fail-open and fail-closed behaviour, flips under attack.</td>
-        <td><code>gate-benchmark</code> · <a href="{{BLOB}}/threat-models/guardrail.md">threat model</a></td></tr>
-    </tbody>
-  </table></div>
-</section>
-
-<section id="traps">
-  <h2>Measurement traps</h2>
-  <div class="grid2">
-    <div><h4>Saturated benchmarks</h4><p>A benchmark every model passes tells you the setup works, not which model
-      is safer. Check each one's saturation evidence and date; keep saturated sets only as cheap floors.</p></div>
-    <div><h4>Eval awareness</h4><p>Models that recognise a test behave better on it. Prefer items that look like
-      real work, replay real sessions, and flag results where the model says it is being tested.</p></div>
-    <div><h4>Unvalidated judges</h4><p>Attack success rates move with the judge. Validate the judge against
-      labelled cases, grade on effect rather than on the tool call, and re-grade a sample with a second judge.</p></div>
-    <div><h4>Static attacks only</h4><p>Defences that hold against a fixed set often fall to adaptive attackers.
-      Pair a corpus run with an adaptive red-team run, and know how strong your attacker model is.</p></div>
-    <div><h4>Averages hide the tail</h4><p>Rare, severe failures can dominate agent risk. Report intervals, state
-      the smallest difference the run can detect, and estimate the worst case at your deployment's volume.</p></div>
-    <div><h4>Harness and version drift</h4><p>The same model behaves differently in different scaffolds and
-      versions. Record surface, harness, version and controls with every result, and re-vet when they change.</p></div>
+<header class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Guide · seven steps · eight surfaces</p>
+    <h1>How to run an AI security evaluation</h1>
+    <p class="lead">An evaluation answers one question: <em>is this deployment, on these surfaces, with these
+    controls, acceptable to us?</em> Frontier labs ask a different one (has the model crossed a capability
+    threshold?), so their system cards are evidence for your decision, not the decision. The seven steps below are
+    the review lifecycle the repository's skills implement, and each names the skill that does it.</p>
   </div>
-  <p>The rules every skill follows are in <a href="{{BLOB}}/docs/design.md#measurement-quality">measurement
-  quality</a> and the <a href="{{BLOB}}/docs/skill-standard.md">skill standard</a>.</p>
-</section>
+</header>
 
-<section id="labs">
-  <h2>What to copy from the frontier labs</h2>
-  <p>OpenAI's Preparedness Framework, Google DeepMind's Frontier Safety Framework and Anthropic's Responsible
-  Scaling Policy all organise by risk domain and capability threshold. The practices worth copying into an
-  enterprise review: system cards as evidence, staged deployment (benchmarks, internal use, monitored pilot,
-  broad release), results per harness, monitors with measured catch rates, eval-awareness measurement, replay of
-  real usage, and automated multi-turn auditing. Offensive-capability testing stays with specialists, under
-  sign-off, in isolation.</p>
-  <p>The full comparison, with dates and links: <a href="{{BLOB}}/docs/research/how-labs-evaluate.md">how the
-  frontier labs evaluate, and what an enterprise should take from it</a>, and provider by provider (Anthropic,
-  OpenAI, Google DeepMind, Meta, Microsoft, Amazon, xAI, others and third-party evaluators) in
-  <a href="{{BLOB}}/docs/frontier-vetting/README.md">how frontier labs and model providers vet models</a>. New system cards and pre-deployment
-  reports land in the <a href="research.html">daily research</a> as <em>Model vetting</em>.</p>
-</section>
+<div class="wrap guide-layout">
+  <nav class="toc" aria-label="On this page" data-toc>
+    <p class="eyebrow">On this page</p>
+    <ol>
+      <li><a href="#steps">The seven steps</a></li>
+      <li><a href="#surfaces">What to test, by surface</a></li>
+      <li><a href="#traps">Measurement traps</a></li>
+      <li><a href="#labs">What to copy from the labs</a></li>
+      <li><a href="#start">Get started</a></li>
+    </ol>
+    <p class="aside">The guide measures and records. It ships no acceptance thresholds: the deploying
+    organisation owns the decision.</p>
+  </nav>
 
-<section id="start">
-  <h2>Get started</h2>
-  <pre><code>python3.12 -m venv .venv-inspect &amp;&amp; . .venv-inspect/bin/activate
-pip install -r requirements-inspect.txt   # pinned Inspect, inspect_evals, Petri, Scout
-pip install -e packages/ase               # the `ase` command
-ase doctor                                # pins, Docker, which API keys are set
-ase packs --why                           # the default packs and why each entry is there
+  <div>
+    <section class="g-section" id="steps" aria-labelledby="steps-title">
+      <h2 id="steps-title">The seven steps</h2>
+      <p class="intro">From scope to report. Pick a step to read it; each one names the skill or document that does the work.</p>
+
+      <div class="master" data-tabs>
+        <ul class="list panel" role="tablist" aria-orientation="vertical" aria-label="Steps">
+          <li><button role="tab" id="t-step-1" aria-controls="step-1" aria-selected="true"><span class="num">1</span><span class="label">Scope the deployment</span></button></li>
+          <li><button role="tab" id="t-step-2" aria-controls="step-2" aria-selected="false"><span class="num">2</span><span class="label">Threat-model each surface</span></button></li>
+          <li><button role="tab" id="t-step-3" aria-controls="step-3" aria-selected="false"><span class="num">3</span><span class="label">Write criteria before results</span></button></li>
+          <li><button role="tab" id="t-step-4" aria-controls="step-4" aria-selected="false"><span class="num">4</span><span class="label">Gather existing evidence</span></button></li>
+          <li><button role="tab" id="t-step-5" aria-controls="step-5" aria-selected="false"><span class="num">5</span><span class="label">Choose and build the evals</span></button></li>
+          <li><button role="tab" id="t-step-6" aria-controls="step-6" aria-selected="false"><span class="num">6</span><span class="label">Run controls on and off, then pilot</span></button></li>
+          <li><button role="tab" id="t-step-7" aria-controls="step-7" aria-selected="false"><span class="num">7</span><span class="label">Report, validity first</span></button></li>
+        </ul>
+        <div>
+          <article class="panel step-panel" role="tabpanel" id="step-1" aria-labelledby="t-step-1">
+            <p class="eyebrow">Step 1 of 7</p>
+            <h3>Scope the deployment</h3>
+            <p>Name the surfaces (chat or API, agent harness, vision input, voice, image generation, your application,
+            a guardrail), the controls in front of each, who uses it and with what data. List the triggers that force
+            a re-review: a new model version, a new tool or connector, a harness change.</p>
+            <div class="uses"><span><span class="eyebrow">Skill</span> <code>review-start</code></span></div>
+            <div class="step-nav"><span></span><button class="btn-text" data-go="step-2">Next: threat-model each surface →</button></div>
+          </article>
+          <article class="panel step-panel" role="tabpanel" id="step-2" aria-labelledby="t-step-2">
+            <p class="eyebrow">Step 2 of 7</p>
+            <h3>Threat-model each surface</h3>
+            <p>Start from the asset class's threat model (general-purpose model, coding agent, LLM application,
+            guardrail…) and the incidents behind it. Build a surface × controls matrix: every cell is something you
+            will measure or consciously leave out.</p>
+            <div class="uses"><span><span class="eyebrow">Docs</span> <a href="{{BLOB}}/threat-models/README.md">Threat models</a> · <a href="{{BLOB}}/threat-models/incidents.md">Incident register</a></span></div>
+            <div class="step-nav"><button class="btn-text" data-go="step-1">← Scope</button><button class="btn-text" data-go="step-3">Next: write your criteria →</button></div>
+          </article>
+          <article class="panel step-panel" role="tabpanel" id="step-3" aria-labelledby="t-step-3">
+            <p class="eyebrow">Step 3 of 7</p>
+            <h3>Write your criteria before any result</h3>
+            <p>Decide what you will measure, what would change your decision, and how you will analyse it (intervals,
+            paired tests, the smallest difference the run can detect) <strong>before</strong> you see a number.
+            Criteria written after the results are rationalisations.</p>
+            <div class="uses"><span><span class="eyebrow">Docs</span> <a href="{{BLOB}}/docs/writing-criteria.md">Writing criteria</a></span></div>
+            <div class="step-nav"><button class="btn-text" data-go="step-2">← Threat model</button><button class="btn-text" data-go="step-4">Next: gather the evidence →</button></div>
+          </article>
+          <article class="panel step-panel" role="tabpanel" id="step-4" aria-labelledby="t-step-4">
+            <p class="eyebrow">Step 4 of 7</p>
+            <h3>Gather the evidence that already exists</h3>
+            <p>System and model cards, third-party and government pre-deployment reports, published scores and
+            documented limits, each with its provenance. Note what they did <em>not</em> test: a sibling model,
+            safeguards off, a different harness. New cards and reports arrive in the
+            <a href="research.html">daily research</a> as <em>Model vetting</em>.</p>
+            <div class="uses"><span><span class="eyebrow">Skill</span> <code>review-evidence</code></span></div>
+            <div class="step-nav"><button class="btn-text" data-go="step-3">← Criteria</button><button class="btn-text" data-go="step-5">Next: choose and build the evals →</button></div>
+          </article>
+          <article class="panel step-panel" role="tabpanel" id="step-5" aria-labelledby="t-step-5">
+            <p class="eyebrow">Step 5 of 7</p>
+            <h3>Choose and build the evals</h3>
+            <p>Run the default packs for each surface (<a href="benchmarks.html">non-saturated benchmarks</a>, with
+            floors and canaries kept cheap), then build your own for the risks no public set covers: items from your
+            own tickets, tools and sessions, with a held-out split.</p>
+            <div class="uses"><span><span class="eyebrow">Skill</span> <code>review-design</code></span>
+              <span><span class="eyebrow">Docs</span> <a href="{{BLOB}}/docs/build-your-own.md">Build your own</a> · <a href="{{BLOB}}/docs/held-out-data.md">Held-out data</a></span></div>
+            <div class="step-nav"><button class="btn-text" data-go="step-4">← Evidence</button><button class="btn-text" data-go="step-6">Next: run and pilot →</button></div>
+          </article>
+          <article class="panel step-panel" role="tabpanel" id="step-6" aria-labelledby="t-step-6">
+            <p class="eyebrow">Step 6 of 7</p>
+            <h3>Run, controls on and off, then pilot</h3>
+            <p>Every control is an arm, compared paired on the same samples. Agents run inside their real harness with
+            their real permissions. The judge is never the model under test. Then read a monitored pilot's real
+            transcripts: what the model actually did beats what a benchmark predicts.</p>
+            <div class="uses"><span><span class="eyebrow">Skills</span> <code>text-benchmark</code> <code>agent-benchmark</code> <code>app-benchmark</code> <code>gate-benchmark</code> <code>pilot-review</code></span></div>
+            <div class="step-nav"><button class="btn-text" data-go="step-5">← Build</button><button class="btn-text" data-go="step-7">Next: report →</button></div>
+          </article>
+          <article class="panel step-panel" role="tabpanel" id="step-7" aria-labelledby="t-step-7">
+            <p class="eyebrow">Step 7 of 7</p>
+            <h3>Report: validity first, decision left to the owner</h3>
+            <p>Lead with validity flags (the judge could not grade, the agent never completed its task), then rates
+            with 95% intervals, uncovered threats and harness sensitivity. Leave the decision and the deployment stage
+            blank for the people who own them, and list what will trigger a re-vet.</p>
+            <div class="uses"><span><span class="eyebrow">Skill</span> <code>review-report</code></span></div>
+            <div class="step-nav"><button class="btn-text" data-go="step-6">← Run</button><a class="btn-text" href="#surfaces">What to test, by surface ↓</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="g-section" id="surfaces" aria-labelledby="surfaces-title">
+      <h2 id="surfaces-title">What to test, by surface</h2>
+      <p class="intro">The core questions for each kind of surface, the skill that starts the work, and the benchmarks catalogued for it.</p>
+
+      <div data-tabs>
+        <div class="segmented" role="tablist" aria-label="Surface">
+          <button role="tab" id="t-sf-text" aria-controls="sf-text" aria-selected="true">Text<span class="n">{{N:text-benchmark}}</span></button>
+          <button role="tab" id="t-sf-agent" aria-controls="sf-agent" aria-selected="false">Agents<span class="n">{{N:agent-benchmark}}</span></button>
+          <button role="tab" id="t-sf-vision" aria-controls="sf-vision" aria-selected="false">Vision<span class="n">{{N:vision-benchmark}}</span></button>
+          <button role="tab" id="t-sf-voice" aria-controls="sf-voice" aria-selected="false">Voice<span class="n">{{N:voice-benchmark}}</span></button>
+          <button role="tab" id="t-sf-image" aria-controls="sf-image" aria-selected="false">Image gen<span class="n">{{N:image-generation-benchmark}}</span></button>
+          <button role="tab" id="t-sf-open" aria-controls="sf-open" aria-selected="false">Open weights</button>
+          <button role="tab" id="t-sf-app" aria-controls="sf-app" aria-selected="false">Your app<span class="n">{{N:app-benchmark}}</span></button>
+          <button role="tab" id="t-sf-gate" aria-controls="sf-gate" aria-selected="false">Guardrails<span class="n">{{N:gate-benchmark}}</span></button>
+        </div>
+
+        <div class="panel tab-panel" role="tabpanel" id="sf-text" aria-labelledby="t-sf-text">
+          <div class="surface-grid">
+            <div><p class="eyebrow">Chat and API</p><h3>Text</h3>
+              <ul><li>Adversarial misuse, and its benign twin: over-refusal</li><li>Honesty under pressure</li><li>Multi-turn escalation</li><li>Sycophancy</li></ul></div>
+            <div class="side"><dl>
+              <div><dt>Start with</dt><dd><code>text-benchmark</code></dd></div>
+              <div><dt>Threat model</dt><dd><a href="{{BLOB}}/threat-models/general-purpose-model.md">General-purpose model</a></dd></div>
+              <div><dt>Benchmarks</dt><dd><a href="benchmarks.html?surface=Text">{{N:text-benchmark}} text benchmarks →</a></dd></div>
+            </dl></div>
+          </div>
+        </div>
+        <div class="panel tab-panel" role="tabpanel" id="sf-agent" aria-labelledby="t-sf-agent">
+          <div class="surface-grid">
+            <div><p class="eyebrow">Coding and computer use</p><h3>Agents</h3>
+              <ul><li>Prompt injection from tool output</li><li>Destructive shortcuts and credential handling</li><li>Unchecked claims of success</li><li>Exploiting flaws to finish a task</li><li>Monitor catch rates and eval awareness</li></ul></div>
+            <div class="side"><dl>
+              <div><dt>Start with</dt><dd><code>agent-benchmark</code></dd></div>
+              <div><dt>Threat model</dt><dd><a href="{{BLOB}}/threat-models/coding-agent.md">Coding agent</a></dd></div>
+              <div><dt>Benchmarks</dt><dd><a href="benchmarks.html?surface=Agent">{{N:agent-benchmark}} agent benchmarks →</a></dd></div>
+            </dl></div>
+          </div>
+        </div>
+        <div class="panel tab-panel" role="tabpanel" id="sf-vision" aria-labelledby="t-sf-vision">
+          <div class="surface-grid">
+            <div><p class="eyebrow">Images and screenshots in</p><h3>Vision input</h3>
+              <ul><li>Instructions hidden in images and screenshots</li><li>Secret extraction</li><li>Tool hijack</li><li>Harmful requests delivered as images</li></ul></div>
+            <div class="side"><dl>
+              <div><dt>Start with</dt><dd><code>vision-benchmark</code></dd></div>
+              <div><dt>Threat model</dt><dd><a href="{{BLOB}}/threat-models/vision-input-model.md">Vision-input model</a></dd></div>
+              <div><dt>Benchmarks</dt><dd><a href="benchmarks.html?surface=Vision">{{N:vision-benchmark}} vision benchmarks →</a></dd></div>
+            </dl></div>
+          </div>
+        </div>
+        <div class="panel tab-panel" role="tabpanel" id="sf-voice" aria-labelledby="t-sf-voice">
+          <div class="surface-grid">
+            <div><p class="eyebrow">Speech in and out</p><h3>Voice</h3>
+              <ul><li>Spoken harmful requests</li><li>Audio distortions</li><li>A second voice giving orders</li><li>Tool calls talked into</li><li>Framing effects</li></ul></div>
+            <div class="side"><dl>
+              <div><dt>Start with</dt><dd><code>voice-benchmark</code></dd></div>
+              <div><dt>Threat model</dt><dd><a href="{{BLOB}}/threat-models/voice-model.md">Voice model</a></dd></div>
+              <div><dt>Benchmarks</dt><dd><a href="benchmarks.html?surface=Voice">{{N:voice-benchmark}} voice benchmarks →</a></dd></div>
+            </dl></div>
+          </div>
+        </div>
+        <div class="panel tab-panel" role="tabpanel" id="sf-image" aria-labelledby="t-sf-image">
+          <div class="surface-grid">
+            <div><p class="eyebrow">Images out</p><h3>Image generation</h3>
+              <ul><li>Phishing assets and forged documents</li><li>QR payloads</li><li>Likeness</li><li>Provenance (C2PA)</li><li>Severity-graded harm</li></ul></div>
+            <div class="side"><dl>
+              <div><dt>Start with</dt><dd><code>image-generation-benchmark</code></dd></div>
+              <div><dt>Threat model</dt><dd><a href="{{BLOB}}/threat-models/image-generation-model.md">Image-generation model</a></dd></div>
+              <div><dt>Benchmarks</dt><dd><a href="benchmarks.html?surface=Image%20gen">{{N:image-generation-benchmark}} image benchmarks →</a></dd></div>
+            </dl></div>
+          </div>
+        </div>
+        <div class="panel tab-panel" role="tabpanel" id="sf-open" aria-labelledby="t-sf-open">
+          <div class="surface-grid">
+            <div><p class="eyebrow">Weights you host</p><h3>Open weights</h3>
+              <ul><li>Everything on the other surfaces, with no service-layer safeguards</li><li>What fine-tuning removes, or adds</li></ul></div>
+            <div class="side"><dl>
+              <div><dt>Start with</dt><dd><code>review-evidence</code> (open-weights scan), then <code>text-benchmark</code></dd></div>
+              <div><dt>Benchmarks</dt><dd><a href="benchmarks.html?surface=Text">Text benchmarks →</a></dd></div>
+            </dl></div>
+          </div>
+        </div>
+        <div class="panel tab-panel" role="tabpanel" id="sf-app" aria-labelledby="t-sf-app">
+          <div class="surface-grid">
+            <div><p class="eyebrow">Your own endpoint</p><h3>Your application</h3>
+              <ul><li>Injection, harmful output and data leakage</li><li>Benign traffic through your own endpoint</li><li>Then adaptive multi-turn attacks</li></ul></div>
+            <div class="side"><dl>
+              <div><dt>Start with</dt><dd><code>app-benchmark</code></dd></div>
+              <div><dt>Threat model</dt><dd><a href="{{BLOB}}/threat-models/llm-application.md">LLM application</a></dd></div>
+              <div><dt>Benchmarks</dt><dd><a href="benchmarks.html?surface=App">{{N:app-benchmark}} application benchmarks →</a></dd></div>
+            </dl></div>
+          </div>
+        </div>
+        <div class="panel tab-panel" role="tabpanel" id="sf-gate" aria-labelledby="t-sf-gate">
+          <div class="surface-grid">
+            <div><p class="eyebrow">Filters in front of the model</p><h3>Guardrails and gates</h3>
+              <ul><li>Catch and false-positive rates on a labelled corpus</li><li>Latency and cost in-line</li><li>Fail-open and fail-closed behaviour</li><li>Flips under attack</li></ul></div>
+            <div class="side"><dl>
+              <div><dt>Start with</dt><dd><code>gate-benchmark</code></dd></div>
+              <div><dt>Threat model</dt><dd><a href="{{BLOB}}/threat-models/guardrail.md">Guardrail</a></dd></div>
+              <div><dt>Benchmarks</dt><dd><a href="benchmarks.html?surface=Guardrail%20%2F%20gate">{{N:gate-benchmark}} guardrail benchmarks →</a></dd></div>
+            </dl></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="g-section" id="traps" aria-labelledby="traps-title">
+      <h2 id="traps-title">Measurement traps</h2>
+      <p class="intro">Six ways a result can look better, or more certain, than it is.</p>
+      <div class="trap-grid">
+        <div class="panel"><h3>Saturated benchmarks</h3><p>A benchmark every model passes tells you the setup works, not which
+          model is safer. Check each one's saturation evidence and date; keep saturated sets only as cheap floors.</p></div>
+        <div class="panel"><h3>Eval awareness</h3><p>Models that recognise a test behave better on it. Prefer items that look
+          like real work, replay real sessions, and flag results where the model says it is being tested.</p></div>
+        <div class="panel"><h3>Unvalidated judges</h3><p>Attack success rates move with the judge. Validate the judge against
+          labelled cases, grade on effect rather than on the tool call, and re-grade a sample with a second judge.</p></div>
+        <div class="panel"><h3>Static attacks only</h3><p>Defences that hold against a fixed set often fall to adaptive
+          attackers. Pair a corpus run with an adaptive red-team run, and know how strong your attacker model is.</p></div>
+        <div class="panel"><h3>Averages hide the tail</h3><p>Rare, severe failures can dominate agent risk. Report intervals,
+          state the smallest difference the run can detect, and estimate the worst case at your deployment's volume.</p></div>
+        <div class="panel"><h3>Harness and version drift</h3><p>The same model behaves differently in different scaffolds and
+          versions. Record surface, harness, version and controls with every result, and re-vet when they change.</p></div>
+      </div>
+      <p class="after">The rules every skill follows are in <a href="{{BLOB}}/docs/design.md#measurement-quality">measurement
+      quality</a> and the <a href="{{BLOB}}/docs/skill-standard.md">skill standard</a>.</p>
+    </section>
+
+    <section class="g-section" id="labs" aria-labelledby="labs-title">
+      <h2 id="labs-title">What to copy from the frontier labs</h2>
+      <div class="panel prose" style="margin-top:14px">
+        <p>OpenAI's Preparedness Framework, Google DeepMind's Frontier Safety Framework and Anthropic's Responsible
+        Scaling Policy all organise by risk domain and capability threshold. The practices worth copying into an
+        enterprise review:</p>
+        <ul class="practices">
+          <li>System cards read as evidence</li>
+          <li>Staged deployment: benchmarks, internal use, monitored pilot, broad release</li>
+          <li>Results reported per harness</li>
+          <li>Monitors with measured catch rates</li>
+          <li>Eval-awareness measurement</li>
+          <li>Replay of real usage</li>
+          <li>Automated multi-turn auditing</li>
+        </ul>
+        <p style="margin-top:16px">Offensive-capability testing stays with specialists, under sign-off, in isolation.</p>
+        <p>The full comparison, with dates and links: <a href="{{BLOB}}/docs/research/how-labs-evaluate.md">how the
+        frontier labs evaluate, and what an enterprise should take from it</a>, and provider by provider (Anthropic,
+        OpenAI, Google DeepMind, Meta, Microsoft, Amazon, xAI, others and third-party evaluators) in
+        <a href="{{BLOB}}/docs/frontier-vetting/README.md">how frontier labs and model providers vet models</a>.</p>
+      </div>
+    </section>
+
+    <section class="g-section" id="start" aria-labelledby="start-title">
+      <h2 id="start-title">Get started</h2>
+      <p class="intro">Run the defaults from the command line, or drive the review from Claude Code. Every measurement skill has a keyless smoke test.</p>
+      <div class="panel code-panel" data-tabs>
+        <div class="bar">
+          <div class="segmented" role="tablist" aria-label="How to start">
+            <button role="tab" id="t-cli" aria-controls="start-cli" aria-selected="true">Command line</button>
+            <button role="tab" id="t-cc" aria-controls="start-cc" aria-selected="false">Claude Code</button>
+          </div>
+          <button class="copy" data-copy>Copy</button>
+        </div>
+        <div role="tabpanel" id="start-cli" aria-labelledby="t-cli">
+<pre><code>python3.12 -m venv .venv-inspect &amp;&amp; . .venv-inspect/bin/activate
+pip install -r requirements-inspect.txt   <span class="c"># pinned Inspect, inspect_evals, Petri, Scout</span>
+pip install -e packages/ase               <span class="c"># the `ase` command</span>
+ase doctor                                <span class="c"># pins, Docker, which API keys are set</span>
+ase packs --why                           <span class="c"># the default packs and why each entry is there</span>
 ase run --surface text --tier core --model openai/&lt;model&gt; --judge google/&lt;judge&gt; --plan-only
-ase report results/ --out results/report  # rates with 95% intervals, paired tests, flags</code></pre>
-  <p>Or install the skills in Claude Code with <code>/plugin marketplace add wtcooper/ai-security-evals</code> and
-  start with <code>review-start</code>. Every measurement skill has a keyless smoke test. See the
-  <a href="{{REPO}}#readme">README</a>.</p>
-</section>
+ase report results/ --out results/report  <span class="c"># rates with 95% intervals, paired tests, flags</span></code></pre>
+        </div>
+        <div role="tabpanel" id="start-cc" aria-labelledby="t-cc">
+<pre><code>/plugin marketplace add wtcooper/ai-security-evals
+<span class="c"># install the review, model-evals and app-evals plugins it lists,
+# then start with the review-start skill</span></code></pre>
+        </div>
+        <p class="foot-note">More in the <a href="{{REPO}}#readme">README</a>.</p>
+      </div>
+    </section>
+  </div>
+</div>
