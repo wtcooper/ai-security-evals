@@ -2,7 +2,8 @@
 
     python pages/build.py [--out _site] [--site-url https://wtcooper.github.io/ai-security-evals]
 
-Static, no framework. Inputs:
+Static, no framework: Python writes the HTML, one stylesheet and one script add the menus, tabs,
+folding sections, filters and search. Inputs:
   pages/content/*.html     hand-written page bodies (guide, about)
   pages/feed/<YYYY-MM>.yaml the research feed (see pages/feed/README.md)
   pages/feed/overviews.yaml day and week summaries
@@ -50,9 +51,15 @@ MODALITIES = {
     "open-weights": "Open weights",
 }
 WEIGHTS = ("headline", "notable", "brief")
+# The header: the guide is a menu of its sections, as Reference is on the architecture site.
+GUIDE_MENU = [
+    ("guide.html#steps", "The seven steps", "From scope to report"),
+    ("guide.html#surfaces", "What to test, by surface", "Text, agents, vision, voice, apps, guardrails"),
+    ("guide.html#traps", "Measurement traps", "Six ways a result misleads"),
+    ("guide.html#labs", "What to copy from the labs", "Practices worth borrowing"),
+    ("guide.html#start", "Get started", "Install and run the defaults"),
+]
 NAV = [
-    ("index.html", "Overview"),
-    ("guide.html", "How to evaluate"),
     ("benchmarks.html", "Benchmarks"),
     ("research.html", "Daily research"),
 ]
@@ -109,11 +116,62 @@ def fmt_date(d: dt.date, precision: str | None = None) -> str:
 
 # ---------------------------------------------------------------- layout
 
+SHIELD = (
+    '<svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" '
+    'fill="var(--green)" d="M12 2 4.5 5v6.5c0 5 3.2 8.9 7.5 10.5 4.3-1.6 7.5-5.5 7.5-10.5V5L12 2Z'
+    'M8.3 12.35l2.35 2.35 5-5.55.9.8-5.7 6.35-3.25-3.25Z"/></svg>'
+)
+GITHUB = (
+    '<svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 '
+    "3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 "
+    "1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 "
+    ".67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 "
+    '3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>'
+)
+SEARCH = (
+    '<svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" '
+    'stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5 L14 14" stroke="currentColor" stroke-width="1.6" '
+    'stroke-linecap="round"/></svg>'
+)
+CHEVRON = (
+    '<svg width="9" height="9" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4 L6 8 L10 4" fill="none" '
+    'stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
+)
+CHEVRON_RIGHT = (
+    '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4 L10 8 L6 12" fill="none" '
+    'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+)
+BURGER = (
+    '<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" '
+    'stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'
+)
+RSS_ICON = (
+    '<svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><circle cx="3" cy="13" r="2" fill="currentColor"/>'
+    '<path d="M2 7a7 7 0 0 1 7 7M2 2a12 12 0 0 1 12 12" fill="none" stroke="currentColor" stroke-width="2"/></svg>'
+)
+FONTS = "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
 
-def layout(title: str, active: str, body: str, *, description: str = "") -> str:
-    nav = "".join(
-        f'<a href="{href}"{" aria-current=page" if href == active else ""}>{e(label)}</a>'
-        for href, label in NAV
+
+def layout(title: str, active: str, body: str, *, description: str = "", footer: str = "") -> str:
+    guide_active = active == "guide.html"
+    menu = "".join(
+        f'<a href="{href}" role="menuitem">{e(label)}<small>{e(sub)}</small></a>' for href, label, sub in GUIDE_MENU
+    )
+    nav = (
+        f'<div class="dd{" active" if guide_active else ""}" data-dropdown>'
+        f'<button type="button" aria-expanded="false" aria-haspopup="menu" aria-controls="guide-menu">Guide {CHEVRON}</button>'
+        f'<div class="menu" role="menu" id="guide-menu" hidden><a href="guide.html" role="menuitem">How to evaluate'
+        f"<small>The whole guide</small></a><hr>{menu}</div></div>"
+    )
+    nav += "".join(
+        f'<a href="{href}"{" aria-current=page" if href == active else ""}>{e(label)}</a>' for href, label in NAV
+    )
+    mobile = [("index.html", "Overview", False), ("guide.html", "How to evaluate", False)]
+    mobile += [(h, label, True) for h, label, _ in GUIDE_MENU]
+    mobile += [(h, label, False) for h, label in NAV]
+    mobile_nav = "".join(
+        f'<a href="{h}"{" class=sub" if sub else ""}{" aria-current=page" if h == active else ""}>{e(label)}</a>'
+        for h, label, sub in mobile
     )
     desc = e(description or "How to run security evaluations of AI models, agents and applications, with daily research.")
     return f"""<!DOCTYPE html>
@@ -123,23 +181,35 @@ def layout(title: str, active: str, body: str, *, description: str = "") -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)} · AI Security Evals</title>
 <meta name="description" content="{desc}">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="{FONTS}">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="alternate" type="application/rss+xml" title="AI Security Evals: daily research" href="feed.xml">
 </head>
 <body>
-<header class="top">
-  <div class="wrap top-row">
-    <a class="brand" href="index.html"><span class="mark">◆</span> AI Security Evals</a>
-    <nav>{nav}<a href="{REPO_URL}" class="gh">GitHub ↗</a></nav>
+<a class="sr-only" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="bar">
+    <button type="button" class="burger" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu" data-burger>{BURGER}</button>
+    <a class="brand" href="index.html">{SHIELD}<span>AI Security <span class="lite">Evals</span></span></a>
+    <nav class="nav" aria-label="Sections">{nav}</nav>
+    <button type="button" class="search-btn" data-open-search aria-label="Search (Ctrl K)" title="Search (⌘K)">{SEARCH}<span class="label">Search</span><span class="kbd">⌘K</span></button>
+    <a class="icon-btn" href="{REPO_URL}" aria-label="Source on GitHub" title="Source on GitHub">{GITHUB}</a>
   </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Sections" hidden>{mobile_nav}</nav>
 </header>
-<main class="wrap">
+<main id="main">
 {body}
 </main>
-<footer class="wrap foot">
-  <p>Built from <a href="{REPO_URL}">wtcooper/ai-security-evals</a>. The research feed is gathered daily from
-  primary sources and checked before it is published; it measures and records, and ships no acceptance
-  thresholds. <a href="feed.xml">RSS</a></p>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="facts">{footer}<a href="feed.xml">RSS</a></div>
+    <a href="{REPO_URL}">Source on GitHub ↗</a>
+    <p class="note">The research feed is gathered daily from primary sources and checked before it is published. The
+    site measures and records; it ships no acceptance thresholds.</p>
+  </div>
 </footer>
 <script src="assets/app.js"></script>
 </body>
@@ -147,135 +217,253 @@ def layout(title: str, active: str, body: str, *, description: str = "") -> str:
 """
 
 
-def chip(cls: str, text: str) -> str:
-    return f'<span class="chip {cls}">{e(text)}</span>'
+def page_head(eyebrow: str, title: str, lead: str, extra: str = "", wrap: str = "wrap") -> str:
+    return f"""<header class="page-head"><div class="{wrap}">
+  <p class="eyebrow">{eyebrow}</p>
+  <h1>{e(title)}</h1>
+  <p class="lead">{lead}</p>{extra}
+</div></header>"""
+
+
+def kind_tag(kind: str) -> str:
+    return f'<span class="tag k-{e(kind)}"><span class="dot"></span>{e(KINDS.get(kind, kind))}</span>'
+
+
+def item_meta(it: dict, *, mods: bool = True) -> str:
+    kind = it.get("kind", "research")
+    weight = '<span class="weight">Headline</span>' if it.get("weight") == "headline" else ""
+    when = f'<time class="date" datetime="{it["date"].isoformat()}">{fmt_date(it["date"], it.get("date_precision"))}</time>'
+    chips = "".join(f'<span class="chip">{e(MODALITIES.get(m, m))}</span>' for m in it.get("modality") or []) if mods else ""
+    return f'<div class="meta">{kind_tag(kind)}{weight}{when}{chips}</div>'
+
+
+def item_data(it: dict) -> str:
+    return (
+        f'data-kind="{e(it.get("kind", "research"))}" data-mod="{e(" ".join(it.get("modality") or []))}" '
+        f'data-weight="{e(it.get("weight", "notable"))}" data-repo="{"1" if it.get("repo") else ""}"'
+    )
 
 
 def render_item(it: dict) -> str:
-    kind = it.get("kind", "research")
-    mods = it.get("modality") or []
-    src = it["sources"][0]
-    sources = " · ".join(
-        f'<a href="{e(s["url"])}" rel="noopener">{e(s.get("publisher") or s["title"])}</a>' for s in it["sources"]
-    )
+    first, *rest = it["sources"]
+    by = ", ".join(x for x in (first.get("publisher") or first.get("title"), fmt_date(_as_date(first["date"])) if first.get("date") else "") if x)
+    also = ""
+    if rest:
+        also = '<span class="also">Also: ' + " · ".join(
+            f'<a href="{e(s["url"])}" rel="noopener" title="{e(s.get("title", ""))}">{e(s.get("publisher") or s["title"])}</a>' for s in rest
+        ) + "</span>"
     repo = it.get("repo")
     repo_html = ""
     if repo:
         repo_html = (
-            f'<p class="repo"><span>For this repo</span> <code>{e(repo.get("area", ""))}</code> '
-            f'{e(repo.get("note", ""))}</p>'
+            f'<p class="repo"><b>For this repo</b> <code>{e(repo.get("area", ""))}</code> <span>{e(repo.get("note", ""))}</span></p>'
         )
-    why = f'<p class="why">{e(it["why"])}</p>' if it.get("why") else ""
-    return f"""<article class="item w-{e(it.get('weight', 'notable'))}" id="{e(it['id'])}" data-kind="{e(kind)}" data-mod="{e(' '.join(mods))}" data-weight="{e(it.get('weight', 'notable'))}">
-  <div class="meta">{chip('k-' + kind, KINDS.get(kind, kind))}{''.join(chip('mod', MODALITIES.get(m, m)) for m in mods)}<time datetime="{it['date'].isoformat()}">{fmt_date(it['date'], it.get('date_precision'))}</time></div>
-  <h3><a href="{e(src['url'])}" rel="noopener">{e(it['title'])}</a></h3>
-  <p>{e(" ".join(str(it['summary']).split()))}</p>
+    why = f'<p class="why"><b>Why it matters:</b> {e(it["why"])}</p>' if it.get("why") else ""
+    return f"""<li class="item" id="{e(it['id'])}" {item_data(it)}>
+  {item_meta(it)}
+  <h3><a href="{e(first['url'])}" rel="noopener">{e(it['title'])}</a></h3>
+  <p class="sum">{e(" ".join(str(it['summary']).split()))}</p>
   {why}{repo_html}
-  <p class="src">Source: {sources}</p>
-</article>"""
+  <p class="src"><a class="more" href="{e(first['url'])}" rel="noopener">Read more →</a><span class="by">{e(by)}</span>{also}</p>
+</li>"""
+
+
+def headline_row(it: dict, cls: str = "") -> str:
+    """A compact row that opens the item on the research page."""
+    line = it.get("why") or " ".join(str(it["summary"]).split())
+    return (
+        f'<li {item_data(it)}><a href="research.html#{e(it["id"])}"{cls}>{item_meta(it, mods=False)}'
+        f'<span class="t">{e(it["title"])}</span><span class="l">{e(line)}</span></a></li>'
+    )
+
+
+def footer_facts(items: list[dict], catalog: list[dict]) -> str:
+    latest = max((i["added"] for i in items), default=None)
+    parts = [f"{len(catalog)} benchmarks", f"{len(items)} research items"]
+    if latest:
+        parts.insert(0, f'Latest research <span class="mono">{latest.isoformat()}</span>')
+    return "".join(f"<span>{p}</span>" for p in parts)
+
+
+def latest_day(items: list[dict]) -> dt.date | None:
+    return max((i["added"] for i in items), default=None)
 
 
 # ---------------------------------------------------------------- pages
 
 
-def page_research(items: list[dict], overviews: dict) -> str:
-    kind_btns = "".join(
-        f'<button data-filter-kind="{k}">{e(v)}</button>' for k, v in KINDS.items() if any(i.get("kind") == k for i in items)
+def page_research(items: list[dict], overviews: dict, catalog: list[dict] | None = None) -> str:
+    order = {w: i for i, w in enumerate(WEIGHTS)}
+    counts = {k: sum(1 for i in items if i.get("kind") == k) for k in KINDS}
+    kind_btns = f'<button type="button" class="chip-btn" data-kind="" aria-pressed="true">All <span class="n">{len(items)}</span></button>'
+    kind_btns += "".join(
+        f'<button type="button" class="chip-btn k-{k}" data-kind="{k}" aria-pressed="false"><span class="dot"></span>{e(v)} <span class="n">{counts[k]}</span></button>'
+        for k, v in KINDS.items() if counts[k]
     )
-    mod_btns = "".join(
-        f'<button data-filter-mod="{k}">{e(v)}</button>' for k, v in MODALITIES.items()
-        if any(k in (i.get("modality") or []) for i in items)
+    mod_opts = "".join(
+        f'<option value="{k}">{e(v)}</option>' for k, v in MODALITIES.items() if any(k in (i.get("modality") or []) for i in items)
     )
+    n_repo = sum(1 for i in items if i.get("repo"))
+
+    sections = []
+    day = latest_day(items)
+    if day:
+        fresh = sorted((i for i in items if i["added"] == day), key=lambda i: (order.get(i.get("weight"), 9), -i["date"].toordinal(), i["id"]))
+        ov = overviews["days"].get(day)
+        ov_html = f'<p class="ov">{e(" ".join(ov.split()))}</p>' if ov else ""
+        sections.append(f"""<section class="panel fsec latest" id="latest" aria-labelledby="latest-title" data-section>
+  <div class="rail"></div>
+  <div class="head"><h2 id="latest-title">Latest run · {fmt_date(day)} <small data-count data-total="{len(fresh)}">{len(fresh)} items filed</small></h2>{ov_html}
+  <button type="button" class="btn-text" aria-expanded="true" aria-controls="latest-body" data-fold>Hide the list {CHEVRON}</button></div>
+  <div class="body" id="latest-body"><ul class="latest-list" tabindex="0" aria-label="Items filed in the latest run">{''.join(headline_row(i) for i in fresh)}</ul><p class="no-match" data-no-match hidden>Nothing in this run matches the filter.</p></div>
+</section>""")
+
     weeks: dict[dt.date, list[dict]] = {}
     for it in items:
         weeks.setdefault(monday(it["date"]), []).append(it)
-    sections = []
-    for wk in sorted(weeks, reverse=True):
+    for n, wk in enumerate(sorted(weeks, reverse=True)):
         wk_items = weeks[wk]
         ov = overviews["weeks"].get(wk)
-        ov_html = f'<p class="overview">{e(" ".join(ov.split()))}</p>' if ov else ""
+        ov_html = f'<p class="ov">{e(" ".join(ov.split()))}</p>' if ov else ""
         heads = [i for i in wk_items if i.get("weight") != "brief"]
+        heads.sort(key=lambda i: (order.get(i.get("weight"), 9), -i["date"].toordinal(), i["id"]))
         briefs = [i for i in wk_items if i.get("weight") == "brief"]
+        n_head = sum(1 for i in wk_items if i.get("weight") == "headline")
+        sid = f"week-{wk.isoformat()}"
         brief_html = ""
         if briefs:
+            label = f'{len(briefs)} brief{"s" if len(briefs) != 1 else ""}'
             brief_html = (
-                f'<details class="briefs"><summary>+{len(briefs)} brief{"s" if len(briefs) != 1 else ""}</summary>'
-                + "".join(render_item(i) for i in briefs)
-                + "</details>"
+                f'<div class="briefs" data-briefs><button type="button" class="btn-text" aria-expanded="false" aria-controls="{sid}-briefs" data-fold '
+                f'data-label-open="Hide the {label}" data-label-closed="+{label}">+{label} {CHEVRON}</button> '
+                f'<span class="brief-note">smaller items, folded</span>'
+                f'<ul class="items" id="{sid}-briefs" data-off>{"".join(render_item(i) for i in briefs)}</ul></div>'
             )
+        open_ = n == 0
         end = wk + dt.timedelta(days=6)
-        sections.append(
-            f'<section class="week"><h2>Week of {fmt_date(wk)} <small>to {fmt_date(end)} · {len(wk_items)} items</small></h2>'
-            f'{ov_html}<div class="items">{"".join(render_item(i) for i in heads)}</div>{brief_html}</section>'
+        facts = f'{len(wk_items)} item{"s" if len(wk_items) != 1 else ""}' + (f' · {n_head} headline{"s" if n_head != 1 else ""}' if n_head else "")
+        label = f"Week of {fmt_date(wk)}"
+        sections.append(f"""<section class="panel fsec" id="{sid}" aria-labelledby="{sid}-title" data-section data-week="{wk.isoformat()}">
+  <div class="head"><h2 id="{sid}-title">{label} <small><span class="mono">{wk.strftime('%d %b')}–{end.strftime('%d %b %Y')}</span> · <span data-count data-total="{facts}">{facts}</span></small></h2>{ov_html}
+  <button type="button" class="btn-text" aria-expanded="{'true' if open_ else 'false'}" aria-controls="{sid}-body" data-fold data-label-open="Hide the items" data-label-closed="Show the items">{'Hide the items' if open_ else 'Show the items'} {CHEVRON}</button></div>
+  <div class="body" id="{sid}-body"{'' if open_ else ' data-off'}><ul class="items">{''.join(render_item(i) for i in heads)}</ul>{brief_html}<p class="no-match" data-no-match hidden>Nothing this week matches the filter.</p></div>
+</section>""")
+
+    empty = '<div class="panel feed-empty">No research has been filed yet. The daily run adds items here.</div>' if not items else ""
+    status = ""
+    if day:
+        status = (
+            f'<p class="status"><span>{len(items)} items</span><span>Latest run {fmt_date(day)}</span>'
+            f'<span>{n_repo} suggest a change to this repo</span><a href="feed.xml">{RSS_ICON} RSS</a></p>'
         )
-    empty = '<p class="empty">No research has been filed yet. The daily run adds items here.</p>' if not items else ""
-    body = f"""
-<section class="hero small">
-  <h1>Daily research</h1>
-  <p class="lede">What changed in AI security evaluation: how models are vetted before release, across every
-  modality; new security benchmarks; and the articles, guidance and tools that change how evaluations are run.
-  Gathered every day from primary sources, read, and checked by an independent verifier before it is published.
-  Items marked <em>For this repo</em> suggest a change to this project's catalogue, skills or docs.</p>
-</section>
-<div class="filters" role="group" aria-label="Filter">
-  <div><span>Kind</span><button data-filter-kind="" class="on">All</button>{kind_btns}</div>
-  <div><span>Modality</span><button data-filter-mod="" class="on">All</button>{mod_btns}</div>
+    body = page_head(
+        "Daily research",
+        "Daily research",
+        "What changed in AI security evaluation: how models are vetted before release, in every modality; new security "
+        "benchmarks; and the guidance and tools that change how evaluations are run. Gathered every day from primary "
+        "sources and checked by an independent verifier before it is published.",
+        status,
+        "wrap narrow",
+    ) + f"""
+<div class="wrap narrow">
+  <div class="feed-tools">
+    <div class="chips" role="group" aria-label="Kind" data-kind-filter>{kind_btns}</div>
+    <div class="toolbar">
+      <label>Modality <select class="select" data-mod-filter><option value="">All</option>{mod_opts}</select></label>
+      <label><input type="checkbox" data-repo-filter> For this repo</label>
+    </div>
+  </div>
+  <div class="feed-sections" data-feed>{empty}{''.join(sections)}</div>
 </div>
-{empty}{''.join(sections)}
 """
-    return layout("Daily research", "research.html", body)
+    return layout("Daily research", "research.html", body, footer=footer_facts(items, catalog or []))
+
+
+def home_headlines(items: list[dict], limit: int = 12) -> list[dict]:
+    """The newest run's headline and notable items, then the newest others, briefs only to fill."""
+    day = latest_day(items)
+    order = {w: i for i, w in enumerate(WEIGHTS)}
+    first = sorted(
+        (i for i in items if i["added"] == day and i.get("weight") != "brief"),
+        key=lambda i: (order.get(i.get("weight"), 9), -i["date"].toordinal(), i["id"]),
+    )
+    seen = {i["id"] for i in first}
+    rest = [i for i in items if i["id"] not in seen and i.get("weight") != "brief"]
+    briefs = [i for i in items if i["id"] not in seen and i.get("weight") == "brief"]
+    return (first + rest + briefs)[:limit]
 
 
 def page_index(items: list[dict], overviews: dict, catalog: list[dict]) -> str:
-    latest_day = max(overviews["days"]) if overviews["days"] else None
-    latest_ov = overviews["days"].get(latest_day) if latest_day else None
-    top = [i for i in items if i.get("weight") in ("headline", "notable")][:6]
+    day = latest_day(items)
+    top = home_headlines(items)
     n_avail = sum(1 for b in catalog if b.get("status") == "available")
-    latest_html = ""
-    if latest_ov:
-        latest_html = f'<p class="overview"><strong>Latest, {fmt_date(latest_day)}.</strong> {e(" ".join(latest_ov.split()))}</p>'
+    this_week = sum(1 for i in items if day and (day - i["date"]).days < 7)
+    rows = "".join(headline_row(i) for i in top) or '<li class="no-match">Nothing filed yet.</li>'
+    steps = [
+        ("Scope the deployment", "Surfaces, controls, users, data and re-review triggers."),
+        ("Threat-model each surface", "A surface × controls matrix from the threat models."),
+        ("Write criteria first", "What would change the decision, before any number."),
+        ("Gather evidence", "System cards and third-party reports, with provenance."),
+        ("Choose and build evals", "Default packs, then your own held-out items."),
+        ("Run and pilot", "Controls on and off, real harness, then real transcripts."),
+        ("Report", "Validity flags, intervals, the decision left to its owner."),
+    ]
+    stepper = "".join(
+        f'<li><a href="guide.html#step-{n}"><b><span class="num">{n}</span>{e(t)}</b><span>{e(d)}</span></a></li>'
+        for n, (t, d) in enumerate(steps, 1)
+    )
+    cards = [
+        ("guide.html", "How to evaluate", "7 steps · 8 surfaces", "Seven steps from scope to report, what to test on each surface, and the traps that make results lie.", "var(--blue)"),
+        ("benchmarks.html", "Benchmarks", f"{len(catalog)} benchmarks · {n_avail} runnable", "Each catalogued benchmark's role, saturation evidence and the date it was checked.", "var(--green)"),
+        ("research.html", "Daily research", f"{len(items)} items · {this_week} this week", "Model vetting, new benchmarks, guidance and tools, filed every day from primary sources.", "var(--purple)"),
+        (REPO_URL, "The repository", "Inspect AI · skills · packs", "Runnable defaults, scaffolding to build your own evals and the review skills for Claude Code.", "var(--amber)"),
+    ]
+    card_html = "".join(
+        f'<a class="card" href="{h}" style="--rail:{c}"><span class="rail"></span><span class="in"><span class="eyebrow">{e(f)}</span>'
+        f"<h3>{e(t)} →</h3><p>{e(d)}</p></span></a>"
+        for h, t, f, d, c in cards
+    )
+    why = [
+        ("Saturation", "Plain refusal sets, static prompt-injection sets and agentic misalignment score at or near the ceiling for every frontier model. They catch a broken setup, not a worse model."),
+        ("Eval awareness", "Models increasingly recognise test items, and safety scores rise when they do. Items written from your own tickets, tools and sessions look like work."),
+        ("Disagreement", "Agent-safety benchmarks rank the same models differently, and grader choice can swing injection results. One public number is never the answer."),
+        ("Your policy is not theirs", "A public set encodes someone else's line. The deploying organisation owns the decision, and the criteria come before the results."),
+    ]
+    why_html = "".join(f'<div><span class="eyebrow">0{n}</span><h3>{e(t)}</h3><p>{e(d)}</p></div>' for n, (t, d) in enumerate(why, 1))
+    sub = f"Headline and notable items from the run of {fmt_date(day)} first, then the newest before them." if day else ""
     body = f"""
-<section class="hero">
-  <h1>Evaluate the security of an AI model, agent or application before you turn it on.</h1>
-  <p class="lede">A practical guide to AI security evaluations: what to scope, which benchmarks still tell
-  you something, how to build the evals no public benchmark covers, and how to report results without
-  overclaiming. Backed by runnable defaults in the
-  <a href="{REPO_URL}">ai-security-evals</a> repository and a daily feed of new research.</p>
-  <div class="cta"><a class="btn" href="guide.html">How to run an evaluation →</a>
-  <a class="btn ghost" href="research.html">Today's research</a></div>
-</section>
-
-<section class="cards">
-  <a class="card" href="guide.html"><h3>How to evaluate</h3><p>Seven steps from scope to report, what to test
-  for each modality, and the measurement traps that make results lie.</p></a>
-  <a class="card" href="benchmarks.html"><h3>Benchmarks</h3><p>{len(catalog)} catalogued benchmarks
-  ({n_avail} runnable today) with their role, saturation evidence and the date it was checked.</p></a>
-  <a class="card" href="research.html"><h3>Daily research</h3><p>{len(items)} items so far: model vetting,
-  new benchmarks, guidance, tools. Filter by kind and modality.</p></a>
-</section>
-
-<section>
-  <h2>Why public benchmarks are not enough</h2>
-  <div class="grid4">
-    <div><h4>Saturation</h4><p>Plain refusal sets, static prompt-injection sets and agentic misalignment score at
-    or near the ceiling for every frontier model. They catch a broken setup, not a worse model.</p></div>
-    <div><h4>Eval awareness</h4><p>Models increasingly recognise test items, and safety scores rise when they do.
-    Items written from your own tickets, tools and sessions look like work.</p></div>
-    <div><h4>Disagreement</h4><p>Agent-safety benchmarks rank the same models differently, and grader choice can
-    swing injection results. One public number is never the answer.</p></div>
-    <div><h4>Your policy is not theirs</h4><p>A public set encodes someone else's line. The deploying
-    organisation owns the decision, and the criteria come before the results.</p></div>
+<header class="page-head home-head"><div class="wrap">
+  <div>
+    <p class="eyebrow">AI Security Evals</p>
+    <h1>Evaluate AI before you turn it on</h1>
+    <p class="lead">What to scope, which benchmarks still tell you something, how to build the evals no public
+    benchmark covers, and how to report without overclaiming.</p>
   </div>
-</section>
+  <button type="button" class="search-box" data-open-search>{SEARCH}<span>Search the guide, benchmarks and research…</span><span class="kbd">⌘K</span></button>
+</div></header>
 
-<section>
-  <h2>Latest research</h2>
-  {latest_html}
-  <div class="items">{''.join(render_item(i) for i in top) or '<p class="empty">Nothing filed yet.</p>'}</div>
-  <p><a href="research.html">All research →</a></p>
-</section>
+<div class="wrap">
+  <div class="home-grid">
+    <section aria-labelledby="latest-title" style="min-width:0">
+      <div class="section-title"><h2 id="latest-title">Latest in AI security evals</h2><a class="link-strong" href="research.html">All daily research →</a></div>
+      <p class="section-sub">{sub}</p>
+      <ul class="panel scroll-list" tabindex="0" aria-label="Newest research">{rows}</ul>
+    </section>
+    <nav class="cards" aria-label="Parts of the site">{card_html}</nav>
+  </div>
+
+  <section class="section" aria-labelledby="steps-title">
+    <div class="section-title"><h2 id="steps-title">How an evaluation runs</h2><a class="link-strong" href="guide.html">The guide →</a></div>
+    <ol class="stepper">{stepper}</ol>
+  </section>
+
+  <section class="section" aria-labelledby="why-title" style="padding-top:8px">
+    <div class="section-title"><h2 id="why-title">Why public benchmarks are not enough</h2><a class="link-strong" href="guide.html#traps">Measurement traps →</a></div>
+    <div class="why-grid">{why_html}</div>
+  </section>
+</div>
 """
-    return layout("Overview", "index.html", body)
+    return layout("Overview", "index.html", body, footer=footer_facts(items, catalog))
 
 
 SAT_LABEL = {
@@ -297,56 +485,147 @@ SURFACE = {
     "pilot-review": "Pilot",
     "security-tool-benchmark": "Security tools",
 }
+SURFACE_ORDER = list(SURFACE.values())
 
 
-def page_benchmarks(catalog: list[dict]) -> str:
+def _detail(label: str, value: str, cls: str = "") -> str:
+    if not value:
+        return ""
+    return f'<div{f" class={cls}" if cls else ""}><h4>{e(label)}</h4>{value}</div>'
+
+
+def bench_detail(b: dict) -> str:
+    sat = b.get("saturation") or {}
+    st = sat.get("status", "not_assessed")
+    sat_text = e(sat.get("evidence") or "")
+    if sat.get("checked"):
+        sat_text += f' <span class="muted">(checked {e(str(sat["checked"]))})</span>'
+    links = " · ".join(f'<a href="{e(u)}" rel="noopener">source {n}</a>' for n, u in enumerate(sat.get("links") or [], 1))
+    if links:
+        sat_text += f" {links}"
+    threats = "".join(f'<span class="chip">{e(t)}</span>' for t in b.get("threats") or [])
+    run = []
+    for k, label in (("engine", "engine"), ("dataset_size", "items"), ("calls_per_sample", "calls per item"), ("licence", "licence")):
+        if b.get(k) not in (None, ""):
+            run.append(f"{label} <b>{e(str(b[k]))}</b>")
+    if b.get("needs_judge"):
+        run.append("needs a judge")
+    if b.get("needs_sandbox"):
+        run.append("needs a sandbox")
+    subjects = ", ".join(b.get("subjects") or [])
+    notes = "".join(f"<p><b>{e(k)}:</b> {e(v)}</p>" for k, v in (b.get("subject_notes") or {}).items())
+    measures = " ".join(x for x in (e(b.get("dimension") or ""), f'<span class="muted">reads as</span> {e(b["reads_as"])}' if b.get("reads_as") else "") if x)
+    source = f'<a href="{e(b["source"])}" rel="noopener">{e(b["source"])}</a>' if b.get("source") else ""
+    return (
+        '<div class="detail-grid">'
+        + _detail("Note", f"<p>{e(b['note'])}</p>" if b.get("note") else "", "wide")
+        + _detail("Measures", f"<p>{measures}</p>" if measures else "")
+        + _detail(f"Saturation · {SAT_LABEL.get(st, st)}", f"<p>{sat_text}</p>" if sat_text else "")
+        + _detail("Retire when", f"<p>{e(b['retire_when'])}</p>" if b.get("retire_when") else "")
+        + _detail("Threats", f'<div class="chips">{threats}</div>' if threats else "")
+        + _detail("Runs on", f"<p>{e(subjects)}</p>{notes}" if subjects or notes else "")
+        + _detail("Run", f"<p>{' · '.join(run)}</p>" if run else "")
+        + _detail("Source", f"<p>{source}</p>" if source else "", "wide")
+        + "</div>"
+    )
+
+
+def page_benchmarks(catalog: list[dict], items: list[dict] | None = None) -> str:
     rows = []
-    for b in sorted(catalog, key=lambda b: (SURFACE.get(b.get("skill"), "zz"), b.get("status") != "available", b["id"])):
+    key = lambda b: (SURFACE_ORDER.index(SURFACE[b.get("skill")]) if b.get("skill") in SURFACE else 99, b.get("status") != "available", (b.get("name") or b["id"]).lower())
+    for b in sorted(catalog, key=key):
         sat = b.get("saturation") or {}
         st = sat.get("status", "not_assessed")
-        name = e(b.get("name") or b["id"])
-        if b.get("source"):
-            name = f'<a href="{e(b["source"])}" rel="noopener">{name}</a>'
         surface = SURFACE.get(b.get("skill"), b.get("skill") or "")
         role = b.get("role") or "—"
-        threats = ", ".join(b.get("threats") or [])
+        status = b.get("status", "")
+        bid = e(b["id"])
         rows.append(
-            f'<tr data-surface="{e(surface)}" data-status="{e(b.get("status", ""))}" data-role="{e(role)}" data-sat="{e(st)}">'
-            f'<td>{name}<div class="note">{e(b.get("note") or "")}</div></td>'
-            f"<td>{e(surface)}</td><td>{e(b.get('status', ''))}</td><td>{e(role)}</td>"
-            f'<td><span class="sat s-{e(st)}">{e(SAT_LABEL.get(st, st))}</span>'
-            f'<div class="note">{e(sat.get("evidence") or "")}{" (checked " + e(sat["checked"]) + ")" if sat.get("checked") else ""}</div></td>'
-            f"<td>{e(b.get('tier') or '—')}</td><td class=\"note\">{e(threats)}</td></tr>"
+            f'<tr data-surface="{e(surface)}" data-status="{e(status)}" data-role="{e(role)}" data-sat="{e(st)}" class="row" id="b-{bid}" data-id="{bid}">'
+            f'<td><div class="name"><button type="button" class="toggle" aria-expanded="false" aria-controls="d-{bid}" aria-label="Details for {e(b.get("name") or b["id"])}">{CHEVRON_RIGHT}</button>'
+            f'<div><b>{e(b.get("name") or b["id"])}</b><div class="note">{e(b.get("note") or "")}</div></div></div></td>'
+            f'<td class="hide-sm">{e(surface)}</td>'
+            f'<td class="hide-sm"><span class="status-dot st-{e(status)}">{e(status)}</span></td>'
+            f'<td class="hide-sm">{e(role)}</td>'
+            f'<td><span class="pill s-{e(st)}">{e(SAT_LABEL.get(st, st))}</span></td>'
+            f'<td class="hide-sm tier">{e(b.get("tier") or "—")}</td></tr>'
+            f'<tr class="detail" id="d-{bid}" data-off><td colspan="6">{bench_detail(b)}</td></tr>'
         )
-    surfaces = sorted({SURFACE.get(b.get("skill"), b.get("skill") or "") for b in catalog})
-    opts = "".join(f"<option>{e(s)}</option>" for s in surfaces)
-    body = f"""
-<section class="hero small">
-  <h1>Benchmarks</h1>
-  <p class="lede">Every benchmark in the repository's <a href="{BLOB}/catalog/README.md">catalogue</a>, with what
-  it can still tell you. <strong>Role</strong>: a <em>differentiator</em> still separates current models, a
-  <em>floor</em> is near the ceiling but cheap enough to catch regressions, a <em>canary</em> catches a swapped or
-  misconfigured endpoint. <strong>Tier</strong>: T0 plain API calls, T1 tools or a no-egress container, T2 a
-  supervised sandbox. The catalogue holds no scores and no thresholds.</p>
-</section>
-<div class="filters table-filters">
-  <label>Surface <select data-col="surface"><option value="">All</option>{opts}</select></label>
-  <label>Status <select data-col="status"><option value="">All</option><option>available</option><option>planned</option><option>candidate</option></select></label>
-  <label>Role <select data-col="role"><option value="">All</option><option>differentiator</option><option>floor</option><option>canary</option></select></label>
-  <label>Saturation <select data-col="sat"><option value="">All</option>{''.join(f'<option value="{k}">{v}</option>' for k, v in SAT_LABEL.items())}</select></label>
-  <input type="search" placeholder="Search name or note" data-search>
-  <span class="count" data-count></span>
+    surfaces = [s for s in SURFACE_ORDER if any(SURFACE.get(b.get("skill")) == s for b in catalog)]
+    surfaces += sorted({SURFACE.get(b.get("skill"), b.get("skill") or "") for b in catalog} - set(surfaces))
+    tabs = f'<button role="tab" type="button" aria-selected="true" data-surface="">All<span class="n">{len(catalog)}</span></button>'
+    tabs += "".join(
+        f'<button role="tab" type="button" aria-selected="false" data-surface="{e(s)}">{e(s)}<span class="n">{sum(1 for b in catalog if SURFACE.get(b.get("skill"), b.get("skill")) == s)}</span></button>'
+        for s in surfaces
+    )
+    n_avail = sum(1 for b in catalog if b.get("status") == "available")
+    n_live = sum(1 for b in catalog if (b.get("saturation") or {}).get("status") == "not_saturated")
+    legend = f"""<details class="legend"><summary>How to read the table {CHEVRON}</summary><div class="grid">
+  <div><b>Role</b><dl><div><dt>Differentiator</dt> <dd>still separates current models.</dd></div><div><dt>Floor</dt> <dd>near the ceiling but cheap enough to catch regressions.</dd></div><div><dt>Canary</dt> <dd>catches a swapped or misconfigured endpoint.</dd></div></dl></div>
+  <div><b>Tier</b><dl><div><dt>T0</dt> <dd>plain API calls.</dd></div><div><dt>T1</dt> <dd>tools, or a container with no egress.</dd></div><div><dt>T2</dt> <dd>a supervised sandbox.</dd></div></dl></div>
+  <div><b>Saturation</b><dl><div><dt>Not saturated</dt> <dd>current models still spread out.</dd></div><div><dt>Near ceiling</dt> <dd>most models score close to the top.</dd></div><div><dt>Saturated</dt> <dd>keep only as a floor.</dd></div><div><dt>Unverified</dt> <dd>no recent evidence either way.</dd></div></dl></div>
+</div></details>"""
+    body = page_head(
+        f"{len(catalog)} benchmarks · {n_avail} runnable · {n_live} not saturated",
+        "Benchmarks",
+        f'Every benchmark in the repository\'s <a href="{BLOB}/catalog/README.md">catalogue</a>, with what it can still '
+        "tell you. Pick a row for what it measures, its saturation evidence and when to retire it. The catalogue holds "
+        "no scores and no thresholds.",
+        legend,
+    ) + f"""
+<div class="wrap bench-tools" data-bench>
+  <div class="segmented" role="tablist" aria-label="Surface">{tabs}</div>
+  <div class="toolbar">
+    <input class="input" type="search" placeholder="Search name, note or threat" aria-label="Search benchmarks" data-search>
+    <label>Status <select class="select" data-col="status"><option value="">All</option><option>available</option><option>planned</option><option>candidate</option></select></label>
+    <label>Role <select class="select" data-col="role"><option value="">All</option><option>differentiator</option><option>floor</option><option>canary</option></select></label>
+    <label>Saturation <select class="select" data-col="sat"><option value="">All</option>{''.join(f'<option value="{k}">{v}</option>' for k, v in SAT_LABEL.items())}</select></label>
+    <span class="count" data-count aria-live="polite"></span>
+    <button type="button" class="btn-text" data-reset hidden>Clear filters</button>
+  </div>
+  <div class="panel table-card"><div class="table-scroll" tabindex="0" aria-label="Benchmarks table">
+    <table class="bench">
+      <thead><tr><th>Benchmark</th><th class="hide-sm">Surface</th><th class="hide-sm">Status</th><th class="hide-sm">Role</th><th>Saturation</th><th class="hide-sm">Tier</th></tr></thead>
+      <tbody>{''.join(rows)}<tr class="empty-row" data-empty hidden><td colspan="6">No benchmark matches. <button type="button" class="btn-text" data-reset>Clear filters</button></td></tr></tbody>
+    </table>
+  </div></div>
 </div>
-<div class="table-wrap"><table class="bench">
-<thead><tr><th>Benchmark</th><th>Surface</th><th>Status</th><th>Role</th><th>Saturation</th><th>Tier</th><th>Threats</th></tr></thead>
-<tbody>{''.join(rows)}</tbody></table></div>
 """
-    return layout("Benchmarks", "benchmarks.html", body)
+    return layout("Benchmarks", "benchmarks.html", body, footer=footer_facts(items or [], catalog))
 
 
-def page_content(name: str, title: str, active: str) -> str:
+def page_content(name: str, title: str, active: str, catalog: list[dict] | None = None, items: list[dict] | None = None) -> str:
     body = (PAGES / "content" / f"{name}.html").read_text().replace("{{BLOB}}", BLOB).replace("{{REPO}}", REPO_URL)
-    return layout(title, active, body)
+    for skill in SURFACE:
+        body = body.replace("{{N:%s}}" % skill, str(sum(1 for b in catalog or [] if b.get("skill") == skill)))
+    return layout(title, active, body, footer=footer_facts(items or [], catalog or []))
+
+
+def search_index(items: list[dict], catalog: list[dict]) -> list[dict]:
+    """What the ⌘K palette searches: the guide's sections, every benchmark and every research item."""
+    out = [{"t": "Guide", "title": "How to evaluate", "text": "The whole guide: seven steps, surfaces, traps", "href": "guide.html"}]
+    out += [{"t": "Guide", "title": label, "text": sub, "href": href} for href, label, sub in GUIDE_MENU]
+    steps = ["Scope the deployment", "Threat-model each surface", "Write your criteria before any result",
+             "Gather the evidence that already exists", "Choose and build the evals", "Run, controls on and off, then pilot",
+             "Report: validity first, decision left to the owner"]
+    out += [{"t": f"Step {n}", "title": s, "text": "The seven steps", "href": f"guide.html#step-{n}"} for n, s in enumerate(steps, 1)]
+    for b in catalog:
+        out.append({
+            "t": "Benchmark · " + SURFACE.get(b.get("skill"), b.get("skill") or ""),
+            "title": b.get("name") or b["id"],
+            "text": b.get("note") or "",
+            "extra": " ".join([b["id"], *(b.get("threats") or []), b.get("role") or "", b.get("status") or ""]),
+            "href": f"benchmarks.html#b-{b['id']}",
+        })
+    for it in items:
+        out.append({
+            "t": f"{KINDS.get(it.get('kind'), 'Research')} · {fmt_date(it['date'], it.get('date_precision'))}",
+            "title": it["title"],
+            "text": it.get("why") or " ".join(str(it["summary"]).split()),
+            "extra": " ".join([it.get("vendor") or "", " ".join(it.get("modality") or []), " ".join(str(it["summary"]).split())]),
+            "href": f"research.html#{it['id']}",
+        })
+    return out
 
 
 def rss(items: list[dict], site_url: str) -> str:
@@ -380,10 +659,11 @@ def build(out: Path, site_url: str = DEFAULT_SITE_URL) -> dict:
         shutil.copy(f, out / "assets" / f.name)
     pages = {
         "index.html": page_index(items, overviews, catalog),
-        "guide.html": page_content("guide", "How to evaluate", "guide.html"),
-        "benchmarks.html": page_benchmarks(catalog),
-        "research.html": page_research(items, overviews),
+        "guide.html": page_content("guide", "How to evaluate", "guide.html", catalog, items),
+        "benchmarks.html": page_benchmarks(catalog, items),
+        "research.html": page_research(items, overviews, catalog),
         "feed.xml": rss(items, site_url.rstrip("/")),
+        "search.json": json.dumps(search_index(items, catalog), ensure_ascii=False, separators=(",", ":")),
     }
     for name, text in pages.items():
         (out / name).write_text(text)

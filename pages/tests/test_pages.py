@@ -35,7 +35,7 @@ def test_internal_links_resolve(tmp_path):
         for href in re.findall(r'(?:href|src)="([^"]+)"', page.read_text()):
             if href.startswith(("http", "#", "mailto:")):
                 continue
-            target = href.split("#")[0]
+            target = href.split("#")[0].split("?")[0]
             assert (out / target).exists(), f"{page.name} links to missing {href}"
 
 
