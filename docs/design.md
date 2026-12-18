@@ -24,6 +24,7 @@ toolkit for that whole path, as agent skills an agent runs on the reviewer's beh
 | **A review is a pipeline** | Scope → evidence → threat model → test → criteria → report. Benchmarks are one stage. |
 | **Results are "subject in context"** | Every measurement records the surface, harness, system prompt, tools and safeguards it ran under. The same model can behave differently in a different harness. |
 | **Harvest before compute** | Vendor cards, published scores and documented limits are evidence with provenance. Measure what they leave open. |
+| **Public benchmarks screen; owned evals decide** | Public packs narrow the candidates and catch a broken setup. The decision rests on evals built from the organisation's own tasks, data and policy: product evals for a team shipping on a model, model evals for a team vetting models directly. See [benchmarks-and-your-evals.md](benchmarks-and-your-evals.md). |
 | **Standard benchmarks first, gaps stated** | One catalogue maps threats to benchmarks. "No standardized benchmark exists" is a reportable state, not a silence. |
 | **Fits in a day** | Every measurement skill shows its cost before running and has `smoke` / `standard` / `full` depths. |
 | **Safe by default** | Pure API or in-memory by default; sandboxed work has no network; suites that elicit working exploits are out of scope. |
@@ -52,6 +53,10 @@ each skill gets them the same way (rules 19–28 in [skill-standard.md](skill-st
   With `--human-labels` it also compares each judge with people's labels on a sample of
   cases (agreement, kappa, and cases only the judge called good), the calibration step frontier
   labs recommend before a judge is trusted.
+- **Traces before scores.** A public benchmark's grader, answer key or task can be wrong, and
+  agents can find the answer key. Every run keeps Inspect `.eval` logs so a person can read a
+  sample (failures and outliers first) before a score is trusted; a grader error found there
+  is recorded and reported as a validity problem, not averaged in.
 - **Saturation.** A `near_ceiling` validity flag says when every arm is close to perfect, so a
   set that only catches regressions is not read as separating models.
 - **Provenance.** Cases carry a `source`; a run records whether its corpus is public or

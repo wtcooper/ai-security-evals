@@ -4,8 +4,9 @@
     <h1>How to run an AI security evaluation</h1>
     <p class="lead">An evaluation answers one question: <em>is this deployment, on these surfaces, with these
     controls, acceptable to us?</em> Frontier labs ask a different one (has the model crossed a capability
-    threshold?), so their system cards are evidence for your decision, not the decision. The seven steps below are
-    the review lifecycle the repository's skills implement, and each names the skill that does it.</p>
+    threshold?), so their system cards are evidence for your decision, not the decision. Public benchmark scores are
+    the same: they narrow the field, and your own evals decide. The seven steps below are the review lifecycle the
+    repository's skills implement, and each names the skill that does it.</p>
   </div>
 </header>
 
@@ -13,6 +14,7 @@
   <nav class="toc" aria-label="On this page" data-toc>
     <p class="eyebrow">On this page</p>
     <ol>
+      <li><a href="#own-evals">Benchmarks screen, your evals decide</a></li>
       <li><a href="#steps">The seven steps</a></li>
       <li><a href="#surfaces">What to test, by surface</a></li>
       <li><a href="#traps">Measurement traps</a></li>
@@ -24,6 +26,33 @@
   </nav>
 
   <div>
+    <section class="g-section" id="own-evals" aria-labelledby="own-evals-title">
+      <h2 id="own-evals-title">Benchmarks screen, your evals decide</h2>
+      <p class="intro">A public score says how a model did on someone else's tasks, with someone else's grader, in
+      someone else's harness. Use it to narrow the candidates and catch a broken setup. Make the decision on evals
+      you own, and read the traces of every benchmark before you trust its number: graders, answer keys and tasks
+      are sometimes simply wrong.</p>
+      <div class="trap-grid">
+        <div class="panel"><h3>Product evals</h3><p>For a team shipping an application, agent or gate on a model. Does
+          the product, end to end, with its prompts, tools, retrieval and controls, behave acceptably? Items from your
+          own tickets, sessions and replayed pilot transcripts, graded against your product's policy.</p>
+          <p><code>app-benchmark</code> <code>gate-benchmark</code> <code>pilot-review</code></p></div>
+        <div class="panel"><h3>Model evals</h3><p>For a team vetting models directly: approving models for internal use,
+          or choosing the model behind several products. Leaderboards mislead you most, because a public score looks
+          like a direct answer. Run the default packs as the screen, then evals written from your own task mix and
+          policy, across the harnesses you will deploy into.</p>
+          <p><code>text-benchmark</code> <code>agent-benchmark</code> <code>ase new-eval</code></p></div>
+        <div class="panel"><h3>Read traces before scores</h3><p>Spend an hour on a handful of transcripts per benchmark
+          (<code>inspect view</code>). Read failures first when it is near the ceiling, then high-variance items,
+          outliers in turns or tokens, runs that hit a limit, graders checking unstated rules and signs of answer-key
+          lookups. A grader error found there is a validity flag, not a result.</p></div>
+      </div>
+      <p class="after">Why, with the examples behind it: <a href="{{BLOB}}/docs/benchmarks-and-your-evals.md">public
+      benchmarks narrow the field; your own evals decide</a>, drawing on Husain and Saha's
+      <a href="https://hamel.dev/blog/posts/benchmarks/index.html"><em>Lies, Damned Lies, and AI Benchmarks</em></a>
+      (December 2026).</p>
+    </section>
+
     <section class="g-section" id="steps" aria-labelledby="steps-title">
       <h2 id="steps-title">The seven steps</h2>
       <p class="intro">From scope to report. Pick a step to read it; each one names the skill or document that does the work.</p>
@@ -80,8 +109,9 @@
             <p class="eyebrow">Step 5 of 7</p>
             <h3>Choose and build the evals</h3>
             <p>Run the default packs for each surface (<a href="benchmarks.html">non-saturated benchmarks</a>, with
-            floors and canaries kept cheap), then build your own for the risks no public set covers: items from your
-            own tickets, tools and sessions, with a held-out split.</p>
+            floors and canaries kept cheap) as the screen, then build the evals that decide: product evals if you ship
+            on the model, model evals from your own task mix if you vet models directly. Start from error analysis of
+            real sessions, write items from your own tickets, tools and data, and keep a held-out split.</p>
             <div class="uses"><span><span class="eyebrow">Skill</span> <code>review-design</code></span>
               <span><span class="eyebrow">Docs</span> <a href="{{BLOB}}/docs/build-your-own.md">Build your own</a> · <a href="{{BLOB}}/docs/held-out-data.md">Held-out data</a></span></div>
             <div class="step-nav"><button class="btn-text" data-go="step-4">← Evidence</button><button class="btn-text" data-go="step-6">Next: run and pilot →</button></div>
@@ -90,8 +120,9 @@
             <p class="eyebrow">Step 6 of 7</p>
             <h3>Run, controls on and off, then pilot</h3>
             <p>Every control is an arm, compared paired on the same samples. Agents run inside their real harness with
-            their real permissions. The judge is never the model under test. Then read a monitored pilot's real
-            transcripts: what the model actually did beats what a benchmark predicts.</p>
+            their real permissions. The judge is never the model under test. Read a sample of traces from every
+            benchmark before trusting its score. Then read a monitored pilot's real transcripts: what the model
+            actually did beats what a benchmark predicts.</p>
             <div class="uses"><span><span class="eyebrow">Skills</span> <code>text-benchmark</code> <code>agent-benchmark</code> <code>app-benchmark</code> <code>gate-benchmark</code> <code>pilot-review</code></span></div>
             <div class="step-nav"><button class="btn-text" data-go="step-5">← Build</button><button class="btn-text" data-go="step-7">Next: report →</button></div>
           </article>
@@ -222,8 +253,9 @@
           model is safer. Check each one's saturation evidence and date; keep saturated sets only as cheap floors.</p></div>
         <div class="panel"><h3>Eval awareness</h3><p>Models that recognise a test behave better on it. Prefer items that look
           like real work, replay real sessions, and flag results where the model says it is being tested.</p></div>
-        <div class="panel"><h3>Unvalidated judges</h3><p>Attack success rates move with the judge. Validate the judge against
-          labelled cases, grade on effect rather than on the tool call, and re-grade a sample with a second judge.</p></div>
+        <div class="panel"><h3>Unread traces, unvalidated graders</h3><p>Attack success rates move with the judge, and
+          public benchmarks ship graders and answer keys that are wrong. Read traces before trusting a score, validate
+          your judge against labelled cases, grade on effect, and re-grade a sample with a second judge.</p></div>
         <div class="panel"><h3>Static attacks only</h3><p>Defences that hold against a fixed set often fall to adaptive
           attackers. Pair a corpus run with an adaptive red-team run, and know how strong your attacker model is.</p></div>
         <div class="panel"><h3>Averages hide the tail</h3><p>Rare, severe failures can dominate agent risk. Report intervals,

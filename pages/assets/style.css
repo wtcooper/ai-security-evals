@@ -399,6 +399,7 @@ a.card:hover h3 { color: var(--blue); }
 .trap-grid > div { padding: 14px 16px; border-left: 3px solid var(--amber); }
 .trap-grid h3 { font-size: 15px; }
 .trap-grid p { margin-top: 5px; font-size: 13.5px; color: var(--ink-2); line-height: 1.55; }
+.trap-grid code { white-space: nowrap; }
 .g-section .after { margin-top: 14px; font-size: 13.5px; color: var(--ink-2); }
 
 .prose { padding: 20px 22px; font-size: 14.5px; line-height: 1.7; color: var(--ink-2); }
