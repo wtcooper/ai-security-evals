@@ -1,12 +1,12 @@
 ---
 name: evals-daily
-description: Run the scheduled daily research sweep for the AI Security Evals site (pages/, the Daily research page). Finds what was published in the last seven days on how AI models are vetted before release in any modality, new security and safety benchmarks, and articles, guidance and tools for conducting AI security evaluations; reads every lead, drafts weighted feed items with day and week overviews and suggested updates to this repo, lints, has an independent verifier check everything, then logs, builds, commits and pushes to develop, and ends with a digest. Use when the daily run fires or someone asks for "the daily", "what's new in AI security evals" or a benchmark sweep.
+description: Run the scheduled daily research sweep for the AI Security Evals site (pages/, the Daily research page). Finds what was published in the last seven days on how AI models are vetted before release in any modality, new security and safety benchmarks, and articles, guidance and tools for conducting AI security evaluations; reads every lead, drafts weighted feed items with day and week overviews and suggested updates to this repo, lints, has an independent verifier check everything, then logs, builds, commits and pushes to main, and ends with a digest. Use when the daily run fires or someone asks for "the daily", "what's new in AI security evals" or a benchmark sweep.
 ---
 
 # evals-daily: the day's AI security evaluation research, checked, on the site
 
 The **Daily research** page of the site (`pages/`, deployed by `.github/workflows/pages.yml`
-from `develop`) is read by the owner every morning and by others who use the site to learn
+from `main`) is read by the owner every morning and by others who use the site to learn
 how to run AI security evaluations. It is also the queue of changes this repository should
 consider: an item's `repo` field suggests one.
 
@@ -16,7 +16,7 @@ verifier has not checked.
 
 ## The order
 
-1. **Base.** `git checkout develop && git pull --ff-only origin develop`, then
+1. **Base.** `git checkout main && git pull --ff-only origin main`, then
    `python pages/scripts/feed_index.py --urls`. It prints today (UTC), the window (the last
    seven days), this week's log file, what the window already holds and every source already
    cited. Your training data is older than today: decide nothing about "new" from memory.
@@ -35,7 +35,7 @@ verifier has not checked.
    `pages/feed/overviews.yaml`: two to four plain sentences each, on what matters most.
 5. **Lint:** `python pages/scripts/feed_lint.py --today <today>` until it reports no errors.
 6. **Verify:** start **one verifier subagent with the Agent tool, in the foreground**, and wait
-   for it. Give it only the new and changed items (`git diff origin/develop -- pages/feed/`)
+   for it. Give it only the new and changed items (`git diff origin/main -- pages/feed/`)
    and [references/verification.md](references/verification.md), never your notes. It opens
    every source and returns findings as JSON. With more than about 15 items, split them
    between two verifiers started in the same message. No Agent tool? Do the same check
@@ -51,10 +51,10 @@ verifier has not checked.
 9. **Build and test:** `python -m pytest pages/tests -q` and `python pages/build.py`. Both must
    pass. Open `_site/research.html` if you have a browser.
 10. **Commit and push** `pages/feed/` and `pages/research-log/` in one commit naming what was
-    added, to `develop`: `git push origin HEAD:develop`. If the push is rejected because
-    develop moved, `git pull --rebase origin develop`, lint, test and push again; never
-    force-push. If pushing to develop is refused outright, push your branch, open a pull
-    request to develop titled `Daily research <today>`, and enable auto-merge (squash).
+    added, to `main`: `git push origin HEAD:main`. If the push is rejected because
+    main moved, `git pull --rebase origin main`, lint, test and push again; never
+    force-push. If pushing to main is refused outright, push your branch, open a pull
+    request to main titled `Daily research <today>`, and enable auto-merge (squash).
 11. **Digest**, the final message, of what passed only:
 
 ```

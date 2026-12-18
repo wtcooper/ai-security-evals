@@ -29,7 +29,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGES = ROOT / "pages"
 FEED_DIR = PAGES / "feed"
 REPO_URL = "https://github.com/wtcooper/ai-security-evals"
-BLOB = f"{REPO_URL}/blob/develop"
+BLOB = f"{REPO_URL}/blob/main"
 DEFAULT_SITE_URL = "https://wtcooper.github.io/ai-security-evals"
 
 KINDS = {

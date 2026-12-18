@@ -1,10 +1,10 @@
 name: pages
 
-# Builds the GitHub Pages site (pages/) and deploys it from the default branch. Pull requests
-# build and test only. The daily research run pushes feed updates to develop, which redeploys.
+# Builds the GitHub Pages site (pages/) and deploys it from main. Pull requests
+# build and test only. The daily research run pushes feed updates to main, which redeploys.
 on:
   push:
-    branches: [develop]
+    branches: [main]
     paths: ["pages/**", "catalog/benchmarks.json", ".github/workflows/pages.yml"]
   pull_request:
     paths: ["pages/**", "catalog/benchmarks.json", ".github/workflows/pages.yml"]
