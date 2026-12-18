@@ -1,12 +1,12 @@
 ---
 name: evals-daily
-description: Run the scheduled daily research sweep for the AI Security Evals site (pages/, the Daily research page). Finds what was published in the last seven days on how AI models are vetted before release in any modality, new security and safety benchmarks, and articles, guidance and tools for conducting AI security evaluations; reads every lead, drafts weighted feed items with day and week overviews and suggested updates to this repo, lints, has an independent verifier check everything, then logs, builds, commits and pushes to develop, and ends with a digest. Use when the daily run fires or someone asks for "the daily", "what's new in AI security evals" or a benchmark sweep.
+description: Run the scheduled daily research sweep for the AI Security Evals site (pages/, the Daily research page). Finds what was published in the last seven days on how AI models are vetted before release in any modality, new security and safety benchmarks, and articles, guidance and tools for conducting AI security evaluations; reads every lead, drafts weighted feed items with day and week overviews and suggested updates to this repo, lints, has an independent verifier check everything, then logs, builds, commits and pushes to develop, promotes develop to main (which deploys the site), and ends with a digest. Use when the daily run fires or someone asks for "the daily", "what's new in AI security evals" or a benchmark sweep.
 ---
 
 # evals-daily: the day's AI security evaluation research, checked, on the site
 
 The **Daily research** page of the site (`pages/`, deployed by `.github/workflows/pages.yml`
-from `develop`) is read by the owner every morning and by others who use the site to learn
+from `main`; work lands on `develop` first and is promoted to `main`) is read by the owner every morning and by others who use the site to learn
 how to run AI security evaluations. It is also the queue of changes this repository should
 consider: an item's `repo` field suggests one.
 
@@ -55,7 +55,14 @@ verifier has not checked.
     develop moved, `git pull --rebase origin develop`, lint, test and push again; never
     force-push. If pushing to develop is refused outright, push your branch, open a pull
     request to develop titled `Daily research <today>`, and enable auto-merge (squash).
-11. **Digest**, the final message, of what passed only:
+11. **Promote to main**, which is what deploys the site. Once the commit is on develop:
+    `git fetch origin develop main && git checkout -B promote origin/main && git merge --no-edit origin/develop`,
+    then `python -m pytest pages/tests -q` and `git push origin HEAD:main`. If main moved,
+    fetch and repeat; never force-push. If the merge conflicts, `git merge --abort`, leave
+    main as it is and say so under *Problems* in the digest: develop then holds the run, and
+    the site waits for someone to merge it up. If pushing to main is refused outright, open a
+    pull request from develop to main titled `Promote daily research <today>` and say so.
+12. **Digest**, the final message, of what passed only:
 
 ```
 AI security evals daily, <today> · <N> new items (<n> headline, <n> notable, <n> brief)
