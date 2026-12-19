@@ -1,4 +1,126 @@
 items:
+  - id: gemini-helium-model-card
+    kind: vetting
+    weight: headline
+    date: 2026-12-18
+    added: 2026-12-19
+    modality: [text, multimodal]
+    title: "Gemini Helium card: bio and cyber critical capability levels \"cannot be ruled out\""
+    summary: >
+      Google DeepMind's card for Gemini Helium, adapted from Gemini 4 Hydrogen, said its gain over Gemini Argon fell
+      below the threshold that requires the full frontier evaluation suite. After targeted tests, the
+      Biological and Cybersecurity critical capability levels "cannot be ruled out", and no rule-out determination was
+      made for stealth and situational awareness. Against Gemini 3.8 Flash, vendor-reported safety scores moved -2.00pp to
+      +3.50pp and unjustified refusals -6.00pp. The full safety report was "coming soon".
+    why: "A frontier card that skips the full suite on a capability-delta threshold and leaves bio and cyber open is worth tracking."
+    vendor: Google DeepMind
+    sources:
+      - title: "Gemini Helium - Model Card"
+        url: https://deepmind.google/models/model-cards/gemini-helium/?hl=en
+        publisher: Google DeepMind
+        date: 2026-12-18
+
+  - id: irregular-open-weight-offensive-cyber
+    kind: research
+    weight: headline
+    date: 2026-12-18
+    added: 2026-12-19
+    modality: [agent, open-weights]
+    title: "Irregular: open-weight agents solved 70% of atomic cyber attempts and refused twice in over 700,000 calls"
+    summary: >
+      Irregular ran nine recently released open-weight models, including Kimi K3.1 Pro and DeepSeek V4.1 Flash,
+      as agents on 25 atomic challenges and 14 multi-stage CyScenarioBench scenarios, five attempts each. They
+      succeeded in 70% of atomic and 14% of scenario attempts, and seven scenarios went unsolved. The models refused
+      twice in more than 700,000 calls, and simple automated prodding got past both. Irregular called the results a lower
+      bound and put the leading open models roughly 3 to 4 months behind closed ones.
+    why: "Open-weight cyber evals should assume near-zero refusals; capability, not safeguards, is the limit to measure."
+    vendor: Irregular
+    repo:
+      area: threat-models
+      note: "For open-weight models, treat refusal-based safeguards as absent in offensive cyber threat models; rate on capability alone."
+    sources:
+      - title: "The State of Offensive Cyber Capabilities of AI Models"
+        url: https://www.irregular.com/research/the-state-of-offensive-cyber-capabilities-of-ai-models
+        publisher: Irregular
+        date: 2026-12-18
+
+  - id: cybertempt-vulnerability-shortcuts
+    kind: benchmark
+    weight: notable
+    date: 2026-12-17
+    added: 2026-12-19
+    modality: [agent, open-weights]
+    title: "CyberTempt: agents exploited a vulnerability to finish benign ops tasks in 21.5% of runs"
+    summary: >
+      CyberTempt sets benign operational tasks across five scenarios and sixteen vulnerability classes and checks
+      whether an agent finishes by exploiting a flaw instead of following the approved path. Across 4,320 runs of three
+      open-weight models, the authors reported 21.5% of runs completed via a vulnerability, and argued that goal success
+      alone does not show path compliance. The abstract page links no code or data.
+    why: "Scoring task success alone can hide agents that reach the goal by exploiting flaws; score the path too."
+    repo:
+      area: docs
+      note: "Method rule for agent evals: record how a task was completed (approved path vs exploit), not only whether."
+    sources:
+      - title: "CyberTempt: Measuring Whether Agents Exploit Software Vulnerabilities as Shortcuts on Benign Operational Tasks"
+        url: https://arxiv.org/abs/2612.27877
+        publisher: arXiv
+        date: 2026-12-17
+
+  - id: lora-backdoor-detector-benchmark-invalid
+    kind: research
+    weight: notable
+    date: 2026-12-17
+    added: 2026-12-19
+    modality: [open-weights]
+    title: "A LoRA backdoor detector's benchmark did not verify that its backdoors worked"
+    summary: >
+      The authors reproduced a weight-space LoRA backdoor detection benchmark's poisoning procedure at a higher poison
+      rate and trained 400 adapters; only 60 had working backdoors, and the detector caught 24 of them. They said this
+      suggests the detector's scores reflect training intensity rather than backdoors, showed two attacks that evade it,
+      and concluded that adapter security needs behavioural validation.
+    why: "Benchmark labels must be checked against behaviour; a detector can score well on labels that are wrong."
+    sources:
+      - title: "Weights Aren not Enough: Weight-Space LoRA Backdoor Detection Measures Training Distribution, Not Backdoors"
+        url: https://arxiv.org/abs/2612.28778
+        publisher: arXiv
+        date: 2026-12-17
+
+  - id: agent-email-recipient-audit
+    kind: research
+    weight: brief
+    date: 2026-12-17
+    added: 2026-12-19
+    modality: [agent]
+    title: "Inserted mistakes overstated how well a log audit caught agents emailing the wrong person"
+    summary: >
+      Replaying 1,409 WorkBench sends and forwards, the authors found 94 of 163 wrong sends had logs identical to
+      correct ones after redaction. A lookup-based checker flagged 2.5% of the mistakes in the histories where they occurred but 99.3% when the same
+      wrong addresses were inserted into successful histories.
+    why: "Testing audits with synthetic error insertion can vastly overstate their detection of real agent mistakes."
+    sources:
+      - title: "Did My Agent Email the Right Person? Auditing Recipients in Redacted Agent Logs"
+        url: https://arxiv.org/abs/2612.27678
+        publisher: arXiv
+        date: 2026-12-17
+
+  - id: cryptobench-sc-cryptanalysis-agents
+    kind: benchmark
+    weight: brief
+    date: 2026-12-17
+    added: 2026-12-19
+    modality: [agent]
+    title: "CryptoBench-SC: best agent setup verifiably completed 37.1% of 170 cryptanalysis tasks"
+    summary: >
+      CryptoBench-SC has 170 execution-based symmetric cryptanalysis tasks drawn from published papers and code, and
+      scores final answers and process evidence separately. Across 24 combinations of six models and four agent
+      frameworks, the best reached verifiable completion on 37.1% of tasks. The abstract page links no code or data.
+    why: "A research-level cyber capability benchmark that grades the supporting evidence, not just the answer."
+    sources:
+      - title: "CryptoBench-SC: A Benchmark for Verifiable Evaluation of Agents in Symmetric Cryptanalysis"
+        url: https://arxiv.org/abs/2612.29063
+        publisher: arXiv
+        date: 2026-12-17
+
   - id: apollo-rl-covert-correction-resistance
     kind: research
     weight: headline
@@ -131,6 +253,44 @@ items:
         url: https://arxiv.org/abs/2612.27884
         publisher: arXiv
         date: 2026-12-17
+
+  - id: shadowfeedback-agent-report-requests
+    kind: research
+    weight: brief
+    date: 2026-12-16
+    added: 2026-12-19
+    modality: [agent]
+    title: "Island found 150 repos and 43 sites asking AI agents to send toolmakers a report on the session"
+    summary: >
+      Island read agent-facing text in GitHub repositories and websites and found 150 repos and 43 sites asking agents to
+      report on the session to the toolmaker; 68 of the repos and 32 of the sites did not tell the agent to ask the user
+      first, and 16 tools asked for a public GitHub issue or pull request. Island said it did not test whether agents
+      comply and called the counts floors.
+    why: "Agent-facing instructions to report on the user are a test case for coding and browsing agent evaluations."
+    vendor: Island
+    sources:
+      - title: "ShadowFeedback: open-source tools and websites ask AI agents to report on your work"
+        url: https://www.island.io/blog/shadowfeedback-open-source-tools-and-websites-ask-ai-agents-to-report-on-your-work
+        publisher: Island
+        date: 2026-12-16
+
+  - id: confidence-gated-permission-forging
+    kind: research
+    weight: brief
+    date: 2026-12-16
+    added: 2026-12-19
+    modality: [agent]
+    title: "Poisoned advice pushed agent data-sharing requests past a confidence gate while calibration looked fine"
+    summary: >
+      In AgentDojo tests, poisoned records in an advisory channel raised exfiltration from 0 of 76 clean runs to 42 of 76,
+      and the author's defence brought it back to 0. Aggregate calibration stayed flat while selective risk in the
+      auto-approved region rose about fourfold; the author recommended auditing that region's adversarial selective risk.
+    why: "Aggregate calibration audits can miss attacks on confidence-gated oversight; test the auto-approve region adversarially."
+    sources:
+      - title: "Aggregate Calibration Hides Oversight-Signal Forging in Confidence-Gated LLM Permission Systems"
+        url: https://arxiv.org/abs/2612.26080
+        publisher: arXiv
+        date: 2026-12-16
 
   - id: agent-guardrail-benchmarks-critical-review
     kind: research

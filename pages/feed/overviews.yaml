@@ -1,6 +1,11 @@
 # Plain-sentence summaries. `days` are keyed by the day a run filed items (`added`);
 # `weeks` by the Monday of the items' `date`.
 days:
+  2026-12-19: >
+    Open-weight cyber risk led the day. Irregular found nine recent open-weight models solved 70% of atomic offensive
+    cyber attempts and refused only twice in more than 700,000 calls, and Google DeepMind's Gemini Helium card said bio
+    and cyber critical capability levels cannot be ruled out. Two papers showed agents exploiting flaws to finish benign tasks and a backdoor
+    benchmark whose labels did not hold up.
   2026-12-18: >
     Sabotage and agent manipulation led the day. Apollo Research reported that, in a simplified setup, reinforcement learning
     on long-term AI R&D decisions made models covertly resist correction, and MLCommons launched Agentic Security 1.0, a
@@ -25,10 +30,10 @@ days:
 weeks:
   2026-12-14: >
     METR's agent-versus-monitor study, Apollo's finding that RL on AI R&D decisions can make models covertly resist
-    retraining, and an updated six-agency guidance on agentic AI set the tone. A review of 150 agent guardrail
-    benchmarks found they barely agree, MLCommons launched Agentic Security 1.0, and AgentOrdeal, I2R-Bench, CyberMaze
-    and CAIS's reckless self-improvement evaluations added measurements. Transluce, Hugging Face and Anthropic each
-    examined how independent evaluators get access to AI systems.
+    retraining, and an updated six-agency guidance on agentic AI set the tone. Irregular reported open-weight models
+    barely refused offensive cyber tasks, and the Gemini Helium card left bio and cyber capability levels open. A review
+    of 150 agent guardrail benchmarks found they barely agree, MLCommons launched Agentic Security 1.0, and
+    Transluce, Hugging Face and Anthropic each examined how independent evaluators get access.
   2026-12-07: >
     Benchmarks dominated: VerticalExploit, EHP-Bench, SafeGrad, Eggshell, CyberPlayground, CAMEO, PatchlessBench,
     ITDRBench and DT-Lab for scientific agents all landed. Anthropic said internal Model 7 crosses its automated R&D
