@@ -334,10 +334,10 @@ a.card:hover h3 { color: var(--blue); }
 .toc a.on { border-left-color: var(--ink); color: var(--ink); font-weight: 600; }
 .toc .aside { margin-top: 18px; font-size: 12.5px; color: var(--ink-3); line-height: 1.5; }
 @media (max-width: 1000px) {
-  .guide-layout { grid-template-columns: 1fr; gap: 0; }
+  .guide-layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .toc { position: sticky; top: var(--header-h); z-index: 10; margin: 0 -24px; padding: 8px 24px; background: color-mix(in srgb, var(--mist) 94%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
   .toc .eyebrow, .toc .aside { display: none; }
-  .toc ol { display: flex; gap: 6px; overflow-x: auto; border: 0; margin: 0; scrollbar-width: none; }
+  .toc ol { display: flex; gap: 6px; min-width: 0; overflow-x: auto; border: 0; margin: 0; scrollbar-width: none; }
   .toc ol::-webkit-scrollbar { display: none; }
   .toc a { margin: 0; border: 1px solid var(--line-strong); border-radius: 999px; padding: 4px 11px; white-space: nowrap; background: var(--paper); font-size: 13px; }
   .toc a.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
