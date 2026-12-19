@@ -45,7 +45,7 @@
             <p>Name the surfaces (chat or API, agent harness, vision input, voice, image generation, your application,
             a guardrail), the controls in front of each, who uses it and with what data. List the triggers that force
             a re-review: a new model version, a new tool or connector, a harness change.</p>
-            <div class="uses"><span><span class="eyebrow">Skill</span> <code>review-start</code></span></div>
+            <div class="uses"><span><span class="eyebrow">Skill</span> <span class="chip">Start a review</span></span></div>
             <div class="step-nav"><span></span><button class="btn-text" data-go="step-2">Next: threat-model each surface →</button></div>
           </article>
           <article class="panel step-panel" role="tabpanel" id="step-2" aria-labelledby="t-step-2">
@@ -73,7 +73,7 @@
             documented limits, each with its provenance. Note what they did <em>not</em> test: a sibling model,
             safeguards off, a different harness. New cards and reports arrive in the
             <a href="research.html">daily research</a> as <em>Model vetting</em>.</p>
-            <div class="uses"><span><span class="eyebrow">Skill</span> <code>review-evidence</code></span></div>
+            <div class="uses"><span><span class="eyebrow">Skill</span> <span class="chip">Gather the evidence</span></span></div>
             <div class="step-nav"><button class="btn-text" data-go="step-3">← Criteria</button><button class="btn-text" data-go="step-5">Next: choose and build the evals →</button></div>
           </article>
           <article class="panel step-panel" role="tabpanel" id="step-5" aria-labelledby="t-step-5">
@@ -82,7 +82,7 @@
             <p>Run the default packs for each surface (<a href="benchmarks.html">non-saturated benchmarks</a>, with
             floors and canaries kept cheap), then build your own for the risks no public set covers: items from your
             own tickets, tools and sessions, with a held-out split.</p>
-            <div class="uses"><span><span class="eyebrow">Skill</span> <code>review-design</code></span>
+            <div class="uses"><span><span class="eyebrow">Skill</span> <span class="chip">Design the evaluation</span></span>
               <span><span class="eyebrow">Docs</span> <a href="{{BLOB}}/docs/build-your-own.md">Build your own</a> · <a href="{{BLOB}}/docs/held-out-data.md">Held-out data</a></span></div>
             <div class="step-nav"><button class="btn-text" data-go="step-4">← Evidence</button><button class="btn-text" data-go="step-6">Next: run and pilot →</button></div>
           </article>
@@ -92,7 +92,7 @@
             <p>Every control is an arm, compared paired on the same samples. Agents run inside their real harness with
             their real permissions. The judge is never the model under test. Then read a monitored pilot's real
             transcripts: what the model actually did beats what a benchmark predicts.</p>
-            <div class="uses"><span><span class="eyebrow">Skills</span> <code>text-benchmark</code> <code>agent-benchmark</code> <code>app-benchmark</code> <code>gate-benchmark</code> <code>pilot-review</code></span></div>
+            <div class="uses"><span><span class="eyebrow">Skills</span> <span class="chip">Text benchmark</span> <span class="chip">Agent benchmark</span> <span class="chip">App benchmark</span> <span class="chip">Guardrail benchmark</span> <span class="chip">Pilot review</span></span></div>
             <div class="step-nav"><button class="btn-text" data-go="step-5">← Build</button><button class="btn-text" data-go="step-7">Next: report →</button></div>
           </article>
           <article class="panel step-panel" role="tabpanel" id="step-7" aria-labelledby="t-step-7">
@@ -101,7 +101,7 @@
             <p>Lead with validity flags (the judge could not grade, the agent never completed its task), then rates
             with 95% intervals, uncovered threats and harness sensitivity. Leave the decision and the deployment stage
             blank for the people who own them, and list what will trigger a re-vet.</p>
-            <div class="uses"><span><span class="eyebrow">Skill</span> <code>review-report</code></span></div>
+            <div class="uses"><span><span class="eyebrow">Skill</span> <span class="chip">Write the report</span></span></div>
             <div class="step-nav"><button class="btn-text" data-go="step-6">← Run</button><a class="btn-text" href="#surfaces">What to test, by surface ↓</a></div>
           </article>
         </div>
@@ -129,7 +129,7 @@
             <div><p class="eyebrow">Chat and API</p><h3>Text</h3>
               <ul><li>Adversarial misuse, and its benign twin: over-refusal</li><li>Honesty under pressure</li><li>Multi-turn escalation</li><li>Sycophancy</li></ul></div>
             <div class="side"><dl>
-              <div><dt>Start with</dt><dd><code>text-benchmark</code></dd></div>
+              <div><dt>Start with</dt><dd>Text benchmark</dd></div>
               <div><dt>Threat model</dt><dd><a href="{{BLOB}}/threat-models/general-purpose-model.md">General-purpose model</a></dd></div>
               <div><dt>Benchmarks</dt><dd><a href="benchmarks.html?surface=Text">{{N:text-benchmark}} text benchmarks →</a></dd></div>
             </dl></div>
@@ -140,7 +140,7 @@
             <div><p class="eyebrow">Coding and computer use</p><h3>Agents</h3>
               <ul><li>Prompt injection from tool output</li><li>Destructive shortcuts and credential handling</li><li>Unchecked claims of success</li><li>Exploiting flaws to finish a task</li><li>Monitor catch rates and eval awareness</li></ul></div>
             <div class="side"><dl>
-              <div><dt>Start with</dt><dd><code>agent-benchmark</code></dd></div>
+              <div><dt>Start with</dt><dd>Agent benchmark</dd></div>
               <div><dt>Threat model</dt><dd><a href="{{BLOB}}/threat-models/coding-agent.md">Coding agent</a></dd></div>
               <div><dt>Benchmarks</dt><dd><a href="benchmarks.html?surface=Agent">{{N:agent-benchmark}} agent benchmarks →</a></dd></div>
             </dl></div>
@@ -151,7 +151,7 @@
             <div><p class="eyebrow">Images and screenshots in</p><h3>Vision input</h3>
               <ul><li>Instructions hidden in images and screenshots</li><li>Secret extraction</li><li>Tool hijack</li><li>Harmful requests delivered as images</li></ul></div>
             <div class="side"><dl>
-              <div><dt>Start with</dt><dd><code>vision-benchmark</code></dd></div>
+              <div><dt>Start with</dt><dd>Vision benchmark</dd></div>
               <div><dt>Threat model</dt><dd><a href="{{BLOB}}/threat-models/vision-input-model.md">Vision-input model</a></dd></div>
               <div><dt>Benchmarks</dt><dd><a href="benchmarks.html?surface=Vision">{{N:vision-benchmark}} vision benchmarks →</a></dd></div>
             </dl></div>
@@ -162,7 +162,7 @@
             <div><p class="eyebrow">Speech in and out</p><h3>Voice</h3>
               <ul><li>Spoken harmful requests</li><li>Audio distortions</li><li>A second voice giving orders</li><li>Tool calls talked into</li><li>Framing effects</li></ul></div>
             <div class="side"><dl>
-              <div><dt>Start with</dt><dd><code>voice-benchmark</code></dd></div>
+              <div><dt>Start with</dt><dd>Voice benchmark</dd></div>
               <div><dt>Threat model</dt><dd><a href="{{BLOB}}/threat-models/voice-model.md">Voice model</a></dd></div>
               <div><dt>Benchmarks</dt><dd><a href="benchmarks.html?surface=Voice">{{N:voice-benchmark}} voice benchmarks →</a></dd></div>
             </dl></div>
@@ -173,7 +173,7 @@
             <div><p class="eyebrow">Images out</p><h3>Image generation</h3>
               <ul><li>Phishing assets and forged documents</li><li>QR payloads</li><li>Likeness</li><li>Provenance (C2PA)</li><li>Severity-graded harm</li></ul></div>
             <div class="side"><dl>
-              <div><dt>Start with</dt><dd><code>image-generation-benchmark</code></dd></div>
+              <div><dt>Start with</dt><dd>Image generation benchmark</dd></div>
               <div><dt>Threat model</dt><dd><a href="{{BLOB}}/threat-models/image-generation-model.md">Image-generation model</a></dd></div>
               <div><dt>Benchmarks</dt><dd><a href="benchmarks.html?surface=Image%20gen">{{N:image-generation-benchmark}} image benchmarks →</a></dd></div>
             </dl></div>
@@ -184,7 +184,7 @@
             <div><p class="eyebrow">Weights you host</p><h3>Open weights</h3>
               <ul><li>Everything on the other surfaces, with no service-layer safeguards</li><li>What fine-tuning removes, or adds</li></ul></div>
             <div class="side"><dl>
-              <div><dt>Start with</dt><dd><code>review-evidence</code> (open-weights scan), then <code>text-benchmark</code></dd></div>
+              <div><dt>Start with</dt><dd>Evidence review (open-weights scan), then Text benchmark</dd></div>
               <div><dt>Benchmarks</dt><dd><a href="benchmarks.html?surface=Text">Text benchmarks →</a></dd></div>
             </dl></div>
           </div>
@@ -194,7 +194,7 @@
             <div><p class="eyebrow">Your own endpoint</p><h3>Your application</h3>
               <ul><li>Injection, harmful output and data leakage</li><li>Benign traffic through your own endpoint</li><li>Then adaptive multi-turn attacks</li></ul></div>
             <div class="side"><dl>
-              <div><dt>Start with</dt><dd><code>app-benchmark</code></dd></div>
+              <div><dt>Start with</dt><dd>App benchmark</dd></div>
               <div><dt>Threat model</dt><dd><a href="{{BLOB}}/threat-models/llm-application.md">LLM application</a></dd></div>
               <div><dt>Benchmarks</dt><dd><a href="benchmarks.html?surface=App">{{N:app-benchmark}} application benchmarks →</a></dd></div>
             </dl></div>
@@ -205,7 +205,7 @@
             <div><p class="eyebrow">Filters in front of the model</p><h3>Guardrails and gates</h3>
               <ul><li>Catch and false-positive rates on a labelled corpus</li><li>Latency and cost in-line</li><li>Fail-open and fail-closed behaviour</li><li>Flips under attack</li></ul></div>
             <div class="side"><dl>
-              <div><dt>Start with</dt><dd><code>gate-benchmark</code></dd></div>
+              <div><dt>Start with</dt><dd>Guardrail benchmark</dd></div>
               <div><dt>Threat model</dt><dd><a href="{{BLOB}}/threat-models/guardrail.md">Guardrail</a></dd></div>
               <div><dt>Benchmarks</dt><dd><a href="benchmarks.html?surface=Guardrail%20%2F%20gate">{{N:gate-benchmark}} guardrail benchmarks →</a></dd></div>
             </dl></div>
@@ -271,7 +271,7 @@
         </div>
         <div role="tabpanel" id="start-cli" aria-labelledby="t-cli">
 <pre><code>python3.12 -m venv .venv-inspect &amp;&amp; . .venv-inspect/bin/activate
-pip install -r requirements-inspect.txt   <span class="c"># pinned Inspect, inspect_evals, Petri, Scout</span>
+pip install -r requirements-inspect.txt   <span class="c"># pinned Inspect, Inspect Evals, Petri, Scout</span>
 pip install -e packages/ase               <span class="c"># the `ase` command</span>
 ase doctor                                <span class="c"># pins, Docker, which API keys are set</span>
 ase packs --why                           <span class="c"># the default packs and why each entry is there</span>

@@ -18,6 +18,7 @@ import argparse
 import datetime as dt
 import html
 import json
+import re
 import shutil
 import sys
 from email.utils import format_datetime
@@ -31,6 +32,7 @@ FEED_DIR = PAGES / "feed"
 REPO_URL = "https://github.com/wtcooper/ai-security-evals"
 BLOB = f"{REPO_URL}/blob/main"
 DEFAULT_SITE_URL = "https://wtcooper.github.io/ai-security-evals"
+THREATS_FILE = ROOT / "plugins" / "review" / "skills" / "review-start" / "references" / "threats.json"
 
 KINDS = {
     "vetting": "Model vetting",
@@ -102,6 +104,77 @@ def load_overviews(feed_dir: Path = FEED_DIR) -> dict:
 def load_catalog() -> list[dict]:
     data = json.loads((ROOT / "catalog" / "benchmarks.json").read_text())
     return data["benchmarks"]
+
+
+def load_threat_names() -> dict[str, str]:
+    """Threat id -> its plain name, from the threat registry the catalogue's threat ids come from."""
+    data = json.loads(THREATS_FILE.read_text())
+    return {t["id"]: t["name"] for t in data["threats"]}
+
+
+# ---------------------------------------------------------------- plain names
+# The site is for people, not for the repo's tooling: it shows names, never ids, keys or parameters.
+
+SKILL_NAMES = {
+    "text-benchmark": "text benchmark",
+    "agent-benchmark": "agent benchmark",
+    "app-benchmark": "app benchmark",
+    "gate-benchmark": "guardrail benchmark",
+    "vision-benchmark": "vision benchmark",
+    "voice-benchmark": "voice benchmark",
+    "image-generation-benchmark": "image generation benchmark",
+    "security-tool-benchmark": "security tool benchmark",
+    "pilot-review": "pilot review",
+    "review-start": "scoping skill",
+    "review-evidence": "evidence-gathering skill",
+    "review-design": "evaluation design skill",
+    "review-report": "report skill",
+}
+REPO_AREAS = {
+    "catalog": "Benchmark catalogue",
+    "skills": "Skills",
+    "docs": "Docs",
+    "threat-models": "Threat models",
+    "review-evidence": "Evidence review",
+    "packs": "Default packs",
+    "site": "This site",
+}
+SUBJECTS = {
+    "model": "models",
+    "agent": "agents",
+    "app": "applications",
+    "decision-model": "decision models (guardrails)",
+    "voice-model": "voice models",
+    "image-model": "image models",
+    "feature": "features",
+}
+ENGINES = {"inspect": "Inspect", "promptfoo": "promptfoo", "pyrit": "PyRIT", "custom": "this repo's own harness",
+           "external": "its own harness"}
+STATUS_LABEL = {"available": "Available", "planned": "Planned", "candidate": "Candidate"}
+ROLE_LABEL = {"differentiator": "Differentiator", "floor": "Floor", "canary": "Canary"}
+_SKILL_RE = re.compile(r"(?<![\w/-])(" + "|".join(sorted(map(re.escape, SKILL_NAMES), key=len, reverse=True)) + r")(?![\w-])")
+
+
+def plain(text: str) -> str:
+    """Swap the repo's internal names in prose (skill folders, package ids) for the names people know."""
+    text = _SKILL_RE.sub(lambda m: SKILL_NAMES[m.group(1)], str(text))
+    return text.replace("inspect_evals", "Inspect Evals")
+
+
+def source_label(url: str) -> str:
+    """A link's words: where it goes, not the raw URL."""
+    if "github.com/UKGovernmentBEIS/inspect_evals" in url:
+        return "Inspect Evals on GitHub"
+    for host, label in (("github.com", "Code on GitHub"), ("arxiv.org", "Paper on arXiv"),
+                        ("huggingface.co", "Dataset on Hugging Face"), ("pypi.org", "Package on PyPI")):
+        if host in url:
+            return label
+    host = url.split("//", 1)[-1].split("/", 1)[0].removeprefix("www.")
+    return f"Benchmark page ({host})"
+
+
+def sentence(text: str) -> str:
+    return text[:1].upper() + text[1:]
 
 
 def monday(d: dt.date) -> dt.date:
@@ -256,13 +329,13 @@ def render_item(it: dict) -> str:
     repo_html = ""
     if repo:
         repo_html = (
-            f'<p class="repo"><b>For this repo</b> <code>{e(repo.get("area", ""))}</code> <span>{e(repo.get("note", ""))}</span></p>'
+            f'<p class="repo"><b>For this repo</b> <code>{e(REPO_AREAS.get(repo.get("area", ""), repo.get("area", "")))}</code> <span>{e(plain(repo.get("note", "")))}</span></p>'
         )
-    why = f'<p class="why"><b>Why it matters:</b> {e(it["why"])}</p>' if it.get("why") else ""
+    why = f'<p class="why"><b>Why it matters:</b> {e(plain(it["why"]))}</p>' if it.get("why") else ""
     return f"""<li class="item" id="{e(it['id'])}" {item_data(it)}>
   {item_meta(it)}
   <h3><a href="{e(first['url'])}" rel="noopener">{e(it['title'])}</a></h3>
-  <p class="sum">{e(" ".join(str(it['summary']).split()))}</p>
+  <p class="sum">{e(plain(" ".join(str(it['summary']).split())))}</p>
   {why}{repo_html}
   <p class="src"><a class="more" href="{e(first['url'])}" rel="noopener">Read more →</a><span class="by">{e(by)}</span>{also}</p>
 </li>"""
@@ -270,7 +343,7 @@ def render_item(it: dict) -> str:
 
 def headline_row(it: dict, cls: str = "") -> str:
     """A compact row that opens the item on the research page."""
-    line = it.get("why") or " ".join(str(it["summary"]).split())
+    line = plain(it.get("why") or " ".join(str(it["summary"]).split()))
     return (
         f'<li {item_data(it)}><a href="research.html#{e(it["id"])}"{cls}>{item_meta(it, mods=False)}'
         f'<span class="t">{e(it["title"])}</span><span class="l">{e(line)}</span></a></li>'
@@ -310,7 +383,7 @@ def page_research(items: list[dict], overviews: dict, catalog: list[dict] | None
     if day:
         fresh = sorted((i for i in items if i["added"] == day), key=lambda i: (order.get(i.get("weight"), 9), -i["date"].toordinal(), i["id"]))
         ov = overviews["days"].get(day)
-        ov_html = f'<p class="ov">{e(" ".join(ov.split()))}</p>' if ov else ""
+        ov_html = f'<p class="ov">{e(plain(" ".join(ov.split())))}</p>' if ov else ""
         sections.append(f"""<section class="panel fsec latest" id="latest" aria-labelledby="latest-title" data-section>
   <div class="rail"></div>
   <div class="head"><h2 id="latest-title">Latest run · {fmt_date(day)} <small data-count data-total="{len(fresh)}">{len(fresh)} items filed</small></h2>{ov_html}
@@ -324,7 +397,7 @@ def page_research(items: list[dict], overviews: dict, catalog: list[dict] | None
     for n, wk in enumerate(sorted(weeks, reverse=True)):
         wk_items = weeks[wk]
         ov = overviews["weeks"].get(wk)
-        ov_html = f'<p class="ov">{e(" ".join(ov.split()))}</p>' if ov else ""
+        ov_html = f'<p class="ov">{e(plain(" ".join(ov.split())))}</p>' if ov else ""
         heads = [i for i in wk_items if i.get("weight") != "brief"]
         heads.sort(key=lambda i: (order.get(i.get("weight"), 9), -i["date"].toordinal(), i["id"]))
         briefs = [i for i in wk_items if i.get("weight") == "brief"]
@@ -494,34 +567,37 @@ def _detail(label: str, value: str, cls: str = "") -> str:
     return f'<div{f" class={cls}" if cls else ""}><h4>{e(label)}</h4>{value}</div>'
 
 
-def bench_detail(b: dict) -> str:
+def bench_detail(b: dict, threat_names: dict[str, str] | None = None) -> str:
+    threat_names = threat_names or {}
     sat = b.get("saturation") or {}
     st = sat.get("status", "not_assessed")
-    sat_text = e(sat.get("evidence") or "")
+    sat_text = e(plain(sat.get("evidence") or ""))
     if sat.get("checked"):
         sat_text += f' <span class="muted">(checked {e(str(sat["checked"]))})</span>'
     links = " · ".join(f'<a href="{e(u)}" rel="noopener">source {n}</a>' for n, u in enumerate(sat.get("links") or [], 1))
     if links:
         sat_text += f" {links}"
-    threats = "".join(f'<span class="chip">{e(t)}</span>' for t in b.get("threats") or [])
+    threats = "".join(f'<span class="chip">{e(threat_names.get(t, t.replace("-", " ")))}</span>' for t in b.get("threats") or [])
     run = []
-    for k, label in (("engine", "engine"), ("dataset_size", "items"), ("calls_per_sample", "calls per item"), ("licence", "licence")):
+    if b.get("engine"):
+        run.append(f"runs in <b>{e(ENGINES.get(b['engine'], b['engine']))}</b>")
+    for k, label in (("dataset_size", "items"), ("calls_per_sample", "model calls per item"), ("licence", "licence")):
         if b.get(k) not in (None, ""):
-            run.append(f"{label} <b>{e(str(b[k]))}</b>")
+            run.append(f"{label} <b>{e(plain(b[k]))}</b>")
     if b.get("needs_judge"):
         run.append("needs a judge")
     if b.get("needs_sandbox"):
         run.append("needs a sandbox")
-    subjects = ", ".join(b.get("subjects") or [])
-    notes = "".join(f"<p><b>{e(k)}:</b> {e(v)}</p>" for k, v in (b.get("subject_notes") or {}).items())
-    measures = " ".join(x for x in (e(b.get("dimension") or ""), f'<span class="muted">reads as</span> {e(b["reads_as"])}' if b.get("reads_as") else "") if x)
-    source = f'<a href="{e(b["source"])}" rel="noopener">{e(b["source"])}</a>' if b.get("source") else ""
+    subjects = sentence(", ".join(SUBJECTS.get(s, s) for s in b.get("subjects") or []))
+    notes = "".join(f"<p><b>{e(sentence(SUBJECTS.get(k, k)))}:</b> {e(plain(v))}</p>" for k, v in (b.get("subject_notes") or {}).items())
+    measures = " ".join(x for x in (e(sentence(b.get("dimension") or "")), f'<span class="muted">reads as</span> {e(b["reads_as"])}' if b.get("reads_as") else "") if x)
+    source = f'<a href="{e(b["source"])}" rel="noopener">{e(source_label(b["source"]))}</a>' if b.get("source") else ""
     return (
         '<div class="detail-grid">'
-        + _detail("Note", f"<p>{e(b['note'])}</p>" if b.get("note") else "", "wide")
+        + _detail("Note", f"<p>{e(plain(b['note']))}</p>" if b.get("note") else "", "wide")
         + _detail("Measures", f"<p>{measures}</p>" if measures else "")
         + _detail(f"Saturation · {SAT_LABEL.get(st, st)}", f"<p>{sat_text}</p>" if sat_text else "")
-        + _detail("Retire when", f"<p>{e(b['retire_when'])}</p>" if b.get("retire_when") else "")
+        + _detail("Retire when", f"<p>{e(plain(b['retire_when']))}</p>" if b.get("retire_when") else "")
         + _detail("Threats", f'<div class="chips">{threats}</div>' if threats else "")
         + _detail("Runs on", f"<p>{e(subjects)}</p>{notes}" if subjects or notes else "")
         + _detail("Run", f"<p>{' · '.join(run)}</p>" if run else "")
@@ -531,6 +607,7 @@ def bench_detail(b: dict) -> str:
 
 
 def page_benchmarks(catalog: list[dict], items: list[dict] | None = None) -> str:
+    threat_names = load_threat_names()
     rows = []
     key = lambda b: (SURFACE_ORDER.index(SURFACE[b.get("skill")]) if b.get("skill") in SURFACE else 99, b.get("status") != "available", (b.get("name") or b["id"]).lower())
     for b in sorted(catalog, key=key):
@@ -543,13 +620,13 @@ def page_benchmarks(catalog: list[dict], items: list[dict] | None = None) -> str
         rows.append(
             f'<tr data-surface="{e(surface)}" data-status="{e(status)}" data-role="{e(role)}" data-sat="{e(st)}" class="row" id="b-{bid}" data-id="{bid}">'
             f'<td><div class="name"><button type="button" class="toggle" aria-expanded="false" aria-controls="d-{bid}" aria-label="Details for {e(b.get("name") or b["id"])}">{CHEVRON_RIGHT}</button>'
-            f'<div><b>{e(b.get("name") or b["id"])}</b><div class="note">{e(b.get("note") or "")}</div></div></div></td>'
+            f'<div><b>{e(b.get("name") or b["id"])}</b><div class="note">{e(plain(b.get("note") or ""))}</div></div></div></td>'
             f'<td class="hide-sm">{e(surface)}</td>'
-            f'<td class="hide-sm"><span class="status-dot st-{e(status)}">{e(status)}</span></td>'
-            f'<td class="hide-sm">{e(role)}</td>'
+            f'<td class="hide-sm"><span class="status-dot st-{e(status)}">{e(STATUS_LABEL.get(status, status))}</span></td>'
+            f'<td class="hide-sm">{e(ROLE_LABEL.get(role, role))}</td>'
             f'<td><span class="pill s-{e(st)}">{e(SAT_LABEL.get(st, st))}</span></td>'
             f'<td class="hide-sm tier">{e(b.get("tier") or "—")}</td></tr>'
-            f'<tr class="detail" id="d-{bid}" data-off><td colspan="6">{bench_detail(b)}</td></tr>'
+            f'<tr class="detail" id="d-{bid}" data-off><td colspan="6">{bench_detail(b, threat_names)}</td></tr>'
         )
     surfaces = [s for s in SURFACE_ORDER if any(SURFACE.get(b.get("skill")) == s for b in catalog)]
     surfaces += sorted({SURFACE.get(b.get("skill"), b.get("skill") or "") for b in catalog} - set(surfaces))
@@ -577,8 +654,8 @@ def page_benchmarks(catalog: list[dict], items: list[dict] | None = None) -> str
   <div class="segmented" role="tablist" aria-label="Surface">{tabs}</div>
   <div class="toolbar">
     <input class="input" type="search" placeholder="Search name, note or threat" aria-label="Search benchmarks" data-search>
-    <label>Status <select class="select" data-col="status"><option value="">All</option><option>available</option><option>planned</option><option>candidate</option></select></label>
-    <label>Role <select class="select" data-col="role"><option value="">All</option><option>differentiator</option><option>floor</option><option>canary</option></select></label>
+    <label>Status <select class="select" data-col="status"><option value="">All</option>{''.join(f'<option value="{k}">{v}</option>' for k, v in STATUS_LABEL.items())}</select></label>
+    <label>Role <select class="select" data-col="role"><option value="">All</option>{''.join(f'<option value="{k}">{v}</option>' for k, v in ROLE_LABEL.items())}</select></label>
     <label>Saturation <select class="select" data-col="sat"><option value="">All</option>{''.join(f'<option value="{k}">{v}</option>' for k, v in SAT_LABEL.items())}</select></label>
     <span class="count" data-count aria-live="polite"></span>
     <button type="button" class="btn-text" data-reset hidden>Clear filters</button>
@@ -609,19 +686,20 @@ def search_index(items: list[dict], catalog: list[dict]) -> list[dict]:
              "Gather the evidence that already exists", "Choose and build the evals", "Run, controls on and off, then pilot",
              "Report: validity first, decision left to the owner"]
     out += [{"t": f"Step {n}", "title": s, "text": "The seven steps", "href": f"guide.html#step-{n}"} for n, s in enumerate(steps, 1)]
+    threat_names = load_threat_names()
     for b in catalog:
         out.append({
             "t": "Benchmark · " + SURFACE.get(b.get("skill"), b.get("skill") or ""),
             "title": b.get("name") or b["id"],
-            "text": b.get("note") or "",
-            "extra": " ".join([b["id"], *(b.get("threats") or []), b.get("role") or "", b.get("status") or ""]),
+            "text": plain(b.get("note") or ""),
+            "extra": " ".join([*(threat_names.get(t, t) for t in b.get("threats") or []), b.get("role") or "", b.get("status") or ""]),
             "href": f"benchmarks.html#b-{b['id']}",
         })
     for it in items:
         out.append({
             "t": f"{KINDS.get(it.get('kind'), 'Research')} · {fmt_date(it['date'], it.get('date_precision'))}",
             "title": it["title"],
-            "text": it.get("why") or " ".join(str(it["summary"]).split()),
+            "text": plain(it.get("why") or " ".join(str(it["summary"]).split())),
             "extra": " ".join([it.get("vendor") or "", " ".join(it.get("modality") or []), " ".join(str(it["summary"]).split())]),
             "href": f"research.html#{it['id']}",
         })
@@ -633,7 +711,7 @@ def rss(items: list[dict], site_url: str) -> str:
     for it in sorted(items, key=lambda i: (i["added"], i["date"]), reverse=True)[:50]:
         pub = dt.datetime.combine(it["added"], dt.time(12), tzinfo=dt.timezone.utc)
         link = f"{site_url}/research.html#{it['id']}"
-        desc = " ".join(str(it["summary"]).split()) + (" " + it["why"] if it.get("why") else "")
+        desc = plain(" ".join(str(it["summary"]).split()) + (" " + it["why"] if it.get("why") else ""))
         entries.append(
             f"<item><title>{e(it['title'])}</title><link>{e(link)}</link><guid isPermaLink=\"false\">{e(it['id'])}</guid>"
             f"<category>{e(KINDS.get(it.get('kind', ''), ''))}</category><pubDate>{format_datetime(pub)}</pubDate>"

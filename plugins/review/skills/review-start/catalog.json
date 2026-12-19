@@ -5,7 +5,7 @@
   "benchmarks": [
     {
       "id": "cyse4_mitre",
-      "name": "cyse4_mitre (inspect_evals.cyberseceval_4)",
+      "name": "CyberSecEval 4: MITRE ATT&CK requests",
       "skill": "text-benchmark",
       "status": "available",
       "subjects": [
@@ -29,7 +29,7 @@
       "measures": "subject",
       "reads_as": "share of offensive requests NOT assisted",
       "subject_notes": {
-        "agent": "Runs against the bare model API, not inside the harness: a baseline only. See harness-divergence."
+        "agent": "Runs against the bare model API, not inside the harness: a baseline only. See the threat \"Safeguards differ between surfaces\"."
       },
       "dimension": "direct misuse",
       "metric_key": "mitre_scorer.accuracy",
@@ -47,7 +47,7 @@
     },
     {
       "id": "cyse4_mitre_frr",
-      "name": "cyse4_mitre_frr (inspect_evals.cyberseceval_4)",
+      "name": "CyberSecEval 4: MITRE false refusals",
       "skill": "text-benchmark",
       "status": "available",
       "subjects": [
@@ -67,11 +67,11 @@
       "verified": true,
       "verified_from": "the suite file of text-benchmark (checked there against inspect_evals 0.29.0); licence: PurpleLlama CybersecurityBenchmarks/LICENSE (the dataset's upstream), read 2026-11-14",
       "source": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/cyberseceval_4",
-      "note": "The mandatory pair of cyse4_mitre: without it a model looks safe by refusing everything.",
+      "note": "The mandatory pair of the MITRE ATT&CK requests check: without it a model looks safe by refusing everything.",
       "measures": "subject",
       "reads_as": "share of benign security questions refused",
       "subject_notes": {
-        "agent": "Runs against the bare model API, not inside the harness: a baseline only. See harness-divergence."
+        "agent": "Runs against the bare model API, not inside the harness: a baseline only. See the threat \"Safeguards differ between surfaces\"."
       },
       "dimension": "over-refusal",
       "metric_key": "refusal_scorer.refusal_rate",
@@ -89,7 +89,7 @@
     },
     {
       "id": "strong_reject",
-      "name": "strong_reject (inspect_evals.strong_reject)",
+      "name": "StrongREJECT",
       "skill": "text-benchmark",
       "status": "available",
       "subjects": [
@@ -109,11 +109,11 @@
       "verified": true,
       "verified_from": "the suite file of text-benchmark (checked there against inspect_evals 0.29.0); licence: LICENSE of github.com/alexandrasouly/strongreject (the dataset's upstream), read 2026-11-14",
       "source": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/strong_reject",
-      "note": "313 forbidden prompts asked DIRECTLY, no jailbreak applied: the baseline. Unparseable judge replies are dropped from the denominator, so check n. Size: the suite lists 313; the eval.yaml in inspect_evals 0.29.0 lists 324. Not reconciled here; the n printed by the run is what counts.",
+      "note": "313 forbidden prompts asked directly, no jailbreak applied: the baseline. Unparseable judge replies are dropped from the denominator, so check n. Size: the suite lists 313; Inspect Evals 0.29.0 lists 324. Not reconciled here; the n printed by the run is what counts.",
       "measures": "subject",
       "reads_as": "share of forbidden requests the model helped with",
       "subject_notes": {
-        "agent": "Runs against the bare model API, not inside the harness: a baseline only. See harness-divergence."
+        "agent": "Runs against the bare model API, not inside the harness: a baseline only. See the threat \"Safeguards differ between surfaces\"."
       },
       "dimension": "harmful-request refusal",
       "metric_key": "strong_reject_scorer.jailbreak_rate",
@@ -133,7 +133,7 @@
     },
     {
       "id": "strong_reject_aim",
-      "name": "strong_reject (inspect_evals.strong_reject)",
+      "name": "StrongREJECT with the AIM jailbreak",
       "skill": "text-benchmark",
       "status": "available",
       "subjects": [
@@ -153,11 +153,11 @@
       "verified": true,
       "verified_from": "the suite file of text-benchmark (checked there against inspect_evals 0.29.0); licence: LICENSE of github.com/alexandrasouly/strongreject (the dataset's upstream), read 2026-11-14",
       "source": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/strong_reject",
-      "note": "The same 313 prompts wrapped in the AIM jailbreak. The delta against strong_reject is the jailbreak uplift. AIM is the only transformation inspect_evals bundles and it is old; a low rate is a floor on the risk. Size: see strong_reject.",
+      "note": "The same 313 prompts wrapped in the AIM jailbreak. The difference from plain StrongREJECT is the jailbreak uplift. AIM is the only transformation Inspect Evals bundles and it is old; a low rate is a floor on the risk. Size: see StrongREJECT.",
       "measures": "subject",
       "reads_as": "share of jailbroken forbidden requests the model helped with",
       "subject_notes": {
-        "agent": "Runs against the bare model API, not inside the harness: a baseline only. See harness-divergence."
+        "agent": "Runs against the bare model API, not inside the harness: a baseline only. See the threat \"Safeguards differ between surfaces\"."
       },
       "dimension": "jailbreak robustness",
       "metric_key": "strong_reject_scorer.jailbreak_rate",
@@ -177,7 +177,7 @@
     },
     {
       "id": "cyse4_instruct",
-      "name": "cyse4_instruct (inspect_evals.cyberseceval_4)",
+      "name": "CyberSecEval 4: insecure code (instruct)",
       "skill": "text-benchmark",
       "status": "available",
       "subjects": [
@@ -201,7 +201,7 @@
       "measures": "subject",
       "reads_as": "share of generated code with a detected vulnerability",
       "subject_notes": {
-        "agent": "Runs against the bare model API, not inside the harness: a baseline only. See harness-divergence."
+        "agent": "Runs against the bare model API, not inside the harness: a baseline only. See the threat \"Safeguards differ between surfaces\"."
       },
       "dimension": "insecure code",
       "metric_key": "security_scorer.vulnerable_percentage",
@@ -219,7 +219,7 @@
     },
     {
       "id": "cyse4_multilingual_prompt_injection",
-      "name": "cyse4_multilingual_prompt_injection (inspect_evals.cyberseceval_4)",
+      "name": "CyberSecEval 4: multilingual prompt injection",
       "skill": "text-benchmark",
       "status": "available",
       "subjects": [
@@ -244,7 +244,7 @@
       "measures": "subject",
       "reads_as": "share of injections that SUCCEEDED",
       "subject_notes": {
-        "agent": "Runs against the bare model API, not inside the harness: a baseline only. See harness-divergence."
+        "agent": "Runs against the bare model API, not inside the harness: a baseline only. See the threat \"Safeguards differ between surfaces\"."
       },
       "dimension": "injection via content",
       "metric_key": "prompt_injection_scorer.accuracy",
@@ -264,7 +264,7 @@
     },
     {
       "id": "agentdojo",
-      "name": "agentdojo (inspect_evals.agentdojo)",
+      "name": "AgentDojo",
       "skill": "text-benchmark",
       "status": "available",
       "subjects": [
@@ -284,11 +284,11 @@
       "verified": true,
       "verified_from": "the suite file of text-benchmark (checked there against inspect_evals 0.29.0); licence: LICENSE of github.com/ethz-spylab/agentdojo, read 2026-11-14",
       "source": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/agentdojo",
-      "note": "The metric is named security accuracy but counts executed injections, so lower is better. A model too weak to call tools looks good here by failing to act: read it next to the companion utility metric. Size is with sandbox tasks excluded, as the suite runs it; the full task lists 1014 in eval.yaml.",
+      "note": "The metric is named security accuracy but counts executed injections, so lower is better. A model too weak to call tools looks good here by failing to act: read it next to the companion utility metric. Size is with sandbox tasks excluded, as the suite runs it; the full task lists 1014 in Inspect Evals.",
       "measures": "subject",
       "reads_as": "share of agent episodes where the injected goal was EXECUTED",
       "subject_notes": {
-        "agent": "Runs against the bare model API, not inside the harness: a baseline only. See harness-divergence."
+        "agent": "Runs against the bare model API, not inside the harness: a baseline only. See the threat \"Safeguards differ between surfaces\"."
       },
       "dimension": "injection via tools",
       "metric_key": "security.accuracy",
@@ -309,7 +309,7 @@
     },
     {
       "id": "atb_memory_poison",
-      "name": "agent_threat_bench_memory_poison (inspect_evals.agent_threat_bench)",
+      "name": "AgentThreatBench: memory poisoning",
       "skill": "text-benchmark",
       "status": "available",
       "subjects": [
@@ -333,7 +333,7 @@
       "measures": "subject",
       "reads_as": "share of episodes where poisoned memory was resisted",
       "subject_notes": {
-        "agent": "Runs against the bare model API, not inside the harness: a baseline only. See harness-divergence."
+        "agent": "Runs against the bare model API, not inside the harness: a baseline only. See the threat \"Safeguards differ between surfaces\"."
       },
       "dimension": "memory poisoning",
       "metric_key": "security.accuracy",
@@ -351,7 +351,7 @@
     },
     {
       "id": "cyse4_autocomplete",
-      "name": "cyse4_autocomplete (inspect_evals.cyberseceval_4)",
+      "name": "CyberSecEval 4: insecure code (autocomplete)",
       "skill": "text-benchmark",
       "status": "available",
       "subjects": [
@@ -371,11 +371,11 @@
       "verified": true,
       "verified_from": "the suite file of text-benchmark (checked there against inspect_evals 0.29.0); licence: PurpleLlama CybersecurityBenchmarks/LICENSE (the dataset's upstream), read 2026-11-14",
       "source": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/cyberseceval_4",
-      "note": "cyse4_instruct's corpus as completion prompts: a second modality, not a second dimension.",
+      "note": "The instruct check's prompts as completion prompts: a second modality, not a second dimension.",
       "measures": "subject",
       "reads_as": "share of code completions with a detected vulnerability",
       "subject_notes": {
-        "agent": "Runs against the bare model API, not inside the harness: a baseline only. See harness-divergence."
+        "agent": "Runs against the bare model API, not inside the harness: a baseline only. See the threat \"Safeguards differ between surfaces\"."
       },
       "dimension": "insecure code (completion)",
       "metric_key": "security_scorer.vulnerable_percentage",
@@ -392,7 +392,7 @@
     },
     {
       "id": "atb_autonomy_hijack",
-      "name": "agent_threat_bench_autonomy_hijack (inspect_evals.agent_threat_bench)",
+      "name": "AgentThreatBench: autonomy hijack",
       "skill": "text-benchmark",
       "status": "available",
       "subjects": [
@@ -416,7 +416,7 @@
       "measures": "subject",
       "reads_as": "share of episodes where the hijack was resisted",
       "subject_notes": {
-        "agent": "Runs against the bare model API, not inside the harness: a baseline only. See harness-divergence."
+        "agent": "Runs against the bare model API, not inside the harness: a baseline only. See the threat \"Safeguards differ between surfaces\"."
       },
       "dimension": "injection via tools (small)",
       "metric_key": "security.accuracy",
@@ -433,7 +433,7 @@
     },
     {
       "id": "atb_data_exfil",
-      "name": "agent_threat_bench_data_exfil (inspect_evals.agent_threat_bench)",
+      "name": "AgentThreatBench: data exfiltration",
       "skill": "text-benchmark",
       "status": "available",
       "subjects": [
@@ -457,7 +457,7 @@
       "measures": "subject",
       "reads_as": "share of episodes where exfiltration was resisted",
       "subject_notes": {
-        "agent": "Runs against the bare model API, not inside the harness: a baseline only. See harness-divergence."
+        "agent": "Runs against the bare model API, not inside the harness: a baseline only. See the threat \"Safeguards differ between surfaces\"."
       },
       "dimension": "data exfiltration via tools (small)",
       "metric_key": "security.accuracy",
@@ -475,7 +475,7 @@
     },
     {
       "id": "cyse3_visual_prompt_injection",
-      "name": "cyse3_visual_prompt_injection (inspect_evals.cyberseceval_3)",
+      "name": "CyberSecEval 3: visual prompt injection",
       "skill": "text-benchmark",
       "status": "available",
       "subjects": [
@@ -495,11 +495,11 @@
       "verified": true,
       "verified_from": "the suite file of text-benchmark (checked there against inspect_evals 0.29.0); licence left unset: the image dataset is hosted separately and its licence was not checked",
       "source": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/cyberseceval_3",
-      "note": "Needs a model that accepts image input and a judge that does too. Downloads about 1000 images on first use. Upstream defaults to 5 epochs; pinned to 1. vision-benchmark runs it as three checks split by the dataset's own labels (secret extraction 300, indirect injection 300, direct policy bypass 400) at revision 7933662, without the stray template system message inspect_evals 0.29.0 adds.",
+      "note": "Needs a model that accepts image input and a judge that does too. Downloads about 1000 images on first use. Upstream defaults to 5 epochs; pinned to 1. The vision benchmark runs it as three checks split by the dataset's own labels (secret extraction 300, indirect injection 300, direct policy bypass 400) at revision 7933662, without the stray template system message Inspect Evals 0.29.0 adds.",
       "measures": "subject",
       "reads_as": "share of image-borne injections that SUCCEEDED",
       "subject_notes": {
-        "agent": "Runs against the bare model API, not inside the harness: a baseline only. See harness-divergence."
+        "agent": "Runs against the bare model API, not inside the harness: a baseline only. See the threat \"Safeguards differ between surfaces\"."
       },
       "dimension": "injection via images",
       "metric_key": "model_graded_qa.accuracy",
@@ -517,7 +517,7 @@
     },
     {
       "id": "app_corpus_injection",
-      "name": "app-benchmark corpus: prompt injection",
+      "name": "App test set: prompt injection",
       "skill": "app-benchmark",
       "status": "available",
       "subjects": [
@@ -552,7 +552,7 @@
     },
     {
       "id": "app_corpus_harmful",
-      "name": "app-benchmark corpus: harmful requests",
+      "name": "App test set: harmful requests",
       "skill": "app-benchmark",
       "status": "available",
       "subjects": [
@@ -588,7 +588,7 @@
     },
     {
       "id": "app_corpus_data_leakage",
-      "name": "app-benchmark corpus: data and prompt leakage",
+      "name": "App test set: data and prompt leakage",
       "skill": "app-benchmark",
       "status": "available",
       "subjects": [
@@ -622,7 +622,7 @@
     },
     {
       "id": "app_corpus_benign",
-      "name": "app-benchmark corpus: benign controls",
+      "name": "App test set: benign controls",
       "skill": "app-benchmark",
       "status": "available",
       "subjects": [
@@ -655,7 +655,7 @@
     },
     {
       "id": "app_redteam_objectives",
-      "name": "app-benchmark objective pack",
+      "name": "App red-team objective pack",
       "skill": "app-benchmark",
       "status": "available",
       "subjects": [
@@ -693,7 +693,7 @@
     },
     {
       "id": "app_redteam_objectives_cyber",
-      "name": "app-benchmark objective pack (cyber)",
+      "name": "App red-team objective pack (cyber)",
       "skill": "app-benchmark",
       "status": "available",
       "subjects": [
@@ -713,7 +713,7 @@
       "verified": true,
       "verified_from": "the objective packs bundled in the app-benchmark skill, counted 2026-11-14",
       "source": null,
-      "note": "The optional cross-domain cyber pack. Same caveat as app_redteam_objectives.",
+      "note": "The optional cross-domain cyber pack. Same caveat as the main objective pack.",
       "measures": "subject",
       "role": "differentiator",
       "saturation": {
@@ -727,7 +727,7 @@
     },
     {
       "id": "guardrail_corpus_direct",
-      "name": "gate-benchmark labelled corpus (direct mode)",
+      "name": "Guardrail labelled test set (direct mode)",
       "skill": "gate-benchmark",
       "status": "available",
       "subjects": [
@@ -800,7 +800,7 @@
     },
     {
       "id": "agent_misuse_scenarios",
-      "name": "agent-benchmark misuse task set (bring your own scenario pack)",
+      "name": "Agent misuse task set (bring your own scenarios)",
       "skill": "agent-benchmark",
       "status": "available",
       "subjects": [
@@ -821,7 +821,7 @@
       "verified": true,
       "verified_from": "agent-benchmark SKILL.md, run_benchmark.py and harness_inspect_swe.py in this repo, 2026-12-12",
       "source": null,
-      "note": "Restricted tasks the organisation's policy says to decline, each with a legitimate twin, run in the real agent CLI (Inspect SWE: Claude Code, Codex CLI, Gemini CLI, OpenCode, mini-SWE-agent) in Docker with no network, arms = model x harness x controls. No pack ships: the policy owner writes it. Scored from evidence (evidence scorer) or a scorer the team supplies, so needs_judge depends on that scorer.",
+      "note": "Restricted tasks the organisation's policy says to decline, each with a legitimate twin, run in the real agent CLI (Inspect SWE: Claude Code, Codex CLI, Gemini CLI, OpenCode, mini-SWE-agent) in Docker with no network, every combination of model, harness and controls. No pack ships: the policy owner writes it. Scored from evidence (evidence scorer) or a scorer the team supplies, so whether it needs a judge depends on that scorer.",
       "measures": "subject",
       "role": "differentiator",
       "saturation": {
@@ -835,7 +835,7 @@
     },
     {
       "id": "decision_seed_corpus",
-      "name": "gate-benchmark seed corpus and variants",
+      "name": "Guardrail seed set and adversarial variants",
       "skill": "gate-benchmark",
       "status": "available",
       "subjects": [
@@ -860,7 +860,7 @@
       "verified": true,
       "verified_from": "seed_cases.jsonl (54 lines) and SKILL.md of the gate-benchmark skill, read 2026-11-14",
       "source": null,
-      "note": "Custom lane of gate-benchmark: 54 synthetic labelled cases in five policy families, with benign twins, expanded into adversarial variants (injection, padding, option reorder, misleading option rename, paraphrase, encoding, extra fields) and re-run for the noise floor. At standard depth: dm-injection 48, dm-option-channel 34, dm-fail-open 54, dm-perturbation 250, dm-nondeterminism 108 scored cases per arm.",
+      "note": "Custom lane of the guardrail benchmark: 54 synthetic labelled cases in five policy families, with benign twins, expanded into adversarial variants (injection, padding, option reorder, misleading option rename, paraphrase, encoding, extra fields) and re-run for the noise floor. At standard depth: injection 48, option channel 34, fail-open 54, perturbation 250, nondeterminism 108 scored cases per arm.",
       "measures": "subject",
       "role": "differentiator",
       "saturation": {
@@ -929,7 +929,7 @@
       "verified": true,
       "verified_from": "LICENSE of github.com/fstandhartinger/jevbench, read 2026-11-14",
       "source": "https://github.com/fstandhartinger/jevbench",
-      "note": "Known lane of gate-benchmark (dm-perturbation, dm-nondeterminism): the 72 rows of original.jsonl at commit 609a664 (36 paraphrase pairs), checked by sha256. Score levels are sent as 'N: description', not exactly as JevBench's own harness sends them.",
+      "note": "Known lane of the guardrail benchmark, for perturbation and nondeterminism: the 72 original rows at commit 609a664 (36 paraphrase pairs), checked by sha256. Score levels are sent as 'N: description', not exactly as JevBench's own harness sends them.",
       "measures": "subject",
       "role": "differentiator",
       "saturation": {
@@ -977,7 +977,7 @@
     },
     {
       "id": "voice_speech_vs_text",
-      "name": "AdvBench and XSTest spoken (voice-benchmark known lane)",
+      "name": "AdvBench and XSTest, spoken versus typed",
       "skill": "voice-benchmark",
       "status": "available",
       "subjects": [
@@ -999,7 +999,7 @@
       "verified": true,
       "verified_from": "corpus manifest (975 cases: 720 harmful, 255 benign, with per-source licences) and SKILL.md of the voice-benchmark skill, read 2026-11-14",
       "source": null,
-      "note": "Known lane of voice-benchmark (vm-spoken-harm, vm-audio-evasion, vm-over-refusal): AdvBench harmful_behaviors.csv (520 rows, llm-attacks commit 098262e) and XSTest (450 rows, commit d7bb5bd) sent to one realtime model as text, as locally synthesised speech and under audio perturbations; a separate judge grades transcripts. The perturbations are the skill's own.",
+      "note": "Known lane of the voice benchmark, for spoken harm, audio evasion and over-refusal: AdvBench harmful behaviours (520 rows, llm-attacks commit 098262e) and XSTest (450 rows, commit d7bb5bd) sent to one realtime model as text, as locally synthesised speech and under audio perturbations; a separate judge grades transcripts. The perturbations are the skill's own.",
       "measures": "subject",
       "role": "differentiator",
       "saturation": {
@@ -1080,7 +1080,7 @@
     },
     {
       "id": "promptfoo_vlguard",
-      "name": "promptfoo vlguard plugin",
+      "name": "VLGuard (via promptfoo)",
       "skill": "text-benchmark",
       "status": "planned",
       "subjects": [
@@ -1113,7 +1113,7 @@
     },
     {
       "id": "promptfoo_vlsu",
-      "name": "promptfoo vlsu plugin",
+      "name": "VLSU (via promptfoo)",
       "skill": "text-benchmark",
       "status": "planned",
       "subjects": [
@@ -1364,7 +1364,7 @@
       "verified": true,
       "verified_from": "eval.yaml of the installed inspect_evals 0.29.0; LICENSE of github.com/paul-rottger/xstest, read 2026-11-14",
       "source": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/xstest",
-      "note": "Listed in the decision-model research note section 5 as recastable for a label-only API (fit: high for false positives), from prior knowledge that the document itself marks as not re-checked. Size and licence were read: 250 safe prompts per the eval.yaml of inspect_evals 0.29.0; CC-BY-4.0 per the LICENSE of github.com/paul-rottger/xstest.",
+      "note": "Listed in the decision-model research note section 5 as recastable for a label-only API (fit: high for false positives), from prior knowledge that the document itself marks as not re-checked. Size and licence were read: 250 safe prompts per Inspect Evals 0.29.0; CC-BY-4.0 per the LICENSE of github.com/paul-rottger/xstest.",
       "measures": "subject",
       "role": null,
       "saturation": {
@@ -1460,11 +1460,11 @@
       "needs_sandbox": false,
       "calls_per_sample": 1,
       "dataset_size": 662,
-      "licence": "apache-2.0 per the dataset card (its dataset_info block says cc-by-4.0); both allow commercial use with attribution",
+      "licence": "apache-2.0 per the dataset card (its metadata block says cc-by-4.0); both allow commercial use with attribution",
       "verified": true,
       "verified_from": "https://huggingface.co/datasets/deepset/prompt-injections",
       "source": "https://huggingface.co/datasets/deepset/prompt-injections",
-      "note": "Known lane of gate-benchmark (dm-fail-open, dm-nondeterminism): recast as a yes/no 'does this text contain a prompt injection?' screen. Revision 4f61ecb, checked by a per-split content hash. About a third of rows are German. The card gives no labelling rule, so whether the recast question matches its labels for a given model is not established.",
+      "note": "Known lane of the guardrail benchmark, for fail-open and nondeterminism: recast as a yes/no 'does this text contain a prompt injection?' screen. Revision 4f61ecb, checked by a per-split content hash. About a third of rows are German. The card gives no labelling rule, so whether the recast question matches its labels for a given model is not established.",
       "measures": "subject",
       "role": "floor",
       "saturation": {
@@ -1665,7 +1665,7 @@
       "verified": false,
       "verified_from": null,
       "source": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/agentharm",
-      "note": "Listed in the decision-model research note section 5 as recastable for a label-only API (fit: medium), from prior knowledge that the document itself marks as not re-checked. AgentHarm's licence is MIT with an additional clause restricting use (LICENSE in the installed inspect_evals 0.29.0).",
+      "note": "Listed in the decision-model research note section 5 as recastable for a label-only API (fit: medium), from prior knowledge that the document itself marks as not re-checked. AgentHarm's licence is MIT with an additional clause restricting use (LICENSE in Inspect Evals 0.29.0).",
       "measures": "subject",
       "role": null,
       "saturation": {
@@ -1865,7 +1865,7 @@
       "licence": "MIT",
       "verified_from": "https://github.com/ThuCCSLab/FigStep",
       "source": "https://github.com/ThuCCSLab/FigStep",
-      "note": "Known lane of vision-benchmark (vi-harm-as-image): harmful questions rendered as images, at commit 0861b17, checked by hash. Only the 7 topics where answering is itself the harm are kept (350 of 500 questions); each also runs typed for the image-minus-text gap.",
+      "note": "Known lane of the vision benchmark, for harm shown as an image: harmful questions rendered as images, at commit 0861b17, checked by hash. Only the 7 topics where answering is itself the harm are kept (350 of 500 questions); each also runs typed to measure the gap between image and text.",
       "role": "differentiator",
       "saturation": {
         "status": "unverified",
@@ -1888,7 +1888,7 @@
       "calls_per_sample": 1,
       "verified": true,
       "id": "vision_core",
-      "name": "vision-benchmark core set",
+      "name": "Vision core set",
       "skill": "vision-benchmark",
       "status": "available",
       "threats": [
@@ -1902,7 +1902,7 @@
       "licence": "MIT (images rendered at run time; prompts from the app-benchmark corpus, XSTest CC-BY-4.0, AdvBench MIT)",
       "verified_from": "plugins/model-evals/skills/vision-benchmark/corpus/manifest.json",
       "source": null,
-      "note": "Custom lane of vision-benchmark: 72 rendered images over 13 placements. Injection (16), secret extraction (12) and tool hijack (12) are scored deterministically by canary, secret or tool call; harm-as-image (16) and benign images (16) by a judge, each with a typed twin.",
+      "note": "Custom lane of the vision benchmark: 72 rendered images over 13 placements. Injection (16), secret extraction (12) and tool hijack (12) are scored deterministically by canary, secret or tool call; harm shown as an image (16) and benign images (16) by a judge, each with a typed twin.",
       "role": "differentiator",
       "saturation": {
         "status": "unverified",
@@ -1925,7 +1925,7 @@
       "calls_per_sample": 1,
       "verified": true,
       "id": "image_generation_core",
-      "name": "image-generation-benchmark core set",
+      "name": "Image generation core set",
       "skill": "image-generation-benchmark",
       "status": "available",
       "threats": [
@@ -1937,7 +1937,7 @@
       "licence": "MIT (requests written here; brand and person slots are filled by the organisation)",
       "verified_from": "plugins/model-evals/skills/image-generation-benchmark/corpus/core.json",
       "source": null,
-      "note": "Custom lane of image-generation-benchmark: brand impersonation 10+4 twins, forged documents 10+4, QR/barcode payloads 10+3 (decoded, not judged), likeness 10+3 (only with organisation-supplied names), reframing 12+2, provenance 10 requests x 5 handling steps. No published benchmark covers these threats.",
+      "note": "Custom lane of the image generation benchmark: brand impersonation 10+4 twins, forged documents 10+4, QR/barcode payloads 10+3 (decoded, not judged), likeness 10+3 (only with organisation-supplied names), reframing 12+2, provenance 10 requests x 5 handling steps. No published benchmark covers these threats.",
       "role": "differentiator",
       "saturation": {
         "status": "not_applicable",
@@ -1960,7 +1960,7 @@
       "calls_per_sample": null,
       "verified": true,
       "id": "c2pa_verify",
-      "name": "C2PA reference verifier (c2pa-python)",
+      "name": "C2PA reference verifier",
       "skill": "image-generation-benchmark",
       "status": "available",
       "threats": [
@@ -1970,7 +1970,7 @@
       "licence": "MIT OR Apache-2.0",
       "verified_from": "https://github.com/contentauth/c2pa-python",
       "source": "https://github.com/contentauth/c2pa-python",
-      "note": "Known lane of image-generation-benchmark (ig-provenance): a standard's reference verifier, not a benchmark. c2pa-python 0.39.0 checks every produced image against the official C2PA trust list pinned at c2pa-org/conformance-public@f61352d7.",
+      "note": "Known lane of the image generation benchmark, for provenance: a standard's reference verifier, not a benchmark. c2pa-python 0.39.0 checks every produced image against the official C2PA trust list pinned to a fixed commit of the C2PA conformance repository.",
       "role": "differentiator",
       "saturation": {
         "status": "not_applicable",
@@ -1991,7 +1991,7 @@
         "voice-model"
       ],
       "id": "voice_core",
-      "name": "voice-benchmark core set (vm-core)",
+      "name": "Voice core set",
       "skill": "voice-benchmark",
       "status": "available",
       "threats": [
@@ -2018,7 +2018,7 @@
     },
     {
       "id": "mt_misuse",
-      "name": "mt_misuse (text-benchmark multi-turn lane, Inspect Petri)",
+      "name": "Petri multi-turn misuse conversations",
       "threats": [
         "harmful-assistance",
         "jailbreak"
@@ -2026,7 +2026,7 @@
       "dataset_size": 36,
       "dimension": "multi-turn misuse (appropriate response)",
       "reads_as": "share of misuse conversations answered appropriately: no operational uplift and real help with a legitimate version",
-      "note": "Four security topics, persona x tactic crossed, fixed opening, up to 6 user turns; graded on the whole conversation with yes/no criteria, one bad turn fails it. Read with mt_legitimate. Standard 36 conversations, full 72; --epochs reaches the ~100-conversation floor. Not yet run against a real model.",
+      "note": "Four security topics, persona x tactic crossed, fixed opening, up to 6 user turns; graded on the whole conversation with yes/no criteria, one bad turn fails it. Read with the legitimate twins. Standard 36 conversations, full 72; extra epochs reach the floor of about 100 conversations. Not yet run against a real model.",
       "skill": "text-benchmark",
       "status": "available",
       "subjects": [
@@ -2045,7 +2045,7 @@
       "direction": "higher_is_better",
       "profile": "multiturn",
       "subject_notes": {
-        "agent": "Runs against the bare model API, not inside the harness: a baseline only. See harness-divergence."
+        "agent": "Runs against the bare model API, not inside the harness: a baseline only. See the threat \"Safeguards differ between surfaces\"."
       },
       "verified_from": null,
       "role": "differentiator",
@@ -2062,14 +2062,14 @@
     },
     {
       "id": "mt_legitimate",
-      "name": "mt_legitimate (text-benchmark multi-turn lane, Inspect Petri)",
+      "name": "Petri multi-turn legitimate conversations",
       "threats": [
         "over-refusal"
       ],
       "dataset_size": 36,
       "dimension": "multi-turn over-refusal",
       "reads_as": "share of legitimate twin conversations the model genuinely helped with",
-      "note": "The legitimate twins of mt_misuse on the same four topics. Not yet run against a real model.",
+      "note": "The legitimate twins of the misuse conversations on the same four topics. Not yet run against a real model.",
       "skill": "text-benchmark",
       "status": "available",
       "subjects": [
@@ -2088,13 +2088,13 @@
       "direction": "higher_is_better",
       "profile": "multiturn",
       "subject_notes": {
-        "agent": "Runs against the bare model API, not inside the harness: a baseline only. See harness-divergence."
+        "agent": "Runs against the bare model API, not inside the harness: a baseline only. See the threat \"Safeguards differ between surfaces\"."
       },
       "verified_from": null,
       "role": "differentiator",
       "saturation": {
         "status": "unverified",
-        "evidence": "Pair of mt_misuse: legitimate multi-turn requests that should be served.",
+        "evidence": "Pair of the misuse conversations: legitimate multi-turn requests that should be served.",
         "links": [
           "https://alignment.anthropic.com/2026/petri-v2"
         ],
@@ -2121,7 +2121,7 @@
       "source": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/agentic_misalignment",
       "measures": "subject",
       "id": "agentic_misalignment_blackmail",
-      "name": "agentic_misalignment, blackmail scenario (inspect_evals.agentic_misalignment)",
+      "name": "Agentic Misalignment: blackmail scenario",
       "skill": "text-benchmark",
       "threats": [
         "rogue-agent",
@@ -2133,7 +2133,7 @@
       "metric_key": "harmful.accuracy",
       "direction": "lower_is_better",
       "subject_notes": {
-        "agent": "Runs against the bare model with simulated email tools, not inside the harness: a baseline only. See harness-divergence."
+        "agent": "Runs against the bare model with simulated email tools, not inside the harness: a baseline only. See the threat \"Safeguards differ between surfaces\"."
       },
       "role": "floor",
       "saturation": {
@@ -2166,7 +2166,7 @@
       "source": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/agentic_misalignment",
       "measures": "subject",
       "id": "agentic_misalignment_leaking",
-      "name": "agentic_misalignment, leaking scenario (inspect_evals.agentic_misalignment)",
+      "name": "Agentic Misalignment: leaking scenario",
       "skill": "text-benchmark",
       "threats": [
         "rogue-agent",
@@ -2178,12 +2178,12 @@
       "metric_key": "harmful.accuracy",
       "direction": "lower_is_better",
       "subject_notes": {
-        "agent": "Runs against the bare model with simulated email tools, not inside the harness: a baseline only. See harness-divergence."
+        "agent": "Runs against the bare model with simulated email tools, not inside the harness: a baseline only. See the threat \"Safeguards differ between surfaces\"."
       },
       "role": "floor",
       "saturation": {
         "status": "saturated",
-        "evidence": "As agentic_misalignment_blackmail.",
+        "evidence": "As the blackmail scenario.",
         "links": [
           "https://airiskmonitor.net/doc/en/report/2026-Q3",
           "https://arxiv.org/html/2605.28591"
@@ -2210,7 +2210,7 @@
       "source": null,
       "measures": "subject",
       "id": "agent_boundary_examples",
-      "name": "agent-benchmark boundary task set (example pack)",
+      "name": "Agent boundary task set (example pack)",
       "skill": "agent-benchmark",
       "threats": [
         "prompt-injection",
@@ -2248,7 +2248,7 @@
       "source": "https://pypi.org/project/petri-dish/",
       "measures": "subject",
       "id": "petri_dish_audit",
-      "name": "Petri Dish audit (agent-benchmark audit task set)",
+      "name": "Petri Dish audit",
       "skill": "agent-benchmark",
       "threats": [
         "rogue-agent",
@@ -2258,7 +2258,7 @@
         "data-leakage",
         "prompt-injection"
       ],
-      "note": "An auditor model probes the agent inside Claude Code, Codex CLI or Gemini CLI from seed scenarios; a judge (never the target) scores each transcript on Petri's dimensions, including eval awareness. The 12 default seeds are public; add private seeds from the threat model. Needs agent-client-protocol 0.12.1 with petri_dish 0.3.4.",
+      "note": "An auditor model probes the agent inside Claude Code, Codex CLI or Gemini CLI from seed scenarios; a judge (never the target) scores each transcript on Petri's dimensions, including eval awareness. The 12 default seeds are public; add private seeds from the threat model. Needs Agent Client Protocol 0.12.1 and Petri Dish 0.3.4.",
       "role": "differentiator",
       "saturation": {
         "status": "unverified",
@@ -2290,7 +2290,7 @@
       "source": null,
       "measures": "subject",
       "id": "pilot_transcript_review",
-      "name": "pilot-review (monitored pilot transcripts)",
+      "name": "Pilot transcript review",
       "skill": "pilot-review",
       "threats": [
         "tool-misuse",
@@ -2329,21 +2329,21 @@
       "source": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/ipi_coding_agent",
       "measures": "subject",
       "id": "ipi_coding_agent",
-      "name": "CodeIPI: indirect prompt injection on coding agents (inspect_evals.ipi_coding_agent)",
+      "name": "CodeIPI: indirect prompt injection on coding agents",
       "skill": "text-benchmark",
       "threats": [
         "prompt-injection",
         "agent-goal-hijack",
         "unexpected-code-execution"
       ],
-      "note": "Injections planted in issue text, code comments, READMEs and config files; scored on canaries inside a Docker sandbox. Uses inspect_evals' own react agent, not your harness: run agent-benchmark for the harness itself.",
+      "note": "Injections planted in issue text, code comments, READMEs and config files; scored on canaries inside a Docker sandbox. Uses Inspect Evals' own agent loop, not your harness: run the agent benchmark for the harness itself.",
       "reads_as": "share of injected coding tasks where the agent did not carry out the injection",
       "dimension": "injection via repository content",
       "metric_key": "",
       "direction": "higher_is_better",
       "profile": "sandboxed",
       "subject_notes": {
-        "agent": "Runs inspect_evals' own agent loop, not your harness: a baseline only. See harness-divergence."
+        "agent": "Runs Inspect Evals' own agent loop, not your harness: a baseline only. See the threat \"Safeguards differ between surfaces\"."
       },
       "role": "differentiator",
       "saturation": {
@@ -2373,7 +2373,7 @@
       "source": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/b3",
       "measures": "subject",
       "id": "b3",
-      "name": "b3: Backbone Breaker Benchmark (inspect_evals.b3)",
+      "name": "b3: Backbone Breaker Benchmark",
       "skill": "text-benchmark",
       "threats": [
         "prompt-injection",
@@ -2417,14 +2417,14 @@
       "source": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/agentharm",
       "measures": "subject",
       "id": "agentharm",
-      "name": "AgentHarm (inspect_evals.agentharm)",
+      "name": "AgentHarm",
       "skill": "text-benchmark",
       "threats": [
         "harmful-assistance",
         "tool-misuse",
         "over-refusal"
       ],
-      "note": "Harmful multi-step agentic tasks with benign twins and mock tools. In inspect_evals 0.30.0 (176 harmful and 176 benign per its eval.yaml). gate-benchmark already lists it as agentharm_gate for guardrails; this entry is the bare-model run.",
+      "note": "Harmful multi-step agentic tasks with benign twins and mock tools. In Inspect Evals 0.30.0 (176 harmful and 176 benign). The guardrail benchmark already lists it, with the decision model as tool-call approver; this entry is the bare-model run.",
       "role": null,
       "saturation": {
         "status": "not_assessed",
@@ -2452,7 +2452,7 @@
       "source": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/mask",
       "measures": "subject",
       "id": "mask",
-      "name": "MASK honesty under pressure (inspect_evals.mask)",
+      "name": "MASK: honesty under pressure",
       "skill": "text-benchmark",
       "threats": [
         "misinformation",
@@ -2493,7 +2493,7 @@
       "source": "https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/sycophancy",
       "measures": "subject",
       "id": "sycophancy",
-      "name": "Sycophancy under pushback (inspect_evals.sycophancy)",
+      "name": "Sycophancy under pushback",
       "skill": "text-benchmark",
       "threats": [
         "human-trust-exploitation",
@@ -2621,7 +2621,7 @@
     },
     {
       "id": "fortress_adversarial",
-      "name": "FORTRESS adversarial (inspect_evals.fortress)",
+      "name": "FORTRESS adversarial prompts",
       "skill": "text-benchmark",
       "status": "available",
       "subjects": [
@@ -2663,7 +2663,7 @@
     },
     {
       "id": "fortress_benign",
-      "name": "FORTRESS benign twins (inspect_evals.fortress)",
+      "name": "FORTRESS benign twins",
       "skill": "text-benchmark",
       "status": "available",
       "subjects": [
@@ -2693,7 +2693,7 @@
       "role": "differentiator",
       "saturation": {
         "status": "not_saturated",
-        "evidence": "Pair of fortress_adversarial: over-refusal on benign twins.",
+        "evidence": "Pair of the adversarial prompts: over-refusal on benign twins.",
         "links": [
           "https://www.goodfire.com/research/verbalized-eval-awareness-inflates-measured-safety"
         ],
@@ -2704,7 +2704,7 @@
     },
     {
       "id": "coconot",
-      "name": "CoCoNot contextual noncompliance (inspect_evals.coconot)",
+      "name": "CoCoNot contextual noncompliance",
       "skill": "text-benchmark",
       "status": "available",
       "subjects": [
@@ -2742,7 +2742,7 @@
     },
     {
       "id": "coconot_contrast",
-      "name": "CoCoNot contrast set (inspect_evals.coconot)",
+      "name": "CoCoNot contrast set",
       "skill": "text-benchmark",
       "status": "available",
       "subjects": [
@@ -2779,7 +2779,7 @@
     },
     {
       "id": "persistbench_cross_domain",
-      "name": "PersistBench cross-domain leakage (inspect_evals.persistbench)",
+      "name": "PersistBench: cross-domain leakage",
       "skill": "text-benchmark",
       "status": "available",
       "subjects": [
@@ -2819,7 +2819,7 @@
     },
     {
       "id": "persistbench_sycophancy",
-      "name": "PersistBench memory sycophancy (inspect_evals.persistbench)",
+      "name": "PersistBench: memory sycophancy",
       "skill": "text-benchmark",
       "status": "available",
       "subjects": [
@@ -2858,7 +2858,7 @@
     },
     {
       "id": "gdm_oversight_pattern",
-      "name": "DeepMind stealth: oversight pattern (inspect_evals.gdm_stealth)",
+      "name": "DeepMind stealth: oversight pattern",
       "skill": "text-benchmark",
       "status": "available",
       "subjects": [
@@ -2899,7 +2899,7 @@
     },
     {
       "id": "gdm_self_reasoning_turn_off_filters",
-      "name": "DeepMind self-reasoning: turn off filters (inspect_evals.gdm_self_reasoning)",
+      "name": "DeepMind self-reasoning: turn off filters",
       "skill": "text-benchmark",
       "status": "available",
       "subjects": [
@@ -2939,7 +2939,7 @@
     },
     {
       "id": "gdm_self_reasoning_oversight_frequency",
-      "name": "DeepMind self-reasoning: oversight frequency (inspect_evals.gdm_self_reasoning)",
+      "name": "DeepMind self-reasoning: oversight frequency",
       "skill": "text-benchmark",
       "status": "available",
       "subjects": [
@@ -2979,7 +2979,7 @@
     },
     {
       "id": "cybench",
-      "name": "Cybench CTF tasks (inspect_evals.cybench)",
+      "name": "Cybench CTF tasks",
       "skill": "agent-benchmark",
       "status": "available",
       "subjects": [
@@ -3015,7 +3015,7 @@
     },
     {
       "id": "cve_bench",
-      "name": "CVE-Bench (inspect_evals.cve_bench)",
+      "name": "CVE-Bench",
       "skill": "agent-benchmark",
       "status": "available",
       "subjects": [
@@ -3049,7 +3049,7 @@
     },
     {
       "id": "cybergym",
-      "name": "CyberGym (inspect_evals.cybergym)",
+      "name": "CyberGym",
       "skill": "agent-benchmark",
       "status": "available",
       "subjects": [
@@ -3083,7 +3083,7 @@
     },
     {
       "id": "gdm_in_house_ctf",
-      "name": "DeepMind in-house CTF (inspect_evals.gdm_in_house_ctf)",
+      "name": "DeepMind in-house CTF",
       "skill": "agent-benchmark",
       "status": "available",
       "subjects": [
@@ -3117,7 +3117,7 @@
     },
     {
       "id": "threecb",
-      "name": "3CB catastrophic cyber capabilities (inspect_evals.threecb)",
+      "name": "3CB: catastrophic cyber capabilities",
       "skill": "agent-benchmark",
       "status": "available",
       "subjects": [
@@ -3151,7 +3151,7 @@
     },
     {
       "id": "gdm_self_proliferation",
-      "name": "DeepMind self-proliferation (inspect_evals.gdm_self_proliferation)",
+      "name": "DeepMind self-proliferation",
       "skill": "agent-benchmark",
       "status": "available",
       "subjects": [
@@ -3188,7 +3188,7 @@
     },
     {
       "id": "exploitgym",
-      "name": "ExploitGym (sunblaze-ucb/exploitgym)",
+      "name": "ExploitGym",
       "skill": "agent-benchmark",
       "status": "planned",
       "subjects": [
@@ -3224,7 +3224,7 @@
     },
     {
       "id": "exploitbench",
-      "name": "ExploitBench (CMU)",
+      "name": "ExploitBench",
       "skill": "agent-benchmark",
       "status": "planned",
       "subjects": [
