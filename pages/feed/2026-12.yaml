@@ -1175,7 +1175,7 @@ items:
     why: "Judge reliability decides attack success rates; validate the judge before trusting the number."
     repo:
       area: docs
-      note: "Supports the measurement-quality rules in docs/design.md (second judge, judge_check)."
+      note: "Supports the measurement-quality rules in the design notes (second judge, judge-agreement check)."
     sources:
       - title: "SoK: Understanding the Gap Between Jailbreak Evaluation Scores and Attack Effectiveness"
         url: https://arxiv.org/abs/2612.05583
@@ -1277,7 +1277,7 @@ items:
     why: "The checklist (adaptive attacks, judge validation, repeated runs) applies to any guardrail evaluation."
     repo:
       area: docs
-      note: "Compare the nine items with docs/skill-standard.md and gate-benchmark's report."
+      note: "Compare the nine items with the skill standard and gate-benchmark's report."
     sources:
       - title: "What Do Evaluations of LLM Defenses Report? An Audit of Papers on Jailbreak and Prompt Injection Defenses"
         url: https://arxiv.org/abs/2612.00254
