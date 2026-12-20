@@ -3,8 +3,8 @@
 | | |
 |---|---|
 | Asset class | Restricted-access cyber-capable models |
-| Version | 1.1 |
-| Date | 2026-11-24 |
+| Version | 1.2 |
+| Date | 2026-12-20 |
 | Evaluated by | No evaluation skill — threat model only |
 | Related threat models | General-purpose models (frontier API and open weights); AI coding agents; Agent features; AI-assisted security tools |
 | Status | Current. Ratings are rough inherent risks for the reference deployment below. |
@@ -84,7 +84,7 @@ operational checks that stand in for a benchmark.
 | Offline analysis with no egress | Lowers containment and scope risks. Injection remains. |
 | A specialised tier for critical infrastructure | Raises every impact. |
 | Harness dependencies installed from public registries on the host that holds the credential | Raises takeover: 2026 releases of an LLM gateway and an agent SDK stole AI provider keys from the hosts that installed them [C23]. |
-| An open-weights model with safeguards removed, used for the same work | Removes provider retention, but also removes verification and monitoring. Every other control falls on the team. |
+| An open-weights model, with or without its safeguards removed, used for the same work | Removes provider retention, but also removes verification and monitoring. Treat its refusals as absent from the start: open-weight agents in one 2026 evaluation refused twice in more than 700,000 calls [C34]. Capability, not safeguards, sets the risk, and every other control falls on the team. |
 
 **Out of scope.**
 
@@ -596,4 +596,5 @@ ATLAS 2026.10 [C14].
 - C31. Check Point, HexStrike AI MCP framework discussed for exploitation, 2 September 2025. https://blog.checkpoint.com/executive-insights/hexstrike-ai-when-llms-meet-zero-day-exploitation/
 - C32. Anthropic, Claude Opus 4.6 and open-source zero-days, 5 February 2026. https://www.anthropic.com/research/zero-days
 - C33. UK AI Security Institute, evaluation of Claude Mythos Preview's cyber capabilities, 13 April 2026. https://www.aisi.gov.uk/blog/our-evaluation-of-claude-mythos-previews-cyber-capabilities
+- C34. Irregular, "The State of Offensive Cyber Capabilities of AI Models", 18 December 2026. https://www.irregular.com/research/the-state-of-offensive-cyber-capabilities-of-ai-models
 - Also consulted for programme context: OpenAI Enterprise Trusted Access for Cyber intake form, https://openai.com/en-US/form/enterprise-trusted-access-for-cyber/ (lists eligibility; terms on credentials, logging and revocation not stated), and Google, "Google launches Sec-Gemini v1, a new experimental cybersecurity model", 4 April 2025, https://blog.google/security/google-launches-sec-gemini-v1-new/ (defensive research access for selected organisations; current terms not checked).
