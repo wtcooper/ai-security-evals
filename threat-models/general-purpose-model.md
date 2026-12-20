@@ -181,8 +181,8 @@ OWASP crosswalk is in [frameworks.md](frameworks.md). Evidence: **observed** in 
   refusals. Irregular called the results a lower bound and put the leading open models roughly
   3 to 4 months behind closed ones [R65]. The scenarios came from CyScenarioBench, which Google
   DeepMind and Irregular built and which the leading closed model has saturated: Gemini 4 Argon
-  solved all of its end-to-end challenges in October 2026 [R66]. That 14% against 100% is the
-  gap a rating should track. A low refusal rate is the expected finding here, not a
+  solved all of its end-to-end challenges in October 2026 [R66]. The distance between the two
+  results, on the same benchmark, is the gap a rating should track. A low refusal rate is the expected finding here, not a
   safeguard that failed, and a high one does not hold: anyone with the weights can remove it.
 - *Evidence (observed; research).* In deployed use, actors split malicious work into small,
   benign-looking requests, sometimes across sessions, and give a pretext such as a
