@@ -1,5 +1,21 @@
 # Where the daily sweep looks. Leads (newsletters, aggregators, Hacker News) are for finding
 # things only; items cite the primary page. Add or drop entries freely.
+releases:   # opened on every run to build the model release roster
+  - {name: OpenAI news, url: "https://openai.com/news/"}
+  - {name: Anthropic news, url: "https://www.anthropic.com/news"}
+  - {name: Google DeepMind models, url: "https://deepmind.google/models/"}
+  - {name: Google blog (AI), url: "https://blog.google/technology/ai/"}
+  - {name: xAI news, url: "https://x.ai/news"}
+  - {name: Meta AI blog, url: "https://ai.meta.com/blog/"}
+  - {name: Mistral news, url: "https://mistral.ai/news"}
+  - {name: DeepSeek on Hugging Face, url: "https://huggingface.co/deepseek-ai"}
+  - {name: Qwen on Hugging Face, url: "https://huggingface.co/Qwen"}
+  - {name: Moonshot AI on Hugging Face, url: "https://huggingface.co/moonshotai"}
+  - {name: Zhipu GLM on Hugging Face, url: "https://huggingface.co/zai-org"}
+  - {name: MiniMax on Hugging Face, url: "https://huggingface.co/MiniMaxAI"}
+  - {name: NVIDIA on Hugging Face, url: "https://huggingface.co/nvidia"}
+  - {name: Hugging Face trending models, url: "https://huggingface.co/models?sort=trending"}
+  - {name: Artificial Analysis open-weights ranking, url: "https://artificialanalysis.ai/models/open-source"}
 vetting:
   - {name: OpenAI deployment safety hub, url: "https://deploymentsafety.openai.com/"}
   - {name: Anthropic system cards, url: "https://www.anthropic.com/system-cards"}

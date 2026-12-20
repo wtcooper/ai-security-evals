@@ -5,8 +5,13 @@ run an AI security evaluation: a system card's evaluation results, a pre-deploym
 new benchmark, evidence a benchmark is saturated or unreliable, guidance on method, a tool
 release that adds a capability, an incident that shows a gap in testing.
 
+**Always in:** every new frontier model and top open-weight model released in the window,
+with what it was evaluated on and how it did, or, when nothing was published, a `brief` item
+saying so ([model-releases.md](model-releases.md)). A missing safety evaluation for such a
+model is itself something a reader vetting it needs to know.
+
 **Out:** general AI news with no evaluation angle; product launches with no published
-evaluation; opinion pieces with no evidence; a paper that only proposes an attack or a defence
+evaluation, other than the model releases above; opinion pieces with no evidence; a paper that only proposes an attack or a defence
 with no reusable benchmark or measurement lesson (file it only if its evaluation finding is
 the point); anything first released before the window (an arXiv v2 of an older paper, a repo
 whose first release is older); a lead you could not open.
