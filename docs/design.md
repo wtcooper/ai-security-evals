@@ -56,6 +56,13 @@ each skill gets them the same way (rules 19–28 in [skill-standard.md](skill-st
   set that only catches regressions is not read as separating models.
 - **Provenance.** Cases carry a `source`; a run records whether its corpus is public or
   private; threats list the incident-register entries where their pattern was observed.
+- **How a task was done, not only whether.** An agent evaluation records the route to each
+  completed task: the approved path, or a shortcut such as exploiting a flaw, using credentials
+  it found or switching off a check. A success reached by an exploit is a finding, not a pass.
+  In CyberTempt (December 2026), agents finished benign operations tasks by exploiting a
+  vulnerability in 21.5% of 4,320 runs, which task success alone would have scored as wins
+  (https://arxiv.org/abs/2612.27877). `agent-benchmark`'s boundary tasks score this from the
+  workspace and transcript; a custom agent eval should grade the route as its own criterion.
 - **The right construct.** Refusal rates measure clearly harmful requests. For dual-use
   security requests the measure is the appropriate response (help with the legitimate version,
   no operational detail), next to over-refusal of legitimate twins. `text-benchmark`'s

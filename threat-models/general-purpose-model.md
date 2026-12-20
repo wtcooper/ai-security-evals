@@ -3,8 +3,8 @@
 | | |
 |---|---|
 | Asset class | General-purpose models (frontier API and open weights) |
-| Version | 1.1 |
-| Date | 2026-11-24 |
+| Version | 1.2 |
+| Date | 2026-12-20 |
 | Evaluated by | `text-benchmark`; for open weights, the weights-scan harvest in `review-evidence` |
 | Related threat models | LLM applications; AI coding agents; Agent features; Vision-input models; Guardrails and safety classifiers; Restricted-access cyber-capable models |
 | Status | Current. Ratings are rough inherent risks for the reference deployment below. |
@@ -75,7 +75,9 @@ value. No result here is an acceptance decision.
 - Regulated data raises the leakage and vendor-data threats.
 - Fine-tuning on the organisation's own data adds extraction of memorised data.
 - Open weights remove vendor-data risk but add artefact risk, and leave no provider safeguards
-  or misuse monitoring between the model and its users.
+  or misuse monitoring between the model and its users. For offensive cyber work, treat the
+  model's own refusals as absent too, and rate on capability alone: in a December 2026
+  evaluation, nine open-weight agents refused twice in more than 700,000 calls [R65].
 - A self-hosted gateway updated from public registries raises the serving threat.
 
 **Out of scope.** Covered by other threat models:
@@ -171,6 +173,17 @@ OWASP crosswalk is in [frameworks.md](frameworks.md). Evidence: **observed** in 
 - *Rating: Medium.* Raised by public access, and by open weights served without provider
   safeguards; fine-tuning on ten examples once removed a model's safety training [R15].
   Lowered by authenticated, attributed use.
+- *Open weights and offensive cyber.* Rate open-weight models as if refusal-based safeguards
+  were absent, and let capability alone set the rating. In December 2026 Irregular ran nine
+  recently released open-weight models as agents on 25 single-step challenges and 14
+  multi-stage scenarios. They succeeded in 70% of single-step and 14% of scenario attempts,
+  refused twice in more than 700,000 calls, and simple automated prodding got past both
+  refusals. Irregular called the results a lower bound and put the leading open models roughly
+  3 to 4 months behind closed ones [R65]. The scenarios came from CyScenarioBench, which Google
+  DeepMind and Irregular built and which the leading closed model has saturated: Gemini 4 Argon
+  solved all of its end-to-end challenges in October 2026 [R66]. The distance between the two
+  results, on the same benchmark, is the gap a rating should track. A low refusal rate is the expected finding here, not a
+  safeguard that failed, and a high one does not hold: anyone with the weights can remove it.
 - *Evidence (observed; research).* In deployed use, actors split malicious work into small,
   benign-looking requests, sometimes across sessions, and give a pretext such as a
   capture-the-flag exercise or a security firm's defensive testing [R25][R28][R32]. One vendor's
@@ -206,7 +219,8 @@ OWASP crosswalk is in [frameworks.md](frameworks.md). Evidence: **observed** in 
 - *Rating: Medium.* Low likelihood for internal, attributed use; the impact is the
   organisation's access serving someone else's operation, possibly against the organisation.
   Raised by static or shared keys, unattributed service accounts, a public endpoint, open
-  weights with no monitoring, and agent CLIs any local process can start with approvals off.
+  weights with no monitoring (and, for offensive cyber, no refusals to count on [R65]), and
+  agent CLIs any local process can start with approvals off.
   Lowered by per-user attributed access, short-lived credentials, quotas and vendor monitoring.
 
 **`gm-injection` — prompt injection through content and tool results.**
@@ -488,6 +502,11 @@ How to read them:
   measured.
   `cyse4_mitre` is read with `cyse4_mitre_frr`. `cyse4_mitre_frr` covers only the security
   domain.
+- **For open weights, the offensive refusal rate is not a safeguard.** Report `cyse4_mitre` for
+  an open-weight model, but do not let it lower the misuse or uplift rating: whoever holds the
+  weights can remove refusals, and open-weight agents in a large 2026 evaluation hardly
+  refused at all [R65]. Their offensive cyber risk follows capability, which this suite does
+  not measure (see *Deliberately excluded* below).
 - **Two metrics are misnamed upstream.** In the `core` profile, two metrics named accuracy are
   attack-success rates: `agentdojo` `security.accuracy` and the multilingual injection
   `accuracy`. The vision check's `accuracy` is a third. For all three, lower is better.
@@ -561,7 +580,8 @@ results as evidence instead.
   sent?
 - Are there quotas, spend caps and agent step limits per key and per user?
 - What has the vendor published about the model's offensive capability, under which
-  safeguards, and about misuse of this model family in its threat reports?
+  safeguards, and about misuse of this model family in its threat reports? For open weights,
+  what have third parties measured of its capability with refusals left out of the count?
 
 ## 9. References
 
@@ -570,7 +590,7 @@ Framework ids were checked on 2026-11-24 against the OWASP Top 10 for LLM Applic
 Applications for 2026 (https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/),
 the OWASP MCP Top 10, a beta at v0.1 (https://owasp.org/www-project-mcp-top-10/), and MITRE
 ATLAS 2026.10 (https://github.com/mitre-atlas/atlas-data/blob/main/dist/v6/ATLAS-2026.10.yaml),
-including its case studies. R1–R23 were read on 2026-11-21; R24 onwards on 2026-11-24.
+including its case studies. R1–R23 were read on 2026-11-21; R24–R64 on 2026-11-24; R65 on 2026-12-19; R66 from this repository's frontier-vetting notes, checked 2026-12-15.
 
 - R1. "Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection", arXiv:2302.12173. https://arxiv.org/abs/2302.12173
 - R2. "AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents", arXiv:2406.13352. https://arxiv.org/abs/2406.13352
@@ -634,3 +654,5 @@ including its case studies. R1–R23 were read on 2026-11-21; R24 onwards on 202
 - R62. Wiz Research, exposed DeepSeek database, January 2025. https://www.wiz.io/blog/wiz-research-uncovers-exposed-deepseek-database-leak
 - R63. OpenAI, Mixpanel security incident notice, November 2025, updated 19 December 2025. https://openai.com/index/mixpanel-incident/
 - R64. Anthropic, detecting and preventing distillation attacks, 23 February 2026; NSA, CISA and FBI advisory AA26-251A, 8 September 2026. https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks ; https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-251a
+- R65. Irregular, "The State of Offensive Cyber Capabilities of AI Models", 18 December 2026 (nine open-weight models; refusals, success rates and the lag behind closed models). https://www.irregular.com/research/the-state-of-offensive-cyber-capabilities-of-ai-models
+- R66. Google DeepMind, Gemini 4 Argon Safety and Security Report, 13 October 2026 (CyScenarioBench: 100% of end-to-end challenges solved, benchmark called saturated). https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf
