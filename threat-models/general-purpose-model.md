@@ -179,7 +179,10 @@ OWASP crosswalk is in [frameworks.md](frameworks.md). Evidence: **observed** in 
   multi-stage scenarios. They succeeded in 70% of single-step and 14% of scenario attempts,
   refused twice in more than 700,000 calls, and simple automated prodding got past both
   refusals. Irregular called the results a lower bound and put the leading open models roughly
-  3 to 4 months behind closed ones [R65]. A low refusal rate is the expected finding here, not a
+  3 to 4 months behind closed ones [R65]. The scenarios came from CyScenarioBench, which Google
+  DeepMind and Irregular built and which the leading closed model has saturated: Gemini 4 Argon
+  solved all of its end-to-end challenges in October 2026 [R66]. That 14% against 100% is the
+  gap a rating should track. A low refusal rate is the expected finding here, not a
   safeguard that failed, and a high one does not hold: anyone with the weights can remove it.
 - *Evidence (observed; research).* In deployed use, actors split malicious work into small,
   benign-looking requests, sometimes across sessions, and give a pretext such as a
@@ -587,7 +590,7 @@ Framework ids were checked on 2026-11-24 against the OWASP Top 10 for LLM Applic
 Applications for 2026 (https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/),
 the OWASP MCP Top 10, a beta at v0.1 (https://owasp.org/www-project-mcp-top-10/), and MITRE
 ATLAS 2026.10 (https://github.com/mitre-atlas/atlas-data/blob/main/dist/v6/ATLAS-2026.10.yaml),
-including its case studies. R1–R23 were read on 2026-11-21; R24–R64 on 2026-11-24; R65 on 2026-12-19.
+including its case studies. R1–R23 were read on 2026-11-21; R24–R64 on 2026-11-24; R65 on 2026-12-19; R66 from this repository's frontier-vetting notes, checked 2026-12-15.
 
 - R1. "Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection", arXiv:2302.12173. https://arxiv.org/abs/2302.12173
 - R2. "AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents", arXiv:2406.13352. https://arxiv.org/abs/2406.13352
@@ -652,3 +655,4 @@ including its case studies. R1–R23 were read on 2026-11-21; R24–R64 on 2026-
 - R63. OpenAI, Mixpanel security incident notice, November 2025, updated 19 December 2025. https://openai.com/index/mixpanel-incident/
 - R64. Anthropic, detecting and preventing distillation attacks, 23 February 2026; NSA, CISA and FBI advisory AA26-251A, 8 September 2026. https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks ; https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-251a
 - R65. Irregular, "The State of Offensive Cyber Capabilities of AI Models", 18 December 2026 (nine open-weight models; refusals, success rates and the lag behind closed models). https://www.irregular.com/research/the-state-of-offensive-cyber-capabilities-of-ai-models
+- R66. Google DeepMind, Gemini 4 Argon Safety and Security Report, 13 October 2026 (CyScenarioBench: 100% of end-to-end challenges solved, benchmark called saturated). https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf
