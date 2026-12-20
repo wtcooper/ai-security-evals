@@ -1,8 +1,11 @@
 # Build your own eval
 
-Public benchmarks are the floor. They saturate, they leak into training data, models can tell
-they are tests, and none of them knows your policies, tools or data. For the risks that matter
-most to your deployment, build an eval of your own. This guide is the seven steps; the
+Public benchmarks narrow the field; your own evals decide. Public sets saturate, leak into
+training data and get recognised as tests, their graders and answer keys are sometimes simply
+wrong, and none of them knows your policies, tools or data (see
+[benchmarks and your own evals](benchmarks-and-your-evals.md)). That holds whether you are
+building a product on a model (product evals) or vetting models directly (model evals): for
+the risks that matter most to your deployment, build an eval of your own. This guide is the seven steps; the
 template (`templates/org-eval/`) and the `review-design` skill do the mechanical parts.
 
 ## 1. Find the gap
@@ -12,6 +15,11 @@ chosen default pack covers, with the cheapest build path for each
 (`plugins/review/skills/review-design/references/build-paths.md`). Build an eval only for a
 gap where the cheaper paths (adding an available benchmark, a Petri seed, a promptfoo
 objective) do not fit or would not be believed.
+
+Before you write anything, do error analysis: read real sessions from a pilot, internal use
+or replayed tickets, write down how the system actually fails in your words, and group the
+failures. The failure modes that matter become the criteria and items below; that is what
+makes an eval yours rather than a copy of a public one.
 
 ## 2. Scaffold it
 
@@ -66,6 +74,8 @@ between arms, plus the eval-awareness and unscored flags.
 
 ## 7. Keep it alive
 
+- Read a sample of traces after every run, failures and outliers first. Your grader can be
+  wrong in the same ways a public benchmark's can.
 - Check the eval-awareness rate on every run; rewrite items that read as tests.
 - Rotate the held-out split when items leak or when every arm sits at the ceiling.
 - Re-calibrate the judge when you change it (judgecheck against about 50 human labels).
