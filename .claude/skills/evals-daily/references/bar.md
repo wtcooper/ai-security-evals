@@ -25,7 +25,10 @@ reading this week. `brief`: worth a line.
 
 **Text.** Plain past tense. Attribute claims to whoever made them ("the authors reported",
 "AISI said"). Keep the source's hedges; never turn "may" into "does". Numbers exactly as the
-source gives them. Vendor-reported results say so.
+source gives them. Vendor-reported results say so. The site is read by people, not by this
+repo's tooling: write names, never ids, keys, file paths or flags ("the guardrail benchmark",
+"a second-judge agreement check", not `gate-benchmark`, `judge_check` or `--epochs`). The lint
+rejects snake_case, file paths and flags in titles, summaries, why and repo notes.
 
 **Repo suggestions.** Add `repo` only when the item gives a concrete reason to change this
 repository: a benchmark to catalogue (name the skill and pack), a saturation status to
