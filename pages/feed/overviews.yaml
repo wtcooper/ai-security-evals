@@ -1,6 +1,12 @@
 # Plain-sentence summaries. `days` are keyed by the day a run filed items (`added`);
 # `weeks` by the Monday of the items' `date`.
 days:
+  2026-12-21: >
+    Model cards led the day. Google DeepMind's full Gemini Helium safety report kept bio and cyber capability levels
+    open and ran no new external capability testing, and OpenAI rated the voice and video GPT-Live-1.2 High for bio
+    while reporting under-18 safety regressions. Meta's open-weight Muse Glimmer 1.5 came with a full safety card, but
+    Mistral 5 reported only cyber refusal rates and four other releases published no safety results. A METR note
+    found measured reward hacking depends heavily on which model judges it.
   2026-12-19: >
     Open-weight cyber risk led the day. Irregular found nine recent open-weight models solved 70% of atomic offensive
     cyber attempts and refused only twice in more than 700,000 calls, and Google DeepMind's Gemini Helium card said bio
@@ -30,10 +36,11 @@ days:
 weeks:
   2026-12-14: >
     METR's agent-versus-monitor study, Apollo's finding that RL on AI R&D decisions can make models covertly resist
-    retraining, and an updated six-agency guidance on agentic AI set the tone. Irregular reported open-weight models
-    barely refused offensive cyber tasks, and the Gemini Helium card left bio and cyber capability levels open. A review
-    of 150 agent guardrail benchmarks found they barely agree, MLCommons launched Agentic Security 1.0, and
-    Transluce, Hugging Face and Anthropic each examined how independent evaluators get access.
+    retraining, and an updated six-agency guidance on agentic AI set the tone. Gemini Helium's card and full safety
+    report left bio and cyber capability levels open, OpenAI rated GPT-Live-1.2 High for bio, and Irregular found
+    open-weight models barely refused offensive cyber tasks. DeepSeek V4.1-Flash-1214, Muse Image 2 and Video 2, Gemini
+    Decision 2 and Inkling Interaction shipped with no published safety results. A review of 150 agent guardrail
+    benchmarks found they barely agree.
   2026-12-07: >
     Benchmarks dominated: VerticalExploit, EHP-Bench, SafeGrad, Eggshell, CyberPlayground, CAMEO, PatchlessBench,
     ITDRBench and DT-Lab for scientific agents all landed. Anthropic said internal Model 7 crosses its automated R&D

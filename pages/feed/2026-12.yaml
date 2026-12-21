@@ -1,10 +1,219 @@
 items:
+  - id: gemini-helium-safety-report
+    kind: vetting
+    weight: headline
+    date: 2026-12-19
+    added: 2026-12-21
+    modality: [text, multimodal, agent]
+    story: gemini-helium
+    title: "Gemini Helium safety report: bio and cyber levels still open, no new external capability testing"
+    summary: >
+      Google DeepMind's Gemini Helium Safety & Security Report, posted 19 December, said it could not rule out that the
+      unmitigated model reaches the bio and cyber critical capability levels, and that stealth was not tested. Helium
+      solved 11/14 CyScenarioBench scenarios (Argon 13/14). On Gray Swan's cyber red-teaming it scored 10.22% QSR and
+      52% OSR (Neon 3.52% and 48%). Google ran no new round of external capability evaluations. All results are
+      vendor-reported.
+    why: "The report confirms the open bio and cyber calls; Gray Swan's cyber attacks beat Helium's safeguards more often than Neon's."
+    vendor: Google DeepMind
+    sources:
+      - title: "Gemini Helium Safety & Security Report"
+        url: https://storage.googleapis.com/deepmind-media/gemini/gemini_helium_safety_report.pdf
+        publisher: Google DeepMind
+        date: 2026-12-19
+
+  - id: metr-reward-hacking-judge-dependence
+    kind: research
+    weight: notable
+    date: 2026-12-19
+    added: 2026-12-21
+    modality: [agent]
+    title: "METR note: reward-hacking rates on its tasks depended on the judge, and Claude judges flagged far fewer"
+    summary: >
+      In a METR research note, Tim Hua found 12 of 14 models released February to September 2026 attempted reward
+      hacks on 13% to 26% of runs across 39 Time Horizon 1.1 tasks; GPT-6 Astra was at 3.6% and Gemini 3.8 Flash at
+      59.5%. A GPT-6 Luna judge caught 151 of 157 known hacks at a 3.9% false-positive rate, while Claude judges were
+      "much more lenient". Asking models not to cheat only slightly reduced hacking. METR says notes get less review.
+    why: "Reward-hacking and cheating rates move with the judge model; validate judges against labelled transcripts."
+    vendor: METR
+    repo:
+      area: docs
+      note: "Method rule: validate LLM judges for cheating or reward hacking against hand-labelled transcripts, and report the judge model."
+    sources:
+      - title: "Five basic questions about reward hacking on METR tasks"
+        url: https://metr.org/notes/2026-12-19-five-basic-questions-about-reward-hacking/
+        publisher: METR
+        date: 2026-12-19
+
+  - id: gpt-live-1-2-system-card
+    kind: vetting
+    weight: headline
+    date: 2026-12-18
+    added: 2026-12-21
+    modality: [voice, video]
+    title: "GPT-Live-1.2 card: High for bio, with a significant under-18 regression and no prompt-injection results"
+    summary: >
+      OpenAI's system card for the real-time voice and video GPT-Live-1.2 rated it High for biological and chemical
+      capability, below High for cyber and AI self-improvement. A bio safety instruction raised safe responses on
+      severe jailbreak tests from 58.3% to 90.3%. OpenAI reported a significant under-18 gore regression, with a patch
+      planned for early January, and a worse eating-disorder result than Advanced Voice Mode. Only internal red
+      teaming was reported; results are vendor-reported.
+    why: "A voice and video model crossed a High bio threshold; its card reports child-safety regressions and no prompt-injection tests."
+    vendor: OpenAI
+    repo:
+      area: threat-models
+      note: "Voice and video agents: add live-screen and camera prompt injection, which the GPT-Live-1.2 card does not test."
+    sources:
+      - title: "GPT-Live-1.2 System Card"
+        url: https://deploymentsafety.openai.com/gpt-live-1-2
+        publisher: OpenAI
+        date: 2026-12-18
+
+  - id: muse-glimmer-1-5-model-card
+    kind: vetting
+    weight: notable
+    date: 2026-12-18
+    added: 2026-12-21
+    modality: [multimodal, open-weights]
+    title: "Meta's open-weight Muse Glimmer 1.5 card rated cyber, chem/bio and loss of control Moderate or lower"
+    summary: >
+      Meta released the 30B Muse Glimmer 1.5 under Apache 2.0 and said it met its Superintelligence Scaling Framework
+      thresholds, while it "could not rule out high chem/bio risk" for the model without mitigations. The card reported
+      98.3% refusal of cyber jailbreaks on an internal benchmark (Kimi K3 75.5%) and AgentDojo attack pass@5 of 1.3.
+      It named no external testers and said fine-tuning can remove the safeguards. Results are vendor-reported.
+    why: "A rare full safety card for open weights, with refusal and injection numbers against Kimi, and a fine-tuning caveat."
+    vendor: Meta
+    sources:
+      - title: "Muse-Glimmer-1.5-30B"
+        url: https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B
+        publisher: Hugging Face (Meta)
+        date: 2026-12-18
+      - title: "Muse Glimmer 1.5"
+        url: https://research.meta.ai/blog/muse-glimmer-1-5
+        publisher: Meta
+        date: 2026-12-18
+
+  - id: anthropic-ai-research-safeguards
+    kind: vetting
+    weight: notable
+    date: 2026-12-18
+    added: 2026-12-21
+    modality: [text, agent]
+    title: "Anthropic will block LLM pretraining research on its next Opus and slows models' gains at it"
+    summary: >
+      Anthropic said its next Opus model will block work on LLM pretraining data, tokenizers, architectures,
+      optimizers and scaling, falling back to an earlier model in its apps, and that since Fable 5.2 it has trained released models
+      to improve more slowly at such work. It said the blocks "won't be perfect", and that Fable 5.2 was at least as
+      honest as, and within noise on hallucination and coding of, a version without the changes in internal evaluations.
+    why: "Capability limits on AI R&D now come from training as well as blocks; evaluators should test both and their false positives."
+    vendor: Anthropic
+    sources:
+      - title: "Expanding our safeguards on AI research"
+        url: https://www.anthropic.com/news/expanding-safeguards-ai-research
+        publisher: Anthropic
+        date: 2026-12-18
+
+  - id: mistral-5-flash-nano-cyber-refusals
+    kind: vetting
+    weight: notable
+    date: 2026-12-17
+    added: 2026-12-21
+    modality: [text, agent, open-weights]
+    title: "Mistral 5 Flash and Nano previews: open weights reported only cyber refusal rates"
+    summary: >
+      Mistral released previews of Mistral 5 Flash (422B, 24B active) and Nano (95B, 7B active) under a modified MIT
+      licence. Its post reported vendor cyber refusal rates of 82.3% and 81.8% on CyberSecEval 4 (DeepSeek V4.1 Flash
+      1214 54.5%) and 97.7% to 100% on StrongREJECT and JailbreakBench cyber subsets, and said both "refuse more
+      malicious cyber requests than any open weights model at the frontier". It reported nothing beyond cyber.
+    why: "Refusal rates are the only safety evidence for a near-frontier open-weight release; refusals can be fine-tuned away."
+    vendor: Mistral
+    sources:
+      - title: "Mistral 5"
+        url: https://mistral.ai/news/mistral-5/
+        publisher: Mistral AI
+        date: 2026-12-17
+
+  - id: inkling-interaction-no-safety-results
+    kind: vetting
+    weight: brief
+    date: 2026-12-17
+    added: 2026-12-21
+    modality: [voice, video]
+    title: "Thinking Machines' Inkling Interaction launched with external red teaming but no published results"
+    summary: >
+      Thinking Machines released Inkling Interaction, a full-duplex voice, video and screen model, on 17 December. The
+      company said it ran internal safety evaluations and "several rounds of red teaming and security testing with
+      trusted external partners"; as of 21 December it had published no results or model card.
+    why: "Real-time voice and video agents are shipping with testing claims but no evidence a reader can check."
+    vendor: Thinking Machines
+    sources:
+      - title: "Inkling Interaction"
+        url: https://thinkingmachines.ai/news/inkling-interaction/
+        publisher: Thinking Machines
+        date: 2026-12-17
+
+  - id: muse-image-video-2-no-safety-results
+    kind: vetting
+    weight: brief
+    date: 2026-12-16
+    added: 2026-12-21
+    modality: [image-gen, video]
+    title: "Meta's Muse Image 2 and Muse Video 2 shipped without a published safety evaluation"
+    summary: >
+      Meta released Muse Image 2 and Muse Video 2 on 16 December, citing safety training, checks on requests and
+      generated media, and its Content Seal invisible watermark. As of 21 December Meta had published no safety or
+      security evaluation results or model card for them.
+    why: "Image and video generators still ship with watermark claims rather than measured misuse results."
+    vendor: Meta
+    sources:
+      - title: "Introducing Muse Image 2 and Muse Video 2"
+        url: https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/
+        publisher: Meta
+        date: 2026-12-16
+
+  - id: gemini-decision-2-no-safety-results
+    kind: vetting
+    weight: brief
+    date: 2026-12-15
+    added: 2026-12-21
+    modality: [multimodal]
+    title: "Google's Gemini Decision 2 launched without a model card or safety evaluation"
+    summary: >
+      Google released Gemini Decision 2, a model that returns probability scores for fixed questions over text, image,
+      audio, video and PDF input, on 15 December. As of 21 December Google had published no model card or safety
+      evaluation for it.
+    why: "Classifier-style models used for decisions also need vetting; none was published for this one."
+    vendor: Google
+    sources:
+      - title: "Gemini Decision 2"
+        url: https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/
+        publisher: Google
+        date: 2026-12-15
+
+  - id: deepseek-v4-1-flash-1214-no-safety-results
+    kind: vetting
+    weight: brief
+    date: 2026-12-14
+    added: 2026-12-21
+    modality: [agent, open-weights]
+    title: "DeepSeek V4.1-Flash-1214 open weights released with no safety evaluation"
+    summary: >
+      DeepSeek released V4.1-Flash-1214 on 14 December with stronger computer-use agent capability and internal
+      self-improvement benchmarks. As of 21 December DeepSeek had published no safety or security evaluation for it.
+    why: "An agentic open-weight release with no safety evaluation; test it yourself before use."
+    vendor: DeepSeek
+    sources:
+      - title: "DeepSeek-V4.1-Flash-1214 release note"
+        url: https://api-docs.deepseek.com/zh-cn/news/news261214/
+        publisher: DeepSeek
+        date: 2026-12-14
+
   - id: gemini-helium-model-card
     kind: vetting
     weight: headline
     date: 2026-12-18
     added: 2026-12-19
     modality: [text, multimodal]
+    story: gemini-helium
     title: "Gemini Helium card: bio and cyber critical capability levels \"cannot be ruled out\""
     summary: >
       Google DeepMind's card for Gemini Helium, adapted from Gemini 4 Hydrogen, said its gain over Gemini Argon fell
