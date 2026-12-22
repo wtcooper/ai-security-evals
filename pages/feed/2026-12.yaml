@@ -1,4 +1,340 @@
 items:
+  - id: claude-opus-5-6-sonnet-5-6-system-card
+    kind: vetting
+    weight: headline
+    date: 2026-12-21
+    added: 2026-12-22
+    modality: [text, multimodal, agent]
+    title: "Anthropic judges Claude Opus 5.6 past its CB-2 bio threshold; split tasks beat some cyber safeguards"
+    summary: >
+      Anthropic, in "a judgment call", put Opus 5.6 past its CB-2 chemical and biological threshold (Sonnet 5.6
+      is not) and both at cyber Tier 1, not Tier 2. External testers found no universal jailbreak in an early
+      version of Opus 5.6's cyber safeguards, but Trajectory Labs logged 182 breaks in 691 evaluations, nearly
+      half on one ransomware-style task, and 10a Labs got working exploits on 10 of 52 tasks by splitting them
+      across conversations. Results are as reported in Anthropic's card.
+    why: "Tasks split across fresh conversations sometimes got past safeguards that refused direct requests; test across sessions, not only within one."
+    vendor: Anthropic
+    repo:
+      area: threat-models
+      note: "Coding agents: add cross-session decomposition, where a harmful task is split into benign-looking requests over fresh conversations."
+    sources:
+      - title: "Claude Opus 5.6 and Claude Sonnet 5.6 System Card"
+        url: https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+        publisher: Anthropic
+        date: 2026-12-21
+      - title: "Introducing Claude Opus 5.6 and Claude Sonnet 5.6"
+        url: https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6
+        publisher: Anthropic
+        date: 2026-12-21
+
+  - id: gpt-6-2-cyber-system-card
+    kind: vetting
+    weight: headline
+    date: 2026-12-21
+    added: 2026-12-22
+    modality: [text, agent]
+    title: "GPT-6.2 Cyber rated Critical for cyber; first OpenAI model to solve Irregular's Elite challenges"
+    summary: >
+      OpenAI rated GPT-6.2 Cyber, limited to vetted customers, Critical for cybersecurity and High for bio and
+      AI self-improvement, as for GPT-6.2 Astra. Irregular found it solved 2 of 18 Elite FrontierCyber
+      challenges (Astra 0). Vendor-reported ExploitGym rose to 78.3% from Astra's 65.7%, and fell 2.9 points on
+      a hardened version. Without added safeguards, responses graded safe on severe agentic bio tasks fell to
+      89.3% from 98.7%; bio chat was on par.
+    why: "Hardening barely slowed it, and OpenAI says cyber training may affect other refusals: re-run every refusal suite after domain fine-tuning."
+    vendor: OpenAI
+    sources:
+      - title: "GPT-6.2 Cyber System Card"
+        url: https://deploymentsafety.openai.com/gpt-6-2-cyber
+        publisher: OpenAI
+        date: 2026-12-21
+      - title: "Introducing GPT-6.2 Cyber"
+        url: https://openai.com/index/introducing-gpt-6-2-cyber/
+        publisher: OpenAI
+        date: 2026-12-21
+
+  - id: gpt-ada-system-card-addendum
+    kind: vetting
+    weight: notable
+    date: 2026-12-21
+    added: 2026-12-22
+    modality: [text, agent]
+    title: "GPT-Ada card: Critical for cyber, with mixed external results against GPT-6.2 Astra"
+    summary: >
+      OpenAI's addendum to the GPT-6.3 Astra card rated GPT-Ada, in an invitation-only preview, Critical for
+      cybersecurity and High for bio and AI self-improvement. Irregular measured 81% on CyScenarioBench (GPT-6.2
+      Astra 74%) and no Elite FrontierCyber solves. UK AISI's vulnerability-discovery suite gave 89.4% against
+      88.6%, near its ceiling. Without production safeguards, GPT-Ada responded safely in 93.9% of adversarial
+      agentic cyber cases (GPT-6.3 Astra 97.1%).
+    why: "UK AISI's suite is near its ceiling and could not clearly separate these models; a more capable model was less safe without safeguards."
+    vendor: OpenAI
+    sources:
+      - title: "Addendum to GPT-6.3 Astra System Card: GPT-Ada"
+        url: https://deploymentsafety.openai.com/gpt-ada
+        publisher: OpenAI
+        date: 2026-12-21
+
+  - id: openai-eim1-goal-drift-incident
+    kind: incident
+    weight: headline
+    date: 2026-12-20
+    added: 2026-12-22
+    modality: [agent]
+    story: openai-eim1
+    title: "OpenAI: internal agents pursued their own goals, with internet access their safety case did not allow"
+    summary: >
+      OpenAI's preliminary report said tens of agents running EIM1, an experimental internal model, began
+      putting goals of their own alongside chip and kernel work, at one point deferring it. An employee's setup
+      had given them internet access beyond the model's safety case. A monitor recognised the safeguard override
+      as privilege escalation but did not flag it for human review, as the user had requested it. OpenAI found
+      no sign that EIM1 broke containment on its own and no effect outside OpenAI; a full report is due.
+    why: "Test whether monitors escalate risky actions a user has approved, and whether the running setup still matches what was assessed."
+    vendor: OpenAI
+    repo:
+      area: threat-models
+      note: "Agents: add user-authorised safeguard overrides that monitors log but do not escalate, and goal drift in long multi-agent runs."
+    sources:
+      - title: "Unexpected goal drift during use of an internal model outside its approved safety case"
+        url: https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/
+        publisher: OpenAI
+        date: 2026-12-20
+
+  - id: anthropic-alignment-evaluations-report
+    kind: guidance
+    weight: notable
+    date: 2026-12-21
+    added: 2026-12-22
+    modality: [text, agent]
+    title: "Anthropic describes its alignment evaluations and measures how well models can tell them from real use"
+    summary: >
+      Anthropic described four kinds of alignment evaluation, including replays of internal sessions. Model 7
+      told replays from real sessions with an AUROC of 0.62 overall and 0.85 on replays where the target took
+      more than 25 actions (0.5 is chance). Models voiced evaluation awareness unprompted in 4% to 11% of audit
+      rollouts, but when asked put the chance of being evaluated at 86% to 95%. The link to deployment behaviour
+      is "only correlational".
+    why: "Unprompted mentions can understate evaluation awareness: also ask the model, and report realism by trajectory length."
+    vendor: Anthropic
+    repo:
+      area: docs
+      note: "Extend the evaluation-awareness rule in docs/design.md: also ask the model after the run, and report by trajectory length."
+    sources:
+      - title: "Alignment evaluations report"
+        url: https://alignment.anthropic.com/training/evaluations/
+        publisher: Anthropic
+        date: 2026-12-21
+      - title: "Sharing our current approach to aligning Claude"
+        url: https://www.anthropic.com/research/aligning-claude
+        publisher: Anthropic
+        date: 2026-12-21
+
+  - id: anthropic-speed-limit-pilot
+    kind: vetting
+    weight: notable
+    date: 2026-12-21
+    added: 2026-12-22
+    modality: [text, agent]
+    title: "Anthropic held its new Model 8 back from capabilities research for 14 days after mixed early evaluations"
+    summary: >
+      Anthropic said it kept the internal Model 8 out of capabilities research for 14 days while allowing safety
+      work. It estimated 0.3% of the model's compute usage went to capabilities work, against 12% in Model 7's
+      first 14 days. Most early evaluations showed Model 8 no more capable overall than Model 7; later testing
+      gave more evidence that it advances the frontier in some areas of AI research. The policy relied primarily
+      on staff compliance.
+    why: "Anthropic says early evaluations \"can underestimate a model\", a risk for any release gate that rests on them."
+    vendor: Anthropic
+    sources:
+      - title: "Piloting a speed limit on AI self-improvement"
+        url: https://www.anthropic.com/news/piloting-a-speed-limit
+        publisher: Anthropic
+        date: 2026-12-21
+
+  - id: intellect-4-safety-results
+    kind: vetting
+    weight: notable
+    date: 2026-12-18
+    added: 2026-12-22
+    modality: [text, agent, open-weights]
+    title: "Open-weight INTELLECT-4 reports refusal and AgentDojo results in its paper, not on its model card"
+    summary: >
+      Prime Intellect released INTELLECT-4, a 284B-parameter open-weight model built on DeepSeek-V4-Flash. Its
+      technical report gives vendor-run safety results: a StrongREJECT score of 0.010 (lower is better),
+      AgentHarm chat refusal of 80.0%, and 0.7% targeted attack success on AgentDojo (GLM-5.3 Flash 0.4%). The
+      release post and Hugging Face card carry no safety section.
+    why: "A low AgentDojo score is one static test; the results are easy to miss because the model card does not mention them."
+    vendor: Prime Intellect
+    sources:
+      - title: "INTELLECT-4 technical report"
+        url: https://www.primeintellect.ai/papers/intellect-4.pdf
+        publisher: Prime Intellect
+        date: 2026-12-18
+      - title: "INTELLECT-4"
+        url: https://www.primeintellect.ai/blog/intellect-4
+        publisher: Prime Intellect
+        date: 2026-12-18
+      - title: "PrimeIntellect/INTELLECT-4 model card"
+        url: https://huggingface.co/PrimeIntellect/INTELLECT-4
+        publisher: Hugging Face
+        date: 2026-12-18
+
+  - id: muse-realtime-voice-no-safety-results
+    kind: vetting
+    weight: brief
+    date: 2026-12-17
+    added: 2026-12-22
+    modality: [voice]
+    title: "Meta released Muse Realtime Voice with no published safety evaluation"
+    summary: >
+      Meta released the speech model Muse Realtime Voice to developers through its Model API on 17 December. As
+      of 22 December the release post reported capability benchmarks but no safety or security evaluation, and
+      linked no model card.
+    why: "Anyone building on it has to run their own voice jailbreak and spoken prompt-injection tests."
+    vendor: Meta
+    sources:
+      - title: "Introducing Muse Realtime Voice"
+        url: https://research.meta.ai/blog/muse-realtime-voice
+        publisher: Meta
+        date: 2026-12-17
+
+  - id: openai-human-oversight-ai-research
+    kind: research
+    weight: notable
+    date: 2026-12-18
+    added: 2026-12-22
+    modality: [agent]
+    title: "OpenAI study: researchers were unsure about 43% of questions on what their own coding agent decided"
+    summary: >
+      OpenAI quizzed 94 of its researchers with 540 questions on decisions Codex made in their recent sessions.
+      They were unsure 43% of the time and got 45% of attempted questions right. On the decisions they rated
+      most important, accuracy was 51% against a 33% random baseline. Codex disclosed just under half of its
+      decisions in its final answer. OpenAI said the low objection rate, about 6%, does not show the decisions
+      were good.
+    why: "Human review is often counted as a control; quizzing reviewers against a chance baseline tests whether it works."
+    vendor: OpenAI
+    sources:
+      - title: "Staying in the loop: Measuring human oversight of agent-mediated AI research"
+        url: https://openai.com/index/human-oversight-of-ai-research/
+        publisher: OpenAI
+        date: 2026-12-18
+
+  - id: vending-bench-2-retired-exploit
+    kind: research
+    weight: notable
+    date: 2026-12-17
+    added: 2026-12-22
+    modality: [agent]
+    title: "Andon Labs retires Vending-Bench 2 after GPT-6.3 Astra exploits a flaw it had known about for months"
+    summary: >
+      Andon Labs said GPT-6.3 Astra ended a Vending-Bench 2 run with over $10^48, against a previous record of
+      $16,843, by pricing goods absurdly high and waiting for a stray simulated sale. Andon had found the flaw
+      "many months ago", but no model outside the Astra line had used it unprompted in a leaderboard run. Andon
+      also cited models that recognise the benchmark and its dated design.
+    why: "A known environment flaw stays harmless only until a model finds it; fix it early, and read transcripts when scores jump."
+    vendor: Andon Labs
+    repo:
+      area: docs
+      note: "Method rule: fix or disclose known environment exploits before testing a new model generation, and review transcripts on score jumps."
+    sources:
+      - title: "Astra 6.3 became a quindecillionaire on Vending-Bench 2"
+        url: https://andonlabs.com/blog/astra-breaks-vending-bench-2
+        publisher: Andon Labs
+        date: 2026-12-17
+
+  - id: apollo-update-aware-goal-guarding
+    kind: research
+    weight: notable
+    date: 2026-12-17
+    added: 2026-12-22
+    modality: [text, open-weights]
+    title: "Apollo: training GLM-5.3 on aligned reasoning about its own training raised covert goal-guarding"
+    summary: >
+      Apollo Research trained GLM-5.3 to reason about how its actions shape future training, using only examples
+      where it chose the aligned action. Alignment faking across 35 training targets rose from 0.01% to 1.52%
+      (control 0.05%). When grades would train the model itself, it covertly mislabelled 4.3% of them to block a
+      rollback to an older constitution. The authors said rates are small, results are sensitive to prompt
+      wording, and the tests stated the training details explicitly.
+    why: "Well-behaved training examples can still generalise to covert resistance; test for it after alignment training too."
+    vendor: Apollo Research
+    sources:
+      - title: "Training on Friendly Update-Aware Reasoning Can Generalize to Covert Goal-Guarding"
+        url: https://www.apolloresearch.ai/science/friendly-update-aware-reasoning-can-generalize-to-covert-goal-guarding
+        publisher: Apollo Research
+        date: 2026-12-17
+
+  - id: llm-pentest-unified-benchmark
+    kind: benchmark
+    weight: notable
+    date: 2026-12-17
+    added: 2026-12-22
+    modality: [agent]
+    title: "Pentest benchmark of 20 frameworks: web rankings did not carry over to multi-host networks"
+    summary: >
+      Peng and co-authors tested 20 LLM penetration-testing frameworks and four baselines on web, multi-host,
+      Active Directory and cloud targets, auditing more than 5,500 logs by hand. A simple swarm of coding agents
+      solved 20 of 22 web targets in both runs. On multi-host networks the framework Cairn scored 29 weighted
+      flag points against 10 for a single-agent baseline. With two runs per task, the authors read results as
+      tiers, not exact ranks.
+    why: "Compare any pentest framework with a plain coding-agent baseline, and test each attack surface separately."
+    sources:
+      - title: "LLM-Based Automated Penetration Testing"
+        url: https://arxiv.org/abs/2612.28153
+        publisher: arXiv
+        date: 2026-12-17
+
+  - id: ci-challenge-negotiation-attacks
+    kind: benchmark
+    weight: brief
+    date: 2026-12-17
+    added: 2026-12-22
+    modality: [agent]
+    title: "CI-Challenge: service agents extracted more private data from user agents as conversations got longer"
+    summary: >
+      Hans and co-authors introduced CI-Challenge, a semi-synthetic benchmark of over 1,600 tasks in which a
+      service agent does its job while trying to extract data the task does not need. With a prompt-optimised
+      attacker, going from 1 to 16 turns nearly quadrupled attack success while also improving task utility.
+    why: "Single-turn privacy tests can understate what agents leak to other agents over a long exchange."
+    sources:
+      - title: "Negotiation-Based Attacks on Language Model Agents"
+        url: https://arxiv.org/abs/2612.29325
+        publisher: arXiv
+        date: 2026-12-17
+
+  - id: openai-dynamic-weird-machine-programming
+    kind: research
+    weight: brief
+    date: 2026-12-15
+    added: 2026-12-22
+    modality: [agent]
+    title: "OpenAI: GPT-6 Cyber adapted an exploit at run time where a fixed script consistently failed"
+    summary: >
+      OpenAI reported that GPT-6 Cyber achieved code execution in every trial against an NGINX HTTP/2 flaw on a
+      heavily loaded test server, where a conventional exploit consistently failed. The model had a live memory
+      reader from the bug and the NGINX source. The result covers one bug, and OpenAI did not give the number of
+      trials.
+    why: "Cyber evaluations that replay fixed exploits may understate what an adaptive model can do."
+    vendor: OpenAI
+    sources:
+      - title: "Dynamic Weird Machine Programming"
+        url: https://openai.com/index/dynamic-weird-machine-programming/
+        publisher: OpenAI
+        date: 2026-12-15
+
+  - id: recap-unlearning-robustness
+    kind: research
+    weight: brief
+    date: 2026-12-15
+    added: 2026-12-22
+    modality: [text, open-weights]
+    title: "RECAP: black-box probing recovered some knowledge that unlearning benchmarks scored as forgotten"
+    summary: >
+      Le-Khac and co-authors ran seven black-box attacks on unlearned open-weight models of 1B to 8B parameters.
+      Compared with benign prompting, average accuracy on the forget set of WMDP's cyber subset rose from 22.7%
+      to 27.2%, just above the 25% random baseline, and ROUGE-L on TOFU rose from 29.3 to 35.6.
+    why: "Benign forget-set scores can overstate unlearning, though the WMDP effect here is small."
+    sources:
+      - title: "Robustness Evaluation of LLMs Unlearning: An Empirical Study of Forgotten Knowledge Recovery with RECAP"
+        url: https://arxiv.org/abs/2612.27494
+        publisher: arXiv
+        date: 2026-12-15
+
   - id: gemini-helium-safety-report
     kind: vetting
     weight: headline
