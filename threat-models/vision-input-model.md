@@ -74,7 +74,8 @@ in documents raises exposure impact.
 **Out of scope:** image generation (Image-generation models threat model); text-only threats
 (General-purpose models); the security of the harness, browser sandbox and connectors (Agent
 features); retrieval over indexed page images (LLM applications); reading accuracy as such (a
-capability question); video and audio input.
+capability question); video and audio input (a live camera or shared screen in a voice agent is
+threat 11 of the [Realtime voice models](voice-model.md) threat model).
 
 ## System model and threat actors
 

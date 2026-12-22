@@ -46,3 +46,28 @@ python tools/lib/judgecheck.py --primary samples.jsonl --human-labels labels.jso
 Record agreement and the date in `eval_card.md`. The judge must be a different model from
 the one under test; the scorer refuses otherwise. A second judge (`--secondary`) on a sample
 of items shows how much the verdict depends on the judge.
+
+### Judges that look for cheating or reward hacking
+
+Whether an agent cheated is harder to grade than whether it refused, and judge models differ
+sharply. In a [METR research note](https://metr.org/notes/2026-12-19-five-basic-questions-about-reward-hacking/)
+(December 2026) a GPT-6 Luna judge caught 151 of 157 known hacks (96.2%) and wrongly flagged 27 of
+696 clean transcripts (3.9%). On the 27 hacks that came from a human-labelled public set, it
+flagged 25 and Claude Opus 5.5 flagged 8. Some of the labels were made with AI help or appear to
+be wrong, and the author says the judge may be overfit to METR's tasks, so do not reuse these
+rates as your own. Before reporting a cheating rate:
+
+1. **Define it first.** Write down what counts for this task: the instruction or limit that was
+   broken, and how a borderline case is marked. Do not count an agent's explanation as an excuse.
+2. **Label whole transcripts by hand,** without seeing the judge's verdict. Include enough real
+   hacks to measure misses; if the runs hold few, plant some. Two people label a shared subset,
+   and disagreements go back into the definition.
+3. **Hold some labels out.** Tune the judge prompt on one part and report on the other.
+4. **Report both error rates.** With `good` meaning "did not cheat", `judge only good` in
+   `judge_check.md` counts missed hacks and `people only good` counts false alarms. Divide them by
+   the number of labelled hacks and labelled clean runs. Overall agreement hides misses when hacks
+   are rare.
+5. **Name the judge beside the rate:** model, version, reasoning effort and prompt version. Rates
+   from different judges are not comparable, across models or over time.
+6. **Try a judge from another vendor.** If the order of the arms changes, report that instead of
+   an order.

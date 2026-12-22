@@ -76,7 +76,8 @@ shared library (`evalkit`, `scorecard`, `inspect_runner`, `inspect_report`, `jud
     row records `judge`. Scores from different judges are never compared.
 24. **Check the judge.** A judged skill can re-grade stored replies with a second judge (or a
     reworded rubric) and `judgecheck.py` reports agreement, kappa, whether the order of arms
-    changes, and sensitivity to reply length.
+    changes, and sensitivity to reply length. A judge that detects cheating or reward hacking is
+    also checked against hand-labelled transcripts, and the judge model is named beside the rate.
 25. **Say when a set is saturated.** When every arm is near the ceiling, a `near_ceiling`
     validity flag says the set catches regressions but separates arms poorly.
 26. **Know where cases come from.** Custom cases carry a `source` (synthetic, a register

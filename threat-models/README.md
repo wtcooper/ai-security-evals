@@ -27,7 +27,7 @@ pointed at, and where its output goes.
 Two shared files sit beside them:
 
 - [incidents.md](incidents.md) — a dated register of the AI security incidents from January 2025 to
-  November 2026 that the threat models draw on: attacks on AI systems, AI used against other systems or
+  December 2026 that the threat models draw on: attacks on AI systems, AI used against other systems or
   people, failures and accidents, disclosed vulnerabilities and research results, each with its primary
   source.
 - [frameworks.md](frameworks.md) — the framework ids the threat models use: the OWASP Top 10 for LLM
@@ -54,4 +54,7 @@ They are not acceptance thresholds, and they change with deployment context; re-
 Where a document describes controls, it does so to explain what addresses a threat, not to
 prescribe one. This repository ships no controls.
 
-All documents were last reviewed on 2026-11-24.
+All documents were last reviewed in full on 2026-11-24. On 2026-12-22 threats were added to three
+of them: AI coding agents (C13, harmful tasks split across sessions), Agent features (K8 extended
+to goal drift, K9 approved safeguard overrides) and Realtime voice models (11, live screen and
+camera).

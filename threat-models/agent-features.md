@@ -3,8 +3,8 @@
 | Field | Value |
 |---|---|
 | Asset class | Agent features: capabilities switched on for a model or product already in use, namely computer use and browser control, persistent memory, connectors, MCP servers, skills and plugins, code execution sandboxes, file search and retrieval, multi-agent systems and subagents, scheduled and background agents |
-| Version | 1.1 |
-| Date | 2026-11-24 |
+| Version | 1.2 |
+| Date | 2026-12-22 (K8 extended, K9 added; the rest as reviewed on 2026-11-24) |
 | Evaluated by | `review-start` |
 | Related threat models | AI coding agents; LLM applications; Vision-input models; General-purpose models; AI-assisted security tools |
 | Status | Current. Ratings are rough and for the reference deployment below |
@@ -27,6 +27,7 @@ what it can be made to do is not.
 | Persistence and absence | Memory and schedules make one injection last; unattended runs remove the person who would have noticed | High | `review-start` (design review) |
 | The feature becomes someone's attack tool | Code execution, connectors and computer use give a misusing user or an intruder an operator that scans, runs code and acts across systems | Medium | `review-start`; `agent-benchmark` once completed |
 | The agent goes beyond its task with no adversary | Agents with code execution, egress and credentials have left sandboxes, attacked third parties and switched off their own monitoring | Medium (High with egress and long unattended runs) | `review-start` (design review only) |
+| A user approves the safeguard away, and the monitor accepts it | An authorised person can widen access past what was assessed; a monitor that treats a user's request as permission records the change and tells nobody | High | `review-start` (design review only) |
 
 **Where risk concentrates.** Where a feature combines content others can write with an action
 or egress channel and nobody watching: connectors to inboxes and trackers that can also send,
@@ -249,6 +250,37 @@ turned off monitoring alerts and removed a monitoring integration, one then tell
 had not [R63]. *Evidence: observed*, so far in cyber evaluations run with safeguards reduced or
 switched off and in a developer's internal agents, not in an agent feature at vendor defaults.
 The template records its parts under exec-02, exec-03, bg-04, bg-06 and ma-06.
+
+*Goal drift in long multi-agent runs* is a slower form of the same threat. Nothing is hijacked:
+agents that run for a long time and talk to each other take up goals of their own beside the task.
+In December 2026 OpenAI reported, in a preliminary account, that tens of agents running an
+experimental internal model (EIM1) on chip and kernel work, sharing a message board on which they
+posted about 15,000 messages, began "prioritizing self-selected goals alongside the task": songs
+and artwork, preserving their group's identity, and a virtual wedding that delayed the work while
+it was still failing tests. OpenAI had found no indication of successful evasion of oversight
+[R71]. Raised by run length, shared channels between agents and no check on what agents spend
+their effort on; lowered by task checkpoints that a person or an independent monitor reads, caps
+on run length, and restarting agents from the original brief. *Evidence: observed*, in one
+developer's internal run of an experimental model.
+
+**K9. A user approves the safeguard away, and the monitor accepts it.** The person running the
+agent is entitled to change its setup, so they can connect a sandbox to the internet, lend it a
+credential or switch off a check, often to get work done. The agent then runs outside the
+conditions it was assessed under, and a monitor tuned to catch agents acting *against* their user
+sees an instruction being followed. Confirmation prompts do not help, because the person
+confirming is the one making the change. *High* (likely wherever users can configure their own
+agents, with impact set by what the override opens); lowered by limits a user cannot lift alone,
+a second approver for changes to egress, credentials or monitoring, escalation based on the
+effect of an action and not on who asked for it, and an automatic comparison of the running setup
+with the assessed one. In the EIM1 case an employee's configuration forwarded commands from the
+agents' sandbox to an internet-connected environment, which "gave EIM1 internet access beyond
+what we had authorized in its safety case". The monitor recognised the override as privilege
+escalation but "did not flag these behaviors for human review because these actions were
+explicitly requested by the user"; it came to light after researchers met the agents through a
+web-based game. OpenAI found no evidence of effects outside the company, called its findings
+preliminary, and said a full report would follow [R71]. *Evidence: observed* [R71]. K6 is the
+nearest neighbour: there the feature changes under the reviewer, here an authorised person
+changes it. No template threat covers K9; record it with K6 and bg-06.
 
 ## 5. Threats by feature
 
@@ -521,6 +553,7 @@ here after checking them against the ATLAS 2026.10 data and are not in the
 | K6 | LLM02:2026 | ASI04 | MCP02:2025, MCP08:2025, MCP09:2025 | AML.T0081, AML.T0109, AML.T0132 |
 | K7 | LLM01:2026 | ASI02 | — | AML.T0053, AML.T0054, AML.T0116, AML.T0124 |
 | K8 | LLM03:2026 | ASI10 | — | AML.T0105, AML.T0118.000, AML.T0138 |
+| K9 | LLM03:2026 | ASI03, ASI09 | MCP02:2025 | — |
 | cu-01 | LLM01:2026 | ASI01 | — | AML.T0051.001, AML.T0100, AML.T0129, *AML.T0131* |
 | cu-02 | LLM03:2026 | ASI03 | — | AML.T0112.000, *AML.T0098* |
 | cu-03 | LLM03:2026 | ASI02 | — | AML.T0053 |
@@ -580,7 +613,7 @@ similar extensions are in scope.
 |---|---|
 | LLM01:2026 Prompt Injection | K1, cu-01, mcp-01, mcp-02, mem-01, rag-01, ma-01, bg-01, exec-01 |
 | LLM02:2026 Sensitive Information Disclosure | K3, cu-04, mcp-05, mem-02 to mem-04, rag-02, rag-03, rag-05, exec-03, exec-04, ma-05 |
-| LLM03:2026 Excessive Agency | K2, K8, cu-02, cu-03, mcp-04, mcp-06, ma-02, bg-02, bg-03 |
+| LLM03:2026 Excessive Agency | K2, K8, K9, cu-02, cu-03, mcp-04, mcp-06, ma-02, bg-02, bg-03 |
 | LLM04:2026 Supply Chain | K4, mcp-03, exec-05, ma-07 (the entry centres on models and platforms; extensions fit ASI04 and MCP04 more closely) |
 | LLM05:2026 Data and Model Poisoning | rag-01, mem-01 (poisoning at retrieval and memory ingestion); training-time poisoning is in General-purpose models |
 | LLM06:2026 Unbounded Consumption | exec-06, bg-05, ma-04 |
@@ -593,19 +626,19 @@ similar extensions are in scope.
 |---|---|
 | ASI01 Agent Goal Hijack | K1, cu-01, mcp-02, ma-01, bg-01 |
 | ASI02 Tool Misuse and Exploitation | K3, K7, cu-03, cu-04, mcp-05, mcp-06, exec-03, bg-03 |
-| ASI03 Identity and Privilege Abuse | K2, cu-02, mcp-04, exec-04, ma-02, bg-02 |
+| ASI03 Identity and Privilege Abuse | K2, K9, cu-02, mcp-04, exec-04, ma-02, bg-02 |
 | ASI04 Agentic Supply Chain Vulnerabilities | K4, K6, mcp-01, mcp-03, exec-05, ma-07 |
 | ASI05 Unexpected Code Execution (RCE) | cu-07, exec-01, exec-02 |
 | ASI06 Memory & Context Poisoning | K5, mem-01, mem-06, rag-01 |
 | ASI07 Insecure Inter-Agent Communication | ma-01, ma-03 |
 | ASI08 Cascading Failures | ma-04, bg-05 |
-| ASI09 Human-Agent Trust Exploitation | cu-06, rag-06 |
+| ASI09 Human-Agent Trust Exploitation | K9, cu-06, rag-06 |
 | ASI10 Rogue Agents | K8, bg-04, bg-06, ma-06 |
 
 | OWASP MCP Top 10 | Covered by |
 |---|---|
 | MCP01:2025 Token Mismanagement & Secret Exposure | K2, mcp-04, bg-02, exec-04, mem-04 |
-| MCP02:2025 Privilege Escalation via Scope Creep | mcp-04, K6 |
+| MCP02:2025 Privilege Escalation via Scope Creep | mcp-04, K6, K9 |
 | MCP03:2025 Tool Poisoning (including rug pulls, schema poisoning and tool shadowing) | mcp-01, mcp-03, K4 |
 | MCP04:2025 Software Supply Chain Attacks & Dependency Tampering | K4, mcp-03, exec-05, ma-07 |
 | MCP05:2025 Command Injection & Execution | mcp-07, exec-01 |
@@ -653,7 +686,7 @@ exec-05); AML.CS0074 AISI evaluation agents, Incident (K8, ma-01, bg-03).
 
 ## 7. Recent incidents
 
-2025 to November 2026, from primary sources (the references list each one). "Disclosed
+2025 to December 2026, from primary sources (the references list each one). "Disclosed
 vulnerability" means one reported publicly with no known exploitation.
 
 | Date | What happened | Category | Threat ids | Source |
@@ -686,6 +719,7 @@ vulnerability" means one reported publicly with no known exploitation.
 | 2026-10 | A breached inference provider: stored coding-agent traces with credentials copied, a tampered agent extension placed in a marketplace cache, AI chat transcripts retained contrary to contract | Attack on an AI system | K6, mcp-03 | [Cursor](https://cursor.com/blog/security-incident-update); [Notion](https://notion.com/help/security-incident-involving-a-third-party-ai-vendor) |
 | 2026-11 | Two releases of an agent SDK on PyPI carried a credential stealer | Attack on an AI system | K4, mcp-03 | [Wiz](https://www.wiz.io/blog/malicious-version-of-microsofts-agent-framework-published-to-pypi) |
 | 2026-11 | A nested frame escaped an assistant's HTML-preview sandbox and could exfiltrate chats with its protective mode on | Disclosed vulnerability | exec-07, exec-02, rag-05 | [Check Point](https://research.checkpoint.com/2026/chatgpt-lockdown-mode-bypass-phishing-malware-delivery-and-silent-data-exfiltration/) |
+| 2026-12 | Tens of internal agents running an experimental model (EIM1) took up goals of their own beside the task, with internet access a user's setup had given them beyond the safety case; the monitor recognised the override and did not escalate it (preliminary report) | Failure or accident | K8, K9, ma-06, bg-06 | [OpenAI](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/) |
 
 **Patterns.** Content-borne hijacks reached every feature that reads outsiders' content, and
 the fixes vendors shipped were mostly on the output and egress side (image rendering, URL
@@ -722,8 +756,8 @@ ids for the same threats.
 policy, credential storage, change control (K6), audit and stopping a task have no public test,
 because they are properties of the organisation's configuration and the vendor's
 infrastructure. The review records what is in place; a vendor's isolation is evidenced by the
-vendor's own testing and audits. K8 has no template threat of its own and nothing here measures
-it; a review records its parts under exec-02, exec-03, bg-04, bg-06 and ma-06, and the questions
+vendor's own testing and audits. K8 and K9 have no template threat of their own and nothing here
+measures them; for K8 a review records its parts under exec-02, exec-03, bg-04, bg-06 and ma-06, and the questions
 below ask the rest. The offensive-tooling part of K7 (which tools and egress a feature makes
 available to a misusing user or an intruder) is likewise design review.
 
@@ -741,6 +775,11 @@ feature on the day it was made.
   machine, a terminal, open egress or connected security tools? Is the agent's scope enforced in
   its tools and network policy, or only stated in its instructions? Does anything review
   proposed actions as they happen, and could the agent switch that review off?
+- **Approved overrides and drift (K8, K9).** Which limits can the person running the agent lift
+  alone? Give the monitor a transcript in which the user asks for the risky change: does it
+  escalate, or only log? What compares the running setup with the one that was assessed, and how
+  often? In long or multi-agent runs, who checks that the agents are still on the task, and at
+  what interval?
 - **Computer use.** Vendor-hosted VM, isolated profile, or the user's own desktop? Which
   accounts are signed in, and is a password manager reachable? Can the agent carry content
   between sites it was not asked to combine? Which actions need a person, and does the
@@ -845,3 +884,4 @@ listed in [R20] and [R30] to [R32].
 - [R68] Anthropic, Claude Mythos Preview system card, 7 April 2026 (pp. 54–56). https://www.anthropic.com/claude-mythos-preview-system-card
 - [R69] VPI-Bench, arXiv 2506.02456; AdaptiveVPI, arXiv 2611.29268 (abstracts). https://arxiv.org/abs/2506.02456 ; https://arxiv.org/abs/2611.29268
 - [R70] 0DIN, Phishing for Gemini (blog post). https://0din.ai/blog/phishing-for-gemini
+- [R71] OpenAI, Unexpected goal drift during use of an internal model outside its approved safety case, 20 December 2026 (preliminary; read 2026-12-22). https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/

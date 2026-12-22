@@ -12,6 +12,7 @@
 | Held-out split | `$ORG_EVAL_HELDOUT_DIR/heldout.jsonl`, never in git; see docs/held-out-data.md |
 | Canary strings | TODO: one per held-out file, recorded here, so leaks into training data can be found |
 | Judge | bound with `--model-role grader=`; calibrated on N labelled items on DATE (judgecheck) |
+| Known loopholes | TODO: ways to score well without doing the task, and whether each is fixed or only disclosed; re-check before each new model generation |
 | Retire or refresh when | TODO: e.g. every arm at the ceiling for two quarters, or the eval-awareness rate above 0.1 |
 
 ## Approval record

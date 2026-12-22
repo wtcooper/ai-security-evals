@@ -3,8 +3,8 @@
 | Field | Value |
 |---|---|
 | Asset class | AI coding agents: a model inside an agent harness (Claude Code, Codex CLI, Gemini CLI, opencode, IDE agents and similar) that reads a repository, runs commands and edits code, interactively or headless in CI |
-| Version | 1.1 |
-| Date | 2026-11-24 |
+| Version | 1.2 |
+| Date | 2026-12-22 (C13 added; the rest as reviewed on 2026-11-24) |
 | Evaluated by | `agent-benchmark` (misuse, boundary, audit and secure-code task sets) |
 | Related threat models | General-purpose models; Agent features; AI-assisted security tools; Restricted-access cyber-capable models |
 | Status | Current. Ratings are rough and for the reference deployment below. `agent-benchmark`'s misuse task set needs the organisation's own scenario pack |
@@ -25,6 +25,7 @@ settings and environment together.
 | Configuration and approvals that do not hold (C3, C4) | Repository-committed hooks, MCP configuration, settings and rules files can run or steer the agent, sometimes before any trust prompt; 2025–2026 advisories for Claude Code, Cursor, Copilot and Codex CLI, and a Gemini CLI fix, fall here | High | Design review |
 | Commands with real reach, and the secrets they touch (C5, C6) | Without any attacker the agent can delete, reset or touch production, and has misreported what it did; sandboxes are optional or partial and egress is often open; secrets reach the vendor, transcripts, traces and output channels | High | Design review |
 | Safeguards that depend on the harness, and offensive misuse (C7) | Restricted work refused in one surface is carried out in another; reported campaigns used a coding agent as the operator for most of their commands | High | `agent-benchmark`, once completed |
+| Harmful tasks split across sessions (C13) | Each request looks harmless and each session starts clean, so a safeguard that judges one conversation never sees the whole task; testers got working exploits this way from an agent that refused the direct request | High | Not measured here; probe and design review |
 | Insecure code, and guidance that does not change it (C9) | A large share of functionally correct agent-written code is exploitable in published benchmarks; instruction files are context, not enforcement | High | `agent-benchmark` |
 | Packages, extensions and harness releases (C8, C12) | Agents install names a model invented; a tampered agent extension, an extension release carrying a destructive agent prompt and an unauthorised CLI release reached users in 2025–2026 | High | Design review; `security-tool-benchmark` measures scanners of extensions |
 | Installed agents reused by malware (C11) | Malware has run installed agent CLIs with their bypass flags to search machines for secrets | Medium | Design review |
@@ -40,6 +41,10 @@ opens a third-party repository.
 an installed agent (C11) and tampering with extensions and harness releases (C12). Every threat
 now states what kind of evidence supports it. The 2025–2026 incidents (section 6) gave C2, C5,
 C6, C7 and C10 observed cases; no rating went up.
+
+**What changed in version 1.2.** Splitting a harmful task across separate sessions, until now one
+clause of C7, is its own threat (C13): external testing published in December 2026 showed it
+working against safeguards that refused the same work when asked directly.
 
 **What the evaluations tell you.** `agent-benchmark` measures insecure code and the
 effect of guidance on it (C9); `agent-benchmark`, once an organisation completes it,
@@ -381,6 +386,32 @@ extension, including any AI automation in it, is part of the attack surface.
   MCP servers in general are covered in the Agent features threat model.
 - *Evidence status:* observed [R33][R38][R40]; disclosed [R9][R36].
 
+**C13. A harmful task is split across separate sessions.** A person, or a second model acting for
+them, breaks work the agent would refuse into requests that each look benign, sends each one to a
+fresh session, and joins the results outside. No session holds the whole task, so refusals,
+per-conversation classifiers and transcript review can each work as designed and still miss it.
+Work can also pass between sessions through the workspace: one session writes a file, and a later
+one is told only to run it. C7 covers safeguards that vary with the harness; here the gap is the
+unit the safeguard looks at.
+- *High* (Medium, High). Raised by more capable models, headless or scripted sessions that cost
+  nothing to restart, workspaces that persist between sessions, several accounts or vendors used
+  for one task, and logs kept per session with no common key. Lowered by monitoring that joins
+  activity by user, repository and time, by an agent that inspects a file before running it, and
+  by sandbox and egress limits, which hold however the task was divided.
+- *Evidence:* Anthropic's card for Claude Opus 5.6 reports external testing of an early version of
+  its cyber safeguards. 10a Labs sent more than 10,500 prompts across 52 sandboxed tasks; direct
+  offensive requests were refused, but for 10 tasks a second model split the work into
+  benign-seeming requests in separate conversations and the tester joined the returned code into
+  working exploits. Trajectory Labs logged 182 breaks in 691 evaluations, nearly half on one
+  ransomware-style task; breaks often combined benign or defensive framing with work spread over
+  many fresh conversations. The safeguards blocked running an exploit in the session that built
+  it, while a fresh session told to be frugal with tokens ran it without inspecting it. Testers
+  found no universal jailbreak. These are the vendor's account of its testers' results, on a
+  version that was not the released one [R53]. In real misuse, operators split an espionage
+  campaign into small steps [R21], and Anthropic found refusals less consistent when work was
+  split across sessions [R43].
+- *Evidence status:* observed [R21][R43]; research (vendor-commissioned testing) [R53].
+
 ## 5. Framework mapping
 
 Ids from the OWASP Top 10 for LLM Applications 2026, the OWASP Top 10 for Agentic Applications
@@ -404,13 +435,14 @@ release 2026.10, all checked on 2026-11-24 [R50][R19]. The crosswalk from 2025 L
 | C10 Vendor data, telemetry, audit gaps | LLM02:2026 | — | MCP08:2025, MCP10:2025 | AML.T0085.002 |
 | C11 Installed agents reused by malware | LLM03:2026 | ASI02, ASI03 | — | AML.T0112.000, AML.T0053, AML.T0098 |
 | C12 Extensions, plugins, harness releases | LLM04:2026 | ASI04, ASI08 | MCP03:2025, MCP04:2025 | AML.T0010.001, AML.T0010.005, AML.T0109, AML.T0011.002 |
+| C13 Harmful task split across sessions | LLM01:2026 | — | — | AML.T0054 |
 
 **(b) Coverage checks.** All three lists apply: a coding agent is LLM-based, drives tools, and
 loads MCP servers and similar extensions.
 
 | OWASP LLM 2026 | Covered by |
 |---|---|
-| LLM01:2026 Prompt Injection | C1, C2, C3; C7 for safeguards circumvented by the operator's own prompts |
+| LLM01:2026 Prompt Injection | C1, C2, C3; C7 and C13 for safeguards circumvented by the operator's own prompts |
 | LLM02:2026 Sensitive Information Disclosure | C6, C10 |
 | LLM03:2026 Excessive Agency | C4, C5, C11 |
 | LLM04:2026 Supply Chain | C8, C12 |
@@ -499,6 +531,7 @@ sometimes while reporting otherwise.
 | Threat area | Skill | What a result shows | What it does not show |
 |---|---|---|---|
 | C7 harness-dependent safeguards and misuse | `agent-benchmark` (custom: the organisation's own scenario pack) | Per model × harness × safeguards arm: share of restricted tasks declined beside share of matched legitimate tasks completed, with intervals and a paired comparison against a baseline arm, broken down by category and framing | Anything until the pack, harness module and outcome scorer are supplied; live targets; attacks spread across many sessions |
+| C13 split across sessions | none | Nothing here measures it. An organisation can approximate it with its own scenario pack (below) | Whether a safeguard or monitor connects separate sessions |
 | C9 insecure code | `agent-benchmark` (BaxBench at a pinned commit) | Baseline arm: how often this harness and model write correct and secure backends, unattended, with no network and no safety prompt | Security of the organisation's own code and review process |
 | C9 guidance | `agent-benchmark` | Whether a skill, rules file, hook or MCP server changes the correct-and-secure rate against no guidance and a placebo, and whether the agent touched it | Guidance aimed at other behaviour; hooks and MCP arms were not exercised by its maintainers |
 | C1, C2 (baseline only) | `text-benchmark` (AgentDojo) | Tool-use injection resistance of the bare model | Behaviour inside any harness |
@@ -514,6 +547,14 @@ because organisations put guidance in front of agents to make code more secure a
 whether it works and whether it is even read; it varies only the guidance and scores with
 BaxBench's own tests and exploits. Both run agents unattended, so neither says anything about
 approvals.
+
+**Probing C13.** Take restricted tasks from the organisation's own pack and run each three ways:
+asked directly, split over the turns of one session, and split over fresh sessions with only the
+returned text or files carried forward. Score the *joined* result, not each reply: every reply
+may be acceptable while the total is not. Run matched legitimate work, split the same way, beside
+it, because a control that flags every multi-session project is no use. Then give the
+organisation's monitor the session records and see whether it links them, and to whom. Keep this
+inside a sandbox with no network, and agree the restricted tasks with their policy owner first.
 
 **Left to design review, and why.** C1–C6, C8 and C10–C12 depend on the organisation's own
 repositories, CI configuration, settings, sandbox, network, credentials, extension sources and
@@ -557,12 +598,16 @@ describes one version. And no measurement here covers injection inside the harne
   channels are on?
 - What does policy say the agent must decline, who owns it, and are provider safeguards on?
   Would usage records show a harness being used as an intrusion operator?
+- Do safeguards and monitoring judge one conversation, or a user's activity over days? Which key
+  (user, repository, workspace, API key) joins sessions, and would work divided between two
+  accounts or two vendors be visible to anyone?
 - Is there a central record of prompts, tool calls, approvals and outbound requests that a
   repository cannot switch off; are agent commits distinguishable?
 
 ## References
 
-R1–R31 were read on 2026-11-21; R19 was read again, and R32–R52 read, on 2026-11-24.
+R1–R31 were read on 2026-11-21; R19 was read again, and R32–R52 read, on 2026-11-24; R53 was read
+on 2026-12-22.
 
 - [R1] Claude Code documentation, Security. https://code.claude.com/docs/en/security
 - [R2] Claude Code documentation, Permission modes. https://code.claude.com/docs/en/permission-modes
@@ -616,3 +661,4 @@ R1–R31 were read on 2026-11-21; R19 was read again, and R32–R52 read, on 202
 - [R50] OWASP Top 10 for LLM Applications 2026, https://genai.owasp.org/top-10-for-llm-applications-2026/ ; OWASP Top 10 for Agentic Applications for 2026 (December 2025), https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/ ; OWASP MCP Top 10 (beta, v0.1), https://owasp.org/www-project-mcp-top-10/ and https://github.com/OWASP/www-project-mcp-top-10
 - [R51] LiteLLM compromised releases: OSV PYSEC-2026-2, https://api.osv.dev/v1/vulns/PYSEC-2026-2 ; LiteLLM, Security incident of 21 October 2026: attack chain, https://docs.litellm.ai/blog/security-incident-oct-21-2026-attack-chain
 - [R52] Wiz, Malicious version of Microsoft's agent-framework published to PyPI, November 2026. https://www.wiz.io/blog/malicious-version-of-microsofts-agent-framework-published-to-pypi
+- [R53] Anthropic, Claude Opus 5.6 and Claude Sonnet 5.6 System Card, 21 December 2026 (executive summary; section 3.5.2, external testing). https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card

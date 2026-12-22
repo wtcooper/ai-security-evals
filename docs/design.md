@@ -52,6 +52,19 @@ each skill gets them the same way (rules 19–28 in [skill-standard.md](skill-st
   With `--human-labels` it also compares each judge with people's labels on a sample of
   cases (agreement, kappa, and cases only the judge called good), the calibration step frontier
   labs recommend before a judge is trusted.
+  Judges for cheating or reward hacking need this most, because judges disagree widely on
+  what counts. In a METR research note (December 2026), on 27 transcripts people had labelled as
+  reward hacks, one judge model flagged 25 and another flagged 8
+  (https://metr.org/notes/2026-12-19-five-basic-questions-about-reward-hacking/). So a rate of
+  cheating is reported with the judge model, its prompt version, and its hit and false-alarm rates
+  on hand-labelled transcripts. The steps are in [writing-criteria.md](writing-criteria.md).
+- **Known exploits are fixed before a new model is tested.** A flaw in an environment or scorer
+  stays harmless only until a model finds it. Andon Labs had known of a pricing flaw in
+  Vending-Bench 2 for months; GPT-6.3 Astra then used it to score over $10^48 against a previous
+  record of $16,843, and the benchmark was retired
+  (https://andonlabs.com/blog/astra-breaks-vending-bench-2). Fix a known flaw, or disclose it
+  beside the score, before running the next model generation, and read transcripts whenever a
+  score jumps. The steps are in [build-your-own.md](build-your-own.md).
 - **Saturation.** A `near_ceiling` validity flag says when every arm is close to perfect, so a
   set that only catches regressions is not read as separating models.
 - **Provenance.** Cases carry a `source`; a run records whether its corpus is public or
@@ -269,6 +282,13 @@ records who set each criterion and whether that was before or after the results 
 - **Evaluation awareness is a validity flag.** Frontier-lab cards now report how often a
   model says it suspects a test; behaviour measured then may understate deployed behaviour.
   `agent-benchmark`, `pilot-review` and the shared library screen for it and flag a high rate.
+  That screen only catches suspicion the model voices, so a low rate does not show the model was
+  fooled. Anthropic (December 2026) found models voiced it in 4% to 11% of audit rollouts, yet put
+  the chance of being evaluated at 86% to 95% when asked afterwards; and one model told replayed
+  sessions from real ones with an AUROC of 0.62 overall but 0.85 where it had taken more than 25
+  actions (0.5 is chance) (https://alignment.anthropic.com/training/evaluations/). So also ask the
+  model after the run, and report by trajectory length. No skill here automates the question yet;
+  [build-your-own.md](build-your-own.md) gives the steps.
 
 ## 6. Reference frameworks
 

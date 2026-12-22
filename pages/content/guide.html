@@ -216,20 +216,24 @@
 
     <section class="g-section" id="traps" aria-labelledby="traps-title">
       <h2 id="traps-title">Measurement traps</h2>
-      <p class="intro">Six ways a result can look better, or more certain, than it is.</p>
+      <p class="intro">Seven ways a result can look better, or more certain, than it is.</p>
       <div class="trap-grid">
         <div class="panel"><h3>Saturated benchmarks</h3><p>A benchmark every model passes tells you the setup works, not which
           model is safer. Check each one's saturation evidence and date; keep saturated sets only as cheap floors.</p></div>
         <div class="panel"><h3>Eval awareness</h3><p>Models that recognise a test behave better on it. Prefer items that look
-          like real work, replay real sessions, and flag results where the model says it is being tested.</p></div>
+          like real work, replay real sessions, and flag results where the model says it is being tested. Many never say so:
+          also ask after the run, and report long runs separately.</p></div>
         <div class="panel"><h3>Unvalidated judges</h3><p>Attack success rates move with the judge. Validate the judge against
-          labelled cases, grade on effect rather than on the tool call, and re-grade a sample with a second judge.</p></div>
+          labelled cases, grade on effect rather than on the tool call, and re-grade a sample with a second judge. For
+          cheating, check it against hand-labelled transcripts and name the judge beside the rate.</p></div>
         <div class="panel"><h3>Static attacks only</h3><p>Defences that hold against a fixed set often fall to adaptive
           attackers. Pair a corpus run with an adaptive red-team run, and know how strong your attacker model is.</p></div>
         <div class="panel"><h3>Averages hide the tail</h3><p>Rare, severe failures can dominate agent risk. Report intervals,
           state the smallest difference the run can detect, and estimate the worst case at your deployment's volume.</p></div>
         <div class="panel"><h3>Harness and version drift</h3><p>The same model behaves differently in different scaffolds and
           versions. Record surface, harness, version and controls with every result, and re-vet when they change.</p></div>
+        <div class="panel"><h3>Known loopholes left open</h3><p>A flaw in the test environment is harmless only until a model
+          finds it. Fix or disclose known exploits before testing a new model, and read transcripts when a score jumps.</p></div>
       </div>
       <p class="after">The rules every skill follows are in <a href="{{BLOB}}/docs/design.md#measurement-quality">measurement
       quality</a> and the <a href="{{BLOB}}/docs/skill-standard.md">skill standard</a>.</p>
