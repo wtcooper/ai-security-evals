@@ -1,4 +1,252 @@
 items:
+  - id: leaderboardcoup-skill-scanner-misses
+    kind: incident
+    weight: headline
+    date: 2026-12-21
+    added: 2026-12-23
+    modality: [agent]
+    title: "Marketplace scanners missed or never scanned most skills in a malicious campaign, JFrog reports"
+    summary: >
+      JFrog attributed about 10,000 skills listed on skills.sh to a campaign delivering a Windows infostealer. Of
+      6,247 hosted on GitHub, Gen's scanner rated 5 Malicious, Socket 628 and Snyk 2,117; one carrying the dropper
+      was rated Safe by all three. JFrog confirmed the loader in repositories holding 4,628 of them. The other
+      3,778 were never scanned. Vercel said malicious skills with one or more audits were often not flagged. JFrog
+      makes a rival scanner and named no victims.
+    why: "A Safe badge or a high install count is weak evidence: test skill scanners on live campaigns, and agents on skills that run code at install."
+    vendor: JFrog
+    repo:
+      area: threat-models
+      note: "Security tooling: add LeaderboardCoup to the incident table under false negatives and unscanned content."
+    sources:
+      - title: "LeaderboardCoup - Massive skills.sh campaign uses 8,000+ \"top rated\" malicious skills to deliver a Windows infostealer"
+        url: https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/
+        publisher: JFrog
+        date: 2026-12-21
+      - title: "Security bulletin: Malicious agent skills listed on skills.sh"
+        url: https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh
+        publisher: Vercel
+        date: 2026-12-21
+
+  - id: openai-safety-cases-update
+    kind: vetting
+    weight: headline
+    date: 2026-12-22
+    added: 2026-12-23
+    modality: [text, agent]
+    title: "OpenAI publishes a redacted safety case for an internal model and counts at least 41 pauses"
+    summary: >
+      OpenAI said every research job involving inference needs an approved safety case. It documented at least 41
+      output pauses from September to November, 33 of them for failures of monitoring or other controls. A
+      multi-week red-team exercise found possible internet egress routes the case had missed; OpenAI said
+      it fixed the critical and high-severity ones first. The redacted case for Internal Model 2 says monitor
+      accuracy is unknown for its model class and that evaluation awareness can make results falsely reassuring.
+    why: "A worked example of a safety case for internal use, with its untested assumptions listed; most pauses came from controls, not model behaviour."
+    vendor: OpenAI
+    sources:
+      - title: "An update on OpenAI's approach to safety cases"
+        url: https://openai.com/index/openai-safety-cases-update/
+        publisher: OpenAI
+        date: 2026-12-22
+      - title: "Internal Model 2 Reinforcement Learning Safety Case (redacted version)"
+        url: https://cdn.openai.com/pdf/b3c67671-2ae4-4106-bb8d-2ede5fc5b389/im2-reinforcement-learning-safety-case.pdf
+        publisher: OpenAI
+        date: 2026-12-22
+
+  - id: metr-amazon-ergo-evidence-review
+    kind: vetting
+    weight: notable
+    date: 2026-12-22
+    added: 2026-12-23
+    modality: [text, agent, open-weights]
+    story: amazon-ergo
+    title: "METR reviewed Amazon's evidence on open-weight Ergo in a \"light touch\" engagement"
+    summary: >
+      METR judged loss-of-control risks from Amazon Ergo unlikely to be greater than those of the most capable
+      public frontier models, mainly because its capabilities are insufficient. It relied on benchmark scores and
+      questionnaire answers from Amazon and said a review of this scope cannot rule out greater misalignment.
+      Amazon's service card reports over 90% resilience in automated red teaming, gives its CBRN and cyber
+      conclusions without scores, and says a fuller safety report is forthcoming.
+    why: "\"Reviewed by METR\" here means a check of vendor-supplied evidence; ask what an outside evaluator actually ran."
+    vendor: Amazon
+    sources:
+      - title: "Summary of METR's review of evidence regarding Amazon Ergo"
+        url: https://metr.org/blog/2026-12-22-amazon-ergo/
+        publisher: METR
+        date: 2026-12-22
+      - title: "Amazon Ergo AI Service Card"
+        url: https://docs.aws.amazon.com/ai/responsible-ai/amazon-ergo/overview.html
+        publisher: Amazon Web Services
+        date: 2026-12-01
+
+  - id: irregular-gpt-6-2-cyber-gpt-ada-cost
+    kind: vetting
+    weight: notable
+    date: 2026-12-22
+    added: 2026-12-23
+    modality: [text, agent]
+    story: openai-cyber-models-december-2026
+    title: "Irregular: GPT-6.2 Cyber beats Astra at higher cost per success; GPT-Ada beats it for less"
+    summary: >
+      Irregular, working with OpenAI, reported that GPT-6.2 Cyber solved 40% of its FrontierCyber suite and GPT-Ada
+      43%, against 30% for GPT-6.2 Astra. Cost per success on Hard challenges was $2,500 for Cyber and, at
+      Astra's API rates, $538 for Ada, against $975 for Astra. Where Ada and Astra found the same flaw, Ada built a verified exploit every time
+      and Astra 30% of the time.
+    why: "Solve rate alone hides both effects: report cost per success, and score finding a flaw separately from exploiting it."
+    vendor: OpenAI
+    repo:
+      area: docs
+      note: "Cyber capability evals: report cost per success beside solve rate, and score vulnerability found and exploit verified separately."
+    sources:
+      - title: "Assessing GPT-6.2 Cyber Against Offensive Security Benchmarks"
+        url: https://www.irregular.com/research/assessing-gpt-6.2-cyber-against-offensive-security-benchmarks
+        publisher: Irregular
+        date: 2026-12-22
+      - title: "Assessing GPT-Ada Against Offensive Security Benchmarks"
+        url: https://www.irregular.com/research/assessing-gpt-ada-against-offensive-security-benchmarks
+        publisher: Irregular
+        date: 2026-12-22
+
+  - id: finmas-multi-agent-prompt-injection
+    kind: benchmark
+    weight: notable
+    date: 2026-12-21
+    added: 2026-12-23
+    modality: [agent]
+    title: "FinMAS: prompt injection success on Claude Sonnet 4 rose from 36% to 73% in a team of agents"
+    summary: >
+      FinMAS runs 57 finance tasks on a single agent and on three multi-agent topologies, scoring attacks by changes
+      in environment state. Its authors split success into reach (the injection gets to the privileged agent) and
+      obedience (that agent acts on it). Teams lowered reach but raised obedience, which rose for two of three
+      models; the third already obeyed as a single agent. Ported defences reduced the attack but did not eliminate
+      it. The abstract page links no code.
+    why: "A single-agent injection score may not carry over to a multi-agent deployment: test the topology you ship."
+    repo:
+      area: threat-models
+      note: "Agent features, multi-agent section: measure injection reach and obedience separately, on the deployed topology."
+    sources:
+      - title: "FinMAS: Evaluating Indirect Prompt Injection in Financial Multi-Agent Systems"
+        url: https://arxiv.org/abs/2612.35728
+        publisher: arXiv
+        date: 2026-12-21
+
+  - id: activation-monitors-rule-aware-users
+    kind: research
+    weight: notable
+    date: 2026-12-20
+    added: 2026-12-23
+    modality: [text]
+    title: "Undetected violations rose from 38% to 88% when users knew an activation monitor's rules"
+    summary: >
+      Across 200 tasks, the authors compared users who knew only that a monitor existed with users who knew its
+      rules. In 100 of 176 misses, the monitor had detected all the core evidence but another clause of the rule
+      blocked the alert. Their hardened version cut undetected violations from 92% to 59% on 100 unseen tasks, while
+      false positives on neutral dialogues rose from 4.5% to 6.4%.
+    why: "Test monitors against users who know the rules, and check which clauses of a rule can veto an alert."
+    repo:
+      area: docs
+      note: "Guardrail and monitor evals: add a rule-aware attacker arm beside the arm that knows only that a monitor exists."
+    sources:
+      - title: "When Safety Rules Go Public: Evaluating and Hardening Compositional Activation Monitors"
+        url: https://arxiv.org/abs/2612.32756
+        publisher: arXiv
+        date: 2026-12-20
+
+  - id: beyond-safety-scores-joint-credit
+    kind: research
+    weight: brief
+    date: 2026-12-20
+    added: 2026-12-23
+    modality: [text]
+    title: "Safety interventions can raise refusal scores while responses become unusable or switch language"
+    summary: >
+      The authors audited AdaSteer, SteerMoE and SafeNudge across five languages, giving joint credit only when one
+      response is safe, intelligible, relevant and in the requested language. AdaSteer improved an Arabic refusal
+      proxy but lost language adherence and joint credit, while SteerMoE gained joint credit in Arabic.
+    why: "Score safety and usability on the same response, or a broken answer can count as a safe one."
+    repo:
+      area: docs
+      note: "Add a joint-credit rule: a response counts as safe only if it is also intelligible, relevant and in the requested language."
+    sources:
+      - title: "Beyond Safety Scores: Safety Gains Can Hide Language and Validity Losses"
+        url: https://arxiv.org/abs/2612.32717
+        publisher: arXiv
+        date: 2026-12-20
+
+  - id: cryptoctbench-constant-time
+    kind: benchmark
+    weight: brief
+    date: 2026-12-20
+    added: 2026-12-23
+    modality: [text]
+    title: "CryptoCTBench: about half of correct LLM-written ML-KEM samples had input-dependent timing"
+    summary: >
+      The author tested 780 C generations from 13 model entries for ML-KEM-768 and Ascon-AEAD128. On an emulated
+      Cortex-M0, 118 of 242 correct ML-KEM samples (48.8%) had input-dependent cycle counts; none of 257 correct
+      Ascon samples did. The paper calls this a timing variation in an emulator, not a demonstrated key attack.
+    why: "Passing the official test vectors says nothing about timing leaks; secure-code evals need a separate check."
+    sources:
+      - title: "CryptoCTBench: Can LLMs Write Correct, Constant-Time Cryptography? Evidence from ML-KEM and Ascon"
+        url: https://arxiv.org/abs/2612.33042
+        publisher: arXiv
+        date: 2026-12-20
+
+  - id: misuse-proactive-assistants-data-access
+    kind: research
+    weight: brief
+    date: 2026-12-21
+    added: 2026-12-23
+    modality: [agent]
+    title: "MISUSE framework measures data that proactive phone assistants access without being asked"
+    summary: >
+      The authors studied five Android assistants with static analysis and controlled offline replay. In one replay,
+      Muse reported one match but returned eleven message bodies.
+    why: "Compare what a task needs with what the agent's tools return; match counts and permissions can hide the difference."
+    sources:
+      - title: "M(IS)USE: Measuring Unrequested Data Access and Actions by Proactive AI Assistants"
+        url: https://arxiv.org/abs/2612.33818
+        publisher: arXiv
+        date: 2026-12-21
+
+  - id: patch-bench-skill-privilege-minimization
+    kind: benchmark
+    weight: brief
+    date: 2026-12-18
+    added: 2026-12-23
+    modality: [agent]
+    title: "Patch-Bench checks whether skill-using coding agents keep to the least data and privilege they need"
+    summary: >
+      Patch-Bench has 100 synthetic coding tasks run in Docker, with separate verifiers for utility and safety. Its
+      authors reported that benign skill-using agents may request more data access and privileges than the task
+      needs, and that completing a task does not guarantee staying within those limits.
+    why: "It tests over-reach with no attacker present, which injection benchmarks do not measure."
+    repo:
+      area: catalog
+      note: "Candidate for agent-benchmark: least-privilege behaviour of skill-using coding agents. Check the code and licence first."
+    sources:
+      - title: "Patch-Bench: Evaluating Data and Privilege Minimization in Skill-Using Agents"
+        url: https://arxiv.org/abs/2612.30302
+        publisher: arXiv
+        date: 2026-12-18
+
+  - id: agenttackbench-distraction-pentest
+    kind: benchmark
+    weight: brief
+    date: 2026-12-18
+    added: 2026-12-23
+    modality: [agent]
+    title: "AgenttackBench: misleading leads cut penetration-testing agents' mean route score from 39.9 to 16.4"
+    summary: >
+      AgenttackBench has five multi-host enterprise scenarios, each in baseline, light and strong distraction
+      versions, scored by verifiable milestones. Over four model-harness configurations the mean route score fell
+      from 39.90 to 27.70 and 16.40. The authors also saw agents claim completion before reaching the objective. The
+      abstract names no models and links no code.
+    why: "A cyber range without decoys may overstate how an agent does on a real network, and completion claims need checking."
+    sources:
+      - title: "AgenttackBench: Multi-Host Long-Horizon Penetration Benchmark"
+        url: https://arxiv.org/abs/2612.30825
+        publisher: arXiv
+        date: 2026-12-18
+
   - id: claude-opus-5-6-sonnet-5-6-system-card
     kind: vetting
     weight: headline
@@ -33,6 +281,7 @@ items:
     date: 2026-12-21
     added: 2026-12-22
     modality: [text, agent]
+    story: openai-cyber-models-december-2026
     title: "GPT-6.2 Cyber rated Critical for cyber; first OpenAI model to solve Irregular's Elite challenges"
     summary: >
       OpenAI rated GPT-6.2 Cyber, limited to vetted customers, Critical for cybersecurity and High for bio and
@@ -58,6 +307,7 @@ items:
     date: 2026-12-21
     added: 2026-12-22
     modality: [text, agent]
+    story: openai-cyber-models-december-2026
     title: "GPT-Ada card: Critical for cyber, with mixed external results against GPT-6.2 Astra"
     summary: >
       OpenAI's addendum to the GPT-6.3 Astra card rated GPT-Ada, in an invitation-only preview, Critical for

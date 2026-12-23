@@ -1,6 +1,13 @@
 # Plain-sentence summaries. `days` are keyed by the day a run filed items (`added`);
 # `weeks` by the Monday of the items' `date`.
 days:
+  2026-12-23: >
+    A supply-chain incident and lab self-governance led the day. JFrog reported about 10,000 malicious agent skills on
+    skills.sh, most of which marketplace scanners rated Safe or never scanned. OpenAI published a redacted safety case
+    for an internal model and counted at least 41 output pauses in three months, 33 of them for failed monitoring or
+    other controls. METR's review of Amazon Ergo rested on evidence Amazon supplied, and new papers showed prompt
+    injection can succeed more often in agent teams and monitors miss far more when users know their rules. The sweep
+    found no new frontier or top open-weight model release since 21 December.
   2026-12-22: >
     Three frontier releases on 21 December led the day. Anthropic judged that Claude Opus 5.6 crosses its CB-2
     bio threshold, and testers sometimes got past an early version of its cyber safeguards by splitting tasks,
@@ -42,10 +49,12 @@ days:
     unprompted.
 weeks:
   2026-12-21: >
-    The week opened with Claude Opus 5.6 and Sonnet 5.6, GPT-6.2 Cyber and GPT-Ada, all released on 21 December
-    with system cards. Anthropic also published how it runs alignment evaluations, reporting that models
-    mentioned being evaluated unprompted in 4% to 11% of audit rollouts but, when asked, put the chance at 86%
-    to 95%. It also described a 14-day hold on using its new Model 8 for capabilities research.
+    Claude Opus 5.6 and Sonnet 5.6, GPT-6.2 Cyber and GPT-Ada all arrived on 21 December with system cards, and
+    Irregular followed with figures showing that on Hard challenges, at the same token prices, GPT-Ada cost about
+    half as much per solved challenge as GPT-6.2 Astra, while GPT-6.2 Cyber cost more. OpenAI
+    published a redacted safety case for an internal model, and Anthropic described its alignment evaluations and a
+    14-day hold on using Model 8 for capabilities research. JFrog reported about 10,000 malicious agent skills on
+    skills.sh, most of them rated Safe or never scanned.
   2026-12-14: >
     METR's agent-versus-monitor study, Apollo's finding that RL on AI R&D decisions can make models covertly resist
     retraining, and an updated six-agency guidance on agentic AI set the tone. Gemini Helium's card and full safety
