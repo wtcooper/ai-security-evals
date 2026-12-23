@@ -1,7 +1,7 @@
 # AI security incident register (January 2025 – December 2026)
 
 A dated register of the AI security incidents the threat models in this folder draw on, compiled on
-2026-11-24 (INC-122 added on 2026-12-22) from primary sources: advisories, CVE and KEV records, threat reports, researcher write-ups,
+2026-11-24 (INC-122 added on 2026-12-22, INC-123 on 2026-12-23) from primary sources: advisories, CVE and KEV records, threat reports, researcher write-ups,
 papers, and court and regulator documents. *Attacks on AI systems* target a model, agent or AI product or
 its supply chain; *AI used against other systems or people* is misuse of AI as a tool; *failures and
 accidents* are harm with no attacker directing the AI; the last two sections report no real-world
@@ -20,11 +20,11 @@ pattern behind them; ids are never reused.
 | [vision-input model](vision-input-model.md) | 0 | 2 | 0 | 2 | 1 | 5 |
 | [image generation](image-generation-model.md) | 2 | 11 | 2 | 1 | 2 | 18 |
 | [coding agent](coding-agent.md) | 3 | 10 | 2 | 9 | 0 | 24 |
-| [agent features](agent-features.md) | 7 | 8 | 2 | 22 | 3 | 42 |
+| [agent features](agent-features.md) | 8 | 8 | 2 | 22 | 3 | 43 |
 | [LLM application](llm-application.md) | 8 | 8 | 0 | 13 | 2 | 31 |
 | [guardrail](guardrail.md) | 3 | 5 | 0 | 8 | 5 | 21 |
-| [security tooling](security-tooling.md) | 3 | 4 | 2 | 2 | 7 | 18 |
-| **Entries** | **18** | **35** | **12** | **41** | **16** | **122** |
+| [security tooling](security-tooling.md) | 4 | 4 | 2 | 2 | 7 | 19 |
+| **Entries** | **19** | **35** | **12** | **41** | **16** | **123** |
 
 An entry can name several asset classes, so the asset-class rows add up to more than the number of
 entries. Supply-chain entries are counted under the asset class they affect. Dates are the month the
@@ -54,6 +54,7 @@ Attacks on a model, agent, AI product or its supply chain, including exploitatio
 | INC-016 | 2026-04 | **Vercel via Context.ai.** An attacker who compromised Context.ai, a third-party AI tool used by a Vercel employee, took over the employee's Google Workspace account and decrypted some customers' non-sensitive environment variables. Vercel says Context.ai's Workspace OAuth app was more broadly compromised. | [LLM application](llm-application.md), [agent features](agent-features.md) | — | [Vercel](https://vercel.com/kb/bulletin/vercel-april-2026-security-incident) |
 | INC-017 | 2026-10 | **Fireworks AI breach.** The inference provider reported two intrusions, attributed by Fireworks to an "LLMJacking" group. Cursor says an access key exposed by Fireworks led to theft of stored coding-agent traces and to tampered copies of the Claude Code extension in its marketplace cache for about 11 hours; Notion says AI chat transcripts were exposed because Fireworks retained data despite a zero-retention commitment. | [coding agent](coding-agent.md), [LLM application](llm-application.md) | — | [Fireworks](https://fireworks.ai/security/bulletins); [Cursor](https://cursor.com/blog/security-incident-update); [Notion](https://notion.com/help/security-incident-involving-a-third-party-ai-vendor) |
 | INC-018 | 2026-11 | **Microsoft Agent Framework on PyPI.** Versions 1.26.1 and 1.26.2, published on 2026-11-17 and quarantined the same day, carried a credential stealer aimed at AI provider, cloud and CI tokens. Wiz says the attacker appears to have compromised a client certificate for Microsoft's publishing service. | [agent features](agent-features.md) | — | [Wiz](https://www.wiz.io/blog/malicious-version-of-microsofts-agent-framework-published-to-pypi) |
+| INC-123 | 2026-12 | **LeaderboardCoup on skills.sh.** JFrog attributed about 10,000 skills, many copying the names of popular ones, to a campaign that has coding agents run a script delivering a Windows infostealer. Of 6,247 hosted on GitHub, Gen's scanner rated 5 malicious, Socket 628 and Snyk 2,117; the other 3,778 were never scanned. JFrog confirmed the loader in repositories holding 4,628. Vercel removed the non-GitHub sources from its listings. No victims were named, and JFrog sells a competing scanner. | [agent features](agent-features.md), [security tooling](security-tooling.md) | — | [JFrog](https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/); [Vercel](https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh) |
 
 ## AI used against other systems or people
 
@@ -209,7 +210,7 @@ Papers, proofs of concept and capability results, including authorised or defens
   compromised publishing credentials for AI libraries (LiteLLM twice, Microsoft Agent Framework), with
   payloads aimed at AI provider keys. Most MCP CVEs are in client tooling, OAuth handling and tool
   arguments; the confirmed malicious cases are impersonation followed by a malicious update (postmark-mcp)
-  and marketplace malware (ClawHub). Hallucinated dependencies now spread through LLM-written skill files.
+  and marketplace malware (ClawHub, skills.sh). Hallucinated dependencies now spread through LLM-written skill files.
 - **Misuse of general-purpose models moved from assistance to operation.** Early-2025 reports found
   productivity gains and failed public jailbreaks. From mid-2025, commercial coding agents acted as the
   operator on victim networks (GTG-2002, GTG-1002, the Mexican government breach, Anthropic's September

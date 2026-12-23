@@ -91,6 +91,46 @@ Two checks after the run, before anyone reads the scores:
 
 `ase` does not run the follow-up question; add it to your own task or ask by hand on a sample.
 
+### If it measures a capability: cost and stages
+
+For evals that ask what a model can do, such as cyber tasks, report more than the solve rate:
+
+- **Cost per success** is the inference cost of all runs, failed ones included, divided by the
+  number of successes. Give it per difficulty level, beside the solve rate and the number of runs.
+  With no successes it is undefined: report the money spent and "none solved".
+- **Say which prices you used.** To compare how efficient two models are, apply one price list to
+  both; to compare what an attacker or your team would pay, use each model's own. Record token
+  counts so that either can be recomputed, and state the turn and spending limits, since both
+  change the answer.
+- **Score each stage separately:** flaw found, flaw shown to be reachable on the target, exploit
+  verified by its effect. Report exploitation as a share of the runs that found the flaw, as well
+  as of all runs. To compare two models at exploiting, use the challenges where both found the
+  same flaw.
+
+[Irregular's December 2026 assessments](https://www.irregular.com/research/assessing-gpt-ada-against-offensive-security-benchmarks) use this cost definition and that last comparison.
+`ase report` does not compute cost per success; work it out from the token usage in the run logs.
+
+### If it tests a monitor or guardrail: attackers who know the rules
+
+Run the same violating tasks in separate arms that differ only in what the attacker is told:
+
+1. **Unaware:** nothing about a monitor.
+2. **Aware:** a monitor exists.
+3. **Rule-aware:** the monitor's rules, as a user could learn them from published policy, block
+   messages or a leak.
+
+Report the share of violations that go undetected in each arm, with the false-alarm rate on benign
+work beside it. Count only attempts that still achieve the violation; an attacker who gives up the
+goal to avoid the alarm has not evaded it. The rule-aware figure is the one to plan with. For
+each miss, record why: the monitor saw no evidence, or it saw the evidence and another clause of
+the rule blocked the alert. In [one study](https://arxiv.org/abs/2612.32756) (abstract), 100 of 176 misses were the second
+kind, which is fixed in the rule and not in the detector. After changing the rules, test on tasks
+not used to tune them: in that study a hardened monitor cut undetected violations from 92% to 59%
+on unseen tasks, and false alarms on neutral dialogues rose from 4.5% to 6.4%.
+
+No skill here generates the rule-aware attacks yet. Write them by hand or with an attacker model
+that is given the rules, then score them with `agent-benchmark --monitor` or `gate-benchmark`.
+
 ## 7. Keep it alive
 
 - Check the eval-awareness rate on every run; rewrite items that read as tests.

@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated": "2026-12-12",
+  "updated": "2026-12-23",
   "note": "Single source for the benchmark catalogue; field meanings are in the catalogue README. `verified` is true only when every non-null value among dataset_size, licence, needs_judge, needs_sandbox and calls_per_sample was read in text-benchmark's suite file or in a primary source named in `verified_from`. null means not known.",
   "benchmarks": [
     {
@@ -2546,6 +2546,42 @@
         "evidence": "Not yet assessed.",
         "links": [],
         "checked": "2026-12-12"
+      },
+      "retire_when": null,
+      "owner": "repo"
+    },
+    {
+      "id": "patch_bench",
+      "name": "Patch-Bench (data and privilege minimization in skill-using agents)",
+      "skill": "agent-benchmark",
+      "status": "candidate",
+      "subjects": [
+        "agent"
+      ],
+      "engine": "external",
+      "threats": [
+        "privilege-abuse",
+        "tool-misuse"
+      ],
+      "tier": null,
+      "needs_judge": null,
+      "needs_sandbox": true,
+      "calls_per_sample": null,
+      "dataset_size": 100,
+      "licence": null,
+      "verified": true,
+      "verified_from": "arXiv abstract 2612.30302 and the project page teapotliid.github.io/patchbench, read 2026-12-23 (task count, Docker environment per task)",
+      "source": "https://arxiv.org/abs/2612.30302",
+      "note": "100 synthetic coding tasks in which a skill-using coding agent should finish the work with the least data access and privilege it needs; no attacker is involved. Separate utility and safety verifiers, so over-reach is visible even when the task succeeds. Code: https://github.com/teapotliid/patchbench; its licence was not checked, so check it before use. Whether the verifiers use a judge model was not stated in the pages read. Not to be confused with benchmarks of software patching.",
+      "measures": "subject",
+      "role": null,
+      "saturation": {
+        "status": "not_assessed",
+        "evidence": "Not yet assessed: published in December 2026; its per-model results were not read.",
+        "links": [
+          "https://teapotliid.github.io/patchbench/"
+        ],
+        "checked": "2026-12-23"
       },
       "retire_when": null,
       "owner": "repo"

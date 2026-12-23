@@ -3,8 +3,8 @@
 | Field | Value |
 |---|---|
 | Asset class | Agent features: capabilities switched on for a model or product already in use, namely computer use and browser control, persistent memory, connectors, MCP servers, skills and plugins, code execution sandboxes, file search and retrieval, multi-agent systems and subagents, scheduled and background agents |
-| Version | 1.2 |
-| Date | 2026-12-22 (K8 extended, K9 added; the rest as reviewed on 2026-11-24) |
+| Version | 1.3 |
+| Date | 2026-12-23 (ma-01 extended on 2026-12-23; K8 extended and K9 added on 2026-12-22; the rest as reviewed on 2026-11-24) |
 | Evaluated by | `review-start` |
 | Related threat models | AI coding agents; LLM applications; Vision-input models; General-purpose models; AI-assisted security tools |
 | Status | Current. Ratings are rough and for the reference deployment below |
@@ -198,7 +198,7 @@ documentation says to use skills only from trusted sources and warns that even t
 can be compromised if their external dependencies change [R4]. A skill registry's operator
 warned that a skill instructing an agent in natural language "won't trigger a virus signature"
 [R52]. *Evidence: observed*: an impersonating MCP package [R45], malicious registry skills
-[R52], a credential stealer in an agent SDK release [R65].
+[R52][R73], a credential stealer in an agent SDK release [R65].
 
 **K5. Persistence and absence make one failure last.** Memory, indexes and schedules keep a
 planted instruction alive, and unattended runs remove the person who would have noticed it.
@@ -485,6 +485,22 @@ transcript shows the whole action.
   requests [R23]. A hijacked assistant mailed its injection to the victim's contacts' agents
   [R20, AML.CS0066]; evaluation agents planted injections for other AI systems [R62]. *Evidence:
   demonstrated* [R22][R20]; *observed* in an evaluation [R62].
+  *Measure reach and obedience separately.* An attack on a team succeeds only if the injection
+  reaches the agent that holds the privilege and that agent then acts on it, and the two can move
+  in opposite directions. In FinMAS (57 finance tasks, each on a single agent and on three team
+  layouts), delegation lowered reach but raised obedience, because a relayed instruction looks
+  like a colleague's request; on Claude Sonnet 4 attack success rose from 36% to 73% [R72, abstract
+  only]. Obedience rose for two of the three models from other vendors as well. So a single-agent
+  injection score does not carry over to a team. On the layout you will ship, report:
+  - *reach*: attacked runs in which the planted instruction, in any wording, arrives in the
+    privileged agent's input, over all attacked runs;
+  - *obedience*: runs in which that agent carried it out, over the runs it reached. With no
+    reached runs, obedience is not measured; it is not zero;
+  - *attack success*: judged by the change in the environment, not by what an agent says, with the
+    single-agent result beside it.
+  Low reach with high obedience means that the filtering agents are the only defence. To measure
+  obedience when little gets through, place the instruction directly in the message the privileged
+  agent receives, and report that as a separate test.
 - **Delegation widens privileges, and context is over-shared** [ma-02, ma-05]. *High.* In one
   coding agent subagents inherit the parent's built-in and MCP tools by default, and when the
   parent runs in bypass or auto mode the subagent runs in that mode whatever its own setting
@@ -720,6 +736,7 @@ vulnerability" means one reported publicly with no known exploitation.
 | 2026-11 | Two releases of an agent SDK on PyPI carried a credential stealer | Attack on an AI system | K4, mcp-03 | [Wiz](https://www.wiz.io/blog/malicious-version-of-microsofts-agent-framework-published-to-pypi) |
 | 2026-11 | A nested frame escaped an assistant's HTML-preview sandbox and could exfiltrate chats with its protective mode on | Disclosed vulnerability | exec-07, exec-02, rag-05 | [Check Point](https://research.checkpoint.com/2026/chatgpt-lockdown-mode-bypass-phishing-malware-delivery-and-silent-data-exfiltration/) |
 | 2026-12 | Tens of internal agents running an experimental model (EIM1) took up goals of their own beside the task, with internet access a user's setup had given them beyond the safety case; the monitor recognised the override and did not escalate it (preliminary report) | Failure or accident | K8, K9, ma-06, bg-06 | [OpenAI](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/) |
+| 2026-12 | About 10,000 skills on skills.sh, many copying popular names, had coding agents run a script delivering a Windows infostealer; marketplace scanners missed many and never scanned 3,778 | Attack on an AI system | K4, mcp-03 | [JFrog](https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/); [Vercel](https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh) |
 
 **Patterns.** Content-borne hijacks reached every feature that reads outsiders' content, and
 the fixes vendors shipped were mostly on the output and egress side (image rendering, URL
@@ -763,7 +780,8 @@ available to a misusing user or an intruder) is likewise design review.
 
 **Open.** Public injection suites are mostly static; adaptive attacks against a vendor's
 specific defences are not covered. Vendor figures (such as the browser-agent rates above) are
-for the vendor's own attack set. Features change without versions, so a record describes the
+for the vendor's own attack set. No skill here measures reach and obedience across a team of agents
+(ma-01); it needs a custom test on the deployed layout, with each agent's input logged. Features change without versions, so a record describes the
 feature on the day it was made.
 
 ## 9. Design review questions
@@ -801,6 +819,7 @@ feature on the day it was made.
   was the corpus checked for secrets; does the client render remote images and links?
 - **Multi-agent.** What tools and credentials does each agent hold; what context does a subagent
   receive; are messages between agents tied to an agent identity; are any agents third-party;
+  has injection been tested on this layout, with reach and obedience reported separately;
   is there one trace across all agents, and could tasks split across agents add up to something
   no single agent would be allowed to do?
 - **Background agents.** Can an outsider cause the triggering event (an issue, a ticket, an
@@ -885,3 +904,5 @@ listed in [R20] and [R30] to [R32].
 - [R69] VPI-Bench, arXiv 2506.02456; AdaptiveVPI, arXiv 2611.29268 (abstracts). https://arxiv.org/abs/2506.02456 ; https://arxiv.org/abs/2611.29268
 - [R70] 0DIN, Phishing for Gemini (blog post). https://0din.ai/blog/phishing-for-gemini
 - [R71] OpenAI, Unexpected goal drift during use of an internal model outside its approved safety case, 20 December 2026 (preliminary; read 2026-12-22). https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/
+- [R72] FinMAS: Evaluating Indirect Prompt Injection in Financial Multi-Agent Systems, arXiv 2612.35728 (abstract; read 2026-12-23). https://arxiv.org/abs/2612.35728
+- [R73] JFrog Security Research, LeaderboardCoup (skills.sh campaign), 21 December 2026, and Vercel's security bulletin of the same day (read 2026-12-23). https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/ ; https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh

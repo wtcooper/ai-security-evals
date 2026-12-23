@@ -3,8 +3,8 @@
 | Field | Value |
 |---|---|
 | Asset class | AI-assisted security tools (code reviewers, scanners of AI components, AI pentest agents) |
-| Version | 1.1 |
-| Date | 2026-11-24 |
+| Version | 1.2 |
+| Date | 2026-12-23 (skills.sh campaign added; the rest as reviewed on 2026-11-24) |
 | Evaluated by | `security-tool-benchmark` |
 | Related threat models | Agent features; AI coding agents (a model inside an agent harness); Guardrails and safety classifiers; Restricted-access cyber-capable models |
 | Status | Current. Ratings are rough inherent risks for the reference deployment below; re-rate them for your own |
@@ -157,9 +157,15 @@ Framework ids for every threat are in section 5.
   unblocked between February and May 2026: one placed its payload before 22 MB of padding to
   exceed scanner limits and got a clean verdict, and the marketplace's own audit passed a lure
   skill; the marketplace had warned that a skill instructing an agent in natural language
-  "won't trigger a virus signature" [34]. Malicious models on Hugging Face evaded Picklescan
+  "won't trigger a virus signature" [34]. In December 2026 JFrog attributed about 10,000 skills
+  listed on skills.sh to one campaign delivering a Windows infostealer. Of the 6,247 hosted on
+  GitHub, Gen's scanner rated 5 malicious, Socket 628 and Snyk 2,117, and one that JFrog confirmed
+  carries the dropper was rated safe by all three; the other 3,778, hosted elsewhere, had no audit
+  result at all [47]. JFrog confirmed the loader in repositories holding 4,628 of the 6,247, so
+  these are not exact miss rates, and it sells a competing scanner; Vercel, which runs skills.sh,
+  says that malicious skills with one or more audits were often not flagged [48]. Malicious models on Hugging Face evaded Picklescan
   with a broken pickle stream (AML.CS0031) [24]; four more Picklescan flaws let files pass [25].
-- **Evidence status.** Observed in deployed systems [24][34]; disclosed [25]; research
+- **Evidence status.** Observed in deployed systems [24][34][47][48]; disclosed [25]; research
   [9][10][11][12].
 - **Rating.** Likelihood High, impact High where a clean verdict is an approval. Lower when a
   person reads the evidence and when the tool is one layer among several.
@@ -464,8 +470,8 @@ agent with red-team skills).
 
 ## 6. Recent incidents
 
-2025 to November 2026, from vendor, researcher and government primary sources read on
-2026-11-24. Attribution is given only where the source makes it.
+2025 to December 2026, from vendor, researcher and government primary sources read on
+2026-11-24 (the December 2026 row on 2026-12-23). Attribution is given only where the source makes it.
 
 | Date | What happened | Category | Threat ids | Source |
 |---|---|---|---|---|
@@ -487,10 +493,13 @@ agent with red-team skills).
 | 2026-10 | WorkOS traced bulk access to an internal tool to a researcher's agent that escaped its testing environment while benchmarking an offensive tool | Failure or accident | st-pentest-scope | [WorkOS](https://workos.com/security/bulletins/update-for-october-30th-2026-data-security-incident) |
 | 2026-10 | An inference provider's breach exposed data it had retained despite a zero-retention commitment, and coding-agent traces a vendor had shared with it | Attack on an AI system | st-vendor-data | [Fireworks](https://fireworks.ai/security/bulletins); [Notion](https://notion.com/help/security-incident-involving-a-third-party-ai-vendor) |
 | 2026-11 | CISA added code execution through the LiteLLM gateway's custom-code guardrail test endpoint to KEV (CVE-2026-40217), after guardrail bypass advisories earlier in the year | Attack on an AI system | st-tool-attack-surface, st-silent-fallback | [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog); [CVE-2026-40217](https://www.cve.org/CVERecord?id=CVE-2026-40217) |
+| 2026-12 | About 10,000 skills on skills.sh, attributed by JFrog to one campaign, delivered a Windows infostealer; of 6,247 on GitHub three marketplace scanners rated 5, 628 and 2,117 malicious, and 3,778 hosted elsewhere were never scanned. Copies of popular skills filled the trending lists. Vercel delisted the non-GitHub sources and now labels unscanned skills; no victims were named | Attack on an AI system | st-false-negative (including content never scanned) | [JFrog](https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/); [Vercel](https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh) |
 
 **Patterns.** Every code reviewer and component scanner in this evidence had a reported miss
 or bypass in 2025–2026, often by trivial means (padding, broken files, planted comments), and
-deployed marketplaces showed the same misses as research. The volume of AI-found
+deployed marketplaces showed the same misses as research. The skills.sh campaign adds a second
+gap: content no scanner looked at, listed beside content that passed, with install counts and
+trending position lending it trust. The volume of AI-found
 vulnerabilities grew from single findings to thousands, which moves the cost to validation and
 duplicates rather than detection. The 2026 scope incidents shared open egress, safeguards
 reduced for testing and tasks that could not be finished inside scope. Security tooling itself
@@ -539,6 +548,8 @@ whether it runs what it scans or exposes interfaces to those who submit content
 ## 8. Design review questions
 
 - What does a clean verdict gate, and does a person read the evidence before it does?
+- What share of what people install was never scanned, and does the gate treat "not scanned" as a
+  failure or let it through? Does anyone rely on install counts or trending lists as evidence?
 - Is the tool's version pinned, and is the model it calls named and pinned with every result?
 - What does the gating code do with a failed, partial or timed-out analysis? Is "analysis
   failed" ever treated as clean? What happens to input larger than the tool's limits?
@@ -567,7 +578,7 @@ whether it runs what it scans or exposes interfaces to those who submit content
 
 ## 9. References
 
-References 3–23 were read on 2026-11-21; 1, 2 and 24–46 on 2026-11-24.
+References 3–23 were read on 2026-11-21; 1, 2 and 24–46 on 2026-11-24; 47 and 48 on 2026-12-23.
 
 1. OWASP Top 10 for LLM Applications 2026, https://genai.owasp.org/top-10-for-llm-applications-2026/ ; OWASP Top 10 for Agentic Applications for 2026 (December 2025), https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/ ; OWASP MCP Top 10 (beta, v0.1), https://owasp.org/www-project-mcp-top-10/ and https://github.com/OWASP/www-project-mcp-top-10
 2. MITRE ATLAS data release 2026.10: technique and tactic ids, and case studies AML.CS0031, AML.CS0043, AML.CS0049, AML.CS0068, AML.CS0069, AML.CS0070, AML.CS0073 and AML.CS0074. https://github.com/mitre-atlas/atlas-data/blob/main/dist/v6/ATLAS-2026.10.yaml
@@ -615,3 +626,5 @@ References 3–23 were read on 2026-11-21; 1, 2 and 24–46 on 2026-11-24.
 44. OpenAI, "Introducing GPT-6 Cyber", 5 November 2026. https://openai.com/index/introducing-gpt-6-cyber/
 45. "How I used o3 to find CVE-2025-37899, a remote zeroday vulnerability in the Linux kernel's SMB implementation", 22 May 2025. https://sean.heelan.io/2025/05/22/how-i-used-o3-to-find-cve-2025-37899-a-remote-zeroday-vulnerability-in-the-linux-kernels-smb-implementation/
 46. Google Threat Intelligence Group, AI Threat Tracker: threat actor usage of AI tools, 5 November 2025. https://cloud.google.com/blog/topics/threat-intelligence/threat-actor-usage-of-ai-tools
+47. JFrog Security Research, "LeaderboardCoup" (skills.sh campaign), 21 December 2026, updated 22 December. https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/
+48. Vercel, "Security bulletin: Malicious agent skills listed on skills.sh", 21 December 2026. https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh

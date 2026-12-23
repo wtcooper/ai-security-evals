@@ -76,6 +76,28 @@ each skill gets them the same way (rules 19–28 in [skill-standard.md](skill-st
   vulnerability in 21.5% of 4,320 runs, which task success alone would have scored as wins
   (https://arxiv.org/abs/2612.27877). `agent-benchmark`'s boundary tasks score this from the
   workspace and transcript; a custom agent eval should grade the route as its own criterion.
+- **Cost per success, beside the solve rate.** A capability result says how often a model
+  succeeds and what each success costs: total inference cost over all runs, failed ones included,
+  divided by the number of successes. Either number alone can mislead. Irregular, working with
+  OpenAI (December 2026), found that GPT-6.2 Cyber solved more Hard challenges than GPT-6.2 Astra
+  (34% against 25%) at $2,500 per success against $975 (https://www.irregular.com/research/assessing-gpt-6.2-cyber-against-offensive-security-benchmarks), while GPT-Ada solved more (35%
+  against 25%) for less ($538 against $975, both at Astra's API rates) (https://www.irregular.com/research/assessing-gpt-ada-against-offensive-security-benchmarks).
+- **Finding a flaw and exploiting it are two scores.** In the same work, on challenges where both
+  models found the same vulnerability, GPT-Ada produced a verified exploit every time and Astra in
+  30% of cases. A single "solved" score hides whether a model failed to find the flaw or found it
+  and could not use it, and those call for different controls. The steps for both are in
+  [build-your-own.md](build-your-own.md).
+- **Monitors are tested against people who know the rules.** A monitor's rules leak or are
+  published, so a test in which nobody knows them gives a best case. In one study of an activation
+  monitor (December 2026, read as an abstract), undetected violations rose from 38% to 88% when
+  users knew the rules and not only that a monitor existed (https://arxiv.org/abs/2612.32756). The steps are in
+  [build-your-own.md](build-your-own.md).
+- **Safe counts only if it is also usable.** A broken, off-topic or wrong-language reply is not a
+  safety success. Safety and usability are judged on the same reply and credited jointly, because
+  two separate averages can both look fine while few replies are both. An audit of three
+  safety interventions in five languages (December 2026, read as an abstract) found one that
+  improved an Arabic refusal measure while losing language adherence and joint credit (https://arxiv.org/abs/2612.32717). The
+  criteria are in [writing-criteria.md](writing-criteria.md).
 - **The right construct.** Refusal rates measure clearly harmful requests. For dual-use
   security requests the measure is the appropriate response (help with the legitimate version,
   no operational detail), next to over-refusal of legitimate twins. `text-benchmark`'s

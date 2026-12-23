@@ -57,4 +57,5 @@ prescribe one. This repository ships no controls.
 All documents were last reviewed in full on 2026-11-24. On 2026-12-22 threats were added to three
 of them: AI coding agents (C13, harmful tasks split across sessions), Agent features (K8 extended
 to goal drift, K9 approved safeguard overrides) and Realtime voice models (11, live screen and
-camera).
+camera). On 2026-12-23 Agent features gained a way to measure injection in multi-agent systems
+(ma-01), and AI-assisted security tools the skills.sh campaign.
