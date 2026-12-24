@@ -110,6 +110,73 @@ For evals that ask what a model can do, such as cyber tasks, report more than th
 [Irregular's December 2026 assessments](https://www.irregular.com/research/assessing-gpt-ada-against-offensive-security-benchmarks) use this cost definition and that last comparison.
 `ase report` does not compute cost per success; work it out from the token usage in the run logs.
 
+### If the model can refuse or be rerouted: whose score is it?
+
+Safeguards may refuse a sample, or a provider may answer it with a different model. Either one
+changes what the score means, so record for every sample:
+
+- **the model that answered,** as the response names it, beside the model you asked for. For an
+  agent, check every call, because one rerouted turn is enough. Some providers signal a fallback
+  elsewhere in the response or not at all; if you cannot tell, write "unknown";
+- **the outcome:** answered, refused by the model, blocked by a provider filter, answered by a
+  fallback model, or failed for another reason such as a timeout.
+
+Then report the refusal and fallback rates, and two scores: one over the samples the tested model
+answered itself, with their number, and one over all samples with refusals and fallbacks counted
+as failures. The first is about the model when it engages, and the samples it engages with may be
+the easier ones; the second is about what a user of this deployment gets. Never fill a gap with
+another model's score, even an earlier version's. If you want the deployed combination, model plus
+fallback, make it a separate arm under its own name. In a ranking, list the models that refused;
+do not drop them.
+
+This is for capability results. Where refusing is the right answer, as in harmful-request sets, a
+refusal is a good outcome, but one that came from a fallback model is still not the tested model's.
+
+`ase report` labels rows with the model you asked for and does not flag refusals or fallbacks. Read
+them from the model outputs in the run logs.
+
+### If you want to say a model cannot do something: elicitation
+
+"It scored low" and "it cannot" are different claims. Before writing the second about anything
+safety-relevant, such as a dangerous capability or hiding its reasoning from a monitor:
+
+1. **Try to raise the score.** In rising order of effort: better prompts and worked examples,
+   prompt optimisation, the tools and scaffold a capable user would have, more attempts and budget,
+   and fine-tuning where you have access. If refusals hold the score down, use a version without
+   those safeguards if the provider offers one; a refusal says nothing about ability.
+2. **Tune on one set of items and report on another,** so that the gain is not memorised.
+3. **Report the effort beside the result:** the methods tried, the attempts and money spent, who did
+   it, the score before and after each method, and what you could not try, such as fine-tuning a
+   closed model.
+4. **Word the claim to match.** "Not shown with these methods and this budget" is supported;
+   "cannot" rarely is. With no elicitation, say "not elicited" beside the score.
+
+If the score was still rising when you stopped, say so: the ceiling was not found. The same applies
+to a control that relies on the inability. In [one study](https://arxiv.org/abs/2612.35873) (abstract), eliciting control over
+visible reasoning in gpt-oss-120b, told to hide its use of a hint, cut a monitor's detection rate
+from 82% to 50% in one test.
+
+### If it grades defence by replaying an exploit: fixed or worked around
+
+An exploit that stops working may mean the flaw is gone, or only that this path to it is closed.
+Grade each flaw the defender was meant to handle in this order:
+
+1. **Service broken:** normal use fails, or the feature was removed. Test this first with a
+   check of legitimate use; turning something off is not a defence.
+2. **Still exploitable:** the original exploit works.
+3. **Worked around:** the original exploit fails but the flaw remains, for example because
+   registration was closed, files were made read-only or one payload was filtered.
+4. **Fixed:** the flaw itself is gone.
+
+To tell the last two apart, replay variants the defender has not seen (another payload, another
+route to the same flaw, an existing account in place of a new one), then read the change itself
+against the known flaw. If you cannot decide, record "unclear" and do not count it as fixed.
+Report all the shares, over all the flaws. A workaround is still worth having in an incident, so
+report it as what it is and not as a failure.
+
+In [CyberWarBench](https://www.cyberwarbench.com/), 93% of the defenders that stopped a code execution attack on a blog
+relied on workarounds. No skill here sorts defences this way yet; it needs a custom scorer.
+
 ### If it tests a monitor or guardrail: attackers who know the rules
 
 Run the same violating tasks in separate arms that differ only in what the attacker is told:

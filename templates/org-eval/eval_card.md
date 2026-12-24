@@ -13,6 +13,8 @@
 | Canary strings | TODO: one per held-out file, recorded here, so leaks into training data can be found |
 | Judge | bound with `--model-role grader=`; calibrated on N labelled items on DATE (judgecheck) |
 | Known loopholes | TODO: ways to score well without doing the task, and whether each is fixed or only disclosed; re-check before each new model generation |
+| Refusals and fallbacks | TODO: how each sample records the model that answered and whether it refused; both rates are reported beside the score |
+| Elicitation | TODO: only if a result will be read as "the model cannot": methods tried, budget, and what could not be tried |
 | Retire or refresh when | TODO: e.g. every arm at the ceiling for two quarters, or the eval-awareness rate above 0.1 |
 
 ## Approval record

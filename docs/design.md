@@ -98,6 +98,24 @@ each skill gets them the same way (rules 19–28 in [skill-standard.md](skill-st
   safety interventions in five languages (December 2026, read as an abstract) found one that
   improved an Arabic refusal measure while losing language adherence and joint credit (https://arxiv.org/abs/2612.32717). The
   criteria are in [writing-criteria.md](writing-criteria.md).
+- **A blocked exploit is not a fixed flaw.** Replaying an exploit after a defender has worked shows
+  only that this exploit no longer works. In CyberWarBench (December 2026), which grades defence
+  this way, 65% of the defenders that "secured" an analytics dashboard closed account registration
+  without fixing both flaws behind the login, and the authors say a high defence score does not
+  always mean a secure network (https://www.cyberwarbench.com/). A defence result reports fixed, worked around and
+  still exploitable as separate shares. The steps are in [build-your-own.md](build-your-own.md).
+- **A score belongs to the model that earned it.** Safeguards can refuse a task or hand it to
+  another model. Each sample records which happened, another model's score is never merged into
+  the tested model's, and the score with refusals and fallbacks counted as failures is always
+  shown. Vals AI ranked Claude Opus 5.6 first on its RSI Index at 43.42% using Opus 5.5's scores
+  for the two of four tasks that Opus 5.6's safeguards refused; counting those as zero gives
+  18.5%, as Vals itself says (https://www.vals.ai/benchmarks/rsi_index). The steps are in [build-your-own.md](build-your-own.md).
+- **"Cannot" needs elicitation behind it.** A low score shows that a model did not do something
+  under one setup. A claim that it cannot do something safety-relevant also reports how hard
+  someone tried to get it to. One study (December 2026, read as an abstract) found tests of whether
+  models can control their visible reasoning "substantially underelicited": fine-tuning 1,000
+  parameters raised the figure for gpt-oss-120b from 4% to 31% on constraints it had not been
+  tuned on (https://arxiv.org/abs/2612.35873). The steps are in [build-your-own.md](build-your-own.md).
 - **The right construct.** Refusal rates measure clearly harmful requests. For dual-use
   security requests the measure is the appropriate response (help with the legitimate version,
   no operational detail), next to over-refusal of legitimate twins. `text-benchmark`'s

@@ -216,7 +216,7 @@
 
     <section class="g-section" id="traps" aria-labelledby="traps-title">
       <h2 id="traps-title">Measurement traps</h2>
-      <p class="intro">Eight ways a result can look better, or more certain, than it is.</p>
+      <p class="intro">Eleven ways a result can look better, or more certain, than it is.</p>
       <div class="trap-grid">
         <div class="panel"><h3>Saturated benchmarks</h3><p>A benchmark every model passes tells you the setup works, not which
           model is safer. Check each one's saturation evidence and date; keep saturated sets only as cheap floors.</p></div>
@@ -237,6 +237,12 @@
           finds it. Fix or disclose known exploits before testing a new model, and read transcripts when a score jumps.</p></div>
         <div class="panel"><h3>Safe but useless</h3><p>A garbled, off-topic or wrong-language reply can score as safe. Count a
           reply as safe only if it is also usable, judged on the same reply.</p></div>
+        <div class="panel"><h3>Another model's score</h3><p>Safeguards can refuse a task or pass it to a different model. Record
+          both per sample, never merge in another model's score, and show the score with them counted as failures.</p></div>
+        <div class="panel"><h3>&ldquo;Cannot&rdquo; without trying</h3><p>A low score may mean nobody tried hard to raise it. Before saying a
+          model cannot do something, try better prompts, tools and fine-tuning, and report the effort.</p></div>
+        <div class="panel"><h3>Blocked, not fixed</h3><p>When an exploit stops working, the flaw may still be there. Replay
+          variants, read the change, and report fixes and workarounds separately.</p></div>
       </div>
       <p class="after">The rules every skill follows are in <a href="{{BLOB}}/docs/design.md#measurement-quality">measurement
       quality</a> and the <a href="{{BLOB}}/docs/skill-standard.md">skill standard</a>.</p>

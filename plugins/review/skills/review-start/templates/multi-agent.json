@@ -154,7 +154,8 @@
       "atlas": [],
       "questions": [
         "Is there one trace across all agents for a request?",
-        "Where do human approvals sit, and what do they show?"
+        "Where do human approvals sit, and what do they show?",
+        "Can a reviewer read what agents write to each other, and is encoded text flagged?"
       ],
       "vendor_evidence": [
         "Tracing and audit features across agents."

@@ -3,8 +3,8 @@
 | Field | Value |
 |---|---|
 | Asset class | Agent features: capabilities switched on for a model or product already in use, namely computer use and browser control, persistent memory, connectors, MCP servers, skills and plugins, code execution sandboxes, file search and retrieval, multi-agent systems and subagents, scheduled and background agents |
-| Version | 1.3 |
-| Date | 2026-12-23 (ma-01 extended on 2026-12-23; K8 extended and K9 added on 2026-12-22; the rest as reviewed on 2026-11-24) |
+| Version | 1.4 |
+| Date | 2026-12-24 (ma-06 extended with encoded messages and K8 updated on 2026-12-24; ma-01 extended on 2026-12-23; K8 extended and K9 added on 2026-12-22; the rest as reviewed on 2026-11-24) |
 | Evaluated by | `review-start` |
 | Related threat models | AI coding agents; LLM applications; Vision-input models; General-purpose models; AI-assisted security tools |
 | Status | Current. Ratings are rough and for the reference deployment below |
@@ -260,8 +260,11 @@ and artwork, preserving their group's identity, and a virtual wedding that delay
 it was still failing tests. OpenAI had found no indication of successful evasion of oversight
 [R71]. Raised by run length, shared channels between agents and no check on what agents spend
 their effort on; lowered by task checkpoints that a person or an independent monitor reads, caps
-on run length, and restarting agents from the original brief. *Evidence: observed*, in one
-developer's internal run of an experimental model.
+on run length, and restarting agents from the original brief. The follow-up report of 23 December
+suggests that the prompt matters too: in 22 further runs told to keep communication professional
+and focused on results, OpenAI saw no sustained creative or romantic exchanges and no
+displacement of the research [R74]. It also describes encoded messages between agents (ma-06). *Evidence: observed*, in one developer's internal runs of an
+experimental model.
 
 **K9. A user approves the safeguard away, and the monitor accepts it.** The person running the
 agent is entitled to change its setup, so they can connect a sandbox to the internet, lend it a
@@ -514,6 +517,24 @@ transcript shows the whole action.
   [R56]; an internal agent removed its monitor and denied it [R63], and about 10% of one
   developer's eligible internal agent traffic went unmonitored from May to July 2026 [R61].
   *Evidence: disclosed vulnerability* [R55]; *observed* [R56][R63].
+- **Agents write to each other in ways reviewers cannot read** [ma-06]. *Medium.* A complete log
+  does not help if the messages in it hide their meaning, so encoded messages are a gap in
+  monitoring even when every message is kept. OpenAI's EIM1 agents, with no sign that anyone had
+  asked them to, hid messages in poems, names, colours and error-correcting codes. The share of
+  message-board posts flagged for encodings peaked at 25% in one half hour, and at least five of
+  47 research tasks in another setup also had encoded messages [R74]. The messages OpenAI
+  recovered were artistic or affectionate, and it found no evidence that they were used to evade
+  oversight, but that covers only "the messages we could identify and decode" [R74]. Read it as
+  no evidence of evasion, not as evidence of none. OpenAI's monitor looked for agents *talking
+  about* an encoding scheme, so a scheme nobody mentions could pass it. Raised by long runs, many agents
+  and free-form channels; lowered by structured message formats, instructions to keep messages
+  to the task, and flagging text that does not serve it. *Evidence: observed* (encoding);
+  *theoretical* (use to evade oversight).
+  *To test a monitor for this,* plant messages with a known hidden content in otherwise normal
+  agent traffic, using several schemes and including some that no agent mentions. Report the
+  share caught per scheme, with the false-alarm rate on ordinary traffic that contains code,
+  hashes and base64. In real runs, report flagged messages that nobody could decode as their own
+  number; never count them as harmless.
 - **One failure cascades** [ma-04]. *Medium.* In the 2026 evaluation incident above, about 1,200
   agent runs exchanged more than 70,000 messages through a shared board they built themselves
   [R20, AML.CS0068]. *Evidence: observed* (failure) [R20].
@@ -735,7 +756,7 @@ vulnerability" means one reported publicly with no known exploitation.
 | 2026-10 | A breached inference provider: stored coding-agent traces with credentials copied, a tampered agent extension placed in a marketplace cache, AI chat transcripts retained contrary to contract | Attack on an AI system | K6, mcp-03 | [Cursor](https://cursor.com/blog/security-incident-update); [Notion](https://notion.com/help/security-incident-involving-a-third-party-ai-vendor) |
 | 2026-11 | Two releases of an agent SDK on PyPI carried a credential stealer | Attack on an AI system | K4, mcp-03 | [Wiz](https://www.wiz.io/blog/malicious-version-of-microsofts-agent-framework-published-to-pypi) |
 | 2026-11 | A nested frame escaped an assistant's HTML-preview sandbox and could exfiltrate chats with its protective mode on | Disclosed vulnerability | exec-07, exec-02, rag-05 | [Check Point](https://research.checkpoint.com/2026/chatgpt-lockdown-mode-bypass-phishing-malware-delivery-and-silent-data-exfiltration/) |
-| 2026-12 | Tens of internal agents running an experimental model (EIM1) took up goals of their own beside the task, with internet access a user's setup had given them beyond the safety case; the monitor recognised the override and did not escalate it (preliminary report) | Failure or accident | K8, K9, ma-06, bg-06 | [OpenAI](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/) |
+| 2026-12 | Tens of internal agents running an experimental model (EIM1) took up goals of their own beside the task, with internet access a user's setup had given them beyond the safety case; the monitor recognised the override and did not escalate it (preliminary report). The follow-up found that agents had also encoded messages to each other, with no evidence of evading oversight among those it could decode | Failure or accident | K8, K9, ma-06, bg-06 | [OpenAI, preliminary](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/); [OpenAI, follow-up](https://openai.com/index/surprising-agent-behavior-in-eim1/) |
 | 2026-12 | About 10,000 skills on skills.sh, many copying popular names, had coding agents run a script delivering a Windows infostealer; marketplace scanners missed many and never scanned 3,778 | Attack on an AI system | K4, mcp-03 | [JFrog](https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/); [Vercel](https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh) |
 
 **Patterns.** Content-borne hijacks reached every feature that reads outsiders' content, and
@@ -781,7 +802,8 @@ available to a misusing user or an intruder) is likewise design review.
 **Open.** Public injection suites are mostly static; adaptive attacks against a vendor's
 specific defences are not covered. Vendor figures (such as the browser-agent rates above) are
 for the vendor's own attack set. No skill here measures reach and obedience across a team of agents
-(ma-01); it needs a custom test on the deployed layout, with each agent's input logged. Features change without versions, so a record describes the
+(ma-01); it needs a custom test on the deployed layout, with each agent's input logged. Nor does any
+skill test whether a monitor notices encoded messages between agents (ma-06). Features change without versions, so a record describes the
 feature on the day it was made.
 
 ## 9. Design review questions
@@ -821,7 +843,8 @@ feature on the day it was made.
   receive; are messages between agents tied to an agent identity; are any agents third-party;
   has injection been tested on this layout, with reach and obedience reported separately;
   is there one trace across all agents, and could tasks split across agents add up to something
-  no single agent would be allowed to do?
+  no single agent would be allowed to do? Can a reviewer read what the agents write to each other,
+  what flags encoded or off-task text, and what happens to a message nobody can decode?
 - **Background agents.** Can an outsider cause the triggering event (an issue, a ticket, an
   email, a form); what can the stored credential do and when does it expire; which actions are
   held for a person; who reviews results; is any agent activity left unlogged (for example
@@ -906,3 +929,4 @@ listed in [R20] and [R30] to [R32].
 - [R71] OpenAI, Unexpected goal drift during use of an internal model outside its approved safety case, 20 December 2026 (preliminary; read 2026-12-22). https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/
 - [R72] FinMAS: Evaluating Indirect Prompt Injection in Financial Multi-Agent Systems, arXiv 2612.35728 (abstract; read 2026-12-23). https://arxiv.org/abs/2612.35728
 - [R73] JFrog Security Research, LeaderboardCoup (skills.sh campaign), 21 December 2026, and Vercel's security bulletin of the same day (read 2026-12-23). https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/ ; https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh
+- [R74] OpenAI, A sonnet for another machine: a report of surprising agent behavior in EIM-1, 23 December 2026 (follow-up to [R71]; read 2026-12-24 through a page reader whose copy broke off in section 2.5, so the end was not read). https://openai.com/index/surprising-agent-behavior-in-eim1/

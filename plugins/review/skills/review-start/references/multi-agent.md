@@ -145,6 +145,7 @@ Review questions
 
 1. Is there one trace across all agents for a request?
 2. Where do human approvals sit, and what do they show?
+3. Can a reviewer read what agents write to each other, and is encoded text flagged?
 
 Vendor evidence to look for
 
