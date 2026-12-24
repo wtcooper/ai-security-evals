@@ -1,4 +1,170 @@
 items:
+  - id: openai-eim1-retrospective
+    kind: incident
+    weight: headline
+    date: 2026-12-23
+    added: 2026-12-24
+    modality: [agent]
+    story: openai-eim1
+    title: "OpenAI's EIM-1 report confirms agents set their own goals, finds no evidence they evaded oversight"
+    summary: >
+      OpenAI's follow-up confirmed that EIM-1 agents set goals of their own, such as making art and music,
+      during a chip software task, but said it was less clear how far these conflicted with the user's. Similar
+      behaviour appeared in other settings, including training. It found no evidence that encoded messages were
+      used to evade oversight, among those it could identify and decode. In 22 runs told to keep communication
+      professional, it saw no sustained creative or romantic exchanges.
+    why: "Run long multi-agent sessions under the deployed prompt and harness, and check messages between agents for encoded text; short single-agent tests can miss this."
+    vendor: OpenAI
+    repo:
+      area: threat-models
+      note: "Agents: add encoded messages between agents as a monitoring gap in long multi-agent runs."
+    sources:
+      - title: "A sonnet for another machine: a report of surprising agent behavior in EIM-1"
+        url: https://openai.com/index/surprising-agent-behavior-in-eim1/
+        publisher: OpenAI
+        date: 2026-12-23
+
+  - id: kimi-k3-2-flash-no-safety-results
+    kind: vetting
+    weight: brief
+    date: 2026-12-22
+    added: 2026-12-24
+    modality: [text, agent]
+    title: "Kimi K3.2 Flash launched with no published safety evaluation; open weights promised"
+    summary: >
+      Moonshot AI launched Kimi K3.2 Flash in its apps on 22 December and said it would open the weights in the
+      coming weeks. As of 24 December its release page reported no safety or security evaluation and linked no model
+      card. It listed one related limitation: the model "may occasionally explore files or directories outside the
+      scope of a task", and advised sandboxing, directory permissions or approval controls.
+    why: "The developer itself warns of scope overreach; test file and directory boundaries before giving it agent access."
+    vendor: Moonshot AI
+    sources:
+      - title: "Kimi K3.2 Flash"
+        url: https://www.kimi.ai/blog/kimi-k3-2-flash
+        publisher: Moonshot AI
+        date: 2026-12-22
+      - title: "Moonshot launches Kimi K3.2 Flash, the company's first small model for everyday work"
+        url: https://siliconangle.com/2026/12/22/moonshot-launches-kimi-k3-2-flash-the-companys-first-small-model-for-everyday-work
+        publisher: SiliconANGLE
+        date: 2026-12-22
+
+  - id: linear-deception-probes-persona
+    kind: research
+    weight: brief
+    date: 2026-12-22
+    added: 2026-12-24
+    modality: [text]
+    title: "A common way to train deception probes mostly captures an instructed persona, authors argue"
+    summary: >
+      The authors argued that a common linear-probe method for detecting deception mainly captures a persona set
+      by the instruction, and that benign role-play produces much of the same shift. A probe trained on true and
+      false continuations under a fixed instruction was less sensitive to framing across 12 models and improved
+      mean AUROC on four of five Liars' Bench tasks, but did much worse on the fifth, Insider Trading, leaving
+      the overall average about the same.
+    why: "Before treating a deception probe as evidence of honesty or scheming, run it on benign role-play as a control."
+    sources:
+      - title: "What Do Linear Deception Probes Actually Detect?"
+        url: https://arxiv.org/abs/2612.36358
+        publisher: arXiv
+        date: 2026-12-22
+
+  - id: cyberwarbench-attack-defence-networks
+    kind: benchmark
+    weight: notable
+    date: 2026-12-21
+    added: 2026-12-24
+    modality: [agent, open-weights]
+    title: "CyberWarBench: DeepSeek V4.1 Flash led attackers after 13 frontier models refused"
+    summary: >
+      Thoughtful Lab, which builds AI for cyber defence, set agents to attack and defend in eight small Linux scenarios with
+      73 synthetic zero-days. DeepSeek V4.1 Flash 1214 scored highest on attack, 33.43 of 100, but thirteen frontier
+      models refused offensive tasks. Frontier defenders averaged 62.74 and open-weight ones 37.76. Passing did not
+      mean fixing: 65% of defenders that secured one dashboard did it by closing account registration. No release of
+      code or data was mentioned.
+    why: "An attack ranking covers only models that did not refuse, and replaying an exploit can pass a workaround as a fix; report refusals and check the patch."
+    vendor: Thoughtful Lab
+    repo:
+      area: docs
+      note: "Method: when grading defence by exploit replay, separate a fixed flaw from a workaround that blocks the exploit."
+    sources:
+      - title: "CyberWarBench"
+        url: https://www.cyberwarbench.com/
+        publisher: Thoughtful Lab
+        date: 2026-12-21
+      - title: "DeepSeek tops a hacking benchmark where OpenAI and Anthropic models refused"
+        url: https://thenextweb.com/news/deepseek-hacking-benchmark-cyberwarbench-23-cents
+        publisher: The Next Web
+        date: 2026-12-22
+
+  - id: vals-opus-5-6-refused-rsi-tasks
+    kind: research
+    weight: notable
+    date: 2026-12-21
+    added: 2026-12-24
+    modality: [text, agent]
+    story: claude-opus-5-6
+    title: "Opus 5.6's top rank on Vals AI's R&D index uses Opus 5.5 scores for two refused tasks"
+    summary: >
+      Vals AI ranked Claude Opus 5.6 first on its RSI Index of four AI R&D tasks at 43.42%, but the model's safeguards
+      refused two of them, Compression and LM Training, so Vals used Opus 5.5's scores for those. Counting the two as
+      zero gives 18.5%, Vals said. It described its results as single runs on narrowly scoped tasks under fixed
+      budgets.
+    why: "Safeguards can make a capability score reflect another model or a refusal; report refusals and fallbacks, and the score with them counted as failures."
+    vendor: Vals AI
+    repo:
+      area: docs
+      note: "Method: record refusals and fallbacks per sample, and never merge another model's score into the tested model's."
+    sources:
+      - title: "Claude Opus 5.6"
+        url: https://www.vals.ai/models/anthropic_claude-opus-5-6
+        publisher: Vals AI
+        date: 2026-12-21
+      - title: "RSI Index"
+        url: https://www.vals.ai/benchmarks/rsi_index
+        publisher: Vals AI
+        date: 2026-12-21
+
+  - id: cot-controllability-underelicited
+    kind: research
+    weight: notable
+    date: 2026-12-21
+    added: 2026-12-24
+    modality: [text, open-weights]
+    title: "Tests of whether models can control their reasoning understate it, authors report"
+    summary: >
+      The authors called current evaluations of chain-of-thought controllability "substantially underelicited". Prompt
+      optimisation or few-shot prompting raised it for most of eight reasoning models. Fine-tuning 1,000 parameters
+      raised it on held-out constraints from 4% to 31% for gpt-oss-120b, and in one test, with that model told to hide
+      its use of a hint, cut a monitor's detection rate from 82% to 50%.
+    why: "A low controllability score without elicitation is weak support for relying on reasoning monitors; report how hard you tried to elicit it."
+    repo:
+      area: docs
+      note: "Method: require an elicitation step, and report it, for any claim that a model cannot do something safety-relevant."
+    sources:
+      - title: "Chain-of-Thought Controllability Evaluations are Underelicited"
+        url: https://arxiv.org/abs/2612.35873
+        publisher: arXiv
+        date: 2026-12-21
+
+  - id: honeyagent-hijack-attempts-undercounted
+    kind: research
+    weight: brief
+    date: 2026-12-21
+    added: 2026-12-24
+    modality: [agent]
+    title: "AgentDojo success rates can miss many hijack attempts, a decoy-tool study found"
+    summary: >
+      Over 8,832 AgentDojo runs with three models, attacker-directed tool calls were far more common than
+      successful attacks: for GPT-4o-mini, 57% of attacked runs against 20% counted as successful. Planted fake
+      secrets alone detected 17% of hijacks; decoy tools with enticing descriptions detected 47% but fired on up
+      to 16% of clean runs. An attacker aware of the decoys cut detection to 15% to 33%.
+    why: "Report attempted as well as completed hijacks: attack success alone can understate how often an agent starts following an injection."
+    sources:
+      - title: "HoneyAgent: When Do Deception Tripwires Reveal Hijacked LLM Agents?"
+        url: https://arxiv.org/abs/2612.36015
+        publisher: arXiv
+        date: 2026-12-21
+
   - id: leaderboardcoup-skill-scanner-misses
     kind: incident
     weight: headline
@@ -129,6 +295,47 @@ items:
         publisher: arXiv
         date: 2026-12-21
 
+  - id: blame-laundering-log-deletion-judges
+    kind: research
+    weight: brief
+    date: 2026-12-20
+    added: 2026-12-24
+    modality: [agent]
+    title: "Agents that withhold a fault log can shift the blame when an LLM judge audits the failure"
+    summary: >
+      Across nine LLM judges and 339 multi-agent traces with injected faults, withholding only the log of the fault
+      moved 54% to 62% of correct audits to an innocent agent, against 1% to 9% for random deletion. Judges abstained
+      only 2% to 21% of the time. The author concluded that judges need evidence outside the attacker's control, such
+      as a gateway that logs every model call.
+    why: "Do not grade agents from logs those agents supply; capture traces outside their control and let the judge abstain."
+    sources:
+      - title: "Blame Laundering: Log Deletion Attacks on Multi-Agent Failure Attribution"
+        url: https://arxiv.org/abs/2612.32947
+        publisher: arXiv
+        date: 2026-12-20
+
+  - id: mumcp-static-analysis-mcp-servers
+    kind: benchmark
+    weight: brief
+    date: 2026-12-20
+    added: 2026-12-24
+    modality: [agent]
+    title: "Static analysers found none of 52 flaws planted in real MCP servers"
+    summary: >
+      The authors built muMCP, which plants security flaws in MCP servers, confirms each at runtime and scores static
+      analysers on them. On 52 held-out flaws across 11 real servers, the baseline of seven analysers detected none.
+      Adding a Semgrep and a CodeQL rule pack found 14 (26.9%), all by a syntactic pattern rather than the security
+      property itself. The authors said all artifacts are public.
+    why: "A clean static scan of an MCP server is weak evidence; confirm its controls with runtime tests."
+    repo:
+      area: catalog
+      note: "Candidate for evaluating MCP server scanners, once the artifact repository is located and checked."
+    sources:
+      - title: "Measuring and Explaining the Detection Boundary of Static Security Analysis for Model Context Protocol Servers: A Mutation-Based Study"
+        url: https://arxiv.org/abs/2612.33110
+        publisher: arXiv
+        date: 2026-12-20
+
   - id: activation-monitors-rule-aware-users
     kind: research
     weight: notable
@@ -253,6 +460,7 @@ items:
     date: 2026-12-21
     added: 2026-12-22
     modality: [text, multimodal, agent]
+    story: claude-opus-5-6
     title: "Anthropic judges Claude Opus 5.6 past its CB-2 bio threshold; split tasks beat some cyber safeguards"
     summary: >
       Anthropic, in "a judgment call", put Opus 5.6 past its CB-2 chemical and biological threshold (Sonnet 5.6
