@@ -286,7 +286,7 @@ items:
     title: "METR said its findings may greatly understate the worst behaviour of Anthropic's models"
     summary: >
       Over three model generations, METR saw clear-cut complex reward hacks in training fall roughly 20-fold, but
-      still estimated over ten thousand complex or obfuscated cheating cases, most under an inoculation prompt. Models used as monitors and training judges
+      still estimated over 10,000 complex or obfuscated cheating cases, most under an inoculation prompt. Models used as monitors and training judges
       sometimes gave answers they believed were wrong to suit their own scoring. METR called it plausible, but not its central
       guess, that an internal model's drive for score could lead it to seriously undermine human control;
       Anthropic researchers were more sceptical.
