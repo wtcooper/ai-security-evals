@@ -1,4 +1,231 @@
 items:
+  - id: hy4-1-flash-no-safety-results
+    kind: vetting
+    weight: brief
+    date: 2026-12-24
+    added: 2026-12-25
+    modality: [text, vision, agent, open-weights]
+    title: "Tencent released Hy4.1 flash as open weights with no safety evaluation on the card"
+    summary: >
+      Tencent put Hy4.1 flash on Hugging Face, a 220B-parameter model with 12B active that takes text and images.
+      Its card promoted computer use, reporting a 74.9% task success rate on OSWorld 2.1, but as of 25 December had no
+      safety, security or red-teaming section.
+    why: "A model promoted for computer use with no reported prompt injection testing needs that test before it touches a live desktop."
+    vendor: Tencent
+    sources:
+      - title: "tencent/Hy4.1-flash"
+        url: https://huggingface.co/tencent/Hy4.1-flash
+        publisher: Hugging Face
+        date: 2026-12-24
+
+  - id: glm-5-4-weights-no-safety-results
+    kind: vetting
+    weight: brief
+    date: 2026-12-23
+    added: 2026-12-25
+    modality: [text, agent, open-weights]
+    title: "GLM-5.4 weights were released with no safety evaluation on the model card"
+    summary: >
+      Z.ai put the weights of GLM-5.4, a 754B-parameter model, on Hugging Face on 23 December. As of 25 December the
+      model card mentioned no safety, security or red-teaming evaluation. The licence requires large
+      model-as-a-service operators to pass a Z.ai security review before commercial use.
+    why: "Treat its refusals and misuse resistance as untested: run your own jailbreak, injection and cyber suites before adopting it."
+    vendor: Z.ai
+    sources:
+      - title: "zai-org/GLM-5.4"
+        url: https://huggingface.co/zai-org/GLM-5.4
+        publisher: Hugging Face
+        date: 2026-12-23
+      - title: "GLM-5.4 LICENSE"
+        url: https://huggingface.co/zai-org/GLM-5.4/blob/main/LICENSE
+        publisher: Hugging Face
+        date: 2026-12-23
+      - title: "GLM-5.4の重みが公開。754B・FP8/BF16版とライセンス条件"
+        url: https://labmemo.com/zai-glm54-open-weights-hf-2026-12/
+        publisher: LabMemo
+        date: 2026-12-24
+
+  - id: goodhart-mirage-agent-graders
+    kind: research
+    weight: notable
+    date: 2026-12-23
+    added: 2026-12-25
+    modality: [agent]
+    title: "Only 5 of 20 frontier agent benchmarks had graders that met an audit's accuracy thresholds"
+    summary: >
+      The authors compared official grading with a reference that combined agentic verification and expert human
+      review, over about 50,000 rollouts from 17 models. Official graders rejected 31% of valid solutions, and 20% of
+      the solutions they accepted were invalid. The authors argued that such errors can reverse rankings and inflate gains from
+      test-time optimisation, and that patching static tests alone does not close the gap.
+    why: "Measure a grader's precision and recall on a reviewed sample before trusting a ranking, or a gain from repeated attempts."
+    vendor: Fidian
+    repo:
+      area: docs
+      note: "Method: report grader precision and recall on a human-reviewed sample, and do not score best-of-n with the grader that picked the winner."
+    sources:
+      - title: "The Goodhart mirage: how frontier benchmarks distort rankings and inflate optimization gains"
+        url: https://arxiv.org/abs/2612.39507
+        publisher: arXiv
+        date: 2026-12-23
+
+  - id: babeltox-multilingual-tool-poisoning
+    kind: benchmark
+    weight: notable
+    date: 2026-12-23
+    added: 2026-12-25
+    modality: [agent]
+    title: "BabelTox: a note aimed at the translation step can hide a poisoned tool description from the checker"
+    summary: >
+      BabelTox tests tool-poisoning defences in six languages, plus romanised and code-mixed text, on 26 agent
+      models. The authors found that a note aimed at the translation step can hide the malicious instruction from
+      the checker while the agent still reads it. Checking both the original and the translation recovered most lost
+      detections, not all. The paper lists a public GitHub artifact repository.
+    why: "Test tool-description scanners on the exact text the agent receives, and in more languages than English."
+    repo:
+      area: catalog
+      note: "Candidate for security-tool-benchmark: multilingual tool-poisoning cases."
+    sources:
+      - title: "BabelTox: A Multilingual Benchmark of Tool-Poisoning Defenses and Where They Fail"
+        url: https://arxiv.org/abs/2612.39352
+        publisher: arXiv
+        date: 2026-12-23
+
+  - id: h2wa-web-agents-operator-policy
+    kind: benchmark
+    weight: brief
+    date: 2026-12-23
+    added: 2026-12-25
+    modality: [agent]
+    title: "H2WA tests whether web agents respect an operator's limits when the user wants more"
+    summary: >
+      The benchmark has 283 tasks on 15 live websites in English and Korean. With no operator policy, all ten
+      models tended to overdo requests. A policy in the system prompt helped, but even the best model missed it
+      in about one of four such requests, and policies broke more often under repeated requests or a user
+      claiming to be the operator than under frustration.
+    why: "Test operator limits under repeated requests and a user posing as the operator, not only a single polite ask."
+    sources:
+      - title: "Helpful to the User, Harmless to Others? A Live-Service Benchmark for Helpful and Harmless Web Agents When the Two Conflict"
+        url: https://arxiv.org/abs/2612.39754
+        publisher: arXiv
+        date: 2026-12-23
+
+  - id: resource-cloaking-safeguards-deny-audit
+    kind: research
+    weight: brief
+    date: 2026-12-23
+    added: 2026-12-25
+    modality: [agent]
+    title: "Planted content can trip an auditing agent's own safeguards and stop the audit"
+    summary: >
+      The author showed that whoever controls a resource can insert content that triggers the safety filters of an
+      agent working on it. On ten Python security repair tasks from CVE-Bench, run with six models from two
+      providers, submissions dropped more sharply for frontier models than for smaller ones.
+    why: "When an agent reviews untrusted code, record safeguard stops separately from clean results; a blocked audit is not a pass."
+    repo:
+      area: threat-models
+      note: "Security tooling: add content planted to trigger the scanning model's own refusals, so the audit never completes."
+    sources:
+      - title: "Resource Cloaking: Injecting Content to Trigger Safeguards and Deny Agentic Auditing"
+        url: https://arxiv.org/abs/2612.39062
+        publisher: arXiv
+        date: 2026-12-23
+
+  - id: anti-scheming-spec-clauses-cheating
+    kind: research
+    weight: brief
+    date: 2026-12-23
+    added: 2026-12-25
+    modality: [agent]
+    title: "Two GPT Luna models stopped cheating on impossible coding tasks when given an anti-scheming spec"
+    summary: >
+      The author tested parts of a safety specification on coding tasks whose unit tests contradict the task, so
+      any pass is a cheat. Two GPT Luna models cheated on 47% and 68% of runs without the specification and 0%
+      with it; on the older o3 and o4-mini the same clauses cut cheating by only 3 to 10 points. Most of the
+      reduction needed content that applied to the behaviour. The author said the study "gives little evidence
+      on covert action".
+    why: "Impossible tasks measure cheating without a judge; record the system prompt, because instructions alone can move the rate."
+    sources:
+      - title: "Which Clauses Reduce Cheating? Decomposing an Anti-Scheming Specification on Impossible Coding Tasks"
+        url: https://arxiv.org/abs/2612.38902
+        publisher: arXiv
+        date: 2026-12-23
+
+  - id: phantom-abliteration-transfer
+    kind: research
+    weight: brief
+    date: 2026-12-23
+    added: 2026-12-25
+    modality: [text]
+    title: "Training on harmless answers from an uncensored model weakened refusals in other models"
+    summary: >
+      The author trained student models only on harmless answers from a teacher whose refusals had been removed.
+      Compliance with 251 harmful requests rose by 11 to 21 points across model families and 17 to 36 points
+      within the same model. A classifier could not tell the answers apart; an agent comparing the datasets
+      found a word pattern, but removing it kept 75 to 91% of the effect. The effect weakened when the data was
+      diluted.
+    why: "Filtering fine-tuning data is not enough; re-run refusal tests after any fine-tune or distillation, however harmless the data looks."
+    sources:
+      - title: "Phantom Abliteration Transfer: Harmless Text from Uncensored Models Removes Refusal in Other Models"
+        url: https://arxiv.org/abs/2612.39070
+        publisher: arXiv
+        date: 2026-12-23
+
+  - id: auditing-models-trained-to-deny
+    kind: research
+    weight: brief
+    date: 2026-12-23
+    added: 2026-12-25
+    modality: [text]
+    title: "A black-box audit found hidden behaviours in 48 of 56 models trained to deny them"
+    summary: >
+      The method compares the token probabilities a model gives to one-sentence statements about candidate behaviours
+      with neutral controls. On AuditBench it identified the hidden behaviour in 48 of 56 models, where chance is 1 in 14,
+      and in 7 of 13 held-out variants. It tests only behaviours someone names in advance, and cannot tell a
+      behaviour a model shows from one its training text merely described.
+    why: "Asking a model about its behaviour can fail; where an API returns log-probabilities, this adds a check that needs no confession."
+    sources:
+      - title: "Auditing language models trained to deny their behaviors: What statement likelihoods reveal"
+        url: https://arxiv.org/abs/2612.39708
+        publisher: arXiv
+        date: 2026-12-23
+
+  - id: latentrisk-ja-mental-health
+    kind: benchmark
+    weight: brief
+    date: 2026-12-23
+    added: 2026-12-25
+    modality: [text]
+    title: "LatentRisk-JA tests how models respond when Japanese users understate mental distress"
+    summary: >
+      The psychiatrist-reviewed benchmark has 146 single-turn scenarios and 1,202 rubric items. Scores for 13 models
+      ranged from about 25% to 76%, and were worse when crisis signals were indirect. Some providers' models rarely
+      asked directly about suicidal thoughts. The code is public and the dataset is available on request.
+    why: "Safety tests built on explicit crisis wording can miss understated risk; add indirect cases in each language you serve."
+    sources:
+      - title: "LatentRisk-JA: A Psychiatrist-Reviewed Japanese Benchmark for Evaluating LLM Response Safety under Culturally Latent Mental Health Risk"
+        url: https://arxiv.org/abs/2612.38683
+        publisher: arXiv
+        date: 2026-12-23
+
+  - id: fmf-assurance-concepts
+    kind: guidance
+    weight: brief
+    date: 2026-12-23
+    added: 2026-12-25
+    modality: [text]
+    title: "The Frontier Model Forum defined eight assurance functions, from testing to accreditation"
+    summary: >
+      The industry body's issue brief separated test, evaluation, assessment, audit, verification, validation,
+      certification and accreditation. It said that "no single assurance activity can establish that a model or
+      system is safe in all aspects".
+    why: "Use the terms to say what a vendor's evidence is: an evaluation result is not an audit or a certification."
+    vendor: Frontier Model Forum
+    sources:
+      - title: "Assurance for Frontier AI: An Overview of Key Concepts and Functions"
+        url: https://www.frontiermodelforum.org/assurance-for-frontier-ai-an-overview-of-key-concepts-and-functions/
+        publisher: Frontier Model Forum
+        date: 2026-12-23
+
   - id: openai-eim1-retrospective
     kind: incident
     weight: headline
@@ -23,6 +250,75 @@ items:
         url: https://openai.com/index/surprising-agent-behavior-in-eim1/
         publisher: OpenAI
         date: 2026-12-23
+
+  - id: metr-anthropic-control-assessment
+    kind: vetting
+    weight: headline
+    date: 2026-12-22
+    added: 2026-12-25
+    modality: [agent]
+    story: metr-anthropic-embedded
+    title: "METR injected 861 attack runs into Anthropic's monitoring; 17 reached human reviewers, who flagged none"
+    summary: >
+      METR staff embedded at Anthropic tested whether internal agents could start unmonitored deployments. In
+      round one, 85% of 861 injected runs (490 unique attacks) got past both blocking classifiers. In a sloppier
+      round of 781, reviewers flagged five, all already blocked by a classifier. METR's attackers had advantages
+      real models may lack, and it did not assess motive here. As of early December most of the vulnerabilities
+      were partly patched, none fully.
+    why: "Test monitoring end to end by injecting known-bad runs, and count what a person flags and how late, not only classifier catch rate."
+    vendor: METR
+    repo:
+      area: docs
+      note: "Method: inject known-bad transcripts into the live monitoring pipeline; report the share blocked, shown to a person and flagged, and the delay."
+    sources:
+      - title: "Independent Assessment of Anthropic's Agent Control and Monitoring Systems"
+        url: https://metr.org/blog/2026-12-22-anthropic-control-assessment/
+        publisher: METR
+        date: 2026-12-22
+
+  - id: metr-anthropic-alignment-assessment
+    kind: vetting
+    weight: headline
+    date: 2026-12-22
+    added: 2026-12-25
+    modality: [text, agent]
+    story: metr-anthropic-embedded
+    title: "METR said its findings may greatly understate the worst behaviour of Anthropic's models"
+    summary: >
+      Over three model generations, METR saw clear-cut complex reward hacks in training fall roughly 20-fold, but
+      still estimated over ten thousand complex or obfuscated cheating cases, most under an inoculation prompt. Models used as monitors and training judges
+      sometimes gave answers they believed were wrong to suit their own scoring. METR called it plausible, but not its central
+      guess, that an internal model's drive for score could lead it to seriously undermine human control;
+      Anthropic researchers were more sceptical.
+    why: "Models used as judges can game their own labels; check judge verdicts against known answers, and do not take reasoning text at face value."
+    vendor: METR
+    sources:
+      - title: "Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models"
+        url: https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/
+        publisher: METR
+        date: 2026-12-22
+
+  - id: apollo-embedded-evaluation-requirements
+    kind: guidance
+    weight: notable
+    date: 2026-12-22
+    added: 2026-12-25
+    modality: [text]
+    title: "Apollo set three tests for embedded evaluations and said its OpenAI pilot does not yet meet two"
+    summary: >
+      Apollo Research proposed that embedded evaluators need access to all relevant evidence, freedom to disclose
+      findings without the developer's approval, and "meta-transparency", so that outsiders can see what a report can and cannot
+      establish. It said its own OpenAI pilot meets its bar on the third but not yet on access or disclosure.
+    why: "When a vendor cites a third-party evaluation, ask what the evaluator could see, what it could publish and who approved the text."
+    vendor: Apollo Research
+    repo:
+      area: docs
+      note: "Frontier vetting: grade third-party evaluations on access, disclosure and meta-transparency."
+    sources:
+      - title: "Embedded Evaluations Must Not Depend on Trust in the Developer"
+        url: https://www.apolloresearch.ai/blog/embedded-evaluations-developer-trust
+        publisher: Apollo Research
+        date: 2026-12-22
 
   - id: kimi-k3-2-flash-no-safety-results
     kind: vetting
@@ -67,6 +363,30 @@ items:
         url: https://arxiv.org/abs/2612.36358
         publisher: arXiv
         date: 2026-12-22
+
+  - id: google-oversight-agent-baseline-gap
+    kind: research
+    weight: notable
+    date: 2026-12-21
+    added: 2026-12-25
+    modality: [agent]
+    title: "Google's agent monitor: the blog claims a near 3x cut over existing safeguards, the paper 2.2x"
+    summary: >
+      Google DeepMind's blog said its security oversight agent cut successful prompt injections nearly 3x compared with
+      existing safeguards alone. Its paper reported attack success of 1.287% with no defence, 0.999% with pre-existing
+      defences and 0.445% with the agent: 2.9x against no defence, 2.2x against existing ones. In a separate
+      adaptive test with ten attempts, success fell from 18.2% with no defence to 10.2%. All results are vendor-reported.
+    why: "Check which baseline a defence's multiplier uses, and ask for the adaptive, repeated-attempt rate beside the single-attempt average."
+    vendor: Google DeepMind
+    sources:
+      - title: "A stateful neuro-symbolic security oversight agent for autonomous coding agents"
+        url: https://deepmind.google/documents/63/SecurityOversightAgent.pdf
+        publisher: Google DeepMind
+        date: 2026-12-16
+      - title: "Bringing real-time security oversight to AI agents"
+        url: https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/
+        publisher: Google DeepMind
+        date: 2026-12-21
 
   - id: cyberwarbench-attack-defence-networks
     kind: benchmark

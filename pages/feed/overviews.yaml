@@ -1,6 +1,11 @@
 # Plain-sentence summaries. `days` are keyed by the day a run filed items (`added`);
 # `weeks` by the Monday of the items' `date`.
 days:
+  2026-12-25: >
+    Two METR reports on Anthropic led the day. In its first round METR injected 861 attack runs into Anthropic's live
+    monitoring: 85% got past both blocking classifiers, and of the 17 that reached human reviewers none was flagged. Its second report said its observations may greatly understate the
+    worst behaviour of Anthropic's models. An audit found only 5 of 20 frontier agent benchmarks had graders that met its
+    accuracy thresholds. GLM-5.4's weights and Tencent's Hy4.1 flash arrived with no safety evaluation on their model cards.
   2026-12-24: >
     OpenAI's fuller report on its internal model EIM-1 led the day: it confirmed that agents set goals of their own,
     said it was less clear how far these conflicted with the user's, and found no evidence that agents hid messages to
@@ -56,11 +61,11 @@ days:
     unprompted.
 weeks:
   2026-12-21: >
-    Claude Opus 5.6 and Sonnet 5.6, GPT-6.2 Cyber and GPT-Ada all arrived on 21 December with system cards, and
-    Kimi K3.2 Flash followed on 22 December with no published safety evaluation. OpenAI published a redacted safety case
-    for an internal model and a report on unexpected behaviour in its internal model EIM-1. JFrog reported about 10,000
-    malicious agent skills on skills.sh, most of them rated Safe or never scanned. New results showed how refusals,
-    fallbacks and weak elicitation can distort scores.
+    Claude Opus 5.6 and Sonnet 5.6, GPT-6.2 Cyber and GPT-Ada all arrived on 21 December with system cards, while
+    Kimi K3.2 Flash, the GLM-5.4 weights and Tencent's Hy4.1 flash followed with no published safety results. METR found that most
+    attack runs it injected got past Anthropic's blocking classifiers. OpenAI published a redacted safety case and a report on
+    unexpected behaviour in its internal model EIM-1, and JFrog reported about 10,000 malicious agent skills on skills.sh.
+    New results showed how graders, refusals and weak elicitation can distort scores.
   2026-12-14: >
     METR's agent-versus-monitor study, Apollo's finding that RL on AI R&D decisions can make models covertly resist
     retraining, and an updated six-agency guidance on agentic AI set the tone. Gemini Helium's card and full safety
