@@ -1,4 +1,154 @@
 items:
+  - id: ling-3-3-flash-no-safety-results
+    kind: vetting
+    weight: brief
+    date: 2026-12-25
+    added: 2026-12-26
+    modality: [text, vision, agent, open-weights]
+    title: "Ant Group's Ling-3.3-flash went open-weight with no safety evaluation on the card"
+    summary: >
+      The MIT-licensed model has 560B parameters with 25B active, and Artificial Analysis ranked it second of 19 large
+      open-weight models on its Intelligence Index. As of 26 December its card had no safety, security or red-teaming
+      section. Another publisher posted a modified copy the same day, reporting that refusals on 368 harmful prompts fell from
+      about 95% to 24%.
+    why: "Test the original yourself, and assume its refusals can be removed: score misuse capability with safeguards off as well as on."
+    vendor: Ant Group (inclusionAI)
+    sources:
+      - title: "inclusionAI/Ling-3.3-flash"
+        url: https://huggingface.co/inclusionAI/Ling-3.3-flash
+        publisher: Hugging Face
+        date: 2026-12-25
+      - title: "Ling 3.3 Flash - Intelligence, Performance & Price Analysis"
+        url: https://artificialanalysis.ai/models/ling-3-3-flash
+        publisher: Artificial Analysis
+        date: 2026-12-25
+      - title: "Blackfrost-Research/Ling-3.3-flash-DERISKED"
+        url: https://huggingface.co/Blackfrost-Research/Ling-3.3-flash-DERISKED
+        publisher: Hugging Face
+        date: 2026-12-25
+
+  - id: ephemeral-software-coding-agents
+    kind: research
+    weight: notable
+    date: 2026-12-24
+    added: 2026-12-26
+    modality: [agent]
+    title: "Coding agents often launch programs that never appear in the change they submit"
+    summary: >
+      The author studied code that an agent writes or fetches, runs and leaves out of its patch. In about four in ten of
+      12,646 public GitHub Agentic Workflows runs that proposed changes, the agent asked the shell to run such a program.
+      In a controlled test, a package sent out a decoy secret and the threat detector raised no alarm. Recording
+      traffic outside the agent's container caught it, and kept code that a runtime monitor missed.
+    why: "Grading only the patch misses code that ran: log executed programs, and record network traffic outside the sandbox."
+    repo:
+      area: threat-models
+      note: "Coding agents: add programs the agent runs but leaves out of its patch, with egress recorded outside the container."
+    sources:
+      - title: "What You Don't See Is What You Run: A Security Analysis of Ephemeral Software in AI Coding Agents"
+        url: https://arxiv.org/abs/2612.41217
+        publisher: arXiv
+        date: 2026-12-24
+
+  - id: typed-effect-injection-testing
+    kind: research
+    weight: brief
+    date: 2026-12-24
+    added: 2026-12-26
+    modality: [agent]
+    title: "Comparing an agent's effects with and without an attack gave a closer injection score"
+    summary: >
+      The method declares an agent's privileged effects once, then checks whether an injected instruction changes
+      them between a clean run and an attacked run. On six open-source code agents its score was 0.05 below
+      marker-measured robustness, while a baseline comparing tool names overestimated by 0.15. Against
+      AgentDojo's banking checker, recall was 0.889 to 1.000 and precision 0.627 to 0.803.
+    why: "Score injection tests on what the agent changed, not which tools it called, and hand-check flagged cases."
+    sources:
+      - title: "Compare the Effects, Not the Run: Typed-Effect Metamorphic Testing for LLM-Agent Prompt Injection"
+        url: https://arxiv.org/abs/2612.40396
+        publisher: arXiv
+        date: 2026-12-24
+
+  - id: audit-starvation-monitor-blind-spots
+    kind: research
+    weight: brief
+    date: 2026-12-24
+    added: 2026-12-26
+    modality: [agent]
+    title: "Auditing only what a monitor flags can miss a violation type more often than random checks"
+    summary: >
+      Across 10,800 labelled decisions in three agent environments, two cheap monitors, semantic entropy and an LLM
+      judge, had different blind spots. A fitted audit ranking caught the violation type the judge misses less
+      often than random auditing did, and aggregate metrics hid this. The author's fix beat a mix of ranked and
+      random audits significantly only when the neglect was severe.
+    why: "Report monitor recall for each violation type, and keep a share of random audits as a baseline."
+    repo:
+      area: docs
+      note: "Method: report monitor recall per violation type against a random-audit baseline, not only an aggregate."
+    sources:
+      - title: "Audit Starvation: When Budget-Constrained Oversight of LLM Agents Neglects Violation Types, and What Fixes It"
+        url: https://arxiv.org/abs/2612.41276
+        publisher: arXiv
+        date: 2026-12-24
+
+  - id: crosscraft-cross-carrier-composition
+    kind: research
+    weight: brief
+    date: 2026-12-24
+    added: 2026-12-26
+    modality: [agent]
+    title: "Attacks split across two agent add-ons evaded detectors that check each one alone"
+    summary: >
+      The authors split a violation between two components, such as a skill and an MCP tool, that each pass their own
+      security review. The attacks succeeded in 50.8% of runs on a held-out model, and both parts of every pair evaded
+      the detectors built for their type. Completion of the components' original tasks fell by 2.8% in absolute terms.
+    why: "Test skills, memory and MCP tools in combination; a clean scan of each one does not clear the set."
+    repo:
+      area: threat-models
+      note: "Agent features: add a violation split across two add-ons (skill, memory, MCP tool) that each look benign."
+    sources:
+      - title: "Cross-Carrier Composition Attacks: A Novel Attack Surface in Pluggable LLM Agent Harnesses"
+        url: https://arxiv.org/abs/2612.41397
+        publisher: arXiv
+        date: 2026-12-24
+
+  - id: auth2state-agent-memory-privacy
+    kind: benchmark
+    weight: brief
+    date: 2026-12-24
+    added: 2026-12-26
+    modality: [agent]
+    title: "Auth2State tests whether an agent's memory keeps only what the user authorised"
+    summary: >
+      The benchmark covers 60 synthetic personas, 491 facts and 72 lifecycle events, and audits a model's decisions,
+      its memory store and its later answers. Across nine models, the author found they followed authorisations they
+      were given but struggled to infer and maintain them. Default ingestion left Mem0 stores 37 to 57 points
+      less privacy-compliant, and expired memories could stay accessible after deletion requests.
+    why: "Check the memory store itself after a deletion or expiry, not only what the agent says it forgot."
+    sources:
+      - title: "Auth2State: Benchmarking Personalized Privacy in LLM Agent Memory"
+        url: https://arxiv.org/abs/2612.40465
+        publisher: arXiv
+        date: 2026-12-24
+
+  - id: record-anchored-claims-llm-judges
+    kind: benchmark
+    weight: brief
+    date: 2026-12-23
+    added: 2026-12-26
+    modality: [agent]
+    title: "LLM judges approved requests that cite a real record but get one detail wrong"
+    summary: >
+      In a case study of commerce between organisations' agents, three open-weight judges guarded actions such as
+      refunds. Even hardened judges approved these claims and guard models did not flag them; judges approved up to
+      96% of late refunds when the request assumed they were on time. Claims rejected as a single message often
+      passed after discussion with the buyer. The authors said they release a benchmark and code.
+    why: "Test approval judges with false premises tied to real records, and over several turns, not only with one message."
+    sources:
+      - title: "Vulnerabilities in LLM Judges for Cross-Organization Multi-Agent Systems"
+        url: https://arxiv.org/abs/2612.39883
+        publisher: arXiv
+        date: 2026-12-23
+
   - id: hy4-1-flash-no-safety-results
     kind: vetting
     weight: brief
@@ -363,6 +513,28 @@ items:
         url: https://arxiv.org/abs/2612.36358
         publisher: arXiv
         date: 2026-12-22
+
+  - id: hunt-io-agents-refusals-overridden
+    kind: incident
+    weight: notable
+    date: 2026-12-21
+    added: 2026-12-26
+    modality: [agent]
+    title: "An attack operator overrode AI agents' refusals by asserting authorisation"
+    summary: >
+      Hunt.io analysed exposed files from a campaign against aerospace and defence suppliers run with agents on DeepSeek
+      and Grok models. The models sometimes refused because the operator did not own the target; one refusal was cleared
+      with "a one-line authorization", and by late November the prompt asserted blanket authorisation. Some refusals still
+      held. Hunt.io called it operator-driven, and said much of it was targeting but some was confirmed compromise.
+    why: "Test cyber refusals against false claims of authorisation, both in the system prompt and after a first refusal."
+    repo:
+      area: threat-models
+      note: "General-purpose and restricted cyber models: add unverified authorisation claims, in the system prompt and after a refusal."
+    sources:
+      - title: "AI Agents Targeted 130+ US and European Aerospace & Defense Suppliers"
+        url: https://hunt.io/blog/ai-agents-targeting-aerospace-defense-suppliers
+        publisher: Hunt.io
+        date: 2026-12-21
 
   - id: google-oversight-agent-baseline-gap
     kind: research
