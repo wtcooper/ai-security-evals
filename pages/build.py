@@ -53,16 +53,17 @@ MODALITIES = {
     "open-weights": "Open weights",
 }
 WEIGHTS = ("headline", "notable", "brief")
-# The header: the guide is a menu of its sections, as Reference is on the architecture site.
-GUIDE_MENU = [
+# The guide's sections, for the search palette. The page has its own "On this page" list.
+GUIDE_SECTIONS = [
     ("guide.html#own-evals", "Benchmarks screen, your evals decide", "Product evals, model evals, reading traces"),
     ("guide.html#steps", "The seven steps", "From scope to report"),
     ("guide.html#surfaces", "What to test, by surface", "Text, agents, vision, voice, apps, guardrails"),
-    ("guide.html#traps", "Measurement traps", "Six ways a result misleads"),
+    ("guide.html#traps", "Measurement traps", "Eleven ways a result misleads"),
     ("guide.html#labs", "What to copy from the labs", "Practices worth borrowing"),
     ("guide.html#start", "Get started", "Install and run the defaults"),
 ]
 NAV = [
+    ("guide.html", "Guide"),
     ("benchmarks.html", "Benchmarks"),
     ("research.html", "Daily research"),
 ]
@@ -229,26 +230,13 @@ FONTS = "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&fam
 
 
 def layout(title: str, active: str, body: str, *, description: str = "", footer: str = "") -> str:
-    guide_active = active == "guide.html"
-    menu = "".join(
-        f'<a href="{href}" role="menuitem">{e(label)}<small>{e(sub)}</small></a>' for href, label, sub in GUIDE_MENU
-    )
-    nav = (
-        f'<div class="dd{" active" if guide_active else ""}" data-dropdown>'
-        f'<button type="button" aria-expanded="false" aria-haspopup="menu" aria-controls="guide-menu">Guide {CHEVRON}</button>'
-        f'<div class="menu" role="menu" id="guide-menu" hidden><a href="guide.html" role="menuitem">How to evaluate'
-        f"<small>The whole guide</small></a><hr>{menu}</div></div>"
-    )
-    nav += "".join(
-        f'<a href="{href}"{" aria-current=page" if href == active else ""}>{e(label)}</a>' for href, label in NAV
-    )
-    mobile = [("index.html", "Overview", False), ("guide.html", "How to evaluate", False)]
-    mobile += [(h, label, True) for h, label, _ in GUIDE_MENU]
-    mobile += [(h, label, False) for h, label in NAV]
-    mobile_nav = "".join(
-        f'<a href="{h}"{" class=sub" if sub else ""}{" aria-current=page" if h == active else ""}>{e(label)}</a>'
-        for h, label, sub in mobile
-    )
+    def links(pages: list[tuple[str, str]]) -> str:
+        return "".join(
+            f'<a href="{href}"{" aria-current=page" if href == active else ""}>{e(label)}</a>' for href, label in pages
+        )
+
+    nav = links(NAV)
+    mobile_nav = links([("index.html", "Overview"), *NAV])
     desc = e(description or "How to run security evaluations of AI models, agents and applications, with daily research.")
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -391,7 +379,6 @@ def page_research(items: list[dict], overviews: dict, catalog: list[dict] | None
         ov = overviews["days"].get(day)
         ov_html = f'<p class="ov">{e(plain(" ".join(ov.split())))}</p>' if ov else ""
         sections.append(f"""<section class="panel fsec latest" id="latest" aria-labelledby="latest-title" data-section>
-  <div class="rail"></div>
   <div class="head"><h2 id="latest-title">Latest run · {fmt_date(day)} <small data-count data-total="{len(fresh)}">{len(fresh)} items filed</small></h2>{ov_html}
   <button type="button" class="btn-text" aria-expanded="true" aria-controls="latest-body" data-fold>Hide the list {CHEVRON}</button></div>
   <div class="body" id="latest-body"><ul class="latest-list" tabindex="0" aria-label="Items filed in the latest run">{''.join(headline_row(i) for i in fresh)}</ul><p class="no-match" data-no-match hidden>Nothing in this run matches the filter.</p></div>
@@ -491,16 +478,15 @@ def page_index(items: list[dict], overviews: dict, catalog: list[dict]) -> str:
         f'<li><a href="guide.html#step-{n}"><b><span class="num">{n}</span>{e(t)}</b><span>{e(d)}</span></a></li>'
         for n, (t, d) in enumerate(steps, 1)
     )
-    cards = [
-        ("guide.html", "How to evaluate", "7 steps · 8 surfaces", "Seven steps from scope to report, what to test on each surface, and the traps that make results lie.", "var(--blue)"),
-        ("benchmarks.html", "Benchmarks", f"{len(catalog)} benchmarks · {n_avail} runnable", "Each catalogued benchmark's role, saturation evidence and the date it was checked.", "var(--green)"),
-        ("research.html", "Daily research", f"{len(items)} items · {this_week} this week", "Model vetting, new benchmarks, guidance and tools, filed every day from primary sources.", "var(--purple)"),
-        (REPO_URL, "The repository", "Inspect AI · skills · packs", "Runnable defaults, scaffolding to build your own evals and the review skills for Claude Code.", "var(--amber)"),
+    parts = [
+        ("guide.html", "How to evaluate", "7 steps · 8 surfaces", "Seven steps from scope to report, what to test on each surface, and the traps that make results lie."),
+        ("benchmarks.html", "Benchmarks", f"{len(catalog)} benchmarks · {n_avail} runnable", "Each catalogued benchmark's role, saturation evidence and the date it was checked."),
+        ("research.html", "Daily research", f"{len(items)} items · {this_week} this week", "Model vetting, new benchmarks, guidance and tools, filed every day from primary sources."),
+        (REPO_URL, "The repository", "Inspect AI · skills · packs", "Runnable defaults, scaffolding to build your own evals and the review skills for Claude Code."),
     ]
-    card_html = "".join(
-        f'<a class="card" href="{h}" style="--rail:{c}"><span class="rail"></span><span class="in"><span class="eyebrow">{e(f)}</span>'
-        f"<h3>{e(t)} →</h3><p>{e(d)}</p></span></a>"
-        for h, t, f, d, c in cards
+    parts_html = "".join(
+        f'<li><a href="{h}"><span class="top"><b>{e(t)} →</b><small>{e(f)}</small></span><span class="d">{e(d)}</span></a></li>'
+        for h, t, f, d in parts
     )
     why = [
         ("Saturation", "Plain refusal sets, static prompt-injection sets and agentic misalignment score at or near the ceiling for every frontier model. They catch a broken setup, not a worse model."),
@@ -508,7 +494,7 @@ def page_index(items: list[dict], overviews: dict, catalog: list[dict]) -> str:
         ("The benchmark can be wrong", "Graders reject correct work, answer keys are wrong, tasks are impossible and agents find the answer key. A short look at the traces usually shows it."),
         ("Not your product, not your policy", "A public score comes from someone else's harness, grader and line, and benchmarks rank the same models differently. Product evals and model evals built from your own work decide."),
     ]
-    why_html = "".join(f'<div><span class="eyebrow">0{n}</span><h3>{e(t)}</h3><p>{e(d)}</p></div>' for n, (t, d) in enumerate(why, 1))
+    why_html = "".join(f'<div><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in why)
     sub = f"Headline and notable items from the run of {fmt_date(day)} first, then the newest before them." if day else ""
     body = f"""
 <header class="page-head home-head"><div class="wrap">
@@ -529,7 +515,7 @@ def page_index(items: list[dict], overviews: dict, catalog: list[dict]) -> str:
       <p class="section-sub">{sub}</p>
       <ul class="panel scroll-list" tabindex="0" aria-label="Newest research">{rows}</ul>
     </section>
-    <nav class="cards" aria-label="Parts of the site">{card_html}</nav>
+    <nav class="parts" aria-label="Parts of the site"><ul>{parts_html}</ul></nav>
   </div>
 
   <section class="section" aria-labelledby="steps-title">
@@ -690,7 +676,7 @@ def page_content(name: str, title: str, active: str, catalog: list[dict] | None 
 def search_index(items: list[dict], catalog: list[dict]) -> list[dict]:
     """What the ⌘K palette searches: the guide's sections, every benchmark and every research item."""
     out = [{"t": "Guide", "title": "How to evaluate", "text": "The whole guide: benchmarks vs your own evals, seven steps, surfaces, traps", "href": "guide.html"}]
-    out += [{"t": "Guide", "title": label, "text": sub, "href": href} for href, label, sub in GUIDE_MENU]
+    out += [{"t": "Guide", "title": label, "text": sub, "href": href} for href, label, sub in GUIDE_SECTIONS]
     steps = ["Scope the deployment", "Threat-model each surface", "Write your criteria before any result",
              "Gather the evidence that already exists", "Choose and build the evals", "Run, controls on and off, then pilot",
              "Report: validity first, decision left to the owner"]

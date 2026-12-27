@@ -1,4 +1,4 @@
-// The site's behaviour, no dependencies: header menus, tabs, folding sections, the research and
+// The site's behaviour, no dependencies: the phone menu, tabs, folding sections, the research and
 // benchmark filters, the table of contents that follows the reader, and the ⌘K search palette.
 (function () {
   "use strict";
@@ -23,14 +23,6 @@
       burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     });
   }
-  $$("[data-dropdown]").forEach(function (dd) {
-    var btn = $("button", dd), menu = $(".menu", dd);
-    function set(open) { menu.hidden = !open; btn.setAttribute("aria-expanded", String(open)); }
-    btn.addEventListener("click", function () { set(menu.hidden); });
-    document.addEventListener("pointerdown", function (ev) { if (!dd.contains(ev.target)) set(false); });
-    dd.addEventListener("keydown", function (ev) { if (ev.key === "Escape") { set(false); btn.focus(); } });
-    $$("a", menu).forEach(function (a) { a.addEventListener("click", function () { set(false); }); });
-  });
   document.addEventListener("keydown", function (ev) {
     if (ev.key === "Escape" && mobile && !mobile.hidden) { mobile.hidden = true; burger.setAttribute("aria-expanded", "false"); }
   });

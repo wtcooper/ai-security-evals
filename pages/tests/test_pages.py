@@ -50,6 +50,16 @@ def test_every_page_has_the_nav_shield_as_its_tab_icon(tmp_path):
     assert shape in (out / "assets" / "favicon.svg").read_text()
 
 
+def test_the_guide_is_one_plain_link_in_both_menus(tmp_path):
+    out = tmp_path / "site"
+    build.build(out)
+    for page in out.glob("*.html"):
+        navs = re.findall(r'<nav class="(?:nav|mobile-nav)".*?</nav>', page.read_text(), flags=re.S)
+        assert len(navs) == 2, page.name
+        for nav in navs:
+            assert re.findall(r'href="(guide\.html[^"]*)"', nav) == ["guide.html"], page.name
+
+
 def test_real_feed_is_lint_clean():
     errors, _ = feed_lint.lint()
     assert errors == []

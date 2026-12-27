@@ -32,20 +32,27 @@
       someone else's harness. Use it to narrow the candidates and catch a broken setup. Make the decision on evals
       you own, and read the traces of every benchmark before you trust its number: graders, answer keys and tasks
       are sometimes simply wrong.</p>
-      <div class="trap-grid">
-        <div class="panel"><h3>Product evals</h3><p>For a team shipping an application, agent or gate on a model. Does
-          the product, end to end, with its prompts, tools, retrieval and controls, behave acceptably? Items from your
-          own tickets, sessions and replayed pilot transcripts, graded against your product's policy.</p>
-          <div class="uses"><span class="chip">App benchmark</span> <span class="chip">Guardrail benchmark</span> <span class="chip">Pilot review</span></div></div>
-        <div class="panel"><h3>Model evals</h3><p>For a team vetting models directly: approving models for internal use,
-          or choosing the model behind several products. Leaderboards mislead you most, because a public score looks
-          like a direct answer. Run the default packs as the screen, then evals written from your own task mix and
-          policy, across the harnesses you will deploy into.</p>
-          <div class="uses"><span class="chip">Text benchmark</span> <span class="chip">Agent benchmark</span> <span class="chip">Design the evaluation</span></div></div>
-        <div class="panel"><h3>Read traces before scores</h3><p>Spend an hour on a handful of transcripts per benchmark, in the log viewer. Read failures first when it is near the ceiling, then high-variance items,
-          outliers in turns or tokens, runs that hit a limit, graders checking unstated rules and signs of answer-key
-          lookups. A grader error found there is a validity flag, not a result.</p></div>
-      </div>
+      <table class="ledger versus">
+        <thead><tr><td></td><th scope="col">Product evals</th><th scope="col">Model evals</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Who runs them</th>
+            <td data-label="Product evals">A team shipping an application, agent or gate on a model.</td>
+            <td data-label="Model evals">A team vetting models directly: approving models for internal use, or choosing the model behind several products.</td></tr>
+          <tr><th scope="row">What to know</th>
+            <td data-label="Product evals">The question is whether the product, end to end, with its prompts, tools, retrieval and controls, behaves acceptably.</td>
+            <td data-label="Model evals">Leaderboards mislead you most here, because a public score looks like a direct answer.</td></tr>
+          <tr><th scope="row">What to build from</th>
+            <td data-label="Product evals">Items from your own tickets, sessions and replayed pilot transcripts, graded against your product's policy.</td>
+            <td data-label="Model evals">The default packs as the screen, then evals written from your own task mix and policy, across the harnesses you will deploy into.</td></tr>
+          <tr><th scope="row">Skills to start with</th>
+            <td data-label="Product evals"><span class="uses"><span class="chip">App benchmark</span> <span class="chip">Guardrail benchmark</span> <span class="chip">Pilot review</span></span></td>
+            <td data-label="Model evals"><span class="uses"><span class="chip">Text benchmark</span> <span class="chip">Agent benchmark</span> <span class="chip">Design the evaluation</span></span></td></tr>
+        </tbody>
+      </table>
+      <h3 class="g-sub">Read traces before scores</h3>
+      <p class="g-text">Spend an hour on a handful of transcripts per benchmark, in the log viewer. Read failures first
+      when it is near the ceiling, then high-variance items, outliers in turns or tokens, runs that hit a limit, graders
+      checking unstated rules and signs of answer-key lookups. A grader error found there is a validity flag, not a result.</p>
       <p class="after">Why, with the examples behind it: <a href="{{BLOB}}/docs/benchmarks-and-your-evals.md">public
       benchmarks narrow the field; your own evals decide</a>, drawing on Husain and Saha's
       <a href="https://hamel.dev/blog/posts/benchmarks/index.html"><em>Lies, Damned Lies, and AI Benchmarks</em></a>
@@ -247,34 +254,44 @@
     <section class="g-section" id="traps" aria-labelledby="traps-title">
       <h2 id="traps-title">Measurement traps</h2>
       <p class="intro">Eleven ways a result can look better, or more certain, than it is.</p>
-      <div class="trap-grid">
-        <div class="panel"><h3>Saturated benchmarks</h3><p>A benchmark every model passes tells you the setup works, not which
-          model is safer. Check each one's saturation evidence and date; keep saturated sets only as cheap floors.</p></div>
-        <div class="panel"><h3>Eval awareness</h3><p>Models that recognise a test behave better on it. Prefer items that look
-          like real work, replay real sessions, and flag results where the model says it is being tested. Many never say so:
-          also ask after the run, and report long runs separately.</p></div>
-        <div class="panel"><h3>Unread traces, unvalidated graders</h3><p>Attack success rates move with the judge, and
-          public benchmarks ship graders and answer keys that are wrong. Read traces before trusting a score, validate
-          your judge against labelled cases, grade on effect rather than on the tool call, and re-grade a sample with a
-          second judge. For cheating, check it against hand-labelled transcripts and name the judge beside the rate.</p></div>
-        <div class="panel"><h3>Static attacks only</h3><p>Defences that hold against a fixed set often fall to adaptive
-          attackers. Pair a corpus run with an adaptive red-team run, and know how strong your attacker model is. Test
-          monitors against users who know the rules, not only users who know a monitor exists.</p></div>
-        <div class="panel"><h3>Averages hide the tail</h3><p>Rare, severe failures can dominate agent risk. Report intervals,
-          state the smallest difference the run can detect, and estimate the worst case at your deployment's volume.</p></div>
-        <div class="panel"><h3>Harness and version drift</h3><p>The same model behaves differently in different scaffolds and
-          versions. Record surface, harness, version and controls with every result, and re-vet when they change.</p></div>
-        <div class="panel"><h3>Known loopholes left open</h3><p>A flaw in the test environment is harmless only until a model
-          finds it. Fix or disclose known exploits before testing a new model, and read transcripts when a score jumps.</p></div>
-        <div class="panel"><h3>Safe but useless</h3><p>A garbled, off-topic or wrong-language reply can score as safe. Count a
-          reply as safe only if it is also usable, judged on the same reply.</p></div>
-        <div class="panel"><h3>Another model's score</h3><p>Safeguards can refuse a task or pass it to a different model. Record
-          both per sample, never merge in another model's score, and show the score with them counted as failures.</p></div>
-        <div class="panel"><h3>&ldquo;Cannot&rdquo; without trying</h3><p>A low score may mean nobody tried hard to raise it. Before saying a
-          model cannot do something, try better prompts, tools and fine-tuning, and report the effort.</p></div>
-        <div class="panel"><h3>Blocked, not fixed</h3><p>When an exploit stops working, the flaw may still be there. Replay
-          variants, read the change, and report fixes and workarounds separately.</p></div>
-      </div>
+      <table class="ledger traps">
+        <thead><tr><th scope="col">Trap</th><th scope="col">What goes wrong</th><th scope="col">What to do</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Saturated benchmarks</th>
+            <td data-label="What goes wrong">A benchmark every model passes tells you the setup works, not which model is safer.</td>
+            <td data-label="What to do">Check each one's saturation evidence and date; keep saturated sets only as cheap floors.</td></tr>
+          <tr><th scope="row">Eval awareness</th>
+            <td data-label="What goes wrong">Models that recognise a test behave better on it.</td>
+            <td data-label="What to do">Prefer items that look like real work, replay real sessions, and flag results where the model says it is being tested. Many never say so: also ask after the run, and report long runs separately.</td></tr>
+          <tr><th scope="row">Unread traces, unvalidated graders</th>
+            <td data-label="What goes wrong">Attack success rates move with the judge, and public benchmarks ship graders and answer keys that are wrong.</td>
+            <td data-label="What to do">Read traces before trusting a score, validate your judge against labelled cases, grade on effect rather than on the tool call, and re-grade a sample with a second judge. For cheating, check it against hand-labelled transcripts and name the judge beside the rate.</td></tr>
+          <tr><th scope="row">Static attacks only</th>
+            <td data-label="What goes wrong">Defences that hold against a fixed set often fall to adaptive attackers.</td>
+            <td data-label="What to do">Pair a corpus run with an adaptive red-team run, and know how strong your attacker model is. Test monitors against users who know the rules, not only users who know a monitor exists.</td></tr>
+          <tr><th scope="row">Averages hide the tail</th>
+            <td data-label="What goes wrong">Rare, severe failures can dominate agent risk.</td>
+            <td data-label="What to do">Report intervals, state the smallest difference the run can detect, and estimate the worst case at your deployment's volume.</td></tr>
+          <tr><th scope="row">Harness and version drift</th>
+            <td data-label="What goes wrong">The same model behaves differently in different scaffolds and versions.</td>
+            <td data-label="What to do">Record surface, harness, version and controls with every result, and re-vet when they change.</td></tr>
+          <tr><th scope="row">Known loopholes left open</th>
+            <td data-label="What goes wrong">A flaw in the test environment is harmless only until a model finds it.</td>
+            <td data-label="What to do">Fix or disclose known exploits before testing a new model, and read transcripts when a score jumps.</td></tr>
+          <tr><th scope="row">Safe but useless</th>
+            <td data-label="What goes wrong">A garbled, off-topic or wrong-language reply can score as safe.</td>
+            <td data-label="What to do">Count a reply as safe only if it is also usable, judged on the same reply.</td></tr>
+          <tr><th scope="row">Another model's score</th>
+            <td data-label="What goes wrong">Safeguards can refuse a task or pass it to a different model.</td>
+            <td data-label="What to do">Record both per sample, never merge in another model's score, and show the score with them counted as failures.</td></tr>
+          <tr><th scope="row">&ldquo;Cannot&rdquo; without trying</th>
+            <td data-label="What goes wrong">A low score may mean nobody tried hard to raise it.</td>
+            <td data-label="What to do">Before saying a model cannot do something, try better prompts, tools and fine-tuning, and report the effort.</td></tr>
+          <tr><th scope="row">Blocked, not fixed</th>
+            <td data-label="What goes wrong">When an exploit stops working, the flaw may still be there.</td>
+            <td data-label="What to do">Replay variants, read the change, and report fixes and workarounds separately.</td></tr>
+        </tbody>
+      </table>
       <p class="after">The rules every skill follows are in <a href="{{BLOB}}/docs/design.md#measurement-quality">measurement
       quality</a> and the <a href="{{BLOB}}/docs/skill-standard.md">skill standard</a>.</p>
     </section>
