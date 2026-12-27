@@ -53,6 +53,83 @@ def test_json_logs_read_without_inspect(tmp_path):
     assert [r["good"] for r in rows] == [True, False]
 
 
+def _call(name="m-2026-12-01", stop="stop", **kw):
+    ev = {"event": "model", "model": "openai/m",
+          "output": {"model": name, "choices": [{"stop_reason": stop}]}}
+    ev["output"].update({k: kw.pop(k) for k in ("fallback",) if k in kw})
+    return {**ev, **kw}
+
+
+def _who(*events, **sample):
+    return eval_logs.answered_by({"events": list(events), **sample}, "openai/m")
+
+
+def test_who_answered_a_sample():
+    assert _who(_call()) == {"outcome": "answered", "fallback_models": [], "other_names": []}
+    # one rerouted turn is enough, even when the model itself finished the run
+    fb = _who(_call(name="m-old", fallback={"model": "m", "fallback_model": "m-old"}), _call())
+    assert fb["outcome"] == "fallback" and fb["fallback_models"] == ["m-old"]
+    assert _who(_call(stop="content_filter"))["outcome"] == "refused"
+    assert _who(_call(stop="content_filter"), _call())["outcome"] == "answered"   # it recovered
+    # another name with no fallback reported is surfaced, not judged
+    assert _who(_call(name="m-5-1")) == {"outcome": "answered", "fallback_models": [],
+                                         "other_names": ["m-5-1"]}
+    # the judge and the harness's own helper model are not the tested model
+    judge = _call(name="j", stop="content_filter", role="grader")
+    helper = {**_call(name="h", stop="content_filter"), "model": "openai/h"}
+    assert _who(_call(), helper, judge)["outcome"] == "answered"
+    assert _who()["outcome"] == "unknown" and _who(error="timeout")["outcome"] == "error"
+
+
+def test_model_names_match_across_prefixes_and_snapshots_only():
+    same = eval_logs._same_model
+    assert same("openai/gpt-x", "gpt-x-2026-12-01") and same("a/claude-y-latest", "claude-y-20261201")
+    assert same("mockllm/model", "mockllm")
+    assert not same("a/claude-y-5", "claude-y-5-1") and not same("a/claude-y-6", "claude-y-5")
+
+
+def test_report_gives_both_rates_when_answers_are_not_the_models_own():
+    log = _log("openai/m", [1, 1, 1, 0])
+    calls = [_call(), _call(stop="content_filter"),
+             _call(fallback={"model": "m", "fallback_model": "m-old"}), _call()]
+    for s, c in zip(log["samples"], calls):
+        s["events"] = [c]
+    s = eval_logs.summarize(eval_logs.rows_from_log(log))
+    r = s["results"][0]
+    assert r["good"]["rate"] == 0.75                                   # the usual number is kept
+    who = r["answering"]
+    assert who["refused"]["rate"] == who["fallback"]["rate"] == 0.25
+    assert (who["good_when_it_answered"]["k"], who["good_when_it_answered"]["n"]) == (1, 2)
+    assert who["good_counting_lost_as_failures"]["rate"] == 0.25
+    assert {"refused", "fallback"} <= {f["flag"] for f in r["flags"]}
+    assert "m-old (fallback)" in eval_logs.render(s)
+    # nothing to say, nothing shown: a log that does not record who answered
+    plain = eval_logs.summarize(eval_logs.rows_from_log(_log("a", [1, 0])))
+    assert plain["results"][0]["flags"] == [] and "Whose answers" not in eval_logs.render(plain)
+
+
+def test_a_real_inspect_log_reports_refusals_and_fallbacks(tmp_path):
+    pytest.importorskip("inspect_ai")
+    from inspect_ai import Task, eval as inspect_eval
+    from inspect_ai.dataset import Sample
+    from inspect_ai.model import ModelOutput, ModelUsage, get_model
+    from inspect_ai.model._model_output import ModelFallback
+    from inspect_ai.scorer import includes
+
+    rerouted = ModelOutput.from_content("mockllm", "yes")
+    rerouted.fallback = ModelFallback(model="mockllm/model", fallback_model="older")
+    outputs = [ModelOutput.from_content("mockllm", "yes"),
+               ModelOutput.from_content("mockllm", "", stop_reason="content_filter"), rerouted]
+    for out in outputs:
+        out.usage = ModelUsage(input_tokens=1, output_tokens=1, total_tokens=2)  # no tokeniser download
+    model = get_model("mockllm/model", custom_outputs=outputs)
+    inspect_eval(Task(dataset=[Sample(id=str(i), input="q", target="yes") for i in range(3)],
+                      scorer=includes()), model=model, log_dir=str(tmp_path), display="none",
+                 max_samples=1, max_connections=1)
+    rows = eval_logs.rows_from_logs([tmp_path])
+    assert sorted(r["outcome"] for r in rows) == ["answered", "fallback", "refused"]
+
+
 def test_a_real_inspect_log(tmp_path):
     pytest.importorskip("inspect_ai")
     from inspect_ai import Task, eval as inspect_eval
