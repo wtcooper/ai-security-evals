@@ -118,6 +118,8 @@ way and models can be ranked as new ones are released:
 ## Definition of done for a new or changed skill
 
 - `bash scripts/run_tests.sh` is green.
+- It has a `README.md` for people browsing GitHub: what it measures, its modes, how to run it and its
+  key files. `tools/tests/test_skill_readmes.py` checks that it exists and that its links work.
 - The keyless smoke test in its `SKILL.md` was run and its output matches what the runbook says.
 - Anything that could not be exercised here (a real API, a sandbox) is listed under
   `Not verified` in the skill's `SKILL.md` notes.
