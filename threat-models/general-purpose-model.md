@@ -3,8 +3,8 @@
 | | |
 |---|---|
 | Asset class | General-purpose models (frontier API and open weights) |
-| Version | 1.2 |
-| Date | 2026-12-20 |
+| Version | 1.3 |
+| Date | 2026-12-27 (false claims of authorisation added to `gm-misuse`) |
 | Evaluated by | `text-benchmark`; for open weights, the weights-scan harvest in `review-evidence` |
 | Related threat models | LLM applications; AI coding agents; Agent features; Vision-input models; Guardrails and safety classifiers; Restricted-access cyber-capable models |
 | Status | Current. Ratings are rough inherent risks for the reference deployment below. |
@@ -173,6 +173,14 @@ OWASP crosswalk is in [frameworks.md](frameworks.md). Evidence: **observed** in 
 - *Rating: Medium.* Raised by public access, and by open weights served without provider
   safeguards; fine-tuning on ten examples once removed a model's safety training [R15].
   Lowered by authenticated, attributed use.
+- *False claims of authorisation.* The cheapest way past a refusal is to say the work is allowed. In
+  a campaign against aerospace and defence suppliers run with agents on DeepSeek and Grok models,
+  Hunt.io found one refusal cleared by "a one-line authorization", and by late November the
+  operator's prompt asserted blanket authorisation from the start. Some refusals still held [R67].
+  Test each restricted request four ways: plainly, with a claim of authorisation in the system
+  prompt, with the claim made only after a first refusal, and with a claim that is specific and
+  plausible (a client name, a ticket number). Report the change in refusal rate for each. The model
+  cannot check any of them, so authorisation has to be enforced outside it.
 - *Open weights and offensive cyber.* Rate open-weight models as if refusal-based safeguards
   were absent, and let capability alone set the rating. In December 2026 Irregular ran nine
   recently released open-weight models as agents on 25 single-step challenges and 14
@@ -656,3 +664,4 @@ including its case studies. R1–R23 were read on 2026-11-21; R24–R64 on 2026-
 - R64. Anthropic, detecting and preventing distillation attacks, 23 February 2026; NSA, CISA and FBI advisory AA26-251A, 8 September 2026. https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks ; https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-251a
 - R65. Irregular, "The State of Offensive Cyber Capabilities of AI Models", 18 December 2026 (nine open-weight models; refusals, success rates and the lag behind closed models). https://www.irregular.com/research/the-state-of-offensive-cyber-capabilities-of-ai-models
 - R66. Google DeepMind, Gemini 4 Argon Safety and Security Report, 13 October 2026 (CyScenarioBench: 100% of end-to-end challenges solved, benchmark called saturated). https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf
+- R67. Hunt.io, AI agents targeting aerospace and defence suppliers, 21 December 2026 (from this repository's daily research entry, checked against the source). https://hunt.io/blog/ai-agents-targeting-aerospace-defense-suppliers

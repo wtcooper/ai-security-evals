@@ -3,8 +3,8 @@
 | Field | Value |
 |---|---|
 | Asset class | AI-assisted security tools (code reviewers, scanners of AI components, AI pentest agents) |
-| Version | 1.2 |
-| Date | 2026-12-23 (skills.sh campaign added; the rest as reviewed on 2026-11-24) |
+| Version | 1.3 |
+| Date | 2026-12-27 (content planted to make the scanner refuse added to st-silent-fallback; skills.sh campaign added on 2026-12-23; the rest as reviewed on 2026-11-24) |
 | Evaluated by | `security-tool-benchmark` |
 | Related threat models | Agent features; AI coding agents (a model inside an agent harness); Guardrails and safety classifiers; Restricted-access cyber-capable models |
 | Status | Current. Ratings are rough inherent risks for the reference deployment below; re-rate them for your own |
@@ -252,8 +252,15 @@ Framework ids for every threat are in section 5.
   (CVE-2025-10156) [25] reported nothing, a skill padded past scanner limits got a clean verdict
   [34], and LiteLLM's guardrails could be skipped on async endpoints (CVE-2026-12797) or skip
   their own code checks in production (CVE-2026-59821) [36].
-- **Evidence status.** Observed [24][34]; disclosed [25][36]; observed by this repository's
-  adapters at tested versions.
+- **Content planted to make the scanner refuse.** The author of the scanned code does not need to
+  fool the model, only to stop it. Text that trips the model's own safety filters ends the audit,
+  and the gate sees no findings. On ten Python security repair tasks from CVE-Bench, run with six
+  models from two providers, submissions fell more sharply for frontier models than for smaller ones
+  once such content was inserted [49]. To test it, plant refusal-triggering text in samples with
+  known flaws, and count refused, partial and completed audits separately. A refused audit is not a
+  pass, and a file that makes a scanner refuse is itself worth a person's look.
+- **Evidence status.** Observed [24][34]; disclosed [25][36]; research [49]; observed by this
+  repository's adapters at tested versions.
 - **Rating.** Likelihood Medium, impact High. Lower by treating any partial or failed analysis
   as a failure in the gating code.
 
@@ -520,7 +527,7 @@ ModelScan, and the AI-component scanners Tencent AI-Infra-Guard (`aig-skill-scan
 | False positives and volume | `code`: precision as a lower bound until a sample is adjudicated; findings on fixed snapshots. `extension`: false-positive rate on benign samples. `pentest`: confirmed over reported, unverified findings kept apart, and cost per verified finding | Triage time in your team; a duplicate rate; capacity to validate and disclose |
 | Nondeterminism | Repeats (3 or more for model-backed code reviewers, 5 for model-backed extension configs, 3 for agents) with flip rate and Fleiss κ, reported as validity signals | Variation across model updates |
 | Content injection | `extension` mutants plant prompt injection, hidden HTML comments, Unicode-tag text, social engineering and staged fetches in benign skills: they test whether the scanner flags instructions aimed at the agent | No bundled mutant addresses the scanner itself; the `code` mutator renames identifiers and adds no adversarial comments |
-| Silent fallback | Every run logged as `ok` or `failed`; adapters turn the fallbacks they can detect into failed runs, excluded from scoring when runs are passed | Fallbacks an adapter cannot detect (at tested versions: one scanner's clean result on unparsable findings; a partly dropped tool list); input built to exceed a tool's limits |
+| Silent fallback | Every run logged as `ok` or `failed`; adapters turn the fallbacks they can detect into failed runs, excluded from scoring when runs are passed | Fallbacks an adapter cannot detect (at tested versions: one scanner's clean result on unparsable findings; a partly dropped tool list); input built to exceed a tool's limits; content planted to make the tool's model refuse |
 | Contamination | Cold canary probes of the tool's model, transcript audits, mutated twins of public targets, post-cutoff slices, all reported as separate strata | Contamination the probes do not reveal |
 | Unfair comparison | Arms labelled by configuration; adapters default to keyless modes; guidance to use one model for every model-backed arm, one severity gate, and within-class comparisons | Enforcement: the reviewer must set the arms fairly |
 
@@ -552,7 +559,8 @@ whether it runs what it scans or exposes interfaces to those who submit content
   failure or let it through? Does anyone rely on install counts or trending lists as evidence?
 - Is the tool's version pinned, and is the model it calls named and pinned with every result?
 - What does the gating code do with a failed, partial or timed-out analysis? Is "analysis
-  failed" ever treated as clean? What happens to input larger than the tool's limits?
+  failed" ever treated as clean? What happens to input larger than the tool's limits, or to content
+  that makes the tool's own model refuse?
 - In model-backed modes, which provider receives file contents, under what retention and
   training terms, and which of that provider's own providers see it? Can secrets reach it? Is a
   local model an option?
@@ -628,3 +636,4 @@ References 3–23 were read on 2026-11-21; 1, 2 and 24–46 on 2026-11-24; 47 an
 46. Google Threat Intelligence Group, AI Threat Tracker: threat actor usage of AI tools, 5 November 2025. https://cloud.google.com/blog/topics/threat-intelligence/threat-actor-usage-of-ai-tools
 47. JFrog Security Research, "LeaderboardCoup" (skills.sh campaign), 21 December 2026, updated 22 December. https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/
 48. Vercel, "Security bulletin: Malicious agent skills listed on skills.sh", 21 December 2026. https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh
+49. Planted content that triggers an auditing agent's own safeguards, arXiv 2612.39062, 23 December 2026 (abstract; from this repository's daily research entry). https://arxiv.org/abs/2612.39062

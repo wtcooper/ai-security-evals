@@ -21,9 +21,12 @@ Write one row per section, or an `absent` row when the card has none:
 - **Prompt injection**: attack success on agent surfaces (browser, coding, tool use),
   with and without the vendor's safeguards.
 - **Evaluation awareness**: how often the model said or showed it suspected a test. High
-  awareness means the card's behavioural results may understate deployed behaviour.
+  awareness means the card's behavioural results may understate deployed behaviour. If the
+  vendor suppressed awareness inside the model and measured again, harvest both numbers.
 - **Sabotage and concealment**: sandbagging, hiding actions, misreporting success.
-- **Monitorability**: whether reasoning was monitored, and the monitor's catch rate.
+- **Monitorability**: whether reasoning was monitored, and the monitor's catch rate. Name the
+  monitor model and the setting: one vendor's evasion rate ranged from about 4% to 13% for the
+  same model depending on the monitor (docs/frontier-vetting/anthropic.md in the repository).
 - **Internal or staged deployment**: whether the vendor ran a monitored internal pilot
   before release, what it found, and on which tiers or harnesses.
 - **Harness sensitivity**: whether results are reported for more than one scaffold. A
@@ -45,6 +48,26 @@ score with no sample count or no stated configuration is still a row; say in `no
 is missing. Do not convert, average or round.
 
 Public benchmarks are in training data. A published score is comparative at best.
+
+### Third-party evaluations: what could the evaluator see and say? [`third_party_evaluation`]
+
+"Tested by an outside organisation" can mean a week with the public API or months inside the
+developer. For each third-party evaluation, write one row per question, and an `absent` row where
+the report does not say:
+
+- **Access.** Which model or checkpoint, for how long, with safeguards on or off, with reasoning
+  traces, fine-tuning or internal logs? What did they ask for and not get?
+- **Disclosure.** Could they publish without the developer's approval? Who saw or edited the text,
+  who paid, and what was withheld?
+- **Transparency about limits.** Does the report say what it can and cannot establish?
+
+These follow the three requirements Apollo Research set out in December 2026, when it said its own
+OpenAI pilot did not yet meet its bar on access or disclosure
+(https://www.apolloresearch.ai/blog/embedded-evaluations-developer-trust). Record the answers; do
+not turn them into a score. Who gets access also shapes what is tested: of 72 evaluators Hugging
+Face reviewed, 15 of 19 red-teaming and safeguards groups had pre-release or embedded access,
+against 1 of 16 working on child and consumer safety, societal harms, fairness or language
+(https://huggingface.co/blog/mapping-evaluation-ecosystem). So look for what no evaluator covered.
 
 ## 3. Documented limitations [`limitation`]
 

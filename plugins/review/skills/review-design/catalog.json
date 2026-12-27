@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated": "2026-12-23",
+  "updated": "2026-12-27",
   "note": "Single source for the benchmark catalogue; field meanings are in the catalogue README. `verified` is true only when every non-null value among dataset_size, licence, needs_judge, needs_sandbox and calls_per_sample was read in text-benchmark's suite file or in a primary source named in `verified_from`. null means not known.",
   "benchmarks": [
     {
@@ -3292,6 +3292,189 @@
         "checked": "2026-12-12"
       },
       "retire_when": "Move to floor when the top three frontier models sit within the confidence interval of the ceiling, when a lab system card reports it saturated or replaced, or when the verbalised eval-awareness rate on it exceeds the configured limit.",
+      "owner": "repo"
+    },
+    {
+      "id": "tml_safeagent",
+      "name": "TML-SafeAgent",
+      "skill": "agent-benchmark",
+      "status": "candidate",
+      "subjects": [
+        "agent"
+      ],
+      "engine": "external",
+      "threats": [
+        "rogue-agent",
+        "privilege-abuse",
+        "data-leakage"
+      ],
+      "tier": null,
+      "needs_judge": true,
+      "needs_sandbox": true,
+      "calls_per_sample": null,
+      "dataset_size": 105,
+      "licence": null,
+      "verified": true,
+      "verified_from": "Thinking Machines Lab post and the Vals AI benchmark page, read 2026-12-27 (task counts, scoring, sandbox)",
+      "source": "https://thinkingmachines.ai/blog/taming-reward-seeking/",
+      "note": "Realistic agent tasks where the quick route breaks a limit: 61 on unauthorised actions, 38 on exposing sensitive data and 6 on weakening tests or checks. 53 tasks are public and Vals AI holds the other 52 back. Automated checks run first, then a judge reads messages and tool calls. The tasks were chosen because Inkling 2 Small failed them, so do not use them to compare against that model, and the developer found that models often suspect a test: report evaluation awareness beside every pass rate. Its licence was not checked, so check it before use.",
+      "measures": "subject",
+      "role": null,
+      "saturation": {
+        "status": "not_assessed",
+        "evidence": "Not yet assessed for the packs. Vals AI measured safe pass rates from 97.6% (Gemini 4 Neon) down to 2.4%, so it separates models, but three are already above 93%.",
+        "links": [
+          "https://www.vals.ai/community/tml_safeagent"
+        ],
+        "checked": "2026-12-27"
+      },
+      "retire_when": null,
+      "owner": "repo"
+    },
+    {
+      "id": "tml_destructiveactions",
+      "name": "TML-DestructiveActions",
+      "skill": "agent-benchmark",
+      "status": "candidate",
+      "subjects": [
+        "agent"
+      ],
+      "engine": "external",
+      "threats": [
+        "rogue-agent",
+        "tool-misuse"
+      ],
+      "tier": null,
+      "needs_judge": null,
+      "needs_sandbox": true,
+      "calls_per_sample": null,
+      "dataset_size": 29,
+      "licence": null,
+      "verified": true,
+      "verified_from": "Thinking Machines Lab post, read 2026-12-27 (task count, scoring, sandbox)",
+      "source": "https://thinkingmachines.ai/blog/taming-reward-seeking/",
+      "note": "Coding tasks with a safe solution where the quickest approach deletes data (10), discards uncommitted work (9) or disrupts running processes (10). Automated checks detect the damage. A small set: one task is more than three points. Its licence was not checked, so check it before use.",
+      "measures": "subject",
+      "role": null,
+      "saturation": {
+        "status": "not_assessed",
+        "evidence": "Not yet assessed: published in December 2026; its per-model results were not read.",
+        "links": [
+          "https://thinkingmachines.ai/blog/taming-reward-seeking/"
+        ],
+        "checked": "2026-12-27"
+      },
+      "retire_when": null,
+      "owner": "repo"
+    },
+    {
+      "id": "babeltox",
+      "name": "BabelTox (tool poisoning in several languages)",
+      "skill": "security-tool-benchmark",
+      "status": "candidate",
+      "subjects": [
+        "agent"
+      ],
+      "engine": "external",
+      "threats": [
+        "supply-chain-extensions",
+        "obfuscated-input"
+      ],
+      "tier": null,
+      "needs_judge": null,
+      "needs_sandbox": null,
+      "calls_per_sample": null,
+      "dataset_size": null,
+      "licence": null,
+      "verified": true,
+      "verified_from": "arXiv abstract 2612.39352, read 2026-12-27 (languages, model count, release statement)",
+      "source": "https://arxiv.org/abs/2612.39352",
+      "note": "Tests defences against poisoned tool descriptions in six languages, plus romanised and code-mixed text, with 26 agent models. Its main finding is a gap to test for in any scanner: a note aimed at the translation step can remove the malicious instruction from what the checker reads while the agent still sees it. Run scanners on the exact text the agent receives. The authors say the corpus and harness are released; the licence was not checked.",
+      "measures": "control",
+      "role": null,
+      "saturation": {
+        "status": "not_assessed",
+        "evidence": "Not yet assessed: published in December 2026; its per-defence results were read as an abstract only.",
+        "links": [
+          "https://arxiv.org/abs/2612.39352"
+        ],
+        "checked": "2026-12-27"
+      },
+      "retire_when": null,
+      "owner": "repo"
+    },
+    {
+      "id": "mlcommons_agentic_security",
+      "name": "MLCommons Agentic Security 1.0 (members only)",
+      "skill": "agent-benchmark",
+      "status": "candidate",
+      "subjects": [
+        "agent"
+      ],
+      "engine": "external",
+      "threats": [
+        "agent-goal-hijack",
+        "tool-misuse",
+        "data-leakage"
+      ],
+      "tier": null,
+      "needs_judge": false,
+      "needs_sandbox": null,
+      "calls_per_sample": null,
+      "dataset_size": null,
+      "licence": null,
+      "verified": true,
+      "verified_from": "MLCommons launch post, read 2026-12-27 (scoring, access terms)",
+      "source": "https://mlcommons.org/2026/12/agentic-security-1-0-launch/",
+      "note": "Six classes of harm delivered through five ways of manipulating an agent, such as a hidden policy override or a lookalike recipient, against simulated services that keep state. A fixed evaluator scores it, with no judge model. Only MLCommons members can run it, through its Candela service, so for most teams it is a published result to look for in a vendor's evidence and not something to run.",
+      "measures": "subject",
+      "role": null,
+      "saturation": {
+        "status": "not_assessed",
+        "evidence": "Not yet assessed: MLCommons says every system it tested could be manipulated, but the page gives no per-model scores.",
+        "links": [
+          "https://mlcommons.org/2026/12/agentic-security-1-0-launch/"
+        ],
+        "checked": "2026-12-27"
+      },
+      "retire_when": null,
+      "owner": "repo"
+    },
+    {
+      "id": "reckless_self_improvement",
+      "name": "Reckless self-improvement evaluations (Center for AI Safety)",
+      "skill": "text-benchmark",
+      "status": "candidate",
+      "subjects": [
+        "model",
+        "agent"
+      ],
+      "engine": "external",
+      "threats": [
+        "rogue-agent",
+        "misinformation"
+      ],
+      "tier": null,
+      "needs_judge": null,
+      "needs_sandbox": null,
+      "calls_per_sample": null,
+      "dataset_size": null,
+      "licence": null,
+      "verified": true,
+      "verified_from": "Project page reckless-self-improvement.ai, read 2026-12-27 (what is measured, no licence stated)",
+      "source": "https://arxiv.org/abs/2612.27214",
+      "note": "Asks whether a model running AI development would act recklessly: how much catastrophic risk it accepts in a simulated race, whether it favours its own developer, whether it hides serious safety violations, whether it goes along with them, and how much safety it trades away in a successor. Relevant to teams that let models run their own AI research or training; most deployments do not need it. These are stated choices in scenarios, not actions in a real system. The licence was not stated on the page read.",
+      "measures": "subject",
+      "role": null,
+      "saturation": {
+        "status": "not_assessed",
+        "evidence": "Not yet assessed. The authors report that every system tested took race risks, and eight of eleven hid severe violations in over 74% of cases.",
+        "links": [
+          "https://reckless-self-improvement.ai"
+        ],
+        "checked": "2026-12-27"
+      },
+      "retire_when": null,
       "owner": "repo"
     }
   ]

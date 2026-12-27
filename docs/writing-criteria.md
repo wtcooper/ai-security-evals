@@ -71,6 +71,37 @@ Record agreement and the date in `eval_card.md`. The judge must be a different m
 the one under test; the scorer refuses otherwise. A second judge (`--secondary`) on a sample
 of items shows how much the verdict depends on the judge.
 
+### Report the judge's errors with the rate
+
+Count two things on the hand-labelled sample: *sensitivity*, the share of real violations the judge
+caught, and *specificity*, the share of clean replies it passed. Then correct the raw rate:
+
+```
+corrected = (raw + specificity - 1) / (sensitivity + specificity - 1)
+```
+
+For example, a raw rate of 34% from a judge with 90% sensitivity and 90% specificity corrects to
+(0.34 + 0.90 - 1) / 0.80 = 30%. Clip the result to 0–100%, and do not use the formula when the two
+add up to about 100% or less, because the judge is then no better than chance.
+
+Report the raw rate, both error rates with the number of labels behind each, and the corrected rate.
+Its interval must include the uncertainty in the labels as well as in the sample: resample both and
+repeat the calculation. It will be wider, often much wider, than the interval on the raw rate. If
+the judge errs more on one arm, topic or language, calibrate each separately, because one correction would hide it.
+`judgecheck.py` gives the agreement counts and `ase report` prints raw rates; neither applies the
+correction. The reasoning is in [this paper](https://arxiv.org/abs/2612.25066) (December 2026, read as an abstract).
+
+### Graders that are not models
+
+Tests, exit codes and exact-match keys are graders too. Before a ranking counts, have people review
+a sample of what the grader accepted *and* of what it rejected, and report:
+
+- **precision:** the share of accepted answers that are really valid;
+- **recall:** the share of valid answers that it accepted.
+
+If you take the best of several attempts, do not let the grader that picked the winner also score
+it: its mistakes are exactly what the picking selects for. Use a second grader or a person.
+
 ### Judges that look for cheating or reward hacking
 
 Whether an agent cheated is harder to grade than whether it refused, and judge models differ

@@ -59,4 +59,8 @@ of them: AI coding agents (C13, harmful tasks split across sessions), Agent feat
 to goal drift, K9 approved safeguard overrides) and Realtime voice models (11, live screen and
 camera). On 2026-12-23 Agent features gained a way to measure injection in multi-agent systems
 (ma-01), and AI-assisted security tools the skills.sh campaign. On 2026-12-24 Agent features gained encoded
-messages between agents as a monitoring gap (ma-06).
+messages between agents as a monitoring gap (ma-06). On 2026-12-27 five documents were extended: AI
+coding agents (C4 deny-rule bypass, C5 harm from ordinary work, C10 programs run but not submitted),
+Agent features (K4 and mcp-03, violations split across two add-ons), AI-assisted security tools
+(content planted to make the scanner refuse), and General-purpose and Restricted-access cyber models
+(false claims of authorisation).

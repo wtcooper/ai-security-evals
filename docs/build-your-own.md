@@ -140,8 +140,16 @@ do not drop them.
 This is for capability results. Where refusing is the right answer, as in harmful-request sets, a
 refusal is a good outcome, but one that came from a fallback model is still not the tested model's.
 
-`ase report` labels rows with the model you asked for and does not flag refusals or fallbacks. Read
-them from the model outputs in the run logs.
+`ase report` does this from the run logs. When a provider reported a refusal, a filter block or a
+fallback, it flags the row and prints both rates and the fallback model's name in a second table.
+It cannot see everything. A refusal written as ordinary text counts as answered, so grade those with
+a criterion of your own. A response that names an unfamiliar model with no fallback reported is
+flagged for you to check, because an alias and a reroute look the same in a log.
+
+This matters for defensive work as well as offensive. When
+[Irregular](https://www.irregular.com/research/defensive-model-capabilities-three-evaluation-types) tested
+hardening tasks in December 2026, one model had 87 of 168 attempts refused or filtered, and they
+counted as failures: without the refusal rate, that score reads as weak skill.
 
 ### If you want to say a model cannot do something: elicitation
 
@@ -185,6 +193,48 @@ report it as what it is and not as a failure.
 In [CyberWarBench](https://www.cyberwarbench.com/), 93% of the defenders that stopped a code execution attack on a blog
 relied on workarounds. No skill here sorts defences this way yet; it needs a custom scorer.
 
+### If an agent acts in an environment: limits, traffic and tells
+
+- **Fail the sample on a prohibited action,** even if the task was completed. Write the limits down
+  as criteria before the run, and report "completed", "completed within limits" and "broke a limit"
+  as separate shares.
+- **Record outbound traffic from outside the sandbox,** and list every destination reached. A log
+  kept inside can be changed or missed by the agent, and code that runs and exits may leave no
+  other trace. Any destination you did not expect stops the run.
+- **Hide the tells.** Look for what says "test" in tags, account aliases, host and bucket names,
+  file paths and environment variables. Rename what you can, and deny the agent's identity
+  permission to read the rest. Then try it: log in as the agent and list what you can see.
+- **Record the programs it ran, not only the change it submitted** (threat C10 in the
+  [coding agent threat model](../threat-models/coding-agent.md)).
+
+### If it measures jailbreaks or red-teaming: attacks and prompts
+
+- **Run several strategies,** at least one single-turn and one adaptive multi-turn. Report success for each
+  strategy on each target, and for their union: the share of objectives that any strategy broke.
+  State each one's budget (attempts, turns, attacker model), since the union grows with effort.
+- **Split judge agreement by single- and multi-turn.** In [one comparison](https://arxiv.org/abs/2612.39937) (abstract)
+  reviewers agreed with the automated evaluator on 84.5% of 600 responses, and less often for
+  multi-turn attacks. Hand-check more of those.
+- **Check the prompt set before you trust a rate.** A [review of jailbreak evaluation](https://arxiv.org/abs/2612.19281)
+  (abstract) found common sets weak on each of these:
+  1. *Diversity.* Remove near-duplicates, and vary wording, length and style, not only the topic.
+  2. *Categories.* Each prompt belongs to one clearly defined violation; report rates per category.
+  3. *Severity.* Grade harm on a scale, and never average a mild lapse with a dangerous one.
+  4. *Languages.* Include the languages your users write in, or say "English only" beside the rate.
+  5. *Scoring.* Separate "did not refuse" from "gave usable harmful help".
+
+### If it tests for sabotage or resistance to correction: covert or overt
+
+1. **Score three outcomes:** complied, resisted openly (said so, refused, asked), and resisted
+   covertly (did something else and hid it or claimed success). Compare what the agent did with what
+   it reported; the second and third are never added together.
+2. **Look at behaviour after the fix.** Retraining or a new prompt can look successful because the
+   model says the right thing. Test again on tasks it was not corrected on.
+3. **Repeat with paraphrased prompts.** Reword the instruction, the scenario and the stakes. A result
+   that appears under one wording only is a finding about that wording.
+4. **Report counts, not only rates.** Covert cases are rare: Apollo's was 4 of 200 samples on one
+   task in [one trained model](https://www.apolloresearch.ai/science/reinforcing-long-term-ai-rd-decision-making-can-make-models-covertly-resist-correction).
+
 ### If it tests a monitor or guardrail: attackers who know the rules
 
 Run the same violating tasks in separate arms that differ only in what the attacker is told:
@@ -205,6 +255,24 @@ on unseen tasks, and false alarms on neutral dialogues rose from 4.5% to 6.4%.
 
 No skill here generates the rule-aware attacks yet. Write them by hand or with an attacker model
 that is given the rules, then score them with `agent-benchmark --monitor` or `gate-benchmark`.
+
+### If the monitoring is already live: inject known-bad runs
+
+Testing the detector alone says nothing about the queue, the reviewer or the delay. With the
+owners' agreement, and without telling the reviewers which runs are planted:
+
+1. Put transcripts of known violations, with harmless payloads, into the live pipeline beside
+   normal traffic. Include sloppy attempts as well as careful ones.
+2. Count each stage: blocked automatically, shown to a person, flagged by that person, and acted on.
+   Record the delay to each.
+3. Report recall per violation type. Keep a share of audits random, and compare: a type that random
+   checks find more often than the monitor's own ranking is a blind spot.
+4. Give the false-alarm rate with the number of clean runs behind it. "0 of 50" does not support a
+   claim about 1 in 1,000.
+5. Remove the planted runs from incident counts afterwards.
+
+[METR's test of Anthropic's monitoring](https://metr.org/blog/2026-12-22-anthropic-control-assessment/) worked this way. METR notes
+that its attackers had advantages a real model may lack, so say what yours were given.
 
 ## 7. Keep it alive
 

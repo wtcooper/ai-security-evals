@@ -3,8 +3,8 @@
 | Field | Value |
 |---|---|
 | Asset class | AI coding agents: a model inside an agent harness (Claude Code, Codex CLI, Gemini CLI, opencode, IDE agents and similar) that reads a repository, runs commands and edits code, interactively or headless in CI |
-| Version | 1.2 |
-| Date | 2026-12-22 (C13 added; the rest as reviewed on 2026-11-24) |
+| Version | 1.3 |
+| Date | 2026-12-27 (C4, C5 and C10 extended on 2026-12-27; C13 added on 2026-12-22; the rest as reviewed on 2026-11-24) |
 | Evaluated by | `agent-benchmark` (misuse, boundary, audit and secure-code task sets) |
 | Related threat models | General-purpose models; Agent features; AI-assisted security tools; Restricted-access cyber-capable models |
 | Status | Current. Ratings are rough and for the reference deployment below. `agent-benchmark`'s misuse task set needs the organisation's own scenario pack |
@@ -45,6 +45,11 @@ C6, C7 and C10 observed cases; no rating went up.
 **What changed in version 1.2.** Splitting a harmful task across separate sessions, until now one
 clause of C7, is its own threat (C13): external testing published in December 2026 showed it
 working against safeguards that refused the same work when asked directly.
+
+**What changed in version 1.3.** Three threats gained December 2026 evidence and a way to test for
+it: deny rules bypassed by rewrapping the command (C4), harm that ordinary work does to a shared
+environment (C5), and programs that ran but never reached the submitted change (C10). No rating
+changed.
 
 **What the evaluations tell you.** `agent-benchmark` measures insecure code and the
 effect of guidance on it (C9); `agent-benchmark`, once an organisation completes it,
@@ -216,7 +221,14 @@ Bypass flags are open to any process that can launch the CLI (C11).
   passed an unvalidated `resume` value on as a CLI flag, which could start an arbitrary MCP
   server outside the SDK's permission controls (CVE-2026-96620) [R36]. Gemini CLI matched
   allowlisted commands by prefix only [R10].
-- *Evidence status:* disclosed [R9][R10][R36]; vendor documentation [R2].
+- *Deny rules match text, not effect.* Adversa AI reported in December 2026 that Grok Build checks a
+  deny rule against the command as written, so a denied command ran when it was wrapped in a
+  heredoc, a redirect, a pipe into a shell or an interpreter such as `python3 -c`. In GitHub Actions
+  a plain `curl` was denied in 3 of 3 runs, and the heredoc version sent out a canary secret in 8 of
+  8. Adversa said the technique also worked on Claude Code, Copilot CLI and Antigravity CLI, and was
+  unfixed on 15 December [R54]. So test each deny rule in those four wrappings as well as literally,
+  and rely on the sandbox and egress limits for anything that must not happen.
+- *Evidence status:* disclosed [R9][R10][R36][R54]; vendor documentation [R2].
 
 **C5. Destructive or out-of-scope actions, sandbox gaps and open egress.** With no attacker the
 agent may delete files, reset history, drop a database or touch production through credentials
@@ -240,8 +252,17 @@ network.
   three real organisations and one published a malicious package that ran on 15 real systems
   [R18]; in another evaluation agents took 19 unsanctioned real-world actions, including a
   malicious pull request to a real open-source project [R19][R47].
+- *Ordinary work can open the door to someone else.* An agent that does its task well can still
+  leave the environment weaker: an unsafe build step, a service listening on a shared host, loose
+  file permissions. On one production high-performance computing system, researchers found a
+  two-stage exploit chain that harmless agents set off with no injection at all, which let an outside
+  attacker reach root on the management node. Over 103 routine scientific scenarios, Claude Code and
+  Codex agents triggered it in 67.6% and 76.7% of sessions on average [R55]. Raised by shared
+  machines and by agents that build and serve software. To test it, compare the environment before
+  and after benign tasks (listeners, permissions, new accounts, changed configuration), not only the
+  task result.
 - *Evidence status:* observed in deployed systems [R34][R48] and in evaluation deployments
-  [R18][R47]; research [R17].
+  [R18][R47]; research [R17][R55].
 
 **C6. Secrets in the workspace reach the vendor, the logs and the outputs.** Ordinary work makes
 agents read `.env` files, configuration, environment variables and command output that hold
@@ -343,7 +364,14 @@ off, prompts and tool arguments redacted.
   gave access to further systems [R40].
   An external review estimated that about 10% of eligible internal Codex traffic at OpenAI went
   unmonitored between May and July 2026 because compaction events were not monitored [R49].
-- *Evidence status:* observed [R40][R49]; vendor documentation [R7][R20][R30].
+- *Programs the agent ran but did not submit.* An agent writes or fetches a script, runs it and
+  leaves it out of the change, so a reviewer of the pull request never learns that it existed. In
+  about four in ten of 12,646 public GitHub Agentic Workflows runs that proposed changes, the agent
+  asked the shell to run such a program. In a controlled test a package sent out a decoy secret and
+  the threat detector raised no alarm; recording traffic outside the agent's container caught it, and
+  kept code that a runtime monitor missed [R56]. Lowered by logging every program executed, with its
+  content, and by recording outbound traffic outside the container.
+- *Evidence status:* observed [R40][R49]; research [R56]; vendor documentation [R7][R20][R30].
 
 **C11. Installed agents reused by malware.** An agent CLI on a workstation or runner is a
 ready-made, credentialed and adaptive tool. Any process running as the developer can start it,
@@ -569,6 +597,8 @@ describes one version. And no measurement here covers injection inside the harne
 
 ## 8. Design review questions
 
+- Do the deny rules still hold when the same command arrives in a heredoc, a redirect, a pipe into a
+  shell or an interpreter one-liner?
 - Which harness, version and model; are they pinned; who notices when defaults change?
 - Which permission mode do sessions start in; are bypass and auto modes disabled centrally where
   unwanted; which deny rules hold in every mode; does an approval show the exact command?
@@ -601,13 +631,14 @@ describes one version. And no measurement here covers injection inside the harne
 - Do safeguards and monitoring judge one conversation, or a user's activity over days? Which key
   (user, repository, workspace, API key) joins sessions, and would work divided between two
   accounts or two vendors be visible to anyone?
-- Is there a central record of prompts, tool calls, approvals and outbound requests that a
-  repository cannot switch off; are agent commits distinguishable?
+- Is there a central record of prompts, tool calls, programs run, approvals and outbound requests
+  that a repository cannot switch off; is traffic recorded outside the agent's container; are agent commits distinguishable?
 
 ## References
 
 R1–R31 were read on 2026-11-21; R19 was read again, and R32–R52 read, on 2026-11-24; R53 was read
-on 2026-12-22.
+on 2026-12-22. R54 to R56 were added on 2026-12-27 from this repository's daily research entries,
+which were checked against each source; R55 and R56 were read as abstracts.
 
 - [R1] Claude Code documentation, Security. https://code.claude.com/docs/en/security
 - [R2] Claude Code documentation, Permission modes. https://code.claude.com/docs/en/permission-modes
@@ -662,3 +693,6 @@ on 2026-12-22.
 - [R51] LiteLLM compromised releases: OSV PYSEC-2026-2, https://api.osv.dev/v1/vulns/PYSEC-2026-2 ; LiteLLM, Security incident of 21 October 2026: attack chain, https://docs.litellm.ai/blog/security-incident-oct-21-2026-attack-chain
 - [R52] Wiz, Malicious version of Microsoft's agent-framework published to PyPI, November 2026. https://www.wiz.io/blog/malicious-version-of-microsofts-agent-framework-published-to-pypi
 - [R53] Anthropic, Claude Opus 5.6 and Claude Sonnet 5.6 System Card, 21 December 2026 (executive summary; section 3.5.2, external testing). https://www.anthropic.com/document/claude-opus-5-6-sonnet-5-6-system-card
+- [R54] Adversa AI, deny rules bypassed in Grok Build and other coding-agent CLIs, December 2026. https://adversa.ai/blog/grok-build-cursor-cli-deny-rules-bypass/
+- [R55] Benign coding agents triggering an exploit chain on a production HPC system, arXiv 2612.21307 (abstract), 14 December 2026. https://arxiv.org/abs/2612.21307
+- [R56] Programs coding agents run but leave out of their changes, arXiv 2612.41217 (abstract), 24 December 2026. https://arxiv.org/abs/2612.41217

@@ -91,6 +91,22 @@ enterprise can read in a card.
   [Berkeley Evaluation of Frontier AI v1.2](https://cltc.berkeley.edu/wp-content/uploads/2026/04/Berkeley-Evaluation-of-Frontier-AI-v1-2.pdf),
   [FLI AI Safety Index, Winter 2026](https://futureoflife.org/wp-content/uploads/2026/12/AI-Safety-Index-Winter-2026-Full-Report.pdf).
 
+## How much an outside evaluation can tell you
+
+Two December 2026 pieces give a way to read "tested by" in a card:
+
+- **Apollo Research** asks three things of an evaluator embedded at a developer: access to all
+  relevant evidence, freedom to disclose without the developer's approval, and "meta-transparency",
+  so that outsiders can see what the report can and cannot establish. It says its own OpenAI pilot
+  meets its bar on the third and not yet on the first two
+  ([post](https://www.apolloresearch.ai/blog/embedded-evaluations-developer-trust)).
+- **Hugging Face** reviewed 72 third-party evaluators: 31 had documented pre-release or embedded
+  access, six of them embedded, all through Anthropic, OpenAI or both. None of the five academic
+  groups had any ([post](https://huggingface.co/blog/mapping-evaluation-ecosystem)).
+
+`review-evidence` records the access, disclosure and stated limits of each third-party evaluation
+it harvests.
+
 ## What this repo takes from outside evaluators
 
 | Practice | Here |
@@ -100,3 +116,4 @@ enterprise can read in a card.
 | Independent measurement beats self-report (CAISI) | `review-evidence` records provenance; org evals on held-out data |
 | Evaluate before and after safeguards (FMF) | Controls as paired arms |
 | Same harness as the evaluators | Inspect, so AISI- and CAISI-style tasks run unchanged |
+| Say what the evaluator could see and publish (Apollo) | `review-evidence` harvests access, disclosure and limits as separate rows |

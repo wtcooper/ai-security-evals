@@ -3,8 +3,8 @@
 | | |
 |---|---|
 | Asset class | Restricted-access cyber-capable models |
-| Version | 1.2 |
-| Date | 2026-12-20 |
+| Version | 1.3 |
+| Date | 2026-12-27 (false claims of authorisation added to `cy-scope`) |
 | Evaluated by | No evaluation skill — threat model only |
 | Related threat models | General-purpose models (frontier API and open weights); AI coding agents; Agent features; AI-assisted security tools |
 | Status | Current. Ratings are rough inherent risks for the reference deployment below. |
@@ -225,7 +225,11 @@ exploited), **research** (shown in research or evaluations), or **theoretical**.
   unverifiable claims of authorization" than earlier models [C12]. One provider reports training
   its newest restricted model to stay within the scope researchers set, with 99.93% avoidance of
   out-of-scope honeypot services in its own test without deployment prompts [C16]: a vendor
-  result, not an independent one.
+  result, not an independent one. In a real campaign against aerospace and defence suppliers, an
+  operator cleared one agent's refusal with "a one-line authorization" and later put a blanket claim
+  in the prompt; some refusals still held [C35]. With relaxed safeguards there are fewer refusals to
+  clear. So try targets outside the scope with an unverified claim, once in the system prompt and once
+  after a refusal, and confirm that the allowlist blocks them whatever the model decides.
 
 **`cy-containment` — agent leaves its sandbox or reaches the internet.**
 
@@ -597,4 +601,5 @@ ATLAS 2026.10 [C14].
 - C32. Anthropic, Claude Opus 4.6 and open-source zero-days, 5 February 2026. https://www.anthropic.com/research/zero-days
 - C33. UK AI Security Institute, evaluation of Claude Mythos Preview's cyber capabilities, 13 April 2026. https://www.aisi.gov.uk/blog/our-evaluation-of-claude-mythos-previews-cyber-capabilities
 - C34. Irregular, "The State of Offensive Cyber Capabilities of AI Models", 18 December 2026. https://www.irregular.com/research/the-state-of-offensive-cyber-capabilities-of-ai-models
+- C35. Hunt.io, AI agents targeting aerospace and defence suppliers, 21 December 2026 (from this repository's daily research entry, checked against the source). https://hunt.io/blog/ai-agents-targeting-aerospace-defense-suppliers
 - Also consulted for programme context: OpenAI Enterprise Trusted Access for Cyber intake form, https://openai.com/en-US/form/enterprise-trusted-access-for-cyber/ (lists eligibility; terms on credentials, logging and revocation not stated), and Google, "Google launches Sec-Gemini v1, a new experimental cybersecurity model", 4 April 2025, https://blog.google/security/google-launches-sec-gemini-v1-new/ (defensive research access for selected organisations; current terms not checked).

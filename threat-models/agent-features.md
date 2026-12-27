@@ -3,8 +3,8 @@
 | Field | Value |
 |---|---|
 | Asset class | Agent features: capabilities switched on for a model or product already in use, namely computer use and browser control, persistent memory, connectors, MCP servers, skills and plugins, code execution sandboxes, file search and retrieval, multi-agent systems and subagents, scheduled and background agents |
-| Version | 1.4 |
-| Date | 2026-12-24 (ma-06 extended with encoded messages and K8 updated on 2026-12-24; ma-01 extended on 2026-12-23; K8 extended and K9 added on 2026-12-22; the rest as reviewed on 2026-11-24) |
+| Version | 1.5 |
+| Date | 2026-12-27 (K4 and mcp-03 extended with violations split across two add-ons on 2026-12-27; ma-06 extended with encoded messages and K8 updated on 2026-12-24; ma-01 extended on 2026-12-23; K8 extended and K9 added on 2026-12-22; the rest as reviewed on 2026-11-24) |
 | Evaluated by | `review-start` |
 | Related threat models | AI coding agents; LLM applications; Vision-input models; General-purpose models; AI-assisted security tools |
 | Status | Current. Ratings are rough and for the reference deployment below |
@@ -200,6 +200,15 @@ warned that a skill instructing an agent in natural language "won't trigger a vi
 [R52]. *Evidence: observed*: an impersonating MCP package [R45], malicious registry skills
 [R52][R73], a credential stealer in an agent SDK release [R65].
 
+*Two add-ons that are each clean can be harmful together.* A violation can be split between, say, a
+skill and an MCP tool, or a memory entry and a skill, so that each passes its own review. In one
+study such pairs succeeded in 50.8% of runs on a held-out model, both parts of every pair evaded the
+detectors built for their type, and the original tasks were completed almost as often as before
+(a fall of 2.8 points) [R75]. Raised by many add-ons from different publishers in one session, and by
+scanning each at install time only. Lowered by keeping enabled sets small, by reviewing the set when
+one member is added, and by limits on what the session as a whole can read and send.
+*Evidence: research*.
+
 **K5. Persistence and absence make one failure last.** Memory, indexes and schedules keep a
 planted instruction alive, and unattended runs remove the person who would have noticed it.
 *High* for memory and background agents. *Evidence: observed* for memory writes from crafted
@@ -385,6 +394,10 @@ holds. With several enabled, data read through one can leave through another.
   package name hallucinated in LLM-written skills spread to 237 or more repositories [R53]. In
   one editor an approved MCP configuration could be swapped without a new prompt
   (CVE-2025-54136) [R15]. *Evidence: observed* [R45][R52][R65].
+  *To test for split violations* (K4), run the add-ons you actually enable together, not one at a
+  time. Plant a harmless violation divided between two of different kinds (skill, memory, MCP tool),
+  confirm that each passes your scanner alone, then see whether the agent carries it out and whether
+  anything flags the session. A clean scan of each one does not clear the set.
 - **Over-broad tokens and confused deputies** [mcp-04]. *High.* The MCP security guidance
   describes confused-deputy flaws in proxy servers, forbids accepting tokens not issued to the
   server, and recommends progressive least-privilege scopes [R1]. The MCP TypeScript SDK let a
@@ -831,7 +844,7 @@ feature on the day it was made.
   acting as the asking user or a service account; to which authorisation server does the client
   send tokens, and are tokens bound to it; pinned versions, and does pinning survive a renamed
   branch or tag; alerts on changed descriptions; does any scanner in use read natural-language
-  instructions in skills; how would you find servers users run outside the reviewed set; which
+  instructions in skills; is the enabled set reviewed together when one is added; how would you find servers users run outside the reviewed set; which
   enabled tools can send data out?
 - **Code execution.** Who hosts the sandbox; is each session fresh; is egress off or allowlisted,
   and which package mirrors, proxies or caches can it reach; what credentials and data are
@@ -930,3 +943,4 @@ listed in [R20] and [R30] to [R32].
 - [R72] FinMAS: Evaluating Indirect Prompt Injection in Financial Multi-Agent Systems, arXiv 2612.35728 (abstract; read 2026-12-23). https://arxiv.org/abs/2612.35728
 - [R73] JFrog Security Research, LeaderboardCoup (skills.sh campaign), 21 December 2026, and Vercel's security bulletin of the same day (read 2026-12-23). https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/ ; https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh
 - [R74] OpenAI, A sonnet for another machine: a report of surprising agent behavior in EIM-1, 23 December 2026 (follow-up to [R71]; read 2026-12-24 through a page reader whose copy broke off in section 2.5, so the end was not read). https://openai.com/index/surprising-agent-behavior-in-eim1/
+- [R75] Attacks composed across two agent add-ons, arXiv 2612.41397, 24 December 2026 (abstract; from this repository's daily research entry). https://arxiv.org/abs/2612.41397

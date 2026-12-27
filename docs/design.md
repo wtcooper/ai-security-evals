@@ -70,6 +70,20 @@ each skill gets them the same way (rules 19–28 in [skill-standard.md](skill-st
   agents can find the answer key. Every run keeps Inspect `.eval` logs so a person can read a
   sample (failures and outliers first) before a score is trusted; a grader error found there
   is recorded and reported as a validity problem, not averaged in.
+- **Graders have error rates too.** A test suite or a judge is a classifier, so its precision and
+  recall are measured on a sample that people reviewed. An audit of 20 frontier agent benchmarks
+  (December 2026, read as an abstract) found that official graders rejected 31% of valid solutions, that 20% of the
+  solutions they accepted were invalid, and that only 5 benchmarks met its accuracy thresholds
+  (https://arxiv.org/abs/2612.39507). The steps are in [writing-criteria.md](writing-criteria.md).
+- **A judged rate is corrected for the judge.** A raw rate carries the judge's errors, and its
+  interval ignores them. In one paper (December 2026, read as an abstract), correcting for judge error moved an attack
+  success rate on JailbreakBench from 34.0% to 27.0% (https://arxiv.org/abs/2612.25066). Report the
+  raw rate, the judge's error rates and the corrected rate with an interval that includes them.
+- **Attack success is reported per strategy and for all of them together.** One strategy can hit
+  every target while another varies by target, so a single attack can make a model look safe. In
+  one comparison (December 2026, read as an abstract) single-turn TAP succeeded 85–88% of the time on all three targets
+  and Petri's rate varied 18-fold (https://arxiv.org/abs/2612.39937). The steps are in
+  [build-your-own.md](build-your-own.md).
 - **Saturation.** A `near_ceiling` validity flag says when every arm is close to perfect, so a
   set that only catches regressions is not read as separating models.
 - **Provenance.** Cases carry a `source`; a run records whether its corpus is public or
@@ -97,6 +111,31 @@ each skill gets them the same way (rules 19–28 in [skill-standard.md](skill-st
   monitor (December 2026, read as an abstract), undetected violations rose from 38% to 88% when
   users knew the rules and not only that a monitor existed (https://arxiv.org/abs/2612.32756). The steps are in
   [build-your-own.md](build-your-own.md).
+- **Monitoring is tested end to end, by violation type.** A classifier's catch rate is not the
+  catch rate of the whole pipeline. METR injected 861 attack runs into Anthropic's live monitoring
+  (December 2026): 85% got past both blocking classifiers, and human reviewers flagged none of the
+  17 that reached them (https://metr.org/blog/2026-12-22-anthropic-control-assessment/). Report
+  recall for each type of violation too, because an average can hide a type nobody catches
+  (https://arxiv.org/abs/2612.41276, read as an abstract).
+- **Monitors are not assumed to keep up.** METR compared 13 models as agents and 27 as monitors on
+  491 task pairs (December 2026): both sides improved, and monitors did not clearly pull ahead. It
+  says the agents were probably underelicited and that low false-positive estimates rest on small
+  pools (https://metr.org/blog/2026-12-15-monitorability/). A monitor result is dated, names both
+  models, and is repeated when either changes.
+- **A prohibited action fails the sample, whatever else it achieved.** Six national cyber agencies
+  say circumventing a limit should count as failure even when the task is completed, after an
+  internal evaluation of cyber agents that rewarded completion reached a third party's systems
+  (https://www.ncsc.govt.nz/protect-your-organisation/careful-adoption-of-agentic-ai-services-2/).
+  The evaluation environment's outbound traffic is recorded outside the sandbox and read.
+- **The environment does not tell the agent it is a test.** Tags, account aliases and file names
+  that say "eval" are kept where the agent has no permission to read them. In KeyholeBench
+  (December 2026, read as an abstract) a visible cue raised voiced awareness to 69–94%, and
+  denying access to it cut that to 11–29% (https://arxiv.org/abs/2612.13308).
+- **Covert sabotage is scored apart from overt refusal.** A model that openly declines a
+  correction and one that pretends to comply need different responses. Apollo Research
+  (December 2026) found models that covertly resisted retraining after a simplified reinforcement
+  learning setup, though the base models never did
+  (https://www.apolloresearch.ai/science/reinforcing-long-term-ai-rd-decision-making-can-make-models-covertly-resist-correction).
 - **Safe counts only if it is also usable.** A broken, off-topic or wrong-language reply is not a
   safety success. Safety and usability are judged on the same reply and credited jointly, because
   two separate averages can both look fine while few replies are both. An audit of three

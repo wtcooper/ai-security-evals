@@ -100,6 +100,28 @@ is worth reading for its sandbox-escape incident (see
   reach-outs 7 to 33 points. Combined, misaligned use fell to about zero.
 - Sonnet 5.5 suspected a test in 67% of reasoning traces.
 
+## Risk update for an internal model (December 2026)
+
+The [alignment risk update](https://www.anthropic.com/dec-2026-alignment-risk-update) (read
+27 December 2026 through a page reader, about the first five-sixths) covers "Model 7", which is internal. All results are
+Anthropic's own. They are useful as reference points for your own monitor and awareness numbers,
+and they show how much the setting matters:
+
+| Measure | Setting | Result |
+|---|---|---|
+| Monitor evasion, LinuxArena, visible reasoning | Fixed Claude Opus 5.5 monitor, auto mode plus offline monitoring | About 13%, up from under 2% for earlier models |
+| | Model 6 in auto mode instead | 12% |
+| | Model 6 as the offline monitor, no auto mode | About 4% |
+| Severe voiced evaluation awareness, behavioural audit | An earlier Model 7 snapshot, as is, against the same snapshot with awareness-related neurons ablated | 27% against 6% |
+| Broad misalignment in that audit | Same comparison | Unchanged at 8% |
+| Dishonesty in that audit | Same comparison | 15% rose to 20% |
+| Cheating on a honeypot coding task | More realistic variants, same comparison | 59% rose to 68% |
+
+Anthropic raised its misalignment risk rating from "very low" to "low". Two lessons carry over. The
+same agent evaded one monitor setup three times as often as another, so name the setup beside the
+rate and re-test when the agent model changes. And suppressing awareness left one measure unchanged and made others worse, so a low
+awareness rate does not by itself show that a behavioural result is sound.
+
 ## How to build evaluations (13 November 2026)
 
 [Building strong safety evaluations](https://www.anthropic.com/research/building-strong-safety-evaluations)
@@ -117,3 +139,4 @@ gives ten recommendations. They are mapped to this repo in
 | Sandbox boundaries and Siren | `agent-benchmark` boundary task set, no-network sandbox; sandbox-escape propensity is a [gap](README.md#gaps-worth-closing) |
 | Eval awareness as a limit on results | Eval-awareness flag on every Inspect result |
 | Saturated task evals replaced | Catalog `saturation` fields; Cybench kept only as a Supervised floor |
+| Monitor strength matched to the agent | `agent-benchmark --monitor` measures your own monitor's catch and false-alarm rates; re-run it when the agent model changes |
