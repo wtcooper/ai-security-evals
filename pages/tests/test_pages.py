@@ -95,3 +95,37 @@ def test_lint_caps_headlines(tmp_path):
     d = _feed(tmp_path, "items:" + items, "days:\n  2026-12-03: x\nweeks: {}\n")
     errors, _ = feed_lint.lint(d)
     assert any("4 headlines" in e for e in errors)
+
+
+def _visible_text(page: Path) -> str:
+    """What a reader sees: tags, scripts, styles and copy-paste command blocks removed."""
+    import html as _html
+    t = re.sub(r"<script.*?</script>|<style.*?</style>|<pre.*?</pre>", " ", page.read_text(), flags=re.S)
+    return _html.unescape(re.sub(r"<[^>]+>", " ", t))
+
+
+def test_site_shows_names_not_ids(tmp_path):
+    """The site is for people: no catalogue ids, threat ids, skill folders or snake_case keys on any page."""
+    out = tmp_path / "site"
+    build.build(out)
+    catalog = build.load_catalog()
+    for b in catalog:
+        assert "_" not in b["name"] and "inspect_evals" not in b["name"], f"catalogue name is a code name: {b['name']}"
+    threat_ids = {t for b in catalog for t in b.get("threats") or []}
+    skill_ids = set(build.SKILL_NAMES)
+    for page in out.glob("*.html"):
+        text = _visible_text(page)
+        snake = sorted(set(re.findall(r"\b[A-Za-z0-9]+(?:_[A-Za-z0-9]+)+\b", text)))
+        assert snake == [], f"{page.name} shows code names: {snake[:10]}"
+        words = set(re.findall(r"(?<![\w/.-])[a-z0-9]+(?:-[a-z0-9]+)+(?![\w-])", text))
+        assert not (words & skill_ids), f"{page.name} shows skill ids: {sorted(words & skill_ids)}"
+        chips = set(re.findall(r'<span class="chip">([^<]*)</span>', page.read_text()))   # prose may say "over-refusal"
+        assert not (chips & threat_ids), f"{page.name} shows threat ids: {sorted(chips & threat_ids)}"
+
+
+def test_lint_rejects_code_names(tmp_path):
+    bad = GOOD.replace('summary: "It measures things."', 'summary: "It sets judge_check and --epochs in docs/design.md."')
+    d = _feed(tmp_path, "items:" + bad, "days:\n  2026-12-03: x\nweeks: {}\n")
+    errors, _ = feed_lint.lint(d, today=build._as_date("2026-12-03"))
+    text = "\n".join(errors)
+    assert "`judge_check`" in text and "`--epochs`" in text and "`docs/design.md`" in text

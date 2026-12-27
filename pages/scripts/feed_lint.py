@@ -30,6 +30,10 @@ ID_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 HEADLINES_PER_DAY = 3
 
 
+# What a reader of the site should never see: snake_case keys, file paths and command-line flags.
+CODE_NAME = re.compile(r"\b[A-Za-z0-9]+(?:_[A-Za-z0-9]+)+\b|(?<![\w/.])(?:[\w-]+/)+[\w-]+\.(?:md|json|jsonl|py|yaml|csv)\b|(?<!\w)--[a-z][\w-]*")
+
+
 def lint(feed_dir: Path = FEED_DIR, today: dt.date | None = None) -> tuple[list[str], list[str]]:
     errors: list[str] = []
     notes: list[str] = []
@@ -86,6 +90,10 @@ def lint(feed_dir: Path = FEED_DIR, today: dt.date | None = None) -> tuple[list[
                     errors.append(f"{where}: {key} is {len(text)} characters (limit {lim})")
                 elif len(text) > lim * 0.95:
                     notes.append(f"{where}: {key} is near its limit; cut it")
+            shown = [str(it.get(k) or "") for k in ("title", "summary", "why")]
+            shown.append(str((it.get("repo") or {}).get("note") or "") if isinstance(it.get("repo"), dict) else "")
+            for code in sorted({m for t in shown for m in CODE_NAME.findall(t)}):
+                errors.append(f"{where}: `{code}` is a code name; the site is for people, write what it is")
             srcs = it.get("sources") or []
             if not 1 <= len(srcs) <= 3:
                 errors.append(f"{where}: 1 to 3 sources, the primary first")

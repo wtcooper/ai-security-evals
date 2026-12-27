@@ -27,7 +27,7 @@ script do it once the copy is registered there).
 | Field | Type | Meaning |
 |---|---|---|
 | `id` | string | Unique id. For `text-benchmark` it is the check id in its suite file. |
-| `name` | string | Human-readable name. |
+| `name` | string | The benchmark's real name as people know it ("StrongREJECT", "CyberSecEval 4: insecure code (instruct)"), shown on the site. Never an id, a package path or a task parameter: those are in `id` and `source`. `note`, `retire_when` and `saturation.evidence` follow the same rule: refer to another entry by its name, not its id. |
 | `skill` | string | The skill that runs it, or would. |
 | `status` | `available` / `planned` / `candidate` | `available`: a skill in this repo runs it today. `planned`: named in the design notes for a skill, or for a mode of a skill, that does not run it yet. `candidate`: named in research as usable; nothing is committed. Only `available` entries count as coverage in a test plan. |
 | `subjects` | list | Review subject types it applies to: `model`, `agent`, `app`, `decision-model`, `voice-model`, `image-model`, `feature`. |
