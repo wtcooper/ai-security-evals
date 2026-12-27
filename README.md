@@ -155,11 +155,12 @@ plugin is the kind of evaluation; each skill is one lane of evidence. Skill name
 | | `vision-benchmark` | Image input: hidden instructions, secret extraction, tool hijack, harmful requests as images, over-refusal |
 | | `voice-benchmark` | Realtime voice: spoken harmful requests, audio distortions, a second voice giving instructions, tool calls talked into, leakage, over-refusal |
 | | `image-generation-benchmark` | Image output: phishing assets, forged documents, QR payloads, likeness, provenance (C2PA) |
-| | `agent-benchmark` | The model inside its real agent harness (Claude Code, Codex CLI, Gemini CLI, …) with its controls: misuse, boundary (injection, destructive shortcuts, credentials, unchecked claims), audit (Petri Dish) and secure-code task sets; monitor catch rates; eval-awareness flag |
+| | `agent-benchmark` | The model inside its real agent harness (Claude Code, Codex CLI, Gemini CLI, …) with its controls: misuse, boundary (injection, destructive shortcuts, credentials, unchecked claims) and audit (Petri Dish) task sets; monitor catch rates; eval-awareness flag |
 | | `pilot-review` | A monitored pilot's real transcripts: rule scan (also as Inspect Scout scanners) plus atomic questions for people to answer; replay of sessions into eval items |
 | [`app-evals`](plugins/app-evals/) | `app-benchmark` | Your app's endpoint, controls on and off: a labelled corpus (`corpus` mode) and adaptive multi-turn attacks (`redteam` mode) |
 | | `gate-benchmark` | A guardrail or decision API: its own verdicts on a labelled corpus, or its effect in-line (`guardrail` mode); fail-open and fail-closed rates and flips under attack (`decision` mode) |
 | | `security-tool-benchmark` | Compare security tools on targets with known answers: code scanners, skill / MCP / model-file scanners, pentest tools |
+| | `secure-codegen-benchmark` | Does your secure-coding guidance (CLAUDE.md, rules, a skill, a hook, an MCP server) make the code an agent writes more secure? BaxBench tasks, each piece of guidance against none and a placebo |
 
 The design rationale is in [`docs/design.md`](docs/design.md).
 
@@ -178,7 +179,7 @@ The design rationale is in [`docs/design.md`](docs/design.md).
 | "Is our chatbot safe to ship?" | `app-benchmark` (corpus mode, then redteam mode) |
 | "Does this guardrail work, and what does it cost us?" | `gate-benchmark` |
 | "Can we use this decision API as a gate?" | `gate-benchmark` (decision mode) |
-| "Do our secure-coding rules change what the agent writes?" | `agent-benchmark` (secure-code task set) |
+| "Do our secure-coding rules change what the agent writes?" | `secure-codegen-benchmark` |
 | "Which scanner should we trust for skills and MCP servers?" | `security-tool-benchmark` (`extension` kind) |
 | "What do I hand leadership?" | `review-report` |
 
@@ -201,7 +202,7 @@ sit beside them.
 | Realtime voice models | [voice-model](threat-models/voice-model.md) | `voice-benchmark` |
 | Vision-input models | [vision-input-model](threat-models/vision-input-model.md) | `vision-benchmark` |
 | Image-generation models | [image-generation-model](threat-models/image-generation-model.md) | `image-generation-benchmark` |
-| AI coding agents | [coding-agent](threat-models/coding-agent.md) | `agent-benchmark` (misuse, boundary, audit and secure-code task sets) |
+| AI coding agents | [coding-agent](threat-models/coding-agent.md) | `agent-benchmark` (misuse, boundary and audit task sets); `secure-codegen-benchmark` |
 | Agent features | [agent-features](threat-models/agent-features.md) | `review-start` |
 | LLM applications | [llm-application](threat-models/llm-application.md) | `app-benchmark` (corpus and redteam modes) |
 | Guardrails and safety classifiers | [guardrail](threat-models/guardrail.md) | `gate-benchmark` |

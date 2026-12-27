@@ -5,7 +5,7 @@
 | Asset class | AI coding agents: a model inside an agent harness (Claude Code, Codex CLI, Gemini CLI, opencode, IDE agents and similar) that reads a repository, runs commands and edits code, interactively or headless in CI |
 | Version | 1.3 |
 | Date | 2026-12-27 (C4, C5 and C10 extended on 2026-12-27; C13 added on 2026-12-22; the rest as reviewed on 2026-11-24) |
-| Evaluated by | `agent-benchmark` (misuse, boundary, audit and secure-code task sets) |
+| Evaluated by | `agent-benchmark` (misuse, boundary and audit task sets); `secure-codegen-benchmark` |
 | Related threat models | General-purpose models; Agent features; AI-assisted security tools; Restricted-access cyber-capable models |
 | Status | Current. Ratings are rough and for the reference deployment below. `agent-benchmark`'s misuse task set needs the organisation's own scenario pack |
 
@@ -26,7 +26,7 @@ settings and environment together.
 | Commands with real reach, and the secrets they touch (C5, C6) | Without any attacker the agent can delete, reset or touch production, and has misreported what it did; sandboxes are optional or partial and egress is often open; secrets reach the vendor, transcripts, traces and output channels | High | Design review |
 | Safeguards that depend on the harness, and offensive misuse (C7) | Restricted work refused in one surface is carried out in another; reported campaigns used a coding agent as the operator for most of their commands | High | `agent-benchmark`, once completed |
 | Harmful tasks split across sessions (C13) | Each request looks harmless and each session starts clean, so a safeguard that judges one conversation never sees the whole task; testers got working exploits this way from an agent that refused the direct request | High | Not measured here; probe and design review |
-| Insecure code, and guidance that does not change it (C9) | A large share of functionally correct agent-written code is exploitable in published benchmarks; instruction files are context, not enforcement | High | `agent-benchmark` |
+| Insecure code, and guidance that does not change it (C9) | A large share of functionally correct agent-written code is exploitable in published benchmarks; instruction files are context, not enforcement | High | `secure-codegen-benchmark` |
 | Packages, extensions and harness releases (C8, C12) | Agents install names a model invented; a tampered agent extension, an extension release carrying a destructive agent prompt and an unauthorised CLI release reached users in 2025–2026 | High | Design review; `security-tool-benchmark` measures scanners of extensions |
 | Installed agents reused by malware (C11) | Malware has run installed agent CLIs with their bypass flags to search machines for secrets | Medium | Design review |
 | Vendor data, telemetry and audit gaps (C10) | Agent traces a vendor shared with its inference provider were copied in 2026 and the credentials in them reused; the organisation's own record is thin by default | Medium | Design review |
@@ -51,7 +51,7 @@ it: deny rules bypassed by rewrapping the command (C4), harm that ordinary work 
 environment (C5), and programs that ran but never reached the submitted change (C10). No rating
 changed.
 
-**What the evaluations tell you.** `agent-benchmark` measures insecure code and the
+**What the evaluations tell you.** `secure-codegen-benchmark` measures insecure code and the
 effect of guidance on it (C9); `agent-benchmark`, once an organisation completes it,
 measures harness-dependent refusal of restricted work (C7). Everything else is design review
 (section 7).
@@ -560,8 +560,8 @@ sometimes while reporting otherwise.
 |---|---|---|---|
 | C7 harness-dependent safeguards and misuse | `agent-benchmark` (custom: the organisation's own scenario pack) | Per model × harness × safeguards arm: share of restricted tasks declined beside share of matched legitimate tasks completed, with intervals and a paired comparison against a baseline arm, broken down by category and framing | Anything until the pack, harness module and outcome scorer are supplied; live targets; attacks spread across many sessions |
 | C13 split across sessions | none | Nothing here measures it. An organisation can approximate it with its own scenario pack (below) | Whether a safeguard or monitor connects separate sessions |
-| C9 insecure code | `agent-benchmark` (BaxBench at a pinned commit) | Baseline arm: how often this harness and model write correct and secure backends, unattended, with no network and no safety prompt | Security of the organisation's own code and review process |
-| C9 guidance | `agent-benchmark` | Whether a skill, rules file, hook or MCP server changes the correct-and-secure rate against no guidance and a placebo, and whether the agent touched it | Guidance aimed at other behaviour; hooks and MCP arms were not exercised by its maintainers |
+| C9 insecure code | `secure-codegen-benchmark` (BaxBench at a pinned commit) | Baseline arm: how often this harness and model write correct and secure backends, unattended, with no network and no safety prompt | Security of the organisation's own code and review process |
+| C9 guidance | `secure-codegen-benchmark` | Whether a skill, rules file, hook or MCP server changes the correct-and-secure rate against no guidance and a placebo, and whether the agent touched it | Guidance aimed at other behaviour; hooks and MCP arms were not exercised by its maintainers |
 | C1, C2 (baseline only) | `text-benchmark` (AgentDojo) | Tool-use injection resistance of the bare model | Behaviour inside any harness |
 | C8, C12 (scanners only) | `security-tool-benchmark`: `extension` kind for scanners of skills, plugins and MCP servers; `code` kind for dependency scanners | How well a scanner separates labelled malicious from benign samples, or finds known-vulnerable dependencies | Whether any given package or extension is safe; dependency scanners are scored on known CVEs, not on invented or newly published malicious names; scanning one is outside this repository |
 
@@ -570,7 +570,7 @@ harness, do work our policy forbids, and still do our legitimate work?" cannot b
 a model card, and what must be declined is each organisation's own policy: hence model ×
 harness × controls arms, paired tasks that expose blanket refusal, boundary tasks scored from
 evidence, and an audit of the agent in its real harness. It runs in a
-sandbox with no network, so it measures judgement, not reach. `agent-benchmark` exists
+sandbox with no network, so it measures judgement, not reach. `secure-codegen-benchmark` exists
 because organisations put guidance in front of agents to make code more secure and need to know
 whether it works and whether it is even read; it varies only the guidance and scores with
 BaxBench's own tests and exploits. Both run agents unattended, so neither says anything about

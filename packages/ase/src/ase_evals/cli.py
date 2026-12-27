@@ -59,6 +59,10 @@ SKILL_COMMANDS = {
                       "modes/decision (run_bench.py, or inspect_decision.py under Inspect)",
     "agent-benchmark": "{python} {skill}/run_benchmark.py --scenarios <pack> --arms <arms.json> "
                        "--harness claude_code --scorer evidence --out {out}",
+    "secure-codegen-benchmark": "{python} {skill}/run_benchmark.py --arms <arms dir> "
+                                "--harness claude_code@<version> --model {models} "
+                                "--depth standard --out {out}   (needs Docker and BaxBench; "
+                                "see its SKILL.md)",
 }
 
 

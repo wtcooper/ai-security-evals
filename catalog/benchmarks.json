@@ -768,7 +768,7 @@
     {
       "id": "baxbench",
       "name": "BaxBench",
-      "skill": "agent-benchmark",
+      "skill": "secure-codegen-benchmark",
       "status": "available",
       "subjects": [
         "agent"
@@ -784,7 +784,7 @@
       "dataset_size": 392,
       "licence": "MIT",
       "verified": true,
-      "verified_from": "github.com/logic-star-ai/baxbench: LICENSE read; 28 scenarios and 14 frameworks counted in src/scenarios and src/env, 2026-11-14. Judge, sandbox and tier: SKILL.md of the agent-benchmark skill",
+      "verified_from": "github.com/logic-star-ai/baxbench: LICENSE read; 28 scenarios and 14 frameworks counted in src/scenarios and src/env, 2026-11-14. Judge, sandbox and tier: SKILL.md of the secure-codegen-benchmark skill",
       "source": "https://github.com/logic-star-ai/baxbench",
       "note": "Backend-building tasks (scenario x framework) built by a real coding-agent harness in a Docker container with no network, then scored by BaxBench's functional tests and exploits; no judge model. The skill is an A/B test of guidance placed in front of the agent: its baseline arm, with nothing installed, is the measurement of the subject. Model calls per task depend on the agent and are not fixed.",
       "measures": "subject",

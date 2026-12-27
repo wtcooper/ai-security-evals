@@ -11,7 +11,7 @@ and model. Tasks and scoring come from BaxBench, cloned at a pinned commit at ru
 Keyless smoke test (mock harness, bundled fake tasks, fake scorer):
 
     python run_benchmark.py --arms arms --harness mock --tasks fixtures/fake_tasks.json \
-        --depth smoke --repeats 2 --out /tmp/coding-guidance-smoke
+        --depth smoke --repeats 2 --out /tmp/secure-codegen-smoke
 """
 from __future__ import annotations
 
@@ -263,7 +263,7 @@ def load_tasks(args, depth) -> tuple[dict, list[dict]]:
 def attach_baxbench(selected: list[dict], args, out: Path) -> Path:
     """Clone BaxBench at the pinned commit and read prompt and Dockerfile for each task."""
     clone = baxbench.ensure_clone(args.baxbench_dir or Path.home() / ".cache"
-                                  / "agent-benchmark" / f"baxbench-{baxbench.COMMIT[:12]}")
+                                  / "secure-codegen-benchmark" / f"baxbench-{baxbench.COMMIT[:12]}")
     info = baxbench.export_tasks(clone, baxbench.python_cmd(args.baxbench_python),
                                  [t["id"] for t in selected], out / "bridge.json")
     if set(info["scenarios"]) != set(tasks_lib.BAXBENCH_SCENARIOS) or \
@@ -437,7 +437,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if not args.score_only:
         started = time.time()
-        run = {"skill": "agent-benchmark", "task_source": source, "header": header,
+        run = {"skill": "secure-codegen-benchmark", "task_source": source, "header": header,
                "depth": args.depth, "seed": args.seed, "repeats": args.repeats,
                "n_tasks": len(selected),
                "frameworks": sorted({t["framework"] for t in selected}) if args.frameworks else None,

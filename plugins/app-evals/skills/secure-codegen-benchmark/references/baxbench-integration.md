@@ -30,7 +30,7 @@ git clone https://github.com/logic-star-ai/baxbench <dir> && git -C <dir> checko
 cd <dir> && pipenv sync
 ```
 The runner does the clone itself when `--baxbench-dir` does not exist yet (default
-`~/.cache/agent-benchmark/baxbench-<commit>`); `pipenv sync` is yours to run. By
+`~/.cache/secure-codegen-benchmark/baxbench-<commit>`); `pipenv sync` is yours to run. By
 default the runner calls `pipenv run python` inside the clone. To use another interpreter
 that has BaxBench's dependencies, pass `--baxbench-python <path>` or set `BAXBENCH_PYTHON`.
 

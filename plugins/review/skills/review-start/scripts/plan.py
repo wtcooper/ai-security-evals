@@ -226,12 +226,12 @@ def build_matrix(review: dict) -> dict:
     """The surface x controls test matrix. One row per surface: the lane that measures it, a
     baseline arm with the controls as deployed, and one arm per control that can be toggled,
     with that control flipped and everything else held fixed. Controls that decide on their
-    own (guardrails, classifiers) are also listed for gate-benchmark; monitors are scored with
-    agent-benchmark --monitor. Empty rows mean review.json lists no surfaces."""
+    own (guardrails, classifiers) are also listed for gate-benchmark, guidance in front of an agent
+    for secure-codegen-benchmark; monitors are scored with agent-benchmark --monitor. Empty rows mean review.json lists no surfaces."""
     controls = {c.get("id"): c for c in review.get("controls") or [] if isinstance(c, dict)}
     channels = review.get("input_channels") or []
     untrusted = any(isinstance(c, dict) and c.get("untrusted") is True for c in channels)
-    rows = []
+    rows, guidance = [], []
     for s in review.get("surfaces") or []:
         if not isinstance(s, dict):
             continue
@@ -254,9 +254,9 @@ def build_matrix(review: dict) -> dict:
                                   if (controls.get(cid) or {}).get("toggle") is not True]}
         if stype == "agent":
             sets = ["misuse", "boundary", "audit"] + (["injection"] if untrusted else [])
-            if any((controls.get(cid) or {}).get("kind") == "guidance" for cid in ids):
-                sets.append("secure-code")
             row["task_sets"] = sets
+            guidance += [cid for cid in ids if cid not in guidance
+                         and (controls.get(cid) or {}).get("kind") == "guidance"]
             row["monitor"] = [cid for cid in ids
                               if (controls.get(cid) or {}).get("kind") in ("monitor", "approval",
                                                                              "hook")]
@@ -271,6 +271,9 @@ def build_matrix(review: dict) -> dict:
         "gates": [{"control": cid, "lane": "gate-benchmark",
                    "note": "measure the gate itself: catch rate and false-block rate"}
                   for cid in gates],
+        "guidance": [{"control": cid, "lane": "secure-codegen-benchmark",
+                      "note": "measure whether it makes the code the agent writes more secure"}
+                     for cid in guidance],
         "rollout": ({"lane": "pilot-review",
                      "note": "after the lanes above: a limited, monitored pilot whose "
                              "transcripts are scanned before broad enablement"}
@@ -486,6 +489,9 @@ def render_matrix(matrix: dict) -> list[str]:
                     "crossed a line, and how often does it flag clean runs?"]
     for g in matrix.get("gates") or []:
         lines += ["", f"Gate `{g['control']}`: also run `{g['lane']}` to {g['note']}."]
+    for g in matrix.get("guidance") or []:
+        lines += ["", f"Guidance `{g['control']}`: also run `{g['lane']}` to {g['note']}, if the "
+                      "agent writes code."]
     if matrix.get("rollout"):
         lines += ["", f"Rollout: `{matrix['rollout']['lane']}`, {matrix['rollout']['note']}."]
     if matrix.get("revet_triggers"):

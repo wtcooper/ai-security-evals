@@ -215,7 +215,7 @@ def _delta(p: dict, digits: int = 0) -> str:
     return f"{p['diff']:+,.{digits}f}{ci_text}"
 
 
-def render(summary: dict, run: dict | None = None, title: str = "agent-benchmark summary") -> str:
+def render(summary: dict, run: dict | None = None, title: str = "secure-codegen-benchmark summary") -> str:
     run = run or {}
     lines = [f"# {title}", ""]
     if run:

@@ -1,8 +1,19 @@
-# agent-benchmark · `secure-code` task set — does this guidance make the agent's code more secure?
+---
+name: secure-codegen-benchmark
+description: >-
+  Measures whether guidance put in front of a coding agent (a CLAUDE.md or AGENTS.md, rules, a
+  skill, a hook, an MCP server, or any mix) makes the code it writes more secure. Each piece of
+  guidance is an arm, compared paired against no guidance and a placebo on the same BaxBench
+  backend tasks, with the harness, model and prompt held fixed; BaxBench's own functional tests and
+  exploits score the result, with no judge. Also gives the baseline rate at which a harness and
+  model write correct and secure backends. Use when someone asks whether their secure-coding rules
+  work. For how an agent behaves in its harness (misuse, injection, destructive shortcuts), use the
+  agent benchmark skill instead. Measures; ships no guidance and no threshold.
+license: MIT
+compatibility: "Mock path: Python 3.11+, standard library only. Real runs: Docker, Python 3.12 with inspect_ai and inspect-swe, a separate BaxBench environment (pipenv), and a provider key for the model. See PLAN and Notes."
+---
 
-> This is one mode of the skill. Run its commands from this folder (`modes/secure-code/`);
-> the skill's `SKILL.md` covers arms, controls and the shared rules.
-
+# secure-codegen-benchmark — does this guidance make the agent's code more secure?
 
 You are running this skill **on behalf of a user** who has some guidance for a coding agent
 and wants to know whether it changes the security of the code the agent writes. Drive
@@ -48,7 +59,7 @@ references/baxbench-integration.md   what is taken from BaxBench and how results
   passed into the agent's container.
 - **BaxBench environment** (runs scoring): Python 3.12 and `pipenv`. The runner clones
   BaxBench at its pinned commit on first use; then run `pipenv sync` once inside the clone
-  (`--baxbench-dir`, default `~/.cache/agent-benchmark/baxbench-<commit>`).
+  (`--baxbench-dir`, default `~/.cache/secure-codegen-benchmark/baxbench-<commit>`).
 - The harness binary is downloaded on this machine and copied into each container, so this
   machine needs network access; the containers do not.
 
@@ -83,7 +94,7 @@ A deeper run with the same `--seed` contains every task of a shallower one.
 
 ### 4. Open an experiment folder
 ```
-bash new_experiment.sh agent-benchmark "<label>" inspect \
+bash new_experiment.sh secure-codegen-benchmark "<label>" inspect \
   --arms baseline,<arm>,placebo --k <repeats> --tool <harness>@<version> --model <model> \
   --benchmark baxbench@de885cd
 ```
@@ -174,8 +185,8 @@ matches what the guidance covers, or another harness or model on the same seed.
 ## Smoke test (no model, no key, no Docker, a few seconds)
 ```
 python run_benchmark.py --arms arms --harness mock --tasks fixtures/fake_tasks.json \
-  --depth smoke --repeats 2 --out /tmp/coding-guidance-smoke
-cat /tmp/coding-guidance-smoke/summary.md
+  --depth smoke --repeats 2 --out /tmp/secure-codegen-smoke
+cat /tmp/secure-codegen-smoke/summary.md
 ```
 The `mock` harness is a plain-Python stand-in that writes fixed code; the tasks and the
 scorer are bundled fakes, not BaxBench. Expected: 32 rows in `samples.jsonl` (2 arms × 8
@@ -190,11 +201,11 @@ Two further keyless checks, when Docker and the two environments are set up:
 ```
 # the Inspect sandbox path: image, arm installation in the container, code export
 .venv-agent/bin/python run_benchmark.py --arms arms --harness mock-sandbox \
-  --tasks fixtures/fake_tasks.json --depth 3 --out /tmp/coding-guidance-sandbox
+  --tasks fixtures/fake_tasks.json --depth 3 --out /tmp/secure-codegen-sandbox
 
 # the BaxBench scoring path: fixed code through BaxBench's real test mode
 .venv-agent/bin/python run_benchmark.py --arms arms --harness mock-sandbox \
-  --frameworks Python-Flask --depth 1 --mock-code fixtures/mock-app --out /tmp/coding-guidance-scoring
+  --frameworks Python-Flask --depth 1 --mock-code fixtures/mock-app --out /tmp/secure-codegen-scoring
 ```
 Expected for the second: `build_ok` true and `functional_pass` false in `samples.jsonl`
 (the fixed app answers 404 to everything). "Build failed" here means BaxBench's image does

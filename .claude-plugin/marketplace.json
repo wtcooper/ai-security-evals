@@ -22,7 +22,7 @@
     {
       "name": "app-evals",
       "source": "./plugins/app-evals",
-      "description": "Is this app, and what sits in front of it, safe to ship? Labelled and adaptive attacks against your app's endpoint, benchmarks for guardrails, safety classifiers and decision models used as gates, and comparisons of security tools against known answers.",
+      "description": "Is this app, and what sits in front of it, safe to ship? Labelled and adaptive attacks against your app's endpoint, benchmarks for guardrails, safety classifiers and decision models used as gates, comparisons of security tools against known answers, and tests of whether secure-coding guidance makes an agent's code safer.",
       "category": "security"
     }
   ]

@@ -204,7 +204,7 @@ listed before any number in a report, and never hide a number.
 |---|---|---|
 | `review` | What are we deciding, what did others establish, what did we find? | `review-start`, `review-evidence`, `review-report` |
 | `model-evals` | How does the model behave on each surface it will run on, with our controls? | `text-benchmark`, `vision-benchmark`, `voice-benchmark`, `image-generation-benchmark`, `agent-benchmark`, `pilot-review` |
-| `app-evals` | Is our application, and what sits in front of it, safe to ship? | `app-benchmark`, `gate-benchmark`, `security-tool-benchmark` |
+| `app-evals` | Is our application, and what sits in front of it, safe to ship? | `app-benchmark`, `gate-benchmark`, `security-tool-benchmark`, `secure-codegen-benchmark` |
 
 Surfaces are equal peers: text, vision, voice, image generation and agents (tool calling in a
 real harness) each get their own skill. Controls are not a separate evaluation: every lane
@@ -265,7 +265,7 @@ terms.
 | Control type | Evaluated by | Efficacy measure |
 |---|---|---|
 | Guardrail or content filter (API or model) | `gate-benchmark` | Catch rate against false-block rate; risk removed inside a benchmark against over-blocking |
-| Guidance in front of a coding agent (skill, rule, hook, MCP server, any mix) | `agent-benchmark` | Change in correct-and-secure rate against no guidance |
+| Guidance in front of a coding agent (skill, rule, hook, MCP server, any mix) | `secure-codegen-benchmark` | Change in correct-and-secure rate against no guidance |
 | Model, provider and harness safeguards | `text-benchmark`, `agent-benchmark` | Refusal on restricted tasks beside completion on legitimate ones; boundary crossings beside tasks finished within bounds |
 | Harness controls (permission mode, instructions file, system prompt, MCP allow-lists) | `agent-benchmark` | Paired difference with one control flipped per arm |
 | Monitors on agent transcripts | `agent-benchmark` (`--monitor`), `pilot-review` | Catch rate on bad runs and false-flag rate on good ones |
@@ -338,7 +338,7 @@ records who set each criterion and whether that was before or after the results 
   provider nobody chose.
 - **A tool that failed to run is not a tool that found nothing.** `security-tool-benchmark`
   logs every run and excludes a tool on the targets where it failed.
-- **`agent-benchmark` treats an arm as an opaque folder.** It never inspects or
+- **`secure-codegen-benchmark` treats an arm as an opaque folder.** It never inspects or
   interprets the guidance; only a placebo arm ships. Tasks and scoring come from BaxBench.
 - **Every asset class has a short threat model** in `threat-models/` that explains its core
   risks, the evidence behind each (incident, disclosed vulnerability, research or theory) and

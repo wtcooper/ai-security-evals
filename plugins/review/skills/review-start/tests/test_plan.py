@@ -310,6 +310,19 @@ def test_matrix_gates_rollout_and_triggers():
     assert planner.build_matrix(_matrix_review(subject={"type": "app"}))["rollout"] is None
 
 
+def test_guidance_in_front_of_an_agent_gets_its_own_lane():
+    review = _matrix_review()
+    review["controls"].append({"id": "rules", "kind": "guidance", "where": "workspace",
+                               "state": "on", "toggle": True})
+    review["surfaces"][0]["controls"].append("rules")
+    m = planner.build_matrix(review)
+    assert [(g["control"], g["lane"]) for g in m["guidance"]] == [("rules",
+                                                                   "secure-codegen-benchmark")]
+    assert "secure-code" not in m["surfaces"][0]["task_sets"]
+    assert "`secure-codegen-benchmark`" in "\n".join(planner.render_matrix(m))
+    assert planner.build_matrix(_matrix_review())["guidance"] == []
+
+
 def test_matrix_without_surfaces_says_so():
     m = planner.build_matrix({"subject": {"type": "model"}})
     assert m["surfaces"] == []

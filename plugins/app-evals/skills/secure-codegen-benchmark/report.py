@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild the summary of a agent-benchmark run from its samples.jsonl.
+"""Rebuild the summary of a secure-codegen-benchmark run from its samples.jsonl.
 
     python report.py <EXP>/results [--baseline baseline] [--json <EXP>/summary.json] \
         [--ceiling 0.95] > <EXP>/summary.md

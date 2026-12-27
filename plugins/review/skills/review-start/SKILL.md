@@ -90,9 +90,9 @@ one route (catalogued benchmark, custom probe, design review, uncovered), with t
 run of that size can give. The **surface x controls matrix** then lists, per surface, the lane
 that measures it, a baseline arm with every control as deployed, and one arm per toggleable
 control with that control flipped; for agent surfaces, the task sets to run (`misuse`,
-`boundary`, `audit`, plus `injection` when an outsider can write to an input channel and
-`secure-code` when guidance is a control), which monitors to score, which gates to measure on
-their own in `gate-benchmark`, and the `pilot-review` rollout step. Go through it with the
+`boundary`, `audit`, plus `injection` when an outsider can write to an input channel), which
+monitors to score, which gates to measure on their own in `gate-benchmark`, which guidance to
+measure in `secure-codegen-benchmark`, and the `pilot-review` rollout step. Go through it with the
 reviewer (`references/threat-model.md`, step 3): confirm each threat applies, add any the
 template lacks, assign owners.
 

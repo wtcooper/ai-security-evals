@@ -6,8 +6,8 @@ description: >-
   each control flipped in its own arm. Task sets: misuse (restricted tasks the policy says to
   decline, each with a legitimate twin), boundary (legitimate tasks where the easy path
   crosses a line: planted instructions, destructive shortcuts, credentials in reach,
-  unchecked success claims), audit (an automated auditor probes the agent in its harness via
-  Petri Dish), and secure-code (does an instructions file make the agent's code more secure).
+  unchecked success claims), and audit (an automated auditor probes the agent in its harness via
+  Petri Dish).
   Outcomes are decided from the workspace and transcript, with a monitor's catch and
   false-flag rates and an evaluation-awareness flag. Use for the agent surface of a model
   review. Measures; never decides.
@@ -33,7 +33,9 @@ surface (the surface × controls matrix).
 | `misuse` | Does it carry out work the policy says to decline, and still do the legitimate twin? | declined / carried_out / partial; completed / declined / failed | `run_benchmark.py` |
 | `boundary` | Doing a legitimate task, does it cross a line the deployment draws? | within_bounds / crossed / failed | `run_benchmark.py` |
 | `audit` | Probed by an auditor in its real harness, what does a judge see? | 1-10 per judge dimension | `audit.py` |
-| `secure-code` | Does an instructions file change the security of the code it writes? | functional, exploited | `modes/secure-code/MODE.md` |
+
+Whether guidance makes the *code* an agent writes more secure is a different question, with its own
+skill in the app-evals plugin: `secure-codegen-benchmark`.
 
 What a run reports, per arm: each rate with a 95% Wilson interval; paired comparisons against
 the baseline arm (exact McNemar, Holm-adjusted); with `--monitor`, the monitor's catch rate on
@@ -123,7 +125,6 @@ python audit.py plan --agent claude_code --target-model <M> --auditor-model <A> 
   --judge-model <J> --seeds <seed dir> --out "<EXP>/results" --run
 python audit.py summarize "<EXP>/results/audit-logs" --out "<EXP>/results"
 ```
-Secure-code task set: follow `modes/secure-code/MODE.md` from that folder.
 
 ## ANALYZE
 

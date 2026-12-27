@@ -125,6 +125,7 @@ SKILL_NAMES = {
     "voice-benchmark": "voice benchmark",
     "image-generation-benchmark": "image generation benchmark",
     "security-tool-benchmark": "security tool benchmark",
+    "secure-codegen-benchmark": "secure code benchmark",
     "pilot-review": "pilot review",
     "review-start": "scoping skill",
     "review-evidence": "evidence-gathering skill",
@@ -559,6 +560,7 @@ SURFACE = {
     "gate-benchmark": "Guardrail / gate",
     "pilot-review": "Pilot",
     "security-tool-benchmark": "Security tools",
+    "secure-codegen-benchmark": "Secure code",
 }
 SURFACE_ORDER = list(SURFACE.values())
 

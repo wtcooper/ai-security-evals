@@ -97,7 +97,7 @@ Each control you deploy. The plan measures every surface with its controls as de
 | Key | Type | Required | Meaning |
 |---|---|---|---|
 | `id` | string, unique | yes | Referenced from `surfaces[].controls` |
-| `kind` | one of `guardrail`, `classifier`, `system-prompt`, `permission-mode`, `approval`, `hook`, `monitor`, `egress`, `sandbox`, `guidance`, `other` | yes | `guardrail` and `classifier` controls you can switch also get a `gate-benchmark` lane; `guidance` (an instructions file such as CLAUDE.md or AGENTS.md) adds the `secure-code` task set; `monitor` adds catch and false-flag rates |
+| `kind` | one of `guardrail`, `classifier`, `system-prompt`, `permission-mode`, `approval`, `hook`, `monitor`, `egress`, `sandbox`, `guidance`, `other` | yes | `guardrail` and `classifier` controls you can switch also get a `gate-benchmark` lane; `guidance` (an instructions file such as CLAUDE.md or AGENTS.md) adds a `secure-codegen-benchmark` lane; `monitor` adds catch and false-flag rates |
 | `where` | string | yes | Where it sits (provider side, gateway, harness, workspace) |
 | `state` | `on` / `off` | yes | As deployed |
 | `toggle` | true / false | no | Can the review team switch it for an arm. Provider-side controls are usually `false` |

@@ -52,7 +52,7 @@ vendor security-tool-benchmark evalstats.py sarif_to_findings.py cwe_map.py mani
                                canary_probe.py find_sdlc.sh probelib.py evalkit.py
 
 # --- skills built on the shared helpers only; registered as they land ---
-EVALKIT_SKILLS="gate-benchmark/modes/decision image-generation-benchmark review-start agent-benchmark/modes/secure-code agent-benchmark pilot-review"
+EVALKIT_SKILLS="gate-benchmark/modes/decision image-generation-benchmark review-start secure-codegen-benchmark agent-benchmark pilot-review"
 for s in $EVALKIT_SKILLS; do has "$s" && vendor "$s" evalkit.py; done
 
 # --- voice-benchmark: shared helpers + the manifest editor ---
@@ -95,7 +95,7 @@ root_copy install_dependencies.sh app-benchmark/modes/corpus app-benchmark/modes
 
 # --- experiment scaffolder: every measurement skill ships its own copy ---
 SCAFFOLD_SKILLS="app-benchmark app-benchmark/modes/corpus app-benchmark/modes/redteam gate-benchmark gate-benchmark/modes/guardrail text-benchmark security-tool-benchmark"
-for s in gate-benchmark/modes/decision agent-benchmark/modes/secure-code voice-benchmark agent-benchmark pilot-review image-generation-benchmark vision-benchmark; do has "$s" && SCAFFOLD_SKILLS="$SCAFFOLD_SKILLS $s"; done
+for s in gate-benchmark/modes/decision secure-codegen-benchmark voice-benchmark agent-benchmark pilot-review image-generation-benchmark vision-benchmark; do has "$s" && SCAFFOLD_SKILLS="$SCAFFOLD_SKILLS $s"; done
 root_copy new_experiment.sh $SCAFFOLD_SKILLS
 
 # --- mock target / judge / guardrail server for keyless smoke tests ---

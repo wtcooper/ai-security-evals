@@ -21,7 +21,8 @@ FEATURES = ["background-agents", "code-execution", "computer-use", "connectors-m
 REPO_SKILLS = {"text-benchmark", "gate-benchmark", "voice-benchmark",
                "image-generation-benchmark", "vision-benchmark", "agent-benchmark", "review-start",
                "app-benchmark", "app-benchmark", "gate-benchmark",
-               "agent-benchmark", "security-tool-benchmark"}
+               "agent-benchmark", "security-tool-benchmark",
+               "secure-codegen-benchmark"}
 EXAMPLE = SKILL / "examples" / "computer-use.answers.example.json"
 
 

@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "app-evals",
   "version": "0.1.0",
-  "description": "Is this app, and what sits in front of it, safe to ship? Labelled and adaptive attacks against your app's endpoint, benchmarks for guardrails, safety classifiers and decision models used as gates, and comparisons of security tools against known answers.",
+  "description": "Is this app, and what sits in front of it, safe to ship? Labelled and adaptive attacks against your app's endpoint, benchmarks for guardrails, safety classifiers and decision models used as gates, comparisons of security tools against known answers, and tests of whether secure-coding guidance makes an agent's code safer.",
   "author": {
     "name": "ai-security-evals contributors"
   },
