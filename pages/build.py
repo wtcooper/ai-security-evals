@@ -191,6 +191,7 @@ def fmt_date(d: dt.date, precision: str | None = None) -> str:
 
 # ---------------------------------------------------------------- layout
 
+# The browser tab icons in assets/ (favicon.svg, favicon-48.png, apple-touch-icon.png) draw this same shape.
 SHIELD = (
     '<svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" '
     'fill="var(--green)" d="M12 2 4.5 5v6.5c0 5 3.2 8.9 7.5 10.5 4.3-1.6 7.5-5.5 7.5-10.5V5L12 2Z'
@@ -261,6 +262,9 @@ def layout(title: str, active: str, body: str, *, description: str = "", footer:
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{FONTS}">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="assets/favicon.svg">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="AI Security Evals: daily research" href="feed.xml">
 </head>
 <body>

@@ -39,6 +39,17 @@ def test_internal_links_resolve(tmp_path):
             assert (out / target).exists(), f"{page.name} links to missing {href}"
 
 
+def test_every_page_has_the_nav_shield_as_its_tab_icon(tmp_path):
+    out = tmp_path / "site"
+    build.build(out)
+    for page in out.glob("*.html"):
+        text = page.read_text()
+        for name in ("favicon.svg", "favicon-48.png", "apple-touch-icon.png"):
+            assert f'href="assets/{name}"' in text, f"{page.name} lacks {name}"
+    shape = re.search(r' d="([^"]+)"', build.SHIELD).group(1)
+    assert shape in (out / "assets" / "favicon.svg").read_text()
+
+
 def test_real_feed_is_lint_clean():
     errors, _ = feed_lint.lint()
     assert errors == []
