@@ -327,7 +327,7 @@ code {
 @media (max-width: 640px) { .toc { margin: 0 -16px; padding: 8px 16px; } }
 
 .g-section { padding: 8px 0 36px; }
-@media (max-width: 1000px) { .g-section { scroll-margin-top: 40px; } }  /* clears the sticky section links */
+@media (max-width: 1000px) { .g-section { scroll-margin-top: 28px; } }  /* clears the sticky section links */
 .g-section > h2 { font-size: 22px; font-weight: 700; }
 .g-section > .intro { margin-top: 6px; max-width: 760px; font-size: 14.5px; color: var(--ink-2); }
 .g-section > .intro + * { margin-top: 16px; }
