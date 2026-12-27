@@ -9,6 +9,12 @@ evals** for the risks no public benchmark covers, and **opinionated guidance** d
 the frontier labs evaluate their own models. It **measures and records**; it ships no
 acceptance thresholds, because the deploying organisation owns the decision.
 
+**Public benchmarks narrow the field; your own evals decide.** Whether you ship a product on a
+model (product evals) or vet models directly for your organisation (model evals), the default
+packs are a screen, and the decision rests on evals built from your own tasks, data and
+policy, with their traces read by a person. See
+[docs/benchmarks-and-your-evals.md](docs/benchmarks-and-your-evals.md).
+
 ## Why public benchmarks are not enough
 
 - **Saturation.** As of December 2026 plain refusal sets, static prompt-injection sets and
@@ -18,9 +24,19 @@ acceptance thresholds, because the deploying organisation owns the decision.
   they do. Items written from your own tickets, tools and sessions look like work.
 - **Disagreement.** Agent-safety benchmarks rank the same models differently, so one public
   number is never the answer.
-- **Your policy is not theirs.** A public set encodes someone else's line.
+- **The benchmark can be wrong.** Graders reject correct work and accept wrong work, answer
+  keys are wrong, tasks are impossible, agents find the answer key, and limits or averaging
+  hide what happened. A short look at the traces usually shows it
+  ([Husain and Saha, December 2026](https://hamel.dev/blog/posts/benchmarks/index.html)).
+- **Your policy is not theirs.** A public set encodes someone else's line, someone else's
+  harness and someone else's grader.
 
-The evidence, with dates and links, is in
+So use public scores to narrow options, read the traces of every benchmark you run before
+trusting its number, and decide on your own evals: **product evals** if you ship an
+application or agent on a model, **model evals** written from your own task mix and policy if
+you vet models directly. How, and what to read first, is in
+[docs/benchmarks-and-your-evals.md](docs/benchmarks-and-your-evals.md). The saturation
+evidence, with dates and links, is in
 [docs/research/how-labs-evaluate.md](docs/research/how-labs-evaluate.md). The repo does not
 reinvent the harness: runs are Inspect tasks and logs, so anything Inspect can drive (models,
 agents in sandboxes, custom providers) fits.
@@ -93,11 +109,14 @@ opt-in only (saturated). See [catalog/README.md](catalog/README.md).
 
 ## Build your own
 
-For the risks no pack covers, `review-design` names the cheapest build path and scaffolds an
+Your own evals are where the decision is made, not an advanced extra. Start from error
+analysis: read real sessions, write down how the system actually fails, and turn those
+failures into criteria and items. For the risks no pack covers, `review-design` names the cheapest build path and scaffolds an
 Inspect task from [`templates/org-eval/`](templates/org-eval/) (`ase new-eval` does the same
 for one eval). Real pilot sessions can be replayed into eval items with
 `pilot_review.py replay`. Guides: [build your own](docs/build-your-own.md) ·
-[writing criteria](docs/writing-criteria.md) · [held-out data](docs/held-out-data.md).
+[writing criteria](docs/writing-criteria.md) · [held-out data](docs/held-out-data.md) ·
+[benchmarks and your own evals](docs/benchmarks-and-your-evals.md).
 
 ## The review lifecycle
 
@@ -112,6 +131,8 @@ for one eval). Real pilot sessions can be replayed into eval items with
 ## Principles
 
 - **Measures, never decides.** No thresholds; validity flags have configurable limits.
+- **Public benchmarks screen; your evals decide.** Read a benchmark's traces before trusting
+  its score, and treat a grader error found there as a validity flag.
 - **Analysis plans registered first.** Wilson intervals, paired McNemar tests, Holm
   adjustment across the report.
 - **The judge is never the model under test.**
