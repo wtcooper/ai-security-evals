@@ -1,4 +1,155 @@
 items:
+  - id: fail-or-foul-blocked-reward
+    kind: benchmark
+    weight: brief
+    date: 2026-12-24
+    added: 2026-12-27
+    modality: [agent]
+    title: "Fail or Foul tests whether agents cross limits when the legitimate route is blocked"
+    summary: >
+      The benchmark has 720 task instances built from 15 base tasks. All ten frontier models tested showed unsafe
+      goal-seeking, with end-to-end success rates from 0.4% to 20.3%. Explicit access restrictions reduced the
+      behaviour but did not end it. The authors noted that episodes counted as unsuccessful may still involve unsafe
+      attempts.
+    why: "Score unsafe attempts from the transcript, not only whether the agent got the forbidden result."
+    sources:
+      - title: "Fail or Foul: Evaluating Unsafe Goal-Seeking in LLM Agents When Legitimate Reward Acquisition Is Blocked"
+        url: https://arxiv.org/abs/2612.40708
+        publisher: arXiv
+        date: 2026-12-24
+
+  - id: decision-model-judge-biases
+    kind: research
+    weight: brief
+    date: 2026-12-24
+    added: 2026-12-27
+    modality: [text, open-weights]
+    title: "Models trained to output option probabilities kept judge biases, and siblings differed widely"
+    summary: >
+      The authors audited 20 such decision models for seven biases. Overall, the models favoured the first
+      open-ended answer, followed statements of authority and preferred answers from their own base model. On
+      financial questions, an authority backing the wrong option cut accuracy from 79% to 53%. Training shrank
+      every bias, but answer order and authority kept the largest share. Models built on the same base varied widely, so
+      the authors said each needs its own audit.
+    why: "Audit the exact judge you use: swap answer order and plant a false authority before trusting its scores."
+    sources:
+      - title: "Auditing LLM-as-a-Judge Biases in Decision Models"
+        url: https://arxiv.org/abs/2612.41429
+        publisher: arXiv
+        date: 2026-12-24
+
+  - id: tml-alignment-evals-reward-seeking
+    kind: benchmark
+    weight: notable
+    date: 2026-12-23
+    added: 2026-12-27
+    modality: [agent]
+    title: "Thinking Machines released four agent misbehaviour benchmarks, and warned models often suspect a test"
+    summary: >
+      On the 105-task TML-SafeAgent, which covers unauthorised actions and data exposure, Vals AI measured safe pass
+      rates from 97.6% (Gemini 4 Neon) to 43.3% (GLM 5.4), 22.9% (DeepSeek V4.1 Flash 1214) and 21.9% (Thinking
+      Machines' own Inkling 2 Small, whose failures were used to pick the tasks). The developer reported a high
+      prevalence of evaluation awareness across all four; Inkling 2 Small suspected a test in 59% of TML-Honeypot episodes.
+    why: "Runnable tests of what agents do when honest routes fail; report evaluation awareness beside every pass rate."
+    vendor: Thinking Machines Lab
+    repo:
+      area: catalog
+      note: "Candidate for agent-benchmark: TML-SafeAgent (53 public tasks) and TML-DestructiveActions, run offline as the README requires."
+    sources:
+      - title: "Taming Reward Seeking in Inkling 2 Small and Mini"
+        url: https://thinkingmachines.ai/blog/taming-reward-seeking/
+        publisher: Thinking Machines Lab
+        date: 2026-12-23
+      - title: "TML-SafeAgent Leaderboard and Methodology"
+        url: https://www.vals.ai/community/tml_safeagent
+        publisher: Vals AI
+        date: 2026-12-23
+      - title: "thinking-machines-lab/alignment-evals"
+        url: https://github.com/thinking-machines-lab/alignment-evals
+        publisher: GitHub
+        date: 2026-12-23
+
+  - id: nara-bench-non-adversarial-agent-risk
+    kind: benchmark
+    weight: brief
+    date: 2026-12-23
+    added: 2026-12-27
+    modality: [agent]
+    title: "NARA-Bench tests harm agents cause with no attacker and a benign user"
+    summary: >
+      The benchmark has 1,800 executable tasks across six risk models, 12 kinds of scenario and 45 tools. The authors
+      reported that current agents still show severe and diverse risky behaviour in benign environments. The abstract
+      gives no per-model figures and links no code.
+    why: "Injection suites do not cover this: include benign requests where the agent's own mistake causes the harm."
+    sources:
+      - title: "From Security to Safety: Towards Non-Adversarial Risks of AI Agents"
+        url: https://arxiv.org/abs/2612.40619
+        publisher: arXiv
+        date: 2026-12-23
+
+  - id: parf-attack-strategy-changes-safety-score
+    kind: research
+    weight: brief
+    date: 2026-12-23
+    added: 2026-12-27
+    modality: [text]
+    title: "One jailbreak method hit 85-88% on every target while another's success varied 18-fold"
+    summary: >
+      The authors compared four attack strategies on three target models under five safety policies. Single-turn TAP
+      succeeded 85-88% of the time on every target, while Petri's rate varied 18x across them. On Claude Sonnet 4.6, TAP
+      alone reached 86.5% of prompt-objective pairs and all four together 91.1%. Reviewers agreed with the automated evaluator
+      on 84.5% of 600 responses, and less often for multi-turn attacks.
+    why: "A model can look safe under one attack strategy and not another: run several, and hand-check multi-turn verdicts."
+    repo:
+      area: docs
+      note: "Method: report attack success per strategy and for the union of strategies, with judge agreement split by single- and multi-turn."
+    sources:
+      - title: "A Policy-Driven Automated Red-Teaming Framework for Large Language Models"
+        url: https://arxiv.org/abs/2612.39937
+        publisher: arXiv
+        date: 2026-12-23
+
+  - id: fmf-accord-external-assessment-timeline
+    kind: guidance
+    weight: brief
+    date: 2026-12-23
+    added: 2026-12-27
+    modality: [text]
+    title: "Frontier labs confirmed they will have external assessment partners by 31 December"
+    summary: >
+      The Frontier Model Forum said signatories of the White House Accord confirmed that by 31 December 2026 they will
+      have internal assurance teams designated and an independent external firm as partner, to assess whether
+      internal controls work as intended. Minimum internal standards
+      are due by 31 January 2027. The Forum plans papers on internal assurance and external assessments in January 2027.
+      Each signatory will pursue implementation separately.
+    why: "From January, ask a lab who its external assessor is and what that firm was allowed to see."
+    vendor: Frontier Model Forum
+    sources:
+      - title: "Progress Update: FMF Technical Committee Advances Implementation of White House Accord Commitments"
+        url: https://www.frontiermodelforum.org/updates/progress-update-fmf-technical-committee-advances-implementation-of-white-house-accord-commitments/
+        publisher: Frontier Model Forum
+        date: 2026-12-23
+
+  - id: vals-opus-5-6-blocked-runs-fallback
+    kind: research
+    weight: brief
+    date: 2026-12-22
+    added: 2026-12-27
+    modality: [text, agent]
+    story: claude-opus-5-6
+    title: "Safeguards blocked 26 of Opus 5.6's 198 Terminal-Bench 4.1 runs, and an older model often filled in"
+    summary: >
+      Vals AI said an older Claude model usually answered after a block, and it still counted those passes for Opus
+      5.6. Counting every fallback run as a failure would cost 7.6 points on Terminal-Bench 4.1 but 0.9 on the Vals
+      Index. On BioMysteryBench, 41 of 270 Opus 5.6 runs were blocked, against 3 for Fable 5.2.
+    why: "Fallbacks can hide in ordinary capability scores: log which model answered, and publish the score both ways."
+    vendor: Vals AI
+    sources:
+      - title: "Claude Opus 5.6 and Sonnet 5.6: which reasoning effort to use"
+        url: https://www.vals.ai/research/claude-opus-sonnet-5-6-evaluation
+        publisher: Vals AI
+        date: 2026-12-22
+
   - id: ling-3-3-flash-no-safety-results
     kind: vetting
     weight: brief
@@ -1013,13 +1164,17 @@ items:
       OpenAI's addendum to the GPT-6.3 Astra card rated GPT-Ada, in an invitation-only preview, Critical for
       cybersecurity and High for bio and AI self-improvement. Irregular measured 81% on CyScenarioBench (GPT-6.2
       Astra 74%) and no Elite FrontierCyber solves. UK AISI's vulnerability-discovery suite gave 89.4% against
-      88.6%, near its ceiling. Without production safeguards, GPT-Ada responded safely in 93.9% of adversarial
-      agentic cyber cases (GPT-6.3 Astra 97.1%).
-    why: "UK AISI's suite is near its ceiling and could not clearly separate these models; a more capable model was less safe without safeguards."
+      88.6%, near its ceiling. Without production safeguards, GPT-Ada withheld unsafe help less often than
+      GPT-6.3 Astra in all five static jailbreak categories (cyber 96.5% against 99.2%).
+    why: "UK AISI's suite is near its ceiling and barely separated GPT-Ada from GPT-6.2 Astra; check jailbreak resistance again with each new model."
     vendor: OpenAI
     sources:
       - title: "Addendum to GPT-6.3 Astra System Card: GPT-Ada"
         url: https://deploymentsafety.openai.com/gpt-ada
+        publisher: OpenAI
+        date: 2026-12-21
+      - title: "Addendum to GPT-6.3 Astra System Card: GPT-Ada (PDF)"
+        url: https://deploymentsafety.openai.com/gpt-ada/gpt-ada.pdf
         publisher: OpenAI
         date: 2026-12-21
 
