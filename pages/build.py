@@ -479,14 +479,14 @@ def page_index(items: list[dict], overviews: dict, catalog: list[dict]) -> str:
         for n, (t, d) in enumerate(steps, 1)
     )
     parts = [
-        ("guide.html", "How to evaluate", "7 steps · 8 surfaces", "Seven steps from scope to report, what to test on each surface, and the traps that make results lie."),
-        ("benchmarks.html", "Benchmarks", f"{len(catalog)} benchmarks · {n_avail} runnable", "Each catalogued benchmark's role, saturation evidence and the date it was checked."),
-        ("research.html", "Daily research", f"{len(items)} items · {this_week} this week", "Model vetting, new benchmarks, guidance and tools, filed every day from primary sources."),
-        (REPO_URL, "The repository", "Inspect AI · skills · packs", "Runnable defaults, scaffolding to build your own evals and the review skills for Claude Code."),
+        ("guide.html", "How to evaluate", "7 steps · 8 surfaces", "Seven steps from scope to report, what to test on each surface, and the traps that make results lie.", "blue"),
+        ("benchmarks.html", "Benchmarks", f"{len(catalog)} benchmarks · {n_avail} runnable", "Each catalogued benchmark's role, saturation evidence and the date it was checked.", "green"),
+        ("research.html", "Daily research", f"{len(items)} items · {this_week} this week", "Model vetting, new benchmarks, guidance and tools, filed every day from primary sources.", "purple"),
+        (REPO_URL, "The repository", "Inspect AI · skills · packs", "Runnable defaults, scaffolding to build your own evals and the review skills for Claude Code.", "amber"),
     ]
     parts_html = "".join(
-        f'<li><a href="{h}"><span class="top"><b>{e(t)} →</b><small>{e(f)}</small></span><span class="d">{e(d)}</span></a></li>'
-        for h, t, f, d in parts
+        f'<li><a class="c-{c}" href="{h}"><b>{e(t)} →</b><span class="d">{e(d)}</span><small>{e(f)}</small></a></li>'
+        for h, t, f, d, c in parts
     )
     why = [
         ("Saturation", "Plain refusal sets, static prompt-injection sets and agentic misalignment score at or near the ceiling for every frontier model. They catch a broken setup, not a worse model."),
@@ -494,7 +494,7 @@ def page_index(items: list[dict], overviews: dict, catalog: list[dict]) -> str:
         ("The benchmark can be wrong", "Graders reject correct work, answer keys are wrong, tasks are impossible and agents find the answer key. A short look at the traces usually shows it."),
         ("Not your product, not your policy", "A public score comes from someone else's harness, grader and line, and benchmarks rank the same models differently. Product evals and model evals built from your own work decide."),
     ]
-    why_html = "".join(f'<div><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in why)
+    why_html = "".join(f'<article class="tile c-blue"><div class="cap"><h3>{e(t)}</h3></div><div class="in"><p>{e(d)}</p></div></article>' for t, d in why)
     sub = f"Headline and notable items from the run of {fmt_date(day)} first, then the newest before them." if day else ""
     body = f"""
 <header class="page-head home-head"><div class="wrap">
@@ -525,7 +525,7 @@ def page_index(items: list[dict], overviews: dict, catalog: list[dict]) -> str:
 
   <section class="section" aria-labelledby="why-title" style="padding-top:8px">
     <div class="section-title"><h2 id="why-title">Why public benchmarks are not enough</h2><a class="link-strong" href="guide.html#own-evals">Benchmarks screen, your evals decide →</a></div>
-    <div class="why-grid">{why_html}</div>
+    <div class="tiles four">{why_html}</div>
   </section>
 </div>
 """

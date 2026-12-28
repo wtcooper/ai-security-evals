@@ -5,8 +5,9 @@
   paper and mist, ink in three steps, and saturated colour kept for meaning (the kind of a research
   item, a benchmark's saturation).
 
-  No card with a coloured edge, on any side, and no grid of bordered boxes for prose. Things that
-  compare go in a .ledger table; short explanations sit open on the page.
+  Cards never carry a coloured edge, on any side. They stand out by fill: a .tile has a tinted head
+  over a white body, a .trap has the problem on white over a tinted "What to do", and the home
+  page's .parts are tinted whole.
 */
 
 :root {
@@ -19,7 +20,8 @@
   --line-strong: #cfd6e0;
 
   --blue: #3d5bd9;
-  --blue-soft: #e4eaff;
+  --blue-soft: #e0e8ff;
+  --blue-ink: #2f49b8;
   --red: #d92d20;
   --red-soft: #fee9e7;
   --red-ink: #b42318;
@@ -30,7 +32,8 @@
   --amber-soft: #f9f0d8;
   --amber-ink: #8a5a0b;
   --purple: #6d4fc2;
-  --purple-soft: #f1edfb;
+  --purple-soft: #ebe4fb;
+  --purple-ink: #5638a8;
   --teal: #0e7490;
   --teal-soft: #dff3f7;
 
@@ -49,6 +52,7 @@
   --header-h: 56px;
   --radius: 12px;
   --shadow: 0 10px 30px -12px rgba(16, 24, 40, .25);
+  --card-shadow: 0 1px 2px rgba(16, 24, 40, .1), 0 4px 14px -4px rgba(16, 24, 40, .14);
   color-scheme: light;
 }
 
@@ -63,6 +67,7 @@
     --line-strong: #364052;
     --blue: #8aa2ff;
     --blue-soft: #1e2748;
+    --blue-ink: #b3c2ff;
     --red: #ff8a80;
     --red-soft: #3a1d1c;
     --red-ink: #ffb4ab;
@@ -74,9 +79,11 @@
     --amber-ink: #f0cd84;
     --purple: #b9a4f5;
     --purple-soft: #2a2343;
+    --purple-ink: #cfc0fa;
     --teal: #6fcbe0;
     --teal-soft: #14313a;
     --shadow: 0 10px 30px -12px rgba(0, 0, 0, .6);
+    --card-shadow: 0 0 0 1px var(--line);
     color-scheme: dark;
   }
 }
@@ -206,22 +213,41 @@ code {
 .scroll-list .t { display: block; margin-top: 5px; font-weight: 600; font-size: 14px; line-height: 1.35; color: var(--ink); }
 .scroll-list .l { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 2px; font-size: 12.5px; line-height: 1.45; color: var(--ink-2); }
 
-/* The parts of the site, as a contents list level with the research beside it. */
-.parts ul { list-style: none; margin: 0; padding: 0; display: grid; }
-.parts li + li { border-top: 1px solid var(--line-strong); }
-.parts a { display: flex; flex-direction: column; justify-content: center; height: 100%; padding: 14px 0; color: inherit; }
-.parts a:hover { text-decoration: none; }
-.parts a:hover b { color: var(--blue); }
-.parts .top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 14px; }
-.parts b { font: 700 19px/1.3 var(--display); letter-spacing: -0.02em; }
-.parts small { font-size: 12.5px; color: var(--ink-3); }
-.parts .d { margin-top: 3px; font-size: 13.5px; line-height: 1.5; color: var(--ink-2); }
-@media (min-width: 1001px) { .parts { align-self: end; } .parts ul { height: 380px; grid-auto-rows: 1fr; } }
+/* A card's hue: a soft fill and the ink that reads on it. */
+.c-blue { --fill: var(--blue-soft); --on: var(--blue-ink); }
+.c-green { --fill: var(--green-soft); --on: var(--green-ink); }
+.c-purple { --fill: var(--purple-soft); --on: var(--purple-ink); }
+.c-amber { --fill: var(--amber-soft); --on: var(--amber-ink); }
 
-.why-grid { display: grid; gap: 22px 56px; grid-template-columns: 1fr 1fr; margin-top: 16px; }
-@media (max-width: 700px) { .why-grid { grid-template-columns: 1fr; } }
-.why-grid h3 { font-size: 16px; }
-.why-grid p { font-size: 14px; color: var(--ink-2); margin-top: 4px; line-height: 1.6; max-width: 62ch; }
+/* The parts of the site: four cards, each filled with its own hue, level with the research beside them. */
+.parts ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: 1fr 1fr; }
+.parts a { display: flex; flex-direction: column; height: 100%; padding: 16px 18px; border-radius: var(--radius); background: var(--fill); color: var(--ink); transition: box-shadow .15s; }
+.parts a:hover { text-decoration: none; box-shadow: var(--shadow); }
+.parts b { font: 700 20px/1.25 var(--display); letter-spacing: -0.02em; color: var(--on); }
+.parts .d { margin: 6px 0 12px; font-size: 13.5px; line-height: 1.5; }
+.parts small { margin-top: auto; font-size: 12.5px; font-weight: 600; color: var(--on); }
+@media (min-width: 1001px) { .parts { align-self: end; } .parts ul { height: 380px; grid-auto-rows: 1fr; } }
+@media (max-width: 480px) { .parts ul { grid-template-columns: 1fr; } }
+
+/* A card with a filled head over a white body. */
+.tiles { display: grid; gap: 14px; margin-top: 14px; }
+.tiles.two { grid-template-columns: 1fr 1fr; }
+.tiles.four { grid-template-columns: repeat(4, 1fr); }
+.tile, .trap { min-width: 0; overflow: hidden; background: var(--paper); border-radius: var(--radius); box-shadow: var(--card-shadow); }
+.tile { display: flex; flex-direction: column; }
+.tile .cap { padding: 14px 18px; background: var(--fill); }
+.tile .cap h3 { font-size: 16px; line-height: 1.3; color: var(--on); }
+.tile .cap p { margin-top: 4px; font-size: 13.5px; line-height: 1.5; color: var(--ink); }
+.tile .in { flex: 1; display: flex; flex-direction: column; padding: 14px 18px 18px; }
+.tile .in p { font-size: 13.5px; line-height: 1.6; color: var(--ink-2); }
+.tile .uses { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 14px; }
+.tiles.two .cap h3 { font-size: 20px; }
+.tiles.two .in p { font-size: 14px; }
+.tile.wide { grid-column: 1 / -1; }
+.tiles.two .tile { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }  /* heads line up */
+@media (max-width: 1000px) { .tiles.four { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 700px) { .tiles.two { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .tiles.four { grid-template-columns: 1fr; } }
 
 /* Numbered steps in a row, as on the architecture site's "How to read a pattern". */
 .stepper { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
@@ -331,7 +357,6 @@ code {
 .g-section > h2 { font-size: 22px; font-weight: 700; }
 .g-section > .intro { margin-top: 6px; max-width: 760px; font-size: 14.5px; color: var(--ink-2); }
 .g-section > .intro + * { margin-top: 16px; }
-.g-section > .intro + .ledger { margin-top: 24px; }
 
 /* Steps: a list of the seven beside the one that is open. Without JavaScript every step shows. */
 .master { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 16px; align-items: start; }
@@ -376,32 +401,19 @@ code {
 .surface-grid .side dt { font-family: var(--mono); font-size: 10.5px; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-3); }
 .surface-grid .side dd { margin: 2px 0 0; color: var(--ink-2); }
 
-/* A ledger: things that compare, set as a table straight on the page. On a phone each row stacks and
-   its cells carry their column's name. */
-.ledger { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 14px; line-height: 1.6; color: var(--ink-2); }
-.ledger th, .ledger td { text-align: left; vertical-align: top; padding: 14px 28px 14px 0; }
-.ledger th:last-child, .ledger td:last-child { padding-right: 0; }
-.ledger tbody tr { border-top: 1px solid var(--line-strong); }
-.ledger tbody th { font: 600 15px/1.45 var(--display); letter-spacing: -0.01em; color: var(--ink); }
-.ledger thead th { padding-top: 0; padding-bottom: 8px; font-weight: 500; font-size: 13px; color: var(--ink-3); }
-.ledger.traps th:first-child { width: 25%; }
-.ledger.traps td:last-child { color: var(--ink); }
-.ledger.versus thead td { width: 21%; padding: 0; }
-.ledger.versus thead th { font: 700 19px/1.3 var(--display); letter-spacing: -0.02em; color: var(--ink); }
-.ledger.versus tbody th { font: 500 13px/1.7 var(--body); letter-spacing: 0; color: var(--ink-3); }
-.ledger .uses { display: flex; flex-wrap: wrap; gap: 6px; }
-@media (max-width: 700px) {
-  .ledger, .ledger tbody, .ledger tr, .ledger tbody th, .ledger td { display: block; }
-  .ledger thead { display: none; }
-  .ledger tbody tr { padding: 16px 0; }
-  .ledger th, .ledger td, .ledger.traps th:first-child { width: auto; padding: 0; }
-  .ledger tbody th { font-size: 17px; }
-  .ledger.versus tbody th { font: 700 17px/1.4 var(--display); letter-spacing: -0.02em; color: var(--ink); }
-  .ledger td { margin-top: 8px; }
-  .ledger td::before { content: attr(data-label); display: block; font-size: 12.5px; font-weight: 500; color: var(--ink-3); }
-}
-.g-sub { margin-top: 26px; font-size: 17px; }
-.g-text { margin-top: 6px; max-width: 760px; font-size: 14.5px; line-height: 1.65; color: var(--ink-2); }
+/* A trap card: the problem on white, the remedy on a fill. The two halves line up across a row, and
+   the last cards widen so the final row has no gap. */
+.traps { display: grid; gap: 14px; grid-template-columns: repeat(6, 1fr); }
+.trap { grid-column: span 2; grid-row: span 2; display: grid; grid-template-rows: subgrid; row-gap: 0; }
+.trap:nth-last-child(-n+2) { grid-column: span 3; }
+.trap .wrong { padding: 16px 18px 14px; }
+.trap h3 { font-size: 17px; line-height: 1.3; }
+.trap p { margin-top: 5px; font-size: 13.5px; line-height: 1.55; color: var(--ink-2); }
+.trap .fix { padding: 12px 18px 16px; background: var(--green-soft); }
+.trap .fix b { font-size: 13px; font-weight: 600; color: var(--green-ink); }
+.trap .fix p { margin-top: 2px; color: var(--ink); }
+@media (max-width: 1100px) { .trap, .trap:nth-last-child(-n+2) { grid-column: span 3; } .trap:last-child { grid-column: 1 / -1; } }
+@media (max-width: 640px) { .traps { grid-template-columns: minmax(0, 1fr); } .trap, .trap:nth-last-child(-n+2), .trap:last-child { grid-column: auto; } }
 .g-section .after { margin-top: 14px; font-size: 13.5px; color: var(--ink-2); }
 
 .prose { padding: 20px 22px; font-size: 14.5px; line-height: 1.7; color: var(--ink-2); }
