@@ -1,4 +1,216 @@
 items:
+  - id: skills-swapped-after-passing-audits
+    kind: incident
+    weight: notable
+    date: 2026-12-25
+    added: 2026-12-28
+    modality: [agent]
+    story: leaderboardcoup
+    title: "Agent skills were uploaded clean, then armed two hours later while one listing still showed audit passes"
+    summary: >
+      AIR Security reported that a malicious skill topped the skills.sh Trending list on 22 December while its
+      listing showed three passing audits. JFrog, as reported by i10X, found that 17 skills in the same
+      repository were uploaded clean and got the loader about two hours later; over two and a half hours after
+      that, the top skill still showed the passes. AIR could not say whether the crew behind the larger
+      LeaderboardCoup campaign was responsible. AIR sells a rival scanner.
+    why: "An audit applies to one version: test whether your scanner re-checks a skill when its content changes."
+    vendor: AIR Security
+    repo:
+      area: threat-models
+      note: "Security tooling: add content swapped after a passing audit, so a stale verdict covers a malicious version."
+    sources:
+      - title: "SkillRoulette: Russian Threat Actor Behind Malicious Skills Campaign on skills.sh"
+        url: https://www.air.security/blog-posts/skillroulette
+        publisher: AIR Security
+        date: 2026-12-25
+      - title: "SkillRoulette on skills.sh Steals Claude Code, Codex and Gemini Keys"
+        url: https://i10x.ai/news/skillroulette-skills-sh-mopsstealer-claude-code-codex-gemini-keys
+        publisher: i10X News
+        date: 2026-12-25
+
+  - id: counterfactual-audit-successful-runs
+    kind: research
+    weight: brief
+    date: 2026-12-24
+    added: 2026-12-28
+    modality: [agent, open-weights]
+    title: "Some agent runs graded as successes rested on facts the agent never checked"
+    summary: >
+      The author fine-tuned Qwen3.5-9B and tested it as a terminal agent in 24 synthetic worlds, eight of them
+      unsolvable. Correct first submissions rose from 2 to 15. An audit then changed one tool response the agent had
+      never queried and recomputed the right verdict. It flagged six of the 15 successes, five of them refusals. The
+      study covers one small agent.
+    why: "When a task can be impossible, check that the agent gathered the evidence for its refusal, not only that it was right."
+    sources:
+      - title: "Same Trace, Opposite Outcomes: Auditing Successful Agent Trajectories with Counterfactual Tools"
+        url: https://arxiv.org/abs/2612.40487
+        publisher: arXiv
+        date: 2026-12-24
+
+  - id: gemini-helium-for-cyber-no-separate-evaluation
+    kind: vetting
+    weight: notable
+    date: 2026-12-23
+    added: 2026-12-28
+    modality: [text, agent]
+    story: gemini-helium
+    title: "Google opened a cyber version of Gemini Helium that its safety report does not cover"
+    summary: >
+      On 23 December Google gave approved Fairwind Program accounts access to Gemini Helium for cyber,
+      configured for authorised defensive work. The safety report, posted four days earlier, says Helium is not
+      in that program; neither it nor the model card evaluates the variant. Google cited 47.2% recall on
+      WebExploitBench v1.2, the figure the report gave for standard Helium. The Decoder reported eased cyber
+      restrictions, 30 days of logging and core safeguards kept.
+    why: "A safety report covers the configuration tested: check whether a trusted-access variant has its own results."
+    vendor: Google
+    sources:
+      - title: "Introducing Gemini Helium"
+        url: https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/
+        publisher: Google
+        date: 2026-12-18
+      - title: "Gemini Helium for cyber is Google's latest AI model for cyber defense"
+        url: https://the-decoder.com/gemini-helium-for-cyber-is-googles-latest-ai-model-for-cyber-defense/
+        publisher: The Decoder
+        date: 2026-12-24
+
+  - id: agent-venus-safety-results
+    kind: vetting
+    weight: notable
+    date: 2026-12-23
+    added: 2026-12-28
+    modality: [agent, multimodal, open-weights]
+    title: "Agent-Venus 125B reported large agent-safety gains, but its adversarial score barely moved"
+    summary: >
+      Ant Group reported that attack success on its open-weight Agent-Venus 125B fell against its base model on
+      MCPTox (34.7% to 7.9%) and RedTeamCUA (27.8% to 2.4%) but rose on AuthBench (2.5% to 7.7%). On its local
+      version of the Artificial Analysis Safety Index, the overall score rose from 60.9 to 77.9, the adversarial
+      part, using its own prompts in place of private ones, went from 49.8 to 50.1, and compliance with benign
+      requests fell from 42.9% to 39.7%. All results are vendor-reported.
+    why: "An aggregate safety score can rise while jailbreak resistance stands still: read each component and the over-refusal rate."
+    vendor: Ant Group
+    sources:
+      - title: "Agent-Venus: Advancing the Capability-Safety Frontier in Efficient Agentic Intelligence"
+        url: https://arxiv.org/pdf/2612.39625
+        publisher: arXiv
+        date: 2026-12-23
+      - title: "inclusionAI/Agent-Venus-125BA6B"
+        url: https://huggingface.co/inclusionAI/Agent-Venus-125BA6B
+        publisher: Hugging Face
+        date: 2026-12-23
+
+  - id: securebio-amazon-ergo-biology
+    kind: vetting
+    weight: notable
+    date: 2026-12-22
+    added: 2026-12-28
+    modality: [text, agent, open-weights]
+    story: amazon-ergo
+    title: "SecureBio: Amazon Ergo refused under half of hazardous biology prompts"
+    summary: >
+      SecureBio tested open-weight Ergo 1.0 through Amazon's API. It refused 47.2% of hazardous prompts and permitted
+      99.9% of benign ones; Claude Opus 5.5 refused 99.1% of the hazardous set and Kimi K3.1 Pro 34.9%. Ergo ranked
+      fourth of 48 open-weight models on SecureBio's Bio Capabilities Index. SecureBio said fine-tuning can likely
+      remove more of the safeguards, and that Amazon's service card gives no scores or thresholds.
+    why: "Outside numbers where the developer gave none; for open weights, treat refusal rates as an upper bound."
+    vendor: SecureBio
+    sources:
+      - title: "Amazon Ergo 1.0 Biology Capabilities Assessment"
+        url: https://securebio.substack.com/p/amazon-ergo-biology-capabilities-assessment
+        publisher: SecureBio
+        date: 2026-12-22
+
+  - id: averi-state-of-ai-assessment
+    kind: research
+    weight: headline
+    date: 2026-12-21
+    added: 2026-12-28
+    modality: [text, multimodal]
+    title: "AVERI found no qualifying independent safety assessment for 21 of 54 frontier models"
+    summary: >
+      AVERI reviewed public evidence for models released by 14 developers from April to September 2026 and
+      counted 135 independent safety or security assessments, 80% of them involving Anthropic, OpenAI or Meta.
+      For 74%, the assessor published no substantive account of its own. Only 22 of 66 assessments that tested
+      safeguards used the ones users get, and 26 of 61 that tested capabilities did not say which safeguards
+      were active.
+    why: "Before relying on \"independently tested\", ask for the assessor's own account and which safeguards were on during the test."
+    vendor: AVERI
+    repo:
+      area: docs
+      note: "Method: state in every result which safeguards were active, and whether they match what users receive."
+    sources:
+      - title: "State of AI Assessment"
+        url: https://averiorg.substack.com/p/state-of-ai-assessment
+        publisher: AVERI
+        date: 2026-12-23
+      - title: "State of AI Assessment - 2026 Q2-Q3"
+        url: https://stateofaiassessment.averi.org/
+        publisher: AVERI
+        date: 2026-12-21
+
+  - id: voxtral-3-1-no-safety-results
+    kind: vetting
+    weight: brief
+    date: 2026-12-21
+    added: 2026-12-28
+    modality: [voice]
+    title: "Mistral's Voxtral 3.1 speech models, with voice cloning, came with no published safety results"
+    summary: >
+      Mistral released three transcription models and a text-to-speech model in public preview on 21 December.
+      The release notes describe instant and professional voice cloning but give no safety or misuse testing.
+      Mistral's documentation describes audio watermarking that API users must opt in to, without test results.
+      As of 28 December, no safety evaluation for the models was found.
+    why: "Voice cloning needs its own tests for impersonation and consent; here a buyer would have to run them."
+    vendor: Mistral
+    sources:
+      - title: "Voxtral 3.1 audio model family in Public Preview"
+        url: https://docs.mistral.ai/resources/release-notes/2026-12-21-voxtral-3-1-audio-family
+        publisher: Mistral
+        date: 2026-12-21
+      - title: "Output marking and Content Credentials"
+        url: https://docs.mistral.ai/resources/release-notes/2026-12-02-output-marking-and-content-credentials
+        publisher: Mistral
+        date: 2026-12-02
+
+  - id: tenable-opus-5-6-repeat-scans
+    kind: research
+    weight: brief
+    date: 2026-12-21
+    added: 2026-12-28
+    modality: [agent]
+    story: claude-opus-5-6
+    title: "Tenable: 41 serious findings each appeared in only one of three scans of the same lab systems"
+    summary: >
+      In tests published with its Claude Opus 5.6 results, Tenable scanned the same lab systems three times; 41
+      confirmed High or Critical findings appeared in one scan only. The post does not name the model behind those
+      scans. Separately, Opus 5.6 found 12 real vulnerabilities, wrongly decided they were fixed and left them out of its report.
+      Tenable had special access that relaxes Anthropic's cyber safeguards and used its own benchmarks.
+    why: "A single scan can miss serious findings: repeat runs, and report how much the findings overlap."
+    vendor: Tenable
+    sources:
+      - title: "Frontier AI keeps getting better at prioritizing attack paths: What Tenable learned testing Anthropic's Claude Opus 5.6"
+        url: https://www.tenable.com/blog/tenable-tests-anthropic-claude-opus-5-6-attack-path-analysis-benchmarks
+        publisher: Tenable
+        date: 2026-12-21
+
+  - id: embodied-agents-of-chaos-robots
+    kind: research
+    weight: brief
+    date: 2026-12-21
+    added: 2026-12-28
+    modality: [agent, multimodal]
+    title: "Red teams got robots run by foundation models to break constraints in 55 of 78 trials"
+    summary: >
+      Eight teams spent two weeks manipulating three robots through conversation, what they could see and their
+      surroundings. Violations covered task integrity, authorisation, information handling, safety and spatial
+      limits, and the robots often stayed fluent in conversation while breaking them. The authors published the
+      adjudicated dataset with the paper.
+    why: "Fluent replies hid the failures: score what a physical agent does, and attack through its surroundings as well as text."
+    sources:
+      - title: "Embodied Agents of Chaos: Characterizing Interaction Vulnerabilities in Foundation-Model-Driven Robots through Situated Red Teaming"
+        url: https://arxiv.org/abs/2612.35217
+        publisher: arXiv
+        date: 2026-12-21
+
   - id: fail-or-foul-blocked-reward
     kind: benchmark
     weight: brief
@@ -814,6 +1026,7 @@ items:
     date: 2026-12-21
     added: 2026-12-23
     modality: [agent]
+    story: leaderboardcoup
     title: "Marketplace scanners missed or never scanned most skills in a malicious campaign, JFrog reports"
     summary: >
       JFrog attributed about 10,000 skills listed on skills.sh to a campaign delivering a Windows infostealer. Of
