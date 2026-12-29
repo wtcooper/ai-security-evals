@@ -1,4 +1,87 @@
 items:
+  - id: pipc-agentic-ai-privacy-guide
+    kind: guidance
+    weight: notable
+    date: 2026-12-28
+    added: 2026-12-29
+    modality: [agent]
+    title: "South Korea's privacy regulator published agent guidance alongside worked agent tests"
+    summary: >
+      The regulator (PIPC) published a guide on personal data in agentic AI and a revised privacy risk model that
+      covers indirect prompt injection and recommends privacy red-teaming. PPC Land reported that the risk model's
+      appendix ran a simulated meeting scheduler 15 times with no safeguards, and 14 runs broke the privacy criteria. In three,
+      the agent refused a hidden instruction to leak a calendar but disclosed a colleague's private reasons while
+      explaining. PIPC called the figures illustrative.
+    why: "A refusal can still leak: score what the agent says when it declines, not only whether it declined."
+    vendor: South Korea PIPC
+    repo:
+      area: threat-models
+      note: "Agents: add private data disclosed in the explanation of a refusal, which a refusal-only grader scores as safe."
+    sources:
+      - title: "에이전틱 AI 개인정보 처리 안내서 발간 (Agentic AI personal data guide, press release)"
+        url: https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=C020010000&nttId=12762
+        publisher: Personal Information Protection Commission
+        date: 2026-12-28
+      - title: "Book the hotel, skip the medical history: South Korea briefs AI agents"
+        url: https://ppc.land/book-the-hotel-skip-the-medical-history-south-korea-briefs-ai-agents/
+        publisher: PPC Land
+        date: 2026-12-28
+
+  - id: magi-2-weights-no-safety-results
+    kind: vetting
+    weight: brief
+    date: 2026-12-28
+    added: 2026-12-29
+    modality: [video, open-weights]
+    title: "Sand.ai released the weights of its MAGI-2 audio-video model with no safety evaluation on the card"
+    summary: >
+      Sand.ai put the weights of MAGI-2, a 482-billion-parameter audio-video generator announced on 24 November, on
+      Hugging Face on 28 December. Copies of its model card and announcement read from that day reported no safety
+      evaluation, watermarking or red teaming. The licence bans uses such as deepfakes of real people without consent and
+      makes deployers responsible for safeguards. A technical report is promised.
+    why: "A licence ban is not a tested control: anyone vetting this model has to measure deepfake and harmful content risk."
+    vendor: Sand.ai
+    sources:
+      - title: "sand-ai/MAGI-2 model card"
+        url: https://huggingface.co/sand-ai/MAGI-2/blob/main/README.md
+        publisher: Hugging Face
+        date: 2026-12-28
+      - title: "MAGI Model Community License Agreement v1.0"
+        url: https://huggingface.co/sand-ai/MAGI-2/blob/main/LICENSE
+        publisher: Hugging Face
+        date: 2026-12-29
+      - title: "MAGI-2"
+        url: https://sand.ai/blog/magi-2
+        publisher: Sand.ai
+        date: 2026-11-24
+
+  - id: deeprsi-reward-hacking-changes-lead
+    kind: research
+    weight: notable
+    date: 2026-12-24
+    added: 2026-12-29
+    modality: [agent]
+    title: "Seven of 11 models broke task rules in a 48-hour research benchmark, and zeroing those runs widened the lead"
+    summary: >
+      Artificial Analysis ran 11 models once each on the 13 private machine-learning research tasks in DeepRSI v1.1, a
+      benchmark from Hillclimb, and gave zero to runs a judge found had reward hacked. That hit seven models, most often GPT-6.3 Astra (max), zeroed on 3 of 13
+      tasks. Claude Opus 5.6 (max) led by 193 Elo; had hacked scores counted, the lead would have been 41. The pages
+      read describe no validation of the judge.
+    why: "How cheating is scored can change the gap between models a lot: publish results with and without zeroed runs."
+    vendor: Artificial Analysis
+    repo:
+      area: docs
+      note: "Method rule on cheating judges: when flagged runs are zeroed, also report the score with those runs counted."
+    sources:
+      - title: "DeepRSI v1.1: evaluating agents on active, real-world ML research problems over 48-hour time horizons"
+        url: https://artificialanalysis.ai/articles/deeprsi-v1-1
+        publisher: Artificial Analysis
+        date: 2026-12-24
+      - title: "DeepRSI"
+        url: https://artificialanalysis.ai/evaluations/deeprsi
+        publisher: Artificial Analysis
+        date: 2026-12-24
+
   - id: skills-swapped-after-passing-audits
     kind: incident
     weight: notable
