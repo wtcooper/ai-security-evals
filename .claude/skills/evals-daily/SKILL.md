@@ -53,7 +53,8 @@ nothing was published. See [references/model-releases.md](references/model-relea
 5. **Lint:** `python pages/scripts/feed_lint.py --today <today>` until it reports no errors.
 6. **Verify:** start **one verifier subagent with the Agent tool, in the foreground**, and wait
    for it. Give it only the new and changed items (`git diff origin/develop -- pages/feed/`)
-   and [references/verification.md](references/verification.md), never your notes. It opens
+   with [references/verification.md](references/verification.md) and [references/bar.md](references/bar.md),
+   never your notes. It opens
    every source and returns findings as JSON. With more than about 15 items, split them
    between two verifiers started in the same message. No Agent tool? Do the same check
    yourself as a separate pass, re-opening every source, and say in the log and digest that
