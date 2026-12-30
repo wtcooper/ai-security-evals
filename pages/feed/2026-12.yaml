@@ -55,33 +55,6 @@ items:
         publisher: arXiv
         date: 2026-12-29
 
-  - id: gemini-4-code-stolen-from-test-environment
-    kind: incident
-    weight: headline
-    date: 2026-12-29
-    added: 2026-12-30
-    modality: [multimodal]
-    title: "Google said an attacker copied code for two Gemini 4 models from a cloud testing environment"
-    summary: >
-      Google said that on 24 and 25 December an attacker exploited a vulnerability involving an employee credential to
-      enter a standalone testing environment and copy code for Gemini 4 Hydrogen and Gemini 4 Carbon. It reported no signs of
-      model tampering, access to customer, user or training data, or access to other models. Its post does not mention
-      model weights, and The Next Web reported that Google has not said whether they were taken.
-    why: "Test environments that host models need production-grade protection, and vetting should ask vendors how they secure them."
-    vendor: Google
-    repo:
-      area: threat-models
-      note: "Incident register: add this theft from a model testing environment, noting that the status of the weights is not known."
-    sources:
-      - title: "Unauthorized exfiltration from a testing environment"
-        url: https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/
-        publisher: Google
-        date: 2026-12-29
-      - title: "Google says an attacker stole code from two Gemini AI models"
-        url: https://thenextweb.com/news/google-gemini-4-code-stolen-hydrogen-carbon-breach
-        publisher: The Next Web
-        date: 2026-12-29
-
   - id: evilbench-red-team-agents-business-impact
     kind: benchmark
     weight: notable

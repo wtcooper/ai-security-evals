@@ -108,6 +108,14 @@ def test_lint_catches_bad_items(tmp_path):
     assert "no day overview" in text
 
 
+def test_lint_rejects_new_security_incidents(tmp_path):
+    old = GOOD.replace("kind: benchmark", "kind: incident")
+    new = old.replace("a-thing", "b-thing").replace("added: 2026-12-03", "added: 2026-12-31").replace(
+        "A new agent benchmark", "Something else entirely").replace("https://example.org/a", "https://example.org/b")
+    errors, _ = feed_lint.lint(_feed(tmp_path, "items:" + old + new))
+    assert [e for e in errors if "out of scope" in e] and all("b-thing" in e for e in errors)
+
+
 def test_lint_caps_headlines(tmp_path):
     items = ""
     for n in range(4):

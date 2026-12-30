@@ -12,7 +12,9 @@ rely on memory) and check:
 3. **Every claim.** Each fact, number and name in `title`, `summary` and `why` is on the page.
    Nothing is stated more strongly than the source states it; hedges are kept; vendor-reported
    results are labelled as such.
-4. **Placement.** `kind`, `modality` and `weight` fit `bar.md`'s definitions. No item
+4. **Scope and placement.** The item passes the scope test in `bar.md`: it changes how someone
+   would evaluate a model or read a benchmark result. A security incident or a general security
+   control is a `drop`, however accurate. `kind`, `modality` and `weight` fit `bar.md`'s definitions. No item
    duplicates another in the batch or an existing feed item.
 5. **Model releases.** For a `vetting` item about a model release, the risk areas, benchmark
    names, scores and risk-level calls match the card or report exactly and are labelled
@@ -30,4 +32,4 @@ Return JSON only:
 ```
 
 `fix` means a specific correction makes it right; `drop` means the item should not be published
-(source unreachable, outside the window, claim unsupported, duplicate).
+(source unreachable, outside the window, out of scope, claim unsupported, duplicate).

@@ -28,6 +28,8 @@ LEAD_HOSTS = {"news.ycombinator.com", "raw.githubusercontent.com", "t.co", "redd
 REPO_AREAS = {"catalog", "skills", "docs", "threat-models", "review-evidence", "packs", "site"}
 ID_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 HEADLINES_PER_DAY = 3
+# The feed covers evaluations, not security incidents. Items added up to this day keep the kind.
+LAST_INCIDENT_DAY = dt.date(2026, 12, 30)
 
 
 # What a reader of the site should never see: snake_case keys, file paths and command-line flags.
@@ -81,6 +83,8 @@ def lint(feed_dir: Path = FEED_DIR, today: dt.date | None = None) -> tuple[list[
                 errors.append(f"{where}: date_precision is day or month")
             if it.get("date_precision") == "month" and d.day != 1:
                 errors.append(f"{where}: a month-precision date is written as the 1st")
+            if it.get("kind") == "incident" and a > LAST_INCIDENT_DAY:
+                errors.append(f"{where}: security incidents are out of scope; see the scope test in the evals-daily skill")
             added_days.add(a)
             if it.get("weight") == "headline":
                 headlines[a] += 1

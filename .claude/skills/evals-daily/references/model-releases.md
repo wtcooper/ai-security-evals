@@ -45,6 +45,13 @@ card. Record:
 - **How it performed:** the results and threshold or risk-level calls (capability levels,
   ASL, Preparedness categories), exactly as stated, labelled vendor-reported, with the
   comparison model the developer used.
+- **What changed in the safeguards:** new or altered refusals, classifiers, fallback to another
+  model, access tiers or default settings compared with the previous version, and whether they
+  could move benchmark results (refused tasks scored as failures, a guarded model compared
+  with an unguarded one). Say which safeguards were active for the reported scores, or that
+  the developer does not say.
+- **Which benchmarks changed:** suites added, dropped or replaced since the previous version's
+  card, and any the developer calls saturated.
 - **What was not done or not published:** skipped suites, evaluations deferred to a later
   report, no external testing, no safety section at all. For open weights, whether the card
   addresses fine-tuning or safeguard removal.
