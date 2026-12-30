@@ -20,8 +20,8 @@ under *turned down* as "out of scope: incident" or "out of scope: control" and m
 **The narrow exception.** A real-world event is in only when the published finding is itself
 about an evaluation or a model's behaviour under test: a benchmark whose answers leaked, a
 model that broke out of or cheated in an evaluation, a lab's report on how its own model
-behaved. File it as `research` or `vetting`. The `incident` kind is closed to new items, and
-the lint rejects it.
+behaved. File it as `research` or `vetting`. There is no `incident` kind; the lint
+rejects it.
 
 **In:** something published in the window that changes how a reader would vet a model or
 run an AI security evaluation: a system card's evaluation results, a pre-deployment report, a
@@ -43,8 +43,7 @@ whose first release is older); a lead you could not open.
 sources. Follow-ups join a `story`.
 
 **Kind.** `vetting` names a specific model or a lab's pre-release process; `benchmark` is
-something you could run; `research` is a finding; `guidance` is how-to; `tool` is software;
-`incident` is closed: older items keep it, new ones never use it.
+something you could run; `research` is a finding; `guidance` is how-to; `tool` is software.
 
 **Weight.** `headline`: a reader running evaluations would be poorly served not knowing it
 today (a frontier system card with new risk ratings, a government evaluator's major finding,

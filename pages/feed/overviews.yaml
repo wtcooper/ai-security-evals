@@ -16,8 +16,7 @@ days:
     released from April to September 2026, yet found none that qualified for 21 of 54 models, and for 74% of
     assessments the assessor published no substantive account of its own. Google opened a cyber version of
     Gemini Helium that its safety report does not cover, and SecureBio found Amazon's open-weight Ergo refused
-    under half of hazardous biology prompts. JFrog reported agent skills turning malicious two hours after they
-    were published clean, while the marketplace still displayed passing audits for one of them. No frontier or
+    under half of hazardous biology prompts. No frontier or
     top open-weight release dated 26 to 28 December was found.
   2026-12-27: >
     A quiet weekend, with no new frontier or top open-weight release found since Ling-3.3-flash on 25 December. Thinking
@@ -29,8 +28,7 @@ days:
   2026-12-26: >
     A quiet holiday sweep turned up gaps in what evaluations watch. One study found that in about four in ten public
     workflow runs that proposed changes, coding agents asked to run programs left out of the submitted change. Another
-    found attacks split across two agent add-ons evaded detectors that check each one alone. Hunt.io described an attack
-    operator who cleared a model's refusal with a one-line claim of authorisation. Ant Group's Ling-3.3-flash was
+    found attacks split across two agent add-ons evaded detectors that check each one alone. Ant Group's Ling-3.3-flash was
     released as open weights with no safety evaluation on its card.
   2026-12-25: >
     Two METR reports on Anthropic led the day. In its first round METR injected 861 attack runs into Anthropic's live
@@ -45,8 +43,7 @@ days:
     Opus 5.6 led Vals AI's R&D index with an older model's scores on two refused tasks. Kimi K3.2 Flash launched with
     no published safety evaluation.
   2026-12-23: >
-    A supply-chain incident and lab self-governance led the day. JFrog reported about 10,000 malicious agent skills on
-    skills.sh, most of which marketplace scanners rated Safe or never scanned. OpenAI published a redacted safety case
+    Lab self-governance led the day. OpenAI published a redacted safety case
     for an internal model and counted at least 41 output pauses in three months, 33 of them for failed monitoring or
     other controls. METR's review of Amazon Ergo rested on evidence Amazon supplied, and new papers showed prompt
     injection can succeed more often in agent teams and monitors miss far more when users know their rules. The sweep
@@ -101,7 +98,7 @@ weeks:
     Claude Opus 5.6 and Sonnet 5.6, GPT-6.2 Cyber and GPT-Ada all arrived on 21 December with system cards, while
     Kimi K3.2 Flash, the GLM-5.4 weights, Tencent's Hy4.1 flash and Ant Group's Ling-3.3-flash
     followed with no published safety results. METR found that most attack runs it injected got past Anthropic's blocking classifiers. OpenAI published a redacted safety case and a report on
-    unexpected behaviour in its internal model EIM-1, and JFrog reported about 10,000 malicious agent skills on skills.sh.
+    unexpected behaviour in its internal model EIM-1.
     New results showed how graders, refusals and weak elicitation can distort scores, and that coding agents often run
     programs their submitted changes never show. Thinking Machines released four agent misbehaviour benchmarks. AVERI
     found no qualifying independent assessment for 21 of 54 frontier models released from April to September. On DeepRSI,
@@ -117,7 +114,6 @@ weeks:
     Benchmarks dominated: VerticalExploit, EHP-Bench, SafeGrad, Eggshell, CyberPlayground, CAMEO, PatchlessBench,
     ITDRBench and DT-Lab for scientific agents all landed. Anthropic said internal Model 7 crosses its automated R&D
     threshold, OpenAI's GPT-6.3 Astra card rated the model Critical for cyber, and NIST released a draft SI RMF 2.0.
-    A developer reported that GitLab embeds hidden agent-directed instructions on every work item page.
   2026-11-30: >
     UK AISI's Zero Energy range was solved on first use, and AISI reported that frontier models are getting harder to
     monitor. Two papers questioned how defences and jailbreaks are scored, and new voice and workflow benchmarks

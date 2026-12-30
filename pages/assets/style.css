@@ -43,7 +43,6 @@
   --k-guidance: var(--teal);
   --k-research: var(--purple);
   --k-tool: var(--amber);
-  --k-incident: var(--red);
 
   --display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --body: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -272,7 +271,7 @@ code {
 }
 .tag .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--c, var(--ink-3)); }
 .k-vetting { --c: var(--k-vetting); } .k-benchmark { --c: var(--k-benchmark); } .k-guidance { --c: var(--k-guidance); }
-.k-research { --c: var(--k-research); } .k-tool { --c: var(--k-tool); } .k-incident { --c: var(--k-incident); }
+.k-research { --c: var(--k-research); } .k-tool { --c: var(--k-tool); }
 .weight { font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--blue); }
 .date { font-family: var(--mono); font-size: 11.5px; color: var(--ink-3); }
 .chip { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; font-size: 11.5px; color: var(--ink-2); background: var(--paper); white-space: nowrap; }

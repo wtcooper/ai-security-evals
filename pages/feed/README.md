@@ -18,7 +18,7 @@ controls are out of scope; the full scope test is in the skill's `references/bar
 
 ```yaml
 - id: verticalexploit-benchmark      # kebab-case, unique across all files
-  kind: benchmark                    # vetting | benchmark | guidance | research | tool (incident is closed)
+  kind: benchmark                    # vetting | benchmark | guidance | research | tool
   weight: notable                    # headline (at most 3 a day) | notable | brief (folded)
   date: 2026-12-08                   # when it was published; in this file's month
   date_precision: month              # optional: the source gives only a month (write the 1st)
@@ -47,7 +47,6 @@ controls are out of scope; the full scope test is in the skill's `references/bar
 | `guidance` | How to run evaluations in practice: standards, agency guidance, practitioner methodology |
 | `research` | Findings and measurements: studies, audits, saturation evidence |
 | `tool` | A new or notably updated tool for running evaluations (harnesses, scanners, diagnostics) |
-| `incident` | Closed: items added up to 2026-12-30 keep it; the lint rejects it on anything newer |
 
 `python pages/scripts/feed_lint.py --today <YYYY-MM-DD>` checks all of this. `python
 pages/build.py` builds the site into `_site/`.

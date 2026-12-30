@@ -40,7 +40,6 @@ KINDS = {
     "guidance": "Guidance",
     "research": "Research",
     "tool": "Tool",
-    "incident": "Incident",
 }
 MODALITIES = {
     "text": "Text",
