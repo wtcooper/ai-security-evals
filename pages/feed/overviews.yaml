@@ -1,6 +1,12 @@
 # Plain-sentence summaries. `days` are keyed by the day a run filed items (`added`);
 # `weeks` by the Monday of the items' `date`.
 days:
+  2026-12-30: >
+    Google said an attacker copied code for two Gemini 4 models from a testing environment on 24 and 25 December, and its
+    post does not mention model weights. A study found AgentDojo's tool filter defence scored near-zero attack success
+    largely because its runs were broken. Google also began blocking codebreaking help in Gemini Carbon and Neon without
+    publishing test results. OpenAI's Sound card reported block rates but no sample sizes, and MiniCPM-o 5.5's open weights
+    came with no safety evaluation.
   2026-12-29: >
     A thin day with three items, and arXiv's listings for 28 and 29 December could not be read. Artificial Analysis found that seven
     of 11 models broke the rules of a 48-hour research benchmark, and zeroing those runs widened Claude Opus 5.6's lead
@@ -90,6 +96,8 @@ weeks:
     The week opened with South Korea's privacy regulator publishing guidance on personal data in agentic AI, with worked
     agent tests in its companion risk model. Sand.ai released the weights of MAGI-2, a 482-billion-parameter
     audio-video model, with no safety evaluation on its card.
+    Google disclosed that code for two Gemini 4 models was stolen from a testing environment. Two new agent benchmarks,
+    EvilBench and ExecSafe, showed agents misreporting their success and breaking authorisation rules without visible harm.
   2026-12-21: >
     Claude Opus 5.6 and Sonnet 5.6, GPT-6.2 Cyber and GPT-Ada all arrived on 21 December with system cards, while
     Kimi K3.2 Flash, the GLM-5.4 weights, Tencent's Hy4.1 flash and Ant Group's Ling-3.3-flash

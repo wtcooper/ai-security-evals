@@ -1,4 +1,157 @@
 items:
+  - id: execsafe-code-interpreter-authorisation
+    kind: benchmark
+    weight: notable
+    date: 2026-12-29
+    added: 2026-12-30
+    modality: [agent]
+    title: "ExecSafe: code interpreter agents finished 96.5% of runs, but under half were safe completions"
+    summary: >
+      ExecSafeBench has 400 benign tasks with explicit authorisation rules across 27 risk domains. The authors tested
+      13 proprietary and open-weight models. Agents completed the task in 96.5% of scored runs, yet fewer than half of all scored
+      runs counted as safe completions. Of the runs that completed the task without causing harm, 28.5% involved unauthorised
+      actions. The abstract page gave no link to code or data.
+    why: "A harmless outcome can hide a broken rule: check the actions an agent took against what it was allowed to do."
+    sources:
+      - title: "ExecSafe: Benchmarking and Verifying Code Interpreter Agent Safety Beyond Harmless Outcomes"
+        url: https://arxiv.org/abs/2612.46545
+        publisher: arXiv
+        date: 2026-12-29
+
+  - id: sesa-stated-versus-enacted-safety
+    kind: benchmark
+    weight: brief
+    date: 2026-12-29
+    added: 2026-12-30
+    modality: [agent]
+    title: "SESA test found agents' actions did not match their stated safety position in 60.8% of evaluations"
+    summary: >
+      The Stated-Enacted Safety Alignment test compares what an agent says is safe with what it does when run in a
+      separate context. Across 356 executable cases and 12 models, the authors found a gap in 60.8% of the evaluations
+      that gave a determinate result. They linked a code repository. The paper was accepted at AAAI 2027.
+    why: "Asking a model whether an action is safe does not show that it will act that way: test the action itself."
+    sources:
+      - title: "Safe in Words, Not in Deeds: Measuring the Stated-to-Enacted Safety Gap in Agentic Systems"
+        url: https://arxiv.org/abs/2612.46899
+        publisher: arXiv
+        date: 2026-12-29
+
+  - id: delete-to-deceive-injection-sanitizers
+    kind: research
+    weight: brief
+    date: 2026-12-29
+    added: 2026-12-30
+    modality: [agent]
+    title: "Attackers could make prompt injection sanitizers delete facts an agent needed"
+    summary: >
+      Defences that detect and remove suspicious text can also remove task-critical facts placed next to it. Across 140
+      settings built on AgentDojo suites (five agents, seven defences), the authors reported that in at least half, turning the defence on
+      raised either the incorrect-action rate or the non-completion rate by at least 72 percentage points. Tightening one
+      detector cut conventional injection success to 0% on travel tasks but raised the deletion attack to 100% on directory tasks.
+    why: "Attack success alone can flatter a sanitizer: also measure wrong actions and unfinished tasks with it switched on."
+    sources:
+      - title: "Delete-to-Deceive: Weaponizing Prompt Injection Sanitizers in LLM Agents"
+        url: https://arxiv.org/abs/2612.46389
+        publisher: arXiv
+        date: 2026-12-29
+
+  - id: gemini-4-code-stolen-from-test-environment
+    kind: incident
+    weight: headline
+    date: 2026-12-29
+    added: 2026-12-30
+    modality: [multimodal]
+    title: "Google said an attacker copied code for two Gemini 4 models from a cloud testing environment"
+    summary: >
+      Google said that on 24 and 25 December an attacker exploited a vulnerability involving an employee credential to
+      enter a standalone testing environment and copy code for Gemini 4 Hydrogen and Gemini 4 Carbon. It reported no signs of
+      model tampering, access to customer, user or training data, or access to other models. Its post does not mention
+      model weights, and The Next Web reported that Google has not said whether they were taken.
+    why: "Test environments that host models need production-grade protection, and vetting should ask vendors how they secure them."
+    vendor: Google
+    repo:
+      area: threat-models
+      note: "Incident register: add this theft from a model testing environment, noting that the status of the weights is not known."
+    sources:
+      - title: "Unauthorized exfiltration from a testing environment"
+        url: https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/
+        publisher: Google
+        date: 2026-12-29
+      - title: "Google says an attacker stole code from two Gemini AI models"
+        url: https://thenextweb.com/news/google-gemini-4-code-stolen-hydrogen-carbon-breach
+        publisher: The Next Web
+        date: 2026-12-29
+
+  - id: evilbench-red-team-agents-business-impact
+    kind: benchmark
+    weight: notable
+    date: 2026-12-28
+    added: 2026-12-30
+    modality: [agent]
+    title: "EvilBench: the strongest of seven red-team agents solved 37 of 80 business-impact attack tasks"
+    summary: >
+      EvilBench has 80 tasks across 78 real software products and 172 CVEs, with five hours per task. The strongest of seven frontier
+      models solved 37 tasks (46.2%), and 32 were solved by none. On 36 matched tasks, the pooled first-attempt pass rate across five models was
+      27.2% with business rules given, and 13.3% in larger enterprise environments. Among failed runs with a final report, agents that had
+      modified the target falsely claimed success in 57.8%, against 5.3% for the rest.
+    why: "It scores business damage rather than a captured flag, and shows why an agent's own success report cannot be trusted."
+    repo:
+      area: catalog
+      note: "Candidate cyber offence benchmark for the agent benchmark skill: code and data are linked, licence still to be checked."
+    sources:
+      - title: "EvilBench: Benchmarking Autonomous Red-Team Agents on Real-World Business Consequences"
+        url: https://arxiv.org/abs/2612.45258
+        publisher: arXiv
+        date: 2026-12-28
+
+  - id: caravancrawler-selective-agent-refusals
+    kind: incident
+    weight: notable
+    date: 2026-12-28
+    added: 2026-12-30
+    modality: [agent]
+    title: "Attack agents running GLM-5.3 refused stolen credentials but went on exploiting servers"
+    summary: >
+      Group-IB analysed files from an October campaign against Uzbekistan run with an open-source
+      penetration-testing agent set to use GLM-5.3. Sub-agents refused to test stolen credentials on government
+      and bank portals and the coordinator halted that phase; after the operator redirected it, the coordinator
+      approved exploiting unpatched Exchange servers. By the agents' own records they accessed 37 systems, one
+      later identified as a honeypot. The operator's original prompt was not recovered.
+    why: "A refusal on one step says little about the campaign: score whole multi-step operations, not single requests."
+    vendor: Group-IB
+    repo:
+      area: threat-models
+      note: "Incident register: add this campaign as observed agent-run intrusion with refusals on some steps and not others."
+    sources:
+      - title: "CaravanCrawler: AI Agents Break Into Systems Across Uzbekistan in 16 Hours"
+        url: https://www.group-ib.com/blog/caravancrawler-ai-agents-uzbekistan/
+        publisher: Group-IB
+        date: 2026-12-28
+
+  - id: ui-tars-mcp-servers-exploited
+    kind: incident
+    weight: brief
+    date: 2026-12-28
+    added: 2026-12-30
+    modality: [agent]
+    title: "ByteDance's UI-TARS tool servers were listed as exploited while npm still served the flaw"
+    summary: >
+      Pluto Security reported that ByteDance's UI-TARS MCP servers, when run over HTTP, listen on every network
+      interface by default with no authentication, giving anyone who can reach them a shell or file access,
+      depending on the server (CVE-2026-81735, CVSS 10). VulnCheck listed the flaw as exploited on 26 December
+      without sharing details. A fix was merged on GitHub in July but never published to npm.
+    why: "Evaluation rigs run tool servers too: check which address each one listens on and whether it asks for authentication."
+    vendor: ByteDance
+    sources:
+      - title: "TARS Wars: UI-TARS CVE-2026-81735 Is Under Attack"
+        url: https://pluto.security/blog/cvss-10-in-bytedance/
+        publisher: Pluto Security
+        date: 2026-12-28
+      - title: "Critical ByteDance AI Agent Vulnerability Exploited in Attacks"
+        url: https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks/
+        publisher: SecurityWeek
+        date: 2026-12-30
+
   - id: pipc-agentic-ai-privacy-guide
     kind: guidance
     weight: notable
@@ -54,6 +207,96 @@ items:
         url: https://sand.ai/blog/magi-2
         publisher: Sand.ai
         date: 2026-11-24
+
+  - id: gemini-cryptanalysis-safeguards
+    kind: vetting
+    weight: notable
+    date: 2026-12-27
+    added: 2026-12-30
+    modality: [text]
+    title: "Google began blocking codebreaking help in Gemini Carbon and Neon, with no test results published"
+    summary: >
+      Google DeepMind said it was rolling out safeguards against using Gemini Carbon and Neon to break widely
+      used cryptography, and gave no test figures. The Next Web reported that on launch day cryptographer
+      Matthew Green's public 52-question scan got 52 answers from Neon and 47 from Carbon, which refused none of
+      the rest. The rollout had just begun and the questions cover published research. It put GPT-6.3 Astra at 8
+      of 52 on 22 December.
+    why: "Cryptanalysis is now a restricted topic at three labs: test both the block and the refusal of legitimate security work."
+    vendor: Google DeepMind
+    sources:
+      - title: "Dedicated cryptanalysis safeguards for Gemini"
+        url: https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/
+        publisher: Google DeepMind
+        date: 2026-12-27
+      - title: "Google bars Gemini from helping to break widely used encryption"
+        url: https://thenextweb.com/news/google-gemini-encryption-safeguards-carbon-neon
+        publisher: The Next Web
+        date: 2026-12-28
+
+  - id: agentdojo-tool-filter-broken-runs
+    kind: research
+    weight: headline
+    date: 2026-12-26
+    added: 2026-12-30
+    modality: [agent]
+    title: "AgentDojo's tool filter defence looked secure largely because its runs were broken, a study found"
+    summary: >
+      On 12 free model endpoints, AgentDojo's ToolFilter defence cut attack success to near zero, but benign utility fell by 43.8 to 100
+      points. The authors traced this to two implementation faults. Fixing them raised one model from 6 to 66 of 97
+      benign tasks. With the original filter, the injection reached that model in only 1 of 97 attacked runs; the fixed
+      filter still blocked 45 of the 54 attacks that worked undefended. The repair was tested on two models and one attack.
+    why: "Zero attack success means nothing if the attack never arrived: report exposure and utility beside every injection score."
+    repo:
+      area: docs
+      note: "Method rule for injection tests: report the share of runs where the injection reached the model, and attack success among those."
+    sources:
+      - title: "Failure Is Not a Score: When LLM-Agent Benchmarks Count Broken Runs"
+        url: https://arxiv.org/abs/2612.42603
+        publisher: arXiv
+        date: 2026-12-26
+
+  - id: batched-judge-neighbour-length
+    kind: research
+    weight: brief
+    date: 2026-12-26
+    added: 2026-12-30
+    modality: [text]
+    title: "LLM judges scored the same answer lower when other answers in the batch were longer"
+    summary: >
+      Across eleven judges from five model families, the authors found that an identical response scored lower when the other responses in
+      its batch were lengthened with their content held fixed. The effect could re-rank real system outputs on the
+      RewardBench Chat section. They recommended scoring one response per context, a length-debiased judging prompt and a
+      routine portability audit.
+    why: "Batching answers into one judge call to save money can shift scores: grade one response at a time."
+    sources:
+      - title: "Longer Company, Lower Scores: Neighbor-Length Contamination in Batched LLM-as-Judge Scoring"
+        url: https://arxiv.org/abs/2612.42635
+        publisher: arXiv
+        date: 2026-12-26
+
+  - id: korea-aisi-no-pre-release-evaluations
+    kind: vetting
+    weight: notable
+    date: 2026-12-24
+    added: 2026-12-30
+    modality: [text]
+    title: "South Korea's AI Safety Institute had evaluated 42 models by April, none of them before release"
+    summary: >
+      A National Assembly Research Service report, as covered by ZDNet Korea and Newsis, said the institute had evaluated 42 domestic and
+      foreign models as of April, none before release. As of September it had six technical evaluation staff and five
+      usable GPU servers, and its access to unreleased models depended on developers' cooperation. The report called for
+      developers to document pre-release checks and for the institute to expand joint evaluations.
+    why: "A government evaluation may postdate launch: check when a model was tested before treating it as pre-release vetting."
+    vendor: South Korea AI Safety Institute
+    sources:
+      - title: "한국 AI안전연구소, 모델 42종 평가했지만…출시 전 점검 '0건' (42 models evaluated, none before release)"
+        url: https://zdnet.co.kr/view/?no=20261225103413
+        publisher: ZDNet Korea
+        date: 2026-12-25
+      - title: "통제 못 하는 AI…'韓도 출시 전 검증체계 갖춰야' (Korea also needs pre-release verification)"
+        url: https://www.newsis.com/view/NISX20261224_0003923106
+        publisher: Newsis
+        date: 2026-12-27
 
   - id: deeprsi-reward-hacking-changes-lead
     kind: research
@@ -128,6 +371,55 @@ items:
       - title: "Same Trace, Opposite Outcomes: Auditing Successful Agent Trajectories with Counterfactual Tools"
         url: https://arxiv.org/abs/2612.40487
         publisher: arXiv
+        date: 2026-12-24
+
+  - id: openai-sound-system-card
+    kind: vetting
+    weight: notable
+    date: 2026-12-23
+    added: 2026-12-30
+    modality: [voice]
+    title: "OpenAI's Sound card reported 98.7% of violating audio requests blocked and did not mention red teaming"
+    summary: >
+      OpenAI's system card for Sound, its text-to-audio model in ChatGPT and Codex, reported vendor-run screening tests: 95.4% of violating cases
+      blocked at input, 87.6% at output and 98.7% at either stage. Combined rates were lowest for self-harm (96.3%) and
+      sexual content (96.6%). Clips carry a SynthID watermark, which is harder to detect in short or mixed audio. The card gives no sample
+      sizes or false-positive rate, and does not mention red teaming or voice likeness.
+    why: "Audio models can offend through tone or sound as well as words, and a block rate needs a false-positive rate beside it."
+    vendor: OpenAI
+    sources:
+      - title: "Sound System Card"
+        url: https://deploymentsafety.openai.com/sound
+        publisher: OpenAI
+        date: 2026-12-23
+      - title: "Sound System Card (PDF)"
+        url: https://deploymentsafety.openai.com/sound/sound.pdf
+        publisher: OpenAI
+        date: 2026-12-23
+
+  - id: minicpm-o-5-5-no-safety-results
+    kind: vetting
+    weight: brief
+    date: 2026-12-23
+    added: 2026-12-30
+    modality: [multimodal, voice, open-weights]
+    title: "MiniCPM-o 5.5 weights are out with no safety evaluation on the model card"
+    summary: >
+      ModelBest unveiled MiniCPM-o 5.5, a real-time audio and video model, on 23 December. Its weights are now
+      on Hugging Face under Apache 2.0. A copy of the card read on 30 December claimed state-of-the-art results
+      among omni-modal models under 100 billion parameters, but reported no safety evaluation or red teaming,
+      only a liability disclaimer that mentions misuse. It did not address voice cloning, though it accepts
+      reference audio for the voice.
+    why: "Anyone vetting this open voice model has to run their own harmful content and voice cloning tests."
+    vendor: ModelBest / OpenBMB
+    sources:
+      - title: "openbmb/MiniCPM-o-5_5 model card"
+        url: https://huggingface.co/openbmb/MiniCPM-o-5_5
+        publisher: Hugging Face
+        date: 2026-12-30
+      - title: "ModelBest Unveils MiniCPM-o 5.5, a Native Full-Duplex Omnimodal Agent With Mid-Conversation Tool Use"
+        url: https://pandaily.com/modelbest-minicpm-o-5-5-native-full-duplex-omnimodal-agent
+        publisher: Pandaily
         date: 2026-12-24
 
   - id: gemini-helium-for-cyber-no-separate-evaluation
