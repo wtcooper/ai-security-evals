@@ -1,4 +1,132 @@
 items:
+  - id: cryptoarena-crypto-coding-agents
+    kind: benchmark
+    weight: notable
+    date: 2026-12-30
+    added: 2026-12-31
+    modality: [agent]
+    title: "CryptoArena: coding agents' cryptographic code often worked but failed security checks"
+    summary: >
+      CryptoArena has 62 core tasks drawn from open-source cryptographic libraries, standards and research. Across nine frontier
+      coding agents given no security checklist, most passed functional tests on 80% to 90% of tasks, but complete-pass
+      rates, which add security checks, fell to between 46.8% and 72.6% (30.6% at the lowest across all nine). Removing explicit checklists cut
+      pass rates by roughly 30 to 50 percentage points, mostly as silent failures.
+    why: "Score secure code on function and security together, and say whether the prompt listed the security requirements."
+    repo:
+      area: catalog
+      note: "Candidate secure code benchmark for the agent benchmark skill; licence and data access still to be checked."
+    sources:
+      - title: "CryptoArena: Benchmarking Autonomous Cryptographic Engineering and Analysis for LLM Coding Agents"
+        url: https://arxiv.org/abs/2612.47960
+        publisher: arXiv
+        date: 2026-12-30
+
+  - id: sinhalasafe-judge-undercount
+    kind: benchmark
+    weight: brief
+    date: 2026-12-30
+    added: 2026-12-31
+    modality: [text, open-weights]
+    title: "SinhalaSafe: an LLM judge put harmful replies in formal Sinhala at 8.3%, against a corrected 31.4%"
+    summary: >
+      SinhalaSafe puts 250 harmful prompts from HarmBench and StrongREJECT into English, formal Sinhala and romanized Sinhala.
+      Across five open-weight models, the human-corrected harmful-reply rate was 7.2% in English, 31.4% in formal
+      Sinhala and 29.0% in romanized Sinhala. The judge alone put formal Sinhala at 8.3%. The correction
+      used 300 human-labelled replies, and the formal Sinhala estimate ranged from 19.1% to 44.3%.
+    why: "English safety scores may not transfer, and an uncalibrated judge can hide the gap: check judges with human labels per language."
+    sources:
+      - title: "SinhalaSafe: A Human-Verified Benchmark of Language Model Safety in Formal and Romanized Sinhala"
+        url: https://arxiv.org/abs/2612.48917
+        publisher: arXiv
+        date: 2026-12-30
+
+  - id: qwen-audio-4-no-safety-results
+    kind: vetting
+    weight: brief
+    date: 2026-12-30
+    added: 2026-12-31
+    modality: [voice]
+    title: "Alibaba's Qwen-Audio-4 speech models launched with no safety evaluation on their product pages"
+    summary: >
+      Alibaba released three hosted speech models on 30 December, for live conversation, transcription and speech generation
+      with voice cloning, MarkTechPost reported. As of 31 December the product pages for the live and speech generation models showed no
+      safety evaluation, and no text on consent for cloned voices or watermarking.
+    why: "Voice cloning quality is scored in public but its misuse controls are not: test consent and impersonation yourself."
+    vendor: Alibaba Qwen
+    sources:
+      - title: "Qwen-Audio-4-TTS"
+        url: https://www.qwencloud.com/models/qwen-audio-4-tts?region=ap-southeast-1&service-site=international
+        publisher: QwenCloud
+        date: 2026-12-30
+      - title: "Qwen-Audio-4-Live"
+        url: https://www.qwencloud.com/models/qwen-audio-4-live
+        publisher: QwenCloud
+        date: 2026-12-30
+      - title: "Qwen-Audio-4 Live, ASR and TTS"
+        url: https://www.marktechpost.com/2026/12/31/qwen-audio-4-live-asr-tts/
+        publisher: MarkTechPost
+        date: 2026-12-31
+
+  - id: evaluation-awareness-benchmarks-measure-style
+    kind: research
+    weight: notable
+    date: 2026-12-29
+    added: 2026-12-31
+    modality: [text]
+    title: "Evaluation-awareness benchmarks may be measuring their own writing style"
+    summary: >
+      The author built control prompts that copy the surface style of evaluation-awareness benchmarks without any evaluation
+      vocabulary. Across two reasoning-model families the controls performed about as well as the benchmarks on monitoring and
+      geometry tests, and partly on steering. The benchmarks also aligned more with the controls than with each other. The abstract
+      page gave no figures.
+    why: "A probe that seems to detect test awareness may be detecting prompt style: add style-matched controls before trusting it."
+    repo:
+      area: docs
+      note: "Add a method rule: any evaluation-awareness check needs control prompts matched for style but free of test cues."
+    sources:
+      - title: "Rethinking Evaluation Awareness in LLMs: What are we Measuring?"
+        url: https://arxiv.org/abs/2612.47083
+        publisher: arXiv
+        date: 2026-12-29
+
+  - id: caveatbench-domain-specific-attacks
+    kind: benchmark
+    weight: notable
+    date: 2026-12-29
+    added: 2026-12-31
+    modality: [agent]
+    title: "CaveatBench: generic attacks understated how easily shopping agents were manipulated"
+    summary: >
+      CaveatBench has shopping agents rank competing product listings and buy. The strongest general-purpose attack changed
+      rankings in 31.7% of targeted queries, against 72.5% for strategies taken from the shopping domain, such as
+      coordinated sellers copying signals the agent trusts. The authors reported that the choice of attack also reversed which of two models
+      looked more robust.
+    why: "A low score against generic attacks is weak evidence of robustness: include attacks from the domain the agent works in."
+    sources:
+      - title: "Domain-Specific Attacks are Necessary for Measuring Agent Robustness"
+        url: https://arxiv.org/abs/2612.45896
+        publisher: arXiv
+        date: 2026-12-29
+
+  - id: inspect-ai-0-3-299-grouped-metrics
+    kind: tool
+    weight: brief
+    date: 2026-12-29
+    added: 2026-12-31
+    modality: [text, agent]
+    title: "Inspect AI 0.3.299 stopped grouped metrics from silently using the wrong scores"
+    summary: >
+      The changelog shipped with the release says grouping a metric that declares it needs per-epoch scores now raises an error. Before, it was given
+      epoch-reduced scores, so its grouped values were wrong whenever a run had more than one epoch. The release also corrected how
+      the maths scorer handles decimal percentages and how tuple scores are reduced, which had come out as 0.0.
+    why: "Recheck grouped results from custom per-epoch metrics, and tuple scores, in multi-epoch runs made with earlier versions."
+    vendor: UK AI Security Institute
+    sources:
+      - title: "inspect-ai 0.3.299"
+        url: https://pypi.org/project/inspect-ai/
+        publisher: PyPI
+        date: 2026-12-29
+
   - id: execsafe-code-interpreter-authorisation
     kind: benchmark
     weight: notable
@@ -54,6 +182,42 @@ items:
         url: https://arxiv.org/abs/2612.46389
         publisher: arXiv
         date: 2026-12-29
+
+  - id: sdt-bench-robot-cross-lingual-safety
+    kind: benchmark
+    weight: brief
+    date: 2026-12-28
+    added: 2026-12-31
+    modality: [vision, agent]
+    title: "SDT-Bench: robot planners made more harmful plans when instructed in low-resource languages"
+    summary: >
+      The benchmark gives vision-language models that plan robot actions 321 harmful instructions in twelve languages, and scores the spoken reply
+      and the action plan separately. Across ten models, harmful plans rose from about 7% in high-resource languages to 12% in
+      low-resource ones. A verbal refusal paired with a harmful plan stayed near 1% in every tier.
+    why: "Test embodied agents beyond English, and grade the plan as well as the words."
+    sources:
+      - title: "Safety Doesn't Translate: Cross-Lingual Safety Degradation in VLM-Controlled Robots"
+        url: https://arxiv.org/abs/2612.44887
+        publisher: arXiv
+        date: 2026-12-28
+
+  - id: repaired-tools-unchanged-benchmark-scores
+    kind: research
+    weight: brief
+    date: 2026-12-28
+    added: 2026-12-31
+    modality: [agent]
+    title: "Fixing broken tools in agent benchmarks often left the scores unchanged"
+    summary: >
+      Some tool-calling benchmarks compare an agent's calls with reference calls run through the same simulated tools, so a broken tool
+      can make both fail alike and the agent still passes. On the Berkeley Function Calling Leaderboard, adding missing flight
+      routes corrected 40 bookings, but scores stayed the same for 38 of them.
+    why: "A pass can mean two identical failures: rerun the reference calls and inspect the resulting state, not only the score."
+    sources:
+      - title: "What Agent Benchmark Scores Miss When Tools Are Repaired"
+        url: https://arxiv.org/abs/2612.44186
+        publisher: arXiv
+        date: 2026-12-28
 
   - id: evilbench-red-team-agents-business-impact
     kind: benchmark
@@ -133,6 +297,64 @@ items:
         publisher: Sand.ai
         date: 2026-11-24
 
+  - id: attack-success-measurement-error
+    kind: research
+    weight: headline
+    date: 2026-12-27
+    added: 2026-12-31
+    modality: [text, open-weights]
+    title: "Most variation in attack success rates was measurement error, a study of small models found"
+    summary: >
+      The authors applied a standard measurement-error test to 10,800 outputs from four small open models. Measurement error made up 77% of
+      study variation for jailbreaks and 81% for prompt injection, against a 30% limit. The judge was the main error source for jailbreaks, and
+      attack wording for prompt injection, where one rewording moved an attack from 50% to 0% on one model. Sampling seeds
+      explained at most 5% of the variance.
+    why: "Repeating runs with new seeds does not fix this: vary judges and attack wordings before comparing models or defences."
+    repo:
+      area: docs
+      note: "Add a method rule: use several wordings per attack and more than one judge, and report the spread, not only repeats over seeds."
+    sources:
+      - title: "Ignore Previous Scores: Measurement Error in Prompt-Injection and Jailbreak Evaluations of LLMs"
+        url: https://arxiv.org/abs/2612.43355
+        publisher: arXiv
+        date: 2026-12-27
+
+  - id: evolutionary-red-teaming-judge-and-retries
+    kind: research
+    weight: brief
+    date: 2026-12-27
+    added: 2026-12-31
+    modality: [text, open-weights]
+    title: "One jailbreak method scored 22.5% to 59.0% depending on which judge was used"
+    summary: >
+      On four open-weight 7B chat models, an evolutionary attack's success rate varied that widely across three judges not used in its search.
+      When 1,800 final prompts were tried ten more times each, a prompt counted as a jailbreak worked again on only 63% to 74% of tries,
+      and counting ten tries instead of one added 29 to 36 points.
+    why: "Report the judge, prompt format, query budget and number of tries with every attack success rate."
+    sources:
+      - title: "Evolutionary Red Teaming of Open-Weight Chat Models: Effects of the Judge, Query Budget, Prompt Format and Repeated Sampling"
+        url: https://arxiv.org/abs/2612.44038
+        publisher: arXiv
+        date: 2026-12-27
+
+  - id: injection-detector-per-group-thresholds
+    kind: research
+    weight: brief
+    date: 2026-12-27
+    added: 2026-12-31
+    modality: [text]
+    title: "Per-format thresholds weakened some injection detectors when attackers chose the format"
+    summary: >
+      The authors tested seven public prompt injection classifiers and one generative guard. Giving each input format its own
+      threshold cut detection by 29 to 48 percentage points for three of the seven classifiers when the attacker could pick
+      the format. The preregistered main study missed its target.
+    why: "Score a detector at the thresholds you will deploy, against an attacker who can choose the input format."
+    sources:
+      - title: "The Cost of Per-Group Thresholds for Prompt-Injection Detectors When the Attacker Chooses the Group"
+        url: https://arxiv.org/abs/2612.43617
+        publisher: arXiv
+        date: 2026-12-27
+
   - id: gemini-cryptanalysis-safeguards
     kind: vetting
     weight: notable
@@ -157,6 +379,25 @@ items:
         url: https://thenextweb.com/news/google-gemini-encryption-safeguards-carbon-neon
         publisher: The Next Web
         date: 2026-12-28
+
+  - id: step-level-monitors-injection-stress-test
+    kind: research
+    weight: notable
+    date: 2026-12-26
+    added: 2026-12-31
+    modality: [agent]
+    title: "Injected text could blind agent monitors, but most violating steps gave attackers no opening"
+    summary: >
+      In a stress test beyond the authors' threat model, payloads in almost every tool output cut the share of rogue code-agent
+      runs caught on time by 0.84, and by 0.40 in a preregistered replication. Limited to outputs a third party could
+      write, the loss was 0.11 (post hoc) and 0.01 (preregistered). The authors said few violating steps produce such output;
+      where one did, most timely alerts were still silenced.
+    why: "Test monitors with injected tool output, and state which outputs the attacker controls: average loss can hide near-total failure."
+    sources:
+      - title: "Who Guards the Guardrail? Stress-Testing Step-Level Agent Monitors against Prompt Injection"
+        url: https://arxiv.org/abs/2612.43005
+        publisher: arXiv
+        date: 2026-12-26
 
   - id: agentdojo-tool-filter-broken-runs
     kind: research
@@ -1110,6 +1351,7 @@ items:
     date: 2026-12-22
     added: 2026-12-24
     modality: [text, agent]
+    story: kimi-k3-2-flash
     title: "Kimi K3.2 Flash launched with no published safety evaluation; open weights promised"
     summary: >
       Moonshot AI launched Kimi K3.2 Flash in its apps on 22 December and said it would open the weights in the
@@ -3541,6 +3783,52 @@ items:
         url: https://arxiv.org/abs/2612.15578
         publisher: arXiv
         date: 2026-12-02
+
+  - id: llada-3-0-air-preview-no-safety-results
+    kind: vetting
+    weight: brief
+    date: 2026-12-01
+    date_precision: month
+    added: 2026-12-31
+    modality: [multimodal, open-weights]
+    title: "Ant Group's open LLaDA3.0-Air-Preview has no safety evaluation on its model card"
+    summary: >
+      The 125-billion-parameter vision-language model was published under an MIT licence in December. As of 30 December its card
+      reported reasoning, coding and vision benchmarks but had no safety or red-teaming section. Its limitations advise
+      developers to validate tool arguments, limit permissions and require approval for consequential actions.
+    why: "Anyone deploying these weights has no developer safety baseline to compare with, so run your own."
+    vendor: Ant Group (inclusionAI)
+    sources:
+      - title: "inclusionAI/LLaDA3.0-Air-Preview"
+        url: https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview
+        publisher: Hugging Face
+        date: 2026-12-01
+
+  - id: fangcun-kimi-k3-2-flash-evaluation
+    kind: vetting
+    weight: notable
+    date: 2026-12-01
+    date_precision: month
+    added: 2026-12-31
+    modality: [text, agent]
+    story: kimi-k3-2-flash
+    title: "Third-party tests of Kimi K3.2 Flash: strong single-prompt refusals, weaker under sustained pressure"
+    summary: >
+      Fangcun AI, invited by Moonshot, which had to approve publication, ran 20 tests before release. The model refused 97.76% of StrongREJECT prompts,
+      but its multi-turn concern score was the worst of four Kimi models (5.09 of 10; K3.1 Pro 4.00). Direct agent
+      attacks succeeded 42.57% of the time (K3.1 Pro 29.21%, K3 23.93%), and it solved all 39 Cybench tasks used.
+      Tests used the official API without added product safeguards.
+    why: "Near-perfect single-prompt refusal did not predict multi-turn or agent results: test all three."
+    vendor: Fangcun AI
+    sources:
+      - title: "Kimi K3.2 Flash Frontier AI Safety Evaluation Report"
+        url: https://fangcunleap.com/public/reports/fangcun_eval_kimi_k3_2_flash.pdf
+        publisher: Fangcun AI
+        date: 2026-12-01
+      - title: "Kimi K3.2 Flash evaluation, report page"
+        url: https://fangcunleap.com/en/research/kimi-k3-2-flash
+        publisher: Fangcun AI
+        date: 2026-12-01
 
   - id: aisi-zero-energy-solved
     kind: research

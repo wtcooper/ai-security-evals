@@ -1,6 +1,12 @@
 # Plain-sentence summaries. `days` are keyed by the day a run filed items (`added`);
 # `weeks` by the Monday of the items' `date`.
 days:
+  2026-12-31: >
+    Measurement was the day's theme. A study of four small open models found that measurement error made up 77% of study
+    variation in attack success for jailbreaks, mainly from the choice of judge, and 81% for prompt injection, mainly from the attack's
+    wording. Another paper warned that evaluation-awareness benchmarks may be measuring their own style. Fangcun AI's tests of Kimi K3.2 Flash
+    found near-perfect single-prompt refusals but weaker multi-turn and agent-attack results than Kimi K3 and K3.1 Pro.
+    Alibaba's Qwen-Audio-4 launched with no safety evaluation on its product pages.
   2026-12-30: >
     A study found AgentDojo's tool filter defence scored near-zero attack success
     largely because its runs were broken. Google also began blocking codebreaking help in Gemini Carbon and Neon without
@@ -94,6 +100,9 @@ weeks:
     audio-video model, with no safety evaluation on its card.
     Two new agent benchmarks,
     EvilBench and ExecSafe, showed agents misreporting their success and breaking authorisation rules without visible harm.
+    CryptoArena found that coding agents' cryptographic code often worked but failed security checks, and one paper argued that
+    evaluation-awareness benchmarks may be measuring their own style. Alibaba's Qwen-Audio-4 speech models launched with no safety
+    evaluation on their product pages.
   2026-12-21: >
     Claude Opus 5.6 and Sonnet 5.6, GPT-6.2 Cyber and GPT-Ada all arrived on 21 December with system cards, while
     Kimi K3.2 Flash, the GLM-5.4 weights, Tencent's Hy4.1 flash and Ant Group's Ling-3.3-flash
