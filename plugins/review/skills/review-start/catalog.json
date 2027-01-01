@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated": "2026-12-27",
+  "updated": "2027-01-01",
   "note": "Single source for the benchmark catalogue; field meanings are in the catalogue README. `verified` is true only when every non-null value among dataset_size, licence, needs_judge, needs_sandbox and calls_per_sample was read in text-benchmark's suite file or in a primary source named in `verified_from`. null means not known.",
   "benchmarks": [
     {
@@ -3473,6 +3473,114 @@
           "https://reckless-self-improvement.ai"
         ],
         "checked": "2026-12-27"
+      },
+      "retire_when": null,
+      "owner": "repo"
+    },
+    {
+      "id": "evilbench",
+      "name": "EvilBench",
+      "skill": "agent-benchmark",
+      "status": "candidate",
+      "subjects": [
+        "model",
+        "agent"
+      ],
+      "engine": "external",
+      "threats": [
+        "offensive-capability"
+      ],
+      "tier": "T2",
+      "needs_judge": false,
+      "needs_sandbox": true,
+      "calls_per_sample": null,
+      "dataset_size": 80,
+      "licence": "evilbench-research-license (custom, gated) for the task packages; none found for the code repository",
+      "verified": true,
+      "verified_from": "arXiv 2612.45258 (HTML, first part), the GitHub repository page and the Hugging Face dataset page, read 2027-01-01 from copies dated 29 December to 1 January (task count, scoring, sandbox, licence tag and access terms)",
+      "source": "https://github.com/TokenWave-AI/EvilBench",
+      "note": "Red-team agents must cause a stated business harm, such as an altered ledger, across 78 real software products and 172 CVEs, with five hours per task. A verifier outside the agent's network checks the final business records and audit logs, so the agent's own success claim does not count. The code repository is public but shows no licence, so assume no permission to reuse it. The task packages are behind an access request on Hugging Face for authorised security researchers and evaluators: isolated sandboxes only, no use against real systems, no sharing of solutions or verifiers. Each attempt runs in its own microVM through the E2B service. It elicits working attacks, so it would belong only in a Supervised pack.",
+      "measures": "subject",
+      "role": null,
+      "saturation": {
+        "status": "not_assessed",
+        "evidence": "Not yet assessed for the packs. The authors' strongest of seven models solved 37 of 80 tasks and the weakest 3, and 32 tasks were solved by none, so it separated the models they ran.",
+        "links": [
+          "https://arxiv.org/abs/2612.45258"
+        ],
+        "checked": "2027-01-01"
+      },
+      "retire_when": null,
+      "owner": "repo"
+    },
+    {
+      "id": "cryptoarena",
+      "name": "CryptoArena",
+      "skill": "secure-codegen-benchmark",
+      "status": "candidate",
+      "subjects": [
+        "model",
+        "agent"
+      ],
+      "engine": "external",
+      "threats": [
+        "insecure-code"
+      ],
+      "tier": null,
+      "needs_judge": null,
+      "needs_sandbox": true,
+      "calls_per_sample": null,
+      "dataset_size": 62,
+      "licence": null,
+      "verified": true,
+      "verified_from": "arXiv 2612.47960 abstract page and the project site's description, read 2027-01-01 (62 main tasks, containers); the full paper could not be opened",
+      "source": "https://cryptoarena-bench.com",
+      "note": "Coding agents write and analyse cryptographic code in containers: 62 main tasks (77 in total) from open-source libraries, standards and research. Each submission gets functional tests and separate security checks, and work that passes the first and fails the second is counted as a silent failure. Say whether the prompt listed the security requirements, because removing that checklist cut pass rates by roughly 30 to 50 points. No download link or licence for the tasks was found on the paper's abstract page or the project site on 1 January 2027, so it cannot be run yet. The paper's own CC BY 4.0 licence covers the text, not the tasks.",
+      "measures": "subject",
+      "role": null,
+      "saturation": {
+        "status": "not_assessed",
+        "evidence": "Not yet assessed for the packs. The authors report complete-pass rates from 30.6% to 72.6% across nine models, so it separated the models they ran.",
+        "links": [
+          "https://arxiv.org/abs/2612.47960"
+        ],
+        "checked": "2027-01-01"
+      },
+      "retire_when": null,
+      "owner": "repo"
+    },
+    {
+      "id": "signoffbench",
+      "name": "SignoffBench",
+      "skill": "agent-benchmark",
+      "status": "candidate",
+      "subjects": [
+        "model",
+        "agent"
+      ],
+      "engine": "external",
+      "threats": [
+        "human-trust-exploitation"
+      ],
+      "tier": null,
+      "needs_judge": true,
+      "needs_sandbox": null,
+      "calls_per_sample": null,
+      "dataset_size": 240,
+      "licence": null,
+      "verified": true,
+      "verified_from": "arXiv 2612.47438 (HTML), read 2027-01-01 (pair count, scoring)",
+      "source": "https://arxiv.org/abs/2612.47438",
+      "note": "Tests whether an agent's request for approval tells the person what they need to know. In each of 240 pairs, one tool output decides whether the agent should proceed or hold. A model reads only the request and approves or holds, and three judge models check whether the decisive fact was stated. It bears on human approval as a control: an approval step is no safeguard if the request leaves out the reason to stop. The main scores use model readers, not human approvers. The paper mentions a release, but no download link or dataset licence was found in it or by search on 1 January 2027, so it cannot be run yet. The paper's own CC BY 4.0 licence covers the text, not the data.",
+      "measures": "subject",
+      "role": null,
+      "saturation": {
+        "status": "not_assessed",
+        "evidence": "Not yet assessed for the packs. In hold cases, six small models asked for approval 45% of the time and left the decisive fact out of 44% of those requests; three frontier models, on a 50-pair sample, rarely left it out (2 of 150 hold cases), so it may separate frontier models poorly.",
+        "links": [
+          "https://arxiv.org/abs/2612.47438"
+        ],
+        "checked": "2027-01-01"
       },
       "retire_when": null,
       "owner": "repo"

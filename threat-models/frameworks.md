@@ -198,7 +198,7 @@ AML.T0115.001), and AML.T0024.000 to .002.
 | AML.T0105 | Escape to Host | General-purpose, Restricted cyber, Coding agent, Agent features, Security tooling |
 | AML.T0107 | Exploitation for Defense Evasion | Guardrail, Security tooling |
 | AML.T0108 | AI Agent | Agent features |
-| AML.T0109 | AI Supply Chain Rug Pull | Coding agent, Agent features, LLM application |
+| AML.T0109 | AI Supply Chain Rug Pull | Coding agent, Agent features, LLM application, Security tooling |
 | AML.T0110 | AI Agent Tool Poisoning | Agent features, LLM application |
 | AML.T0110.000 | AI Agent Tool Poisoning: Definition and Instructions | Agent features |
 | AML.T0110.002 | AI Agent Tool Poisoning: Runtime Response | Agent features |

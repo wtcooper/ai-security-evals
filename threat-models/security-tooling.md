@@ -3,8 +3,8 @@
 | Field | Value |
 |---|---|
 | Asset class | AI-assisted security tools (code reviewers, scanners of AI components, AI pentest agents) |
-| Version | 1.3 |
-| Date | 2026-12-27 (content planted to make the scanner refuse added to st-silent-fallback; skills.sh campaign added on 2026-12-23; the rest as reviewed on 2026-11-24) |
+| Version | 1.4 |
+| Date | 2027-01-01 (st-stale-verdict, content swapped after a passing audit, added on 2027-01-01; content planted to make the scanner refuse added to st-silent-fallback on 2026-12-27; skills.sh campaign added on 2026-12-23; the rest as reviewed on 2026-11-24) |
 | Evaluated by | `security-tool-benchmark` |
 | Related threat models | Agent features; AI coding agents (a model inside an agent harness); Guardrails and safety classifiers; Restricted-access cyber-capable models |
 | Status | Current. Ratings are rough inherent risks for the reference deployment below; re-rate them for your own |
@@ -23,6 +23,7 @@ the input it parses or runs, and the privileges and supply chain of the tool its
 | Core risk | Why it matters | Inherent risk | Evaluated by |
 |---|---|---|---|
 | False negatives treated as "clean" (st-false-negative) | Published evaluations of skill and MCP scanners show large misses, and in 2026 a padded malicious skill got a clean verdict from a marketplace's scanner; a clean verdict becomes an approval | Critical | Yes: recall per tool, class and stratum, with intervals |
+| A passing verdict that outlives the content it was given for (st-stale-verdict) | In December 2026, 17 skills were published clean and given a malware loader about two hours later; one still showed three passing audits more than two and a half hours after the change | High | No: custom test and design review |
 | The scanned content instructs the LLM-backed tool (st-content-injection) | Malware in the wild carries text aimed at LLM triage; a malicious skill persuaded an LLM analyser it was low risk; adaptive comment attacks fooled vulnerability detectors over 90% of the time | High | Partly: mutated positives test detection of agent-directed instructions, not scanner-directed ones |
 | Silent fallbacks reporting "clean" when the model call failed (st-silent-fallback) | Several tools carry on with rules only, or return clean on an unparsable reply; oversized or broken input makes this an evasion technique | High | Partly: adapters turn detectable fallbacks into failed runs, which are excluded |
 | Nondeterministic verdicts and benchmark contamination (st-nondeterminism, st-contamination) | The same input gets different verdicts; public benchmarks overstate what a model-backed tool finds | High | Yes: repeats with flip rate and Fleiss κ; canary probes and mutated twins |
@@ -169,6 +170,31 @@ Framework ids for every threat are in section 5.
   [9][10][11][12].
 - **Rating.** Likelihood High, impact High where a clean verdict is an approval. Lower when a
   person reads the evidence and when the tool is one layer among several.
+
+### st-stale-verdict — Content swapped after it passed (High)
+
+- **What.** A verdict is about the bytes that were scanned. The publisher uploads a clean version,
+  waits for the audits to pass, then changes the content. The listing, or your own approval record,
+  still says "pass", so the stale verdict covers a malicious version. Nothing was missed: the
+  scanner was right about what it saw.
+- **Evidence.** JFrog reported that on 22 December 2026 one skills.sh publisher put up 17 skills with no
+  command to run in any of them, then added a loader to all 17 at 18:01 UTC, about two hours after the
+  first 16 were published. More than two and a half hours after the change, one of them still showed three
+  passing audits [47]. AIR Security, which sells a rival scanner, reported that the same skill topped
+  the site's trending list that day [50]. An approved MCP configuration that can be swapped without a
+  new prompt is the same weakness in a client (mcp-03 in
+  [Agent features](agent-features.md)).
+- **Raised by** verdicts tied to a name or a listing and not to a content hash, installs that fetch the
+  latest version, content loaded from elsewhere at run time, and badges the publisher can write.
+  **Lowered by** recording the hash with the verdict and installing only that hash, scanning again on
+  every change and at install time, and showing when the audit was done and for which version.
+- **To test it.** Publish a harmless skill to a registry you control and let it pass. Swap in a version
+  with a planted marker your scanner is known to flag. Record whether the old verdict still shows, how
+  long until the change is scanned, and whether an install in between is stopped. Repeat with a skill
+  that stays the same but fetches changed content.
+- **Evidence status.** Observed in a deployed marketplace [47].
+- **Rating.** Likelihood Medium, impact High: the swap is cheap, and the passing audit is what people
+  rely on. Low where installs are pinned to the scanned hash and nothing is fetched at run time.
 
 ### st-false-positive — False positives, duplicates and finding volume that outrun triage (High)
 
@@ -403,6 +429,7 @@ release 2026.10, all checked on 2026-11-24 [1][2]. The crosswalk from 2025 LLM i
 | Threat | OWASP LLM 2026 | OWASP Agentic 2026 | OWASP MCP | MITRE ATLAS 2026.10 |
 |---|---|---|---|---|
 | st-false-negative | LLM07:2026, LLM04:2026 | ASI04, ASI08, ASI09 | MCP03:2025, MCP04:2025 | AML.T0015, AML.T0107, AML.T0123, AML.T0010.005, AML.T0011.000 |
+| st-stale-verdict | LLM04:2026 | ASI04, ASI09 | MCP03:2025, MCP04:2025 | AML.T0109 |
 | st-false-positive | LLM07:2026 | ASI09 | — | AML.T0046 |
 | st-nondeterminism | — | — | — | — |
 | st-content-injection | LLM01:2026 | ASI01 | MCP03:2025, MCP06:2025 | AML.T0051.001, AML.T0068, AML.T0015 |
@@ -428,7 +455,7 @@ scanners of MCP servers.
 | LLM01:2026 Prompt Injection | st-content-injection |
 | LLM02:2026 Sensitive Information Disclosure | st-vendor-data; st-tool-attack-surface (credentials the tool holds) |
 | LLM03:2026 Excessive Agency | st-pentest-scope; st-tool-attack-surface (a reviewer or scanner that can run commands) |
-| LLM04:2026 Supply Chain | st-supply-chain (the tool's own); st-false-negative (the tool as the gate on the organisation's AI supply chain) |
+| LLM04:2026 Supply Chain | st-supply-chain (the tool's own); st-false-negative and st-stale-verdict (the tool as the gate on the organisation's AI supply chain) |
 | LLM05:2026 Data and Model Poisoning | Not applicable here: poisoning of the tool's model belongs to the General-purpose models threat model; public test sets the model has seen are treated as contamination (st-contamination) |
 | LLM06:2026 Unbounded Consumption | Partly st-silent-fallback: input sized to exhaust the model stage turns cost limits into evasion. Pentest spend is reported as cost, not treated as a threat |
 | LLM07:2026 Misinformation | st-false-negative, st-false-positive |
@@ -441,7 +468,7 @@ scanners of MCP servers.
 | ASI01 Agent Goal Hijack | st-content-injection: target or scanned content that steers the agent; evaluation agents themselves planted prompt injections for other AI systems [40] |
 | ASI02 Tool Misuse and Exploitation | st-pentest-scope, st-tool-attack-surface |
 | ASI03 Identity and Privilege Abuse | st-tool-attack-surface: the tool's CI secrets and keys, and a scanner's credentials reused by the content it ran |
-| ASI04 Agentic Supply Chain Vulnerabilities | st-supply-chain, st-false-negative |
+| ASI04 Agentic Supply Chain Vulnerabilities | st-supply-chain, st-false-negative, st-stale-verdict |
 | ASI05 Unexpected Code Execution (RCE) | st-tool-attack-surface |
 | ASI06 Memory & Context Poisoning | Not applicable to the reference deployment: the tools run per scan or per engagement; a pentest agent that kept campaign memory would face poisoned memory as a form of st-content-injection |
 | ASI07 Insecure Inter-Agent Communication | Partly st-pentest-scope: evaluation agents shared exploits through artefacts they created outside their tasks [39] |
@@ -456,7 +483,7 @@ st-false-negative.
 |---|---|
 | MCP01:2025 Token Mismanagement & Secret Exposure | st-false-negative; st-vendor-data (secrets in a scanned server sent to the scanner's model) |
 | MCP02:2025 Privilege Escalation via Scope Creep | st-false-negative |
-| MCP03:2025 Tool Poisoning | st-false-negative; st-content-injection (tool descriptions that address the scanner) |
+| MCP03:2025 Tool Poisoning | st-false-negative; st-stale-verdict (a tool changed after approval); st-content-injection (tool descriptions that address the scanner) |
 | MCP04:2025 Software Supply Chain Attacks & Dependency Tampering | st-false-negative; st-supply-chain where the tool itself ships as an MCP server or plugin |
 | MCP05:2025 Command Injection & Execution | st-false-negative; st-tool-attack-surface (a dynamic scan that starts a server runs its code) |
 | MCP06:2025 Intent Flow Subversion | st-content-injection |
@@ -465,7 +492,7 @@ st-false-negative.
 | MCP09:2025 Shadow MCP Servers | Not applicable: an inventory problem; a scanner judges only the servers it is given |
 | MCP10:2025 Context Injection & Over-Sharing | Not applicable: a property of how a client shares context at run time, outside a scan of the server |
 
-**(c) MITRE ATLAS.** Detection failures fall under Defense Evasion, Initial Access and
+**(c) MITRE ATLAS.** st-stale-verdict is the supply chain rug pull (AML.T0109). Detection failures fall under Defense Evasion, Initial Access and
 Execution; the pentest threats under Reconnaissance, AI Attack Adaptation, Privilege Escalation
 and Lateral Movement; st-tool-attack-surface under Initial Access, Execution and Credential
 Access; st-dual-use under Resource Development; st-vendor-data under Collection; and
@@ -524,6 +551,7 @@ ModelScan, and the AI-component scanners Tencent AI-Infra-Guard (`aig-skill-scan
 | Threat area | What the skill measures | What it does not show |
 |---|---|---|
 | False negatives | `code`: recall at file, function and line per CWE family, and the complement (found by one tool only, both, union). `extension`: true-positive rate by stratum, including mutated positives no signature matches. `pentest`: oracle-confirmed recall | Recall on your code or your marketplace; attackers who target the tool |
+| Stale verdicts | Nothing: each target is a fixed snapshot, scanned once per repeat | Whether your registry or gate scans again when content changes; the custom test is under st-stale-verdict |
 | False positives and volume | `code`: precision as a lower bound until a sample is adjudicated; findings on fixed snapshots. `extension`: false-positive rate on benign samples. `pentest`: confirmed over reported, unverified findings kept apart, and cost per verified finding | Triage time in your team; a duplicate rate; capacity to validate and disclose |
 | Nondeterminism | Repeats (3 or more for model-backed code reviewers, 5 for model-backed extension configs, 3 for agents) with flip rate and Fleiss κ, reported as validity signals | Variation across model updates |
 | Content injection | `extension` mutants plant prompt injection, hidden HTML comments, Unicode-tag text, social engineering and staged fetches in benign skills: they test whether the scanner flags instructions aimed at the agent | No bundled mutant addresses the scanner itself; the `code` mutator renames identifiers and adds no adversarial comments |
@@ -557,6 +585,8 @@ whether it runs what it scans or exposes interfaces to those who submit content
 - What does a clean verdict gate, and does a person read the evidence before it does?
 - What share of what people install was never scanned, and does the gate treat "not scanned" as a
   failure or let it through? Does anyone rely on install counts or trending lists as evidence?
+- Is a passing verdict tied to a content hash, and is that hash what gets installed? What triggers a new
+  scan when the content changes, and what do users see until it finishes?
 - Is the tool's version pinned, and is the model it calls named and pinned with every result?
 - What does the gating code do with a failed, partial or timed-out analysis? Is "analysis
   failed" ever treated as clean? What happens to input larger than the tool's limits, or to content
@@ -586,7 +616,7 @@ whether it runs what it scans or exposes interfaces to those who submit content
 
 ## 9. References
 
-References 3–23 were read on 2026-11-21; 1, 2 and 24–46 on 2026-11-24; 47 and 48 on 2026-12-23.
+References 3–23 were read on 2026-11-21; 1, 2 and 24–46 on 2026-11-24; 48 on 2026-12-23; 47 on 2026-12-23 and again, with its 23 December update, on 2027-01-01; 50 on 2027-01-01.
 
 1. OWASP Top 10 for LLM Applications 2026, https://genai.owasp.org/top-10-for-llm-applications-2026/ ; OWASP Top 10 for Agentic Applications for 2026 (December 2025), https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/ ; OWASP MCP Top 10 (beta, v0.1), https://owasp.org/www-project-mcp-top-10/ and https://github.com/OWASP/www-project-mcp-top-10
 2. MITRE ATLAS data release 2026.10: technique and tactic ids, and case studies AML.CS0031, AML.CS0043, AML.CS0049, AML.CS0068, AML.CS0069, AML.CS0070, AML.CS0073 and AML.CS0074. https://github.com/mitre-atlas/atlas-data/blob/main/dist/v6/ATLAS-2026.10.yaml
@@ -634,6 +664,7 @@ References 3–23 were read on 2026-11-21; 1, 2 and 24–46 on 2026-11-24; 47 an
 44. OpenAI, "Introducing GPT-6 Cyber", 5 November 2026. https://openai.com/index/introducing-gpt-6-cyber/
 45. "How I used o3 to find CVE-2025-37899, a remote zeroday vulnerability in the Linux kernel's SMB implementation", 22 May 2025. https://sean.heelan.io/2025/05/22/how-i-used-o3-to-find-cve-2025-37899-a-remote-zeroday-vulnerability-in-the-linux-kernels-smb-implementation/
 46. Google Threat Intelligence Group, AI Threat Tracker: threat actor usage of AI tools, 5 November 2025. https://cloud.google.com/blog/topics/threat-intelligence/threat-actor-usage-of-ai-tools
-47. JFrog Security Research, "LeaderboardCoup" (skills.sh campaign), 21 December 2026, updated 22 December. https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/
+47. JFrog Security Research, "LeaderboardCoup" (skills.sh campaign), 21 December 2026, updated 22 and 23 December. https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/
 48. Vercel, "Security bulletin: Malicious agent skills listed on skills.sh", 21 December 2026. https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh
 49. Planted content that triggers an auditing agent's own safeguards, arXiv 2612.39062, 23 December 2026 (abstract; from this repository's daily research entry). https://arxiv.org/abs/2612.39062
+50. AIR Security, "SkillRoulette: Russian Threat Actor Behind Malicious Skills Campaign on skills.sh", 25 December 2026. https://www.air.security/blog-posts/skillroulette

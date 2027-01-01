@@ -63,4 +63,6 @@ messages between agents as a monitoring gap (ma-06). On 2026-12-27 five document
 coding agents (C4 deny-rule bypass, C5 harm from ordinary work, C10 programs run but not submitted),
 Agent features (K4 and mcp-03, violations split across two add-ons), AI-assisted security tools
 (content planted to make the scanner refuse), and General-purpose and Restricted-access cyber models
-(false claims of authorisation).
+(false claims of authorisation). On 2027-01-01 AI-assisted security tools gained content swapped after a
+passing audit (st-stale-verdict), and Agent features private data disclosed while explaining a refusal
+(K3).

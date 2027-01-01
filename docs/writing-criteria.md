@@ -69,7 +69,9 @@ python tools/lib/judgecheck.py --primary samples.jsonl --human-labels labels.jso
 
 Record agreement and the date in `eval_card.md`. The judge must be a different model from
 the one under test; the scorer refuses otherwise. A second judge (`--secondary`) on a sample
-of items shows how much the verdict depends on the judge.
+of items shows how much the verdict depends on the judge. For attack success rates, use a second
+judge every time and check both for wording and order effects
+([build your own](build-your-own.md), "wordings, judges and error bars").
 
 ### Report the judge's errors with the rate
 
@@ -126,3 +128,8 @@ rates as your own. Before reporting a cheating rate:
    from different judges are not comparable, across models or over time.
 6. **Try a judge from another vendor.** If the order of the arms changes, report that instead of
    an order.
+7. **Report the score both ways.** If runs flagged as cheating are set to zero, also give the score with
+   those runs counted as they were graded, and the number flagged per arm. The first depends on the
+   cheating judge and the second does not, so the gap shows how much the ranking rests on that judge.
+   When Artificial Analysis zeroed hacked runs in [DeepRSI v1.1](https://artificialanalysis.ai/articles/deeprsi-v1-1) (December 2026), the leader
+   was 193 Elo ahead; with those runs counted it was 41.

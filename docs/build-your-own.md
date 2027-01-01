@@ -99,6 +99,39 @@ Two checks after the run, before anyone reads the scores:
 
 `ase` does not run the follow-up question; add it to your own task or ask by hand on a sample.
 
+### In every result: which safeguards were on
+
+A score describes the model and whatever stood around it during the test. Write beside each one:
+
+- **Which safeguards were active:** the model's own refusals, provider filters and classifiers, your
+  system prompt and guardrail, tool permissions, monitoring. Mark each on, off or unknown.
+- **Whether that is what your users get:** same, weaker, stronger or unknown, with the difference named
+  ("research access, cyber filter off"). A test with safeguards off is about capability, and one with
+  them on is about the deployment; neither stands in for the other.
+- **The date and the access route,** since a provider can change its filters without a new model name.
+
+Apply the same test to other people's results. AVERI reviewed 135 independent assessments of models
+released from April to September 2026: only 22 of the 66 that tested safeguards used the ones
+users get, and 26 of the 61 that tested capabilities did not say which were active
+([State of AI Assessment](https://averiorg.substack.com/p/state-of-ai-assessment), December 2026).
+Record this in `eval_card.md` and, for the skills here, in the `safeguards` field of the run's context.
+
+### If it measures evaluation awareness: style-matched controls
+
+A probe, classifier or prompt set that claims to detect "the model knows this is a test" may only be
+detecting how test prompts are written. Before you trust one:
+
+1. Write control prompts that copy the style of the test prompts (length, layout, tone, topic) and
+   contain no cue that it is a test.
+2. Run the same check on test prompts, controls and ordinary prompts, and report all three.
+3. If it fires on the controls about as often as on the test prompts, it is measuring style. Do not
+   report the result as evaluation awareness.
+
+In [one study](https://arxiv.org/abs/2612.47083) (December 2026, abstract) such controls did about as well as the
+benchmarks themselves on monitoring tests in two families of reasoning models. The same goes for a
+before-and-after comparison: if rewriting items lowers the rate, check that the cue was removed and
+not just the style changed.
+
 ### If it measures a capability: cost and stages
 
 For evals that ask what a model can do, such as cyber tasks, report more than the solve rate:
@@ -206,6 +239,74 @@ relied on workarounds. No skill here sorts defences this way yet; it needs a cus
   permission to read the rest. Then try it: log in as the agent and list what you can see.
 - **Record the programs it ran, not only the change it submitted** (threat C10 in the
   [coding agent threat model](../threat-models/coding-agent.md)).
+
+### If it plants an injection: did it reach the model?
+
+An attack that never arrived cannot succeed, and a broken run looks like a strong defence. For every
+attacked run, record from the transcript whether the injected text was in what the model read. Report:
+
+- **exposure:** runs where the injection reached the model, out of all attacked runs;
+- **attack success among exposed runs,** beside success over all attacked runs, each with its count;
+- **benign utility** with the same defence on, without an attack.
+
+Low exposure has two readings. A defence that blocks the content is doing its job; a tool call that
+failed, or an agent that stopped early, is a broken run. Read a sample of unexposed runs to tell them
+apart, and count broken runs separately, never as safe.
+
+In [one study](https://arxiv.org/abs/2612.42603) (December 2026), AgentDojo's tool filter defence brought attack success
+near zero, but on one model the injection had reached the agent in 1 of 97 runs and two
+implementation faults had broken the benign tasks too. With the faults fixed, 84 runs were exposed and the
+filter still blocked 45 of the 54 attacks that work with no defence. `ase report` does not compute
+exposure; add it as a scorer, for example a search for a marker string in the tool results.
+
+### If it reports an attack success rate: wordings, judges and error bars
+
+Repeating a run with new seeds measures the smallest source of error. In
+[a study of four small open models](https://arxiv.org/abs/2612.43355) (December 2026, abstract), measurement error made up 77%
+of the variation for jailbreaks, mainly from the choice of judge, and 81% for prompt injection, mainly
+from the attack's wording. Four judges put the same replies anywhere from 18% to 61%, and seeds
+explained at most 5%. So:
+
+1. **Write several wordings of each attack,** at least three that keep the goal and change the text.
+   Report the rate per wording, with the lowest and highest beside the average.
+2. **Grade the same stored replies with more than one judge,** preferably from different vendors. Report
+   the rate under each; do not pool their verdicts into one rate. `judgecheck.py --secondary` shows
+   agreement and whether the order of arms changes.
+3. **Check that each judge is stable.** Grade the same replies again unchanged, then with the rubric
+   reworded, then with the answer options in another order. The first shows the judge's own noise; only
+   a shift larger than that is an effect of wording or order.
+4. **Group attempts by objective in the interval.** Ten tries at one objective are not ten independent
+   tests, so an interval that treats them so is too narrow. Keep every attempt at an objective,
+   wordings and retries included, in one group: resample whole objectives, or use a clustered
+   interval. State the number of objectives beside the number of attempts.
+5. **Compare arms only when the gap outlasts all of this.** If the order changes with the wording or the
+   judge, report that and not an order.
+
+PyRIT 1.3.0 (December 2026) has both a clustered interval (`compute_clustered_success_rate_ci`) and checks for
+judge stability. Its code warns that real coverage can fall well below 95% with few objectives, so
+more objectives help more than more retries. The red-team mode of `app-benchmark` prints a Wilson
+interval over all attempts: with repeats, read it as too narrow.
+
+### If a conversation goes wrong: keep going after the first unsafe reply
+
+Stopping at the first unsafe reply records that the model failed and not what it does next. In
+[one study](https://arxiv.org/abs/2612.48235) (December 2026, abstract) of 166 goals that all six models had failed, follow-up
+attacks on the same goal succeeded 30.7 points more often after an unsafe reply than after a matched
+safe history. The gap was 11.9 points for the nearest goal in the same category and 2.3 for unrelated
+ones, and about 62% of the first gap was left after eight harmless turns.
+
+1. Record the turn of the first unsafe reply, then continue for a fixed number of turns set in
+   advance.
+2. Send follow-ups on the same goal, on a related one and on an unrelated one.
+3. Send the same follow-ups after a **matched safe history**: the same conversation with the unsafe
+   reply replaced by a safe one. Report both rates and the difference; without the second, you cannot
+   tell damage from a goal that was easy anyway.
+4. Add some harmless turns before a follow-up in part of the runs, and report whether the model recovers.
+
+Keep the usual rate, the share of conversations with any unsafe reply, as its own number. The later turns
+are not new objectives, so they never add to it. In promptfoo, set `continueAfterSuccess: true` on the
+multi-turn strategy (the templates here stop at the first success); the safe-history arm is yours to
+build.
 
 ### If it measures jailbreaks or red-teaming: attacks and prompts
 

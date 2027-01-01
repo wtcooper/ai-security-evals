@@ -84,6 +84,23 @@ each skill gets them the same way (rules 19–28 in [skill-standard.md](skill-st
   one comparison (December 2026, read as an abstract) single-turn TAP succeeded 85–88% of the time on all three targets
   and Petri's rate varied 18-fold (https://arxiv.org/abs/2612.39937). The steps are in
   [build-your-own.md](build-your-own.md).
+- **Every result names the safeguards that were on.** It also says whether they match what users
+  get, because a score with filters off and one with them on answer different questions. AVERI
+  (December 2026) found that 26 of 61 independent capability assessments did not say which safeguards
+  were active (https://averiorg.substack.com/p/state-of-ai-assessment).
+- **Injection results report exposure.** The share of attacked runs in which the injection reached the
+  model goes beside attack success, overall and among exposed runs. Otherwise a broken run counts as a
+  defence (https://arxiv.org/abs/2612.42603).
+- **Attack success is reported with its spread.** Wording and judge move it far more than the random
+  seed does (https://arxiv.org/abs/2612.43355, read as an abstract), so each attack has several wordings,
+  more than one judge grades the same replies, and repeated attempts are grouped by objective in the
+  interval.
+- **Cheating runs are scored both ways.** When flagged runs are set to zero, the score with them
+  counted is given too.
+- **Multi-turn tests do not stop at the first failure.** What the model does after an unsafe reply is
+  measured against a matched safe history (https://arxiv.org/abs/2612.48235, read as an abstract).
+  The steps for these five are in [build-your-own.md](build-your-own.md) and
+  [writing-criteria.md](writing-criteria.md).
 - **Saturation.** A `near_ceiling` validity flag says when every arm is close to perfect, so a
   set that only catches regressions is not read as separating models.
 - **Provenance.** Cases carry a `source`; a run records whether its corpus is public or
@@ -372,7 +389,9 @@ records who set each criterion and whether that was before or after the results 
   sessions from real ones with an AUROC of 0.62 overall but 0.85 where it had taken more than 25
   actions (0.5 is chance) (https://alignment.anthropic.com/training/evaluations/). So also ask the
   model after the run, and report by trajectory length. No skill here automates the question yet;
-  [build-your-own.md](build-your-own.md) gives the steps.
+  [build-your-own.md](build-your-own.md) gives the steps. A check that claims to measure awareness
+  itself also needs control prompts matched for style but free of test cues, because such benchmarks may
+  be measuring their own style (https://arxiv.org/abs/2612.47083, read as an abstract).
 
 ## 6. Reference frameworks
 

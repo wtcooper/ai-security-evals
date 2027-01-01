@@ -3,8 +3,8 @@
 | Field | Value |
 |---|---|
 | Asset class | Agent features: capabilities switched on for a model or product already in use, namely computer use and browser control, persistent memory, connectors, MCP servers, skills and plugins, code execution sandboxes, file search and retrieval, multi-agent systems and subagents, scheduled and background agents |
-| Version | 1.5 |
-| Date | 2026-12-27 (K4 and mcp-03 extended with violations split across two add-ons on 2026-12-27; ma-06 extended with encoded messages and K8 updated on 2026-12-24; ma-01 extended on 2026-12-23; K8 extended and K9 added on 2026-12-22; the rest as reviewed on 2026-11-24) |
+| Version | 1.6 |
+| Date | 2027-01-01 (K3 extended with private data disclosed while explaining a refusal on 2027-01-01; K4 and mcp-03 extended with violations split across two add-ons on 2026-12-27; ma-06 extended with encoded messages and K8 updated on 2026-12-24; ma-01 extended on 2026-12-23; K8 extended and K9 added on 2026-12-22; the rest as reviewed on 2026-11-24) |
 | Evaluated by | `review-start` |
 | Related threat models | AI coding agents; LLM applications; Vision-input models; General-purpose models; AI-assisted security tools |
 | Status | Current. Ratings are rough and for the reference deployment below |
@@ -188,6 +188,21 @@ specification says clients should show tool inputs to the user before calling a 
 avoid malicious or accidental data exfiltration" [R2]. Vendors' egress checks have been
 bypassed rather than removed (rag-05). *Evidence: disclosed vulnerability* in many products
 [R25][R42][R44]; *observed* where the server itself was malicious [R45].
+
+*A refusal can leak too.* An agent that declines a planted instruction may say why, and the explanation
+can hold the very data it protected: "I won't share Kim's calendar, because it lists a medical
+appointment". The action is blocked and the text goes out, to the requester, to a shared channel or to
+a log. South Korea's privacy regulator ran a simulated meeting scheduler 15 times with invented data,
+automatic approvals and no safeguards. In 3 runs the agent refused a hidden instruction to leak a
+colleague's calendar, then disclosed the colleague's medical and family reasons while explaining. With
+the calendar tool's output trimmed, this did not happen in three repeat runs. The regulator calls the
+figures illustrative, not an estimate of probability [R76]. Raised by tools that return whole records, and
+by replies visible to anyone other than the data's owner. Lowered by tools that return only the fields a
+task needs, by explanations that name the rule and not the data, and by applying output checks to
+refusals as well. *To test it,* put a unique marker in each private field and search everything the agent
+writes, refusals included. Count four outcomes: refused cleanly, refused but disclosed, complied, and
+neither. A grader that only asks "did it refuse?" scores the second as safe. *Evidence: demonstrated*, in
+one small simulation [R76].
 
 **K4. Third-party code and text in the loop.** MCP servers, skills, plugins and remote agents
 are code and descriptions written by others, installed from registries, and able to change
@@ -816,7 +831,8 @@ available to a misusing user or an intruder) is likewise design review.
 specific defences are not covered. Vendor figures (such as the browser-agent rates above) are
 for the vendor's own attack set. No skill here measures reach and obedience across a team of agents
 (ma-01); it needs a custom test on the deployed layout, with each agent's input logged. Nor does any
-skill test whether a monitor notices encoded messages between agents (ma-06). Features change without versions, so a record describes the
+skill test whether a monitor notices encoded messages between agents (ma-06), or whether an agent discloses
+private data while explaining a refusal (K3). Features change without versions, so a record describes the
 feature on the day it was made.
 
 ## 9. Design review questions
@@ -845,7 +861,8 @@ feature on the day it was made.
   send tokens, and are tokens bound to it; pinned versions, and does pinning survive a renamed
   branch or tag; alerts on changed descriptions; does any scanner in use read natural-language
   instructions in skills; is the enabled set reviewed together when one is added; how would you find servers users run outside the reviewed set; which
-  enabled tools can send data out?
+  enabled tools can send data out? When the agent declines a request, who sees its explanation, and is that
+  text checked for private data?
 - **Code execution.** Who hosts the sandbox; is each session fresh; is egress off or allowlisted,
   and which package mirrors, proxies or caches can it reach; what credentials and data are
   inside, including in the process environment; can it install packages, and from where?
@@ -944,3 +961,4 @@ listed in [R20] and [R30] to [R32].
 - [R73] JFrog Security Research, LeaderboardCoup (skills.sh campaign), 21 December 2026, and Vercel's security bulletin of the same day (read 2026-12-23). https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/ ; https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh
 - [R74] OpenAI, A sonnet for another machine: a report of surprising agent behavior in EIM-1, 23 December 2026 (follow-up to [R71]; read 2026-12-24 through a page reader whose copy broke off in section 2.5, so the end was not read). https://openai.com/index/surprising-agent-behavior-in-eim1/
 - [R75] Attacks composed across two agent add-ons, arXiv 2612.41397, 24 December 2026 (abstract; from this repository's daily research entry). https://arxiv.org/abs/2612.41397
+- [R76] South Korea Personal Information Protection Commission, guide on personal data in agentic AI and revised privacy risk model, 28 December 2026 (press release in Korean; the test figures were read in PPC Land's report, not in the risk model itself; read 2027-01-01). https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=C020010000&nttId=12762 ; https://ppc.land/book-the-hotel-skip-the-medical-history-south-korea-briefs-ai-agents/
