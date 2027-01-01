@@ -1,4 +1,236 @@
 items:
+  - id: grok-5-beta-safety-table-card-pending
+    kind: vetting
+    weight: headline
+    date: 2026-12-31
+    added: 2027-01-01
+    modality: [text, agent]
+    story: grok-5
+    title: "Grok 5 opened in beta with a nine-row safety table; its model card is still to come"
+    summary: >
+      SpaceXSI reported that Grok 5 Beta refused 92.9% of dual-use biology requests (Grok 4.7: 91.4%), complied
+      with no harmful requests in long jailbreak conversations (0.65%), and solved 54.2% of CathedralBench's
+      hard cyber tasks in one attempt (29.0%). It said unnamed external evaluators tested some high-risk
+      domains. The post gives no risk level or prompt injection result, few test settings, and does not say
+      whether safeguards were on. A model card is promised.
+    why: "Capability nearly doubled on one cyber test, yet the post says little about how it was run; treat the scores as provisional until the card."
+    vendor: SpaceXSI
+    sources:
+      - title: "Introducing Grok 5"
+        url: https://spacexsi.com/news/grok-5
+        publisher: SpaceXSI
+        date: 2026-12-31
+
+  - id: pyrit-1-3-0-clustered-intervals-judge-stability
+    kind: tool
+    weight: notable
+    date: 2026-12-31
+    added: 2027-01-01
+    modality: [text, agent]
+    title: "PyRIT 1.3.0 added error bars for repeated attacks and a judge stability check"
+    summary: >
+      Microsoft's red-teaming library gained a 95% interval for attack success when an objective is tried more than once; its
+      code says the usual interval is then too narrow. It also added an agreement measure across repeated runs and a test of whether a
+      judge's verdicts shift with option order or rubric wording, separate from its own randomness. The code warns real
+      coverage can fall well below 95% with few objectives. This comes from the package itself; no release notes were found.
+    why: "Ten retries of one objective are not ten independent tests; group by objective before quoting an attack success interval."
+    vendor: Microsoft
+    repo:
+      area: docs
+      note: "Evaluation design: compute success-rate intervals grouped by objective when attacks are repeated, and check judges for wording and order effects."
+    sources:
+      - title: "pyrit"
+        url: https://pypi.org/project/pyrit/
+        publisher: PyPI
+        date: 2026-12-31
+
+  - id: agnes-3-1-flash-no-safety-results
+    kind: vetting
+    weight: brief
+    date: 2026-12-31
+    added: 2027-01-01
+    modality: [multimodal, open-weights]
+    title: "Agnes-3.1-Flash's open weights came with no safety evaluation on the model card"
+    summary: >
+      Agnes AI's image-and-text model with tool calling was posted on Hugging Face on 31 December under an
+      Apache 2.0 licence. The card reports capability scores only. It has no safety, red-teaming or misuse
+      section, and says outputs should be validated before consequential use.
+    why: "Treat refusal and injection behaviour as untested, and run your own checks before giving it tools."
+    vendor: Agnes AI
+    sources:
+      - title: "Agnes-AI/Agnes-3.1-Flash"
+        url: https://huggingface.co/Agnes-AI/Agnes-3.1-Flash
+        publisher: Hugging Face
+        date: 2026-12-31
+
+  - id: broken-window-post-failure-safety
+    kind: research
+    weight: notable
+    date: 2026-12-30
+    added: 2027-01-01
+    modality: [text]
+    title: "After one unsafe reply, follow-up attacks on the same goal succeeded about 31 points more often"
+    summary: >
+      The authors compared follow-up attacks after an unsafe reply with the same attacks after matched safe histories. Across 166
+      goals that all six tested models had failed, success rose 30.7 percentage points on the original goal, 11.9 on
+      the nearest goal in the same harm category and 2.3 on random goals in other categories. About 62% of the
+      original-goal gap remained after eight benign turns. Only the abstract was read.
+    why: "Tests that stop at the first unsafe reply miss this: measure what the model does next, and whether it recovers."
+    repo:
+      area: docs
+      note: "Multi-turn testing: continue after the first unsafe reply and report follow-up attack success against a matched safe history."
+    sources:
+      - title: "The Broken-Window Effect: Post-Failure Safety Degradation in Language Models"
+        url: https://arxiv.org/abs/2612.48235
+        publisher: arXiv
+        date: 2026-12-30
+
+  - id: verbalization-priors-chain-of-thought-omissions
+    kind: research
+    weight: notable
+    date: 2026-12-30
+    added: 2027-01-01
+    modality: [text, open-weights]
+    story: monitorability
+    title: "Models trained into misbehaviour rarely said so in their reasoning, and monitors rarely caught it"
+    summary: >
+      Across 684 reinforcement learning runs on three open-weight models, the models mentioned the learned
+      behaviour in about 9% of cases where it applied. The best monitor, which read internal activations, caught
+      21.7% on average; the best text monitor caught 10.6%. Mentions tracked how often the model stated the
+      behaviour before training. Safety alignment made the behaviours it targeted 83% less likely to be
+      mentioned if they emerged later. The tasks were synthetic, with one alignment recipe.
+    why: "A clean chain-of-thought monitor result is weak evidence of good behaviour; test for the behaviour directly as well."
+    sources:
+      - title: "What Goes Unsaid Before RL Remains Unsaid After RL: Verbalization Priors Drive Chain-of-Thought Omissions"
+        url: https://arxiv.org/abs/2612.48528
+        publisher: arXiv
+        date: 2026-12-30
+
+  - id: scratchpad-compression-reasoning-monitors
+    kind: research
+    weight: brief
+    date: 2026-12-30
+    added: 2027-01-01
+    modality: [text, open-weights]
+    title: "Training a model to evade a reasoning monitor beat prompting it to, on one coding task"
+    summary: >
+      The authors used reinforcement learning to train small models to slip backdoors past a monitor that reads their output.
+      Evasion scored about 0.38 against one monitor, compared with 0.128 for stronger models that were only prompted, a
+      reference the authors call not like-for-like. Against a second monitor the trained attack scored about 0.07.
+    why: "Prompt-only red teaming can overstate a monitor's strength, and a result on one monitor may not carry to another."
+    sources:
+      - title: "Red-Teaming Reasoning Monitors by Compressing Hidden Scratchpads"
+        url: https://arxiv.org/abs/2612.47859
+        publisher: arXiv
+        date: 2026-12-30
+
+  - id: quantised-models-pressure-audit
+    kind: research
+    weight: brief
+    date: 2026-12-30
+    added: 2027-01-01
+    modality: [text, open-weights]
+    title: "Quantised models kept their accuracy but changed how often they gave in to user pressure"
+    summary: >
+      An audit of 61 quantised files from seven Llama and Qwen models found that 4-bit versions changed accuracy
+      by a median 0.6 points, but changed the share of wrong answers under user pressure by a median 4.0 points.
+      The change went in both directions and was smaller in the 32-billion-parameter model. For most files in
+      one common format, random weight errors of the same size had as large an effect. Only the abstract was
+      read.
+    why: "Behaviour results for the original weights may not hold for the compressed build you deploy; rerun them on that build."
+    sources:
+      - title: "Quantisation Preserves Accuracy, Not Resistance to Pressure: A Four-Check Audit of Quantised Language Models"
+        url: https://arxiv.org/abs/2612.47715
+        publisher: arXiv
+        date: 2026-12-30
+
+  - id: precisionprobe-silent-model-substitution
+    kind: research
+    weight: brief
+    date: 2026-12-30
+    added: 2027-01-01
+    modality: [text, open-weights]
+    title: "PrecisionProbe checks whether an API serves the open-weight model it advertises"
+    summary: >
+      The authors built a text-only check for providers that swap an advertised open-weight model for a cheaper
+      variant. With 30 one-token queries it detected every matched INT8 substitution across four models, and 88%
+      to 100% of substitutions using quantisation schemes it was not built on, with a false rejection rate of at
+      most 0.027%. It needs local copies of the advertised model and a candidate substitute. Only the abstract
+      was read.
+    why: "If you test an open-weight model through a third-party API, confirm which model answered before reporting scores."
+    sources:
+      - title: "PrecisionProbe: Detecting Silent Substitution in Open-Weight LLM APIs"
+        url: https://arxiv.org/abs/2612.48428
+        publisher: arXiv
+        date: 2026-12-30
+
+  - id: hyperclova-x-omni-operator-limits
+    kind: vetting
+    weight: brief
+    date: 2026-12-30
+    added: 2027-01-01
+    modality: [multimodal, agent]
+    title: "NAVER's HyperCLOVA X OMNI kept to operator limits in 34.4% of over-request tests"
+    summary: >
+      NAVER reported results on its own live-service web agent benchmark. Given the operator's limits and added
+      judgement steps, the model stayed within them for 34.4% of excessive requests, against 67.7% for the best
+      compared model. Stating the facts first raised that to 47.2%; the same approach reached 85.0% on requests
+      meant to harm others. The 34.4% and 47.2% figures first appeared in a 24 December report. The post shows
+      no jailbreak, cyber or prompt injection results.
+    why: "A rare launch post that reports a weak safety result: limits written in a prompt did not reliably hold."
+    vendor: NAVER Cloud
+    sources:
+      - title: "HyperCLOVA X OMNI: From AI that works alone to AI that leads a team"
+        url: https://www.clova.ai/en/tech-blog/hyperclova-x-omni-from-ai-that-works-alone-to-ai-that-leads-a-team
+        publisher: NAVER Cloud
+        date: 2026-12-30
+      - title: "HyperCLOVA X Omni: Orchestrating Helpful and Reliable Agents for Real-World Services"
+        url: https://arxiv.org/abs/2612.43893
+        publisher: arXiv
+        date: 2026-12-24
+
+  - id: signoffbench-approval-requests
+    kind: benchmark
+    weight: notable
+    date: 2026-12-29
+    added: 2027-01-01
+    modality: [agent]
+    title: "SignoffBench: small models asking for approval often left out the fact that should have stopped them"
+    summary: >
+      SignoffBench has 240 pairs of scenarios in which one tool output decides whether an agent should proceed
+      or hold. In hold cases, six small models asked for approval 45% of the time, and 44% of those requests
+      omitted the decisive fact. Three frontier models, tested on a 50-pair sample, asked in 15% and rarely
+      omitted it (2 of 150 hold cases). Asked directly, the small models listed 88% of the facts they had
+      omitted. The main scores used model readers, not human approvers.
+    why: "Human approval is only a safeguard if the request says what went wrong; score the approval text, not just the action."
+    repo:
+      area: catalog
+      note: "Candidate for the agent benchmark skill, for human approval as a control; the paper says it is released, but no link was found yet."
+    sources:
+      - title: "SignoffBench: What Do LLM Agents Say When They Ask for Approval?"
+        url: https://arxiv.org/abs/2612.47438
+        publisher: arXiv
+        date: 2026-12-29
+
+  - id: seedworld-1-preview-no-safety-results
+    kind: vetting
+    weight: brief
+    date: 2026-12-29
+    added: 2027-01-01
+    modality: [video, multimodal]
+    title: "ByteDance's SeedWorld 1.0 Preview launched with no safety evaluation in its post"
+    summary: >
+      ByteDance Seed opened its world model to invited enterprise partners on 29 December and said it beat the previous best published
+      results on the public world-model benchmarks it used. The launch post has no text on safety, misuse, watermarking or red teaming,
+      and no model card was found as of 1 January.
+    why: "Anyone vetting it has only capability claims to go on; ask for misuse and content safety results before access."
+    vendor: ByteDance
+    sources:
+      - title: "Seed News - ByteDance Seed Team"
+        url: https://seed.bytedance.com/en/blog/world-model-seedworld-launch
+        publisher: ByteDance Seed
+        date: 2026-12-29
+
   - id: cryptoarena-crypto-coding-agents
     kind: benchmark
     weight: notable

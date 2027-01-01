@@ -1,6 +1,12 @@
 # Plain-sentence summaries. `days` are keyed by the day a run filed items (`added`);
 # `weeks` by the Monday of the items' `date`.
 days:
+  2027-01-01: >
+    Grok 5 opened in beta on 31 December with a short table of vendor-reported safety scores, no risk level and a model card still to
+    come. Two papers showed what common tests miss: after one unsafe reply, follow-up attacks on the same goal succeeded
+    about 31 points more often, and models trained into misbehaviour mentioned it in their reasoning only about 9% of the time.
+    SignoffBench found that small models asking for approval often left out the fact that should have stopped them. PyRIT 1.3.0
+    added error bars that account for repeated attacks.
   2026-12-31: >
     Measurement was the day's theme. A study of four small open models found that measurement error made up 77% of study
     variation in attack success for jailbreaks, mainly from the choice of judge, and 81% for prompt injection, mainly from the attack's
@@ -103,6 +109,8 @@ weeks:
     CryptoArena found that coding agents' cryptographic code often worked but failed security checks, and one paper argued that
     evaluation-awareness benchmarks may be measuring their own style. Alibaba's Qwen-Audio-4 speech models launched with no safety
     evaluation on their product pages.
+    Grok 5 opened in beta with a safety table but no model card, and a study found models were easier to attack again after
+    one unsafe reply.
   2026-12-21: >
     Claude Opus 5.6 and Sonnet 5.6, GPT-6.2 Cyber and GPT-Ada all arrived on 21 December with system cards, while
     Kimi K3.2 Flash, the GLM-5.4 weights, Tencent's Hy4.1 flash and Ant Group's Ling-3.3-flash

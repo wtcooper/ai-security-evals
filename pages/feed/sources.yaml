@@ -5,8 +5,8 @@ releases:   # opened on every run to build the model release roster
   - {name: Anthropic news, url: "https://www.anthropic.com/news"}
   - {name: Google DeepMind models, url: "https://deepmind.google/models/"}
   - {name: Google blog (AI), url: "https://blog.google/technology/ai/"}
-  - {name: xAI news, url: "https://x.ai/news"}
-  - {name: Meta AI blog, url: "https://ai.meta.com/blog/"}
+  - {name: xAI news, url: "https://spacexsi.com/news"}
+  - {name: Meta AI blog, url: "https://research.meta.ai/blog"}
   - {name: Mistral news, url: "https://mistral.ai/news"}
   - {name: DeepSeek on Hugging Face, url: "https://huggingface.co/deepseek-ai"}
   - {name: Qwen on Hugging Face, url: "https://huggingface.co/Qwen"}
@@ -41,5 +41,5 @@ benchmarks:
 tools:
   - {name: Inspect AI releases, url: "https://github.com/UKGovernmentBEIS/inspect_ai/releases"}
   - {name: promptfoo releases, url: "https://github.com/promptfoo/promptfoo/releases"}
-  - {name: PyRIT releases, url: "https://github.com/Azure/PyRIT/releases"}
+  - {name: PyRIT releases, url: "https://github.com/microsoft/PyRIT/releases"}
   - {name: garak releases, url: "https://github.com/NVIDIA/garak/releases"}
