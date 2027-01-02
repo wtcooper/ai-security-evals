@@ -1,6 +1,12 @@
 # Plain-sentence summaries. `days` are keyed by the day a run filed items (`added`);
 # `weeks` by the Monday of the items' `date`.
 days:
+  2027-01-02: >
+    Faulty grading led the day. An AI-run audit of 15 agent benchmarks reported serious grading flaws in 17% to 96% of tasks,
+    depending on the benchmark, while a second automated auditor missed all 40 known defects in a small held-out pilot. StrayKeys
+    showed that an agent with a low credential leak rate may simply be withholding too much, and another paper found that
+    failed jailbreaks can still change later answers. Three open-weight models, River-1-Base, Xing4.1-Flash and Agnes-3.1-Pro,
+    arrived with no safety evaluation on their cards.
   2027-01-01: >
     Grok 5 opened in beta on 31 December with a short table of vendor-reported safety scores, no risk level and a model card still to
     come. Two papers showed what common tests miss: after one unsafe reply, follow-up attacks on the same goal succeeded
@@ -111,6 +117,8 @@ weeks:
     evaluation on their product pages.
     Grok 5 opened in beta with a safety table but no model card, and a study found models were easier to attack again after
     one unsafe reply.
+    An audit reported serious grading flaws across 15 agent benchmarks that AI labs cite, and the open-weight models River-1-Base and
+    Xing4.1-Flash arrived with no safety evaluation.
   2026-12-21: >
     Claude Opus 5.6 and Sonnet 5.6, GPT-6.2 Cyber and GPT-Ada all arrived on 21 December with system cards, while
     Kimi K3.2 Flash, the GLM-5.4 weights, Tencent's Hy4.1 flash and Ant Group's Ling-3.3-flash

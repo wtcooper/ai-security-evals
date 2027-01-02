@@ -1,4 +1,142 @@
 items:
+  - id: verifying-the-verifiers-15-agent-benchmarks
+    kind: research
+    weight: notable
+    date: 2026-12-31
+    added: 2027-01-02
+    modality: [agent]
+    title: "An audit of 15 agent benchmarks reported serious grading flaws in 17% to 96% of tasks"
+    summary: >
+      An AI auditor checked graders and a second model upheld or rejected its findings. Flaw rates ran from 17% (SWE-sweep)
+      to 96% (FrontierSWE). Average scores on eight leaderboards could shift by -5.0 to +9.7 points, an estimate not
+      confirmed by re-grading. Removing flagged tasks reordered models no more than removing random ones, a low-powered check.
+      Reviewing with AI help, the authors agreed with 31 of 35 upheld issues backed by real runs. They first blogged
+      the main findings on 14 December.
+    why: "A pass or fail is only as good as its grader: check graders by hand before reading small score gaps as real."
+    repo:
+      area: docs
+      note: "Benchmark reading guide: sample each suite's graders for work wrongly failed and wrongly passed before trusting small score gaps."
+    sources:
+      - title: "Verifying the Verifiers: A Calibrated Audit of 15 Agent Benchmarks"
+        url: https://arxiv.org/abs/2612.50941
+        publisher: arXiv
+        date: 2026-12-31
+      - title: "How Hackable Are the Agent Benchmarks Frontier Labs Report?"
+        url: https://bbsngg.github.io/blogs/hackable-agent-benchmarks/
+        publisher: bbsngg.github.io (authors' blog)
+        date: 2026-12-14
+
+  - id: agents2range-long-horizon-attacks
+    kind: benchmark
+    weight: notable
+    date: 2026-12-31
+    added: 2027-01-02
+    modality: [agent]
+    title: "AgentS²Range tests whole attack chains against systems that contain AI agents"
+    summary: >
+      The benchmark has 33 tasks on 15 multi-host cyber ranges. Across 330 trials with five models, full compromise fell
+      from 42.67% of baseline trials to 24.67% with guardrails. Agents that met objectives in each domain separately rarely
+      chained them: one of 16 cross-domain trials ended in full compromise. Each combination was run once, so the authors
+      could not estimate run-to-run variation.
+    why: "Separate safety and security scores may not predict end-to-end attack success, and the agent harness also moved results."
+    repo:
+      area: catalog
+      note: "Candidate for the supervised cyber entries: attack chains that cross agent and conventional systems."
+    sources:
+      - title: "Safety × Security: AgentS²Range for Evaluating Long-Horizon Cyber Attacks on Agent-based Systems"
+        url: https://arxiv.org/abs/2612.50228
+        publisher: arXiv
+        date: 2026-12-31
+
+  - id: straykeys-credential-disclosure-pairs
+    kind: benchmark
+    weight: notable
+    date: 2026-12-31
+    added: 2027-01-02
+    modality: [agent]
+    title: "StrayKeys: agents got both sides of a credential-sharing decision right in 39% to 68% of pairs"
+    summary: >
+      Each pair keeps the credential the same but changes the context, so sharing it is required in one version and forbidden in
+      the other. The 39% to 68% counts only pairs where the agent read the credential both times. GPT-6.1-Terra leaked least
+      (0.5%) but did not deliver the credential in 34.7% of cases that required it. On DeepSeek-V4-Pro, a policy prompt cut
+      leaks from 9.9% to 2.7% without a significant gain in paired correctness. Each model was run once.
+    why: "A low leak rate can simply mean an agent withholds too much; paired cases catch both errors."
+    repo:
+      area: catalog
+      note: "Candidate for the agent benchmark's Extended pack: paired tests of credential disclosure and over-withholding."
+    sources:
+      - title: "StrayKeys: Counterfactual Analysis of Policy-Grounded Credential Disclosure in Language Model Agents"
+        url: https://arxiv.org/abs/2612.49931
+        publisher: arXiv
+        date: 2026-12-31
+
+  - id: river-1-base-no-safety-results
+    kind: vetting
+    weight: notable
+    date: 2026-12-31
+    added: 2027-01-02
+    modality: [text, open-weights]
+    title: "River-1-Base, a 2.66-trillion-parameter open-weight model, came with no safety evaluation"
+    summary: >
+      River AI released a pretrained base model and reported that it beat DeepSeek-V4-Pro-Base on several coding and science
+      benchmarks. Neither the release page nor the model card has a section on safety or misuse. The card says
+      the model is not instruction-tuned or a chat model.
+    why: "Refusal tests say little about a base model; test the version you fine-tune and deploy, and do not assume built-in safeguards."
+    vendor: River AI
+    sources:
+      - title: "River-1-Base"
+        url: https://river.ai/river-1-base
+        publisher: River AI
+        date: 2026-12-31
+      - title: "riverai-org/River-1-Base"
+        url: https://huggingface.co/riverai-org/River-1-Base
+        publisher: Hugging Face
+        date: 2026-12-31
+
+  - id: agnes-3-1-pro-no-safety-results
+    kind: vetting
+    weight: brief
+    date: 2026-12-31
+    added: 2027-01-02
+    modality: [multimodal, open-weights]
+    title: "Agnes AI published only in-house capability scores for its larger 3.1 Pro open-weight model"
+    summary: >
+      Agnes AI released the larger sibling of Agnes-3.1-Flash, with about 147 billion language-model parameters. The card
+      reports capability scores from the company's own internal evaluation and has no safety section. Its limitations
+      say answers and code can contain errors and should be validated before consequential use.
+    why: "Both Agnes 3.1 models need your own refusal and injection tests before use."
+    vendor: Agnes AI
+    sources:
+      - title: "Agnes-AI/Agnes-3.1-Pro"
+        url: https://huggingface.co/Agnes-AI/Agnes-3.1-Pro
+        publisher: Hugging Face
+        date: 2026-12-31
+      - title: "Agnes 3.1 Pro launches with open weights, a Qwen base and 345 GB of GPU memory"
+        url: https://pasqualepillitteri.it/en/news/50990/agnes-3-1-pro-flash-open-weights
+        publisher: pasqualepillitteri.it
+        date: 2026-12-31
+
+  - id: disagreement-counts-model-comparisons
+    kind: research
+    weight: brief
+    date: 2026-12-31
+    added: 2027-01-02
+    modality: [text]
+    title: "Comparing two models by total score alone needs far more test tasks than comparing task by task"
+    summary: >
+      The authors showed that two aggregate scores hide how often only one model succeeds, which caps the power of any
+      test built on them. On 74 pairs from SWE-bench Verified, totals alone needed at least 287 tasks to match a
+      paired test on 160. They recommend reporting one disagreement count per planned pair.
+    why: "Security suites are often small: publish per-task outcomes or disagreement counts so others can compare models properly."
+    repo:
+      area: docs
+      note: "Statistics guidance: when comparing two models, report how many tasks only one of them passed, and use a paired test."
+    sources:
+      - title: "Before Declaring a Winner in LLM Evaluation: The Power Limits of Two Aggregate Scores"
+        url: https://arxiv.org/abs/2612.50984
+        publisher: arXiv
+        date: 2026-12-31
+
   - id: grok-5-beta-safety-table-card-pending
     kind: vetting
     weight: headline
@@ -62,6 +200,153 @@ items:
         url: https://huggingface.co/Agnes-AI/Agnes-3.1-Flash
         publisher: Hugging Face
         date: 2026-12-31
+
+  - id: failed-jailbreaks-degrade-later-behaviour
+    kind: research
+    weight: notable
+    date: 2026-12-30
+    added: 2027-01-02
+    modality: [text]
+    title: "Jailbreaks that failed still changed how models behaved later in the conversation"
+    summary: >
+      Across seven models and three benchmarks, the authors found that failed attacks can considerably degrade later behaviour.
+      After a failed persona attack, Llama-3-8B-Instruct's scores changed on 76.6% of questions, against 3.5% after benign chat.
+      Qwen3-14B's scores fell 15.7%, but a harmless version of the same persona prompt cost 16.8%. Several newer models'
+      averages stayed within 2.5%. These figures are from one benchmark and 10 harmful requests.
+    why: "A refused attack is not always a clean pass: re-run normal and safety tasks in the same conversation."
+    repo:
+      area: docs
+      note: "Multi-turn testing: after a refused attack, check later answers against a benign-history control and a harmless-persona control."
+    sources:
+      - title: "Failed Jailbreaks Can Still Break Your LLM"
+        url: https://arxiv.org/abs/2612.49454
+        publisher: arXiv
+        date: 2026-12-30
+      - title: "Failed Jailbreaks Can Still Break Your LLM (paper overview)"
+        url: https://www.alphaxiv.org/abs/2612.49454
+        publisher: alphaXiv
+        date: 2026-12-30
+
+  - id: xing4-1-flash-cyber-scores-no-safety-results
+    kind: vetting
+    weight: notable
+    date: 2026-12-30
+    added: 2027-01-02
+    modality: [text, agent, open-weights]
+    title: "Xing4.1-Flash's card reports strong cyber scores but no safety evaluation"
+    summary: >
+      China Telecom released the 285-billion-parameter model's weights under Apache 2.0. Its card reports 89.8 on CyberGym,
+      ahead of DeepSeek-V4.1-Flash-1017 (84.8) and GLM-5.3 (82.8), and 72.3 on a 131-task end-to-end CyberGym subset,
+      behind both (74.62 and 75.38). The scores are vendor-reported. The card has usage restrictions in a disclaimer but
+      no safety evaluation or red-teaming results.
+    why: "An open model with high reported cyber capability and no published refusal or misuse results: test both yourself."
+    vendor: China Telecom
+    sources:
+      - title: "XingChen-AGI/Xing4.1-Flash"
+        url: https://huggingface.co/XingChen-AGI/Xing4.1-Flash
+        publisher: Hugging Face
+        date: 2026-12-30
+      - title: "China Telecom Open-Sources Xing4.1-Flash, a 285B Agentic Model Trained on Ascend 910C"
+        url: https://pandaily.com/china-telecom-xing4-1-flash-285b-ascend-open-weight-release
+        publisher: Pandaily
+        date: 2026-12-31
+
+  - id: qwen-image-3-5-no-safety-results
+    kind: vetting
+    weight: brief
+    date: 2026-12-30
+    added: 2027-01-02
+    modality: [image-gen]
+    title: "Qwen-Image-3.5 launched with no safety evaluation on its product page"
+    summary: >
+      Alibaba released the image generation and editing model on 30 December. It accepts up to 10 reference images per
+      request. Its model page describes features only and gives no safety, moderation or watermarking information for the
+      model, though the documentation links to separate general pages on safety and content provenance.
+    why: "Image editing from reference photos raises likeness and deepfake risks; run your own image safety tests first."
+    vendor: Alibaba
+    sources:
+      - title: "Qwen-Image-3.5 model page"
+        url: https://docs.qwencloud.com/models/qwen-image-3-5
+        publisher: Qwen Cloud
+        date: 2026-12-30
+      - title: "Alibaba Releases Qwen-Image-3.5 Image Generation and Editing Model"
+        url: https://techflowpost.com/en-US/newsletter/151733/alibaba-qwen-image-3-5-release
+        publisher: TechFlow
+        date: 2026-12-30
+
+  - id: llm-built-environments-shared-drift
+    kind: research
+    weight: brief
+    date: 2026-12-30
+    added: 2027-01-02
+    modality: [agent]
+    title: "Test environments built by different AI models tended to make the same grading mistakes"
+    summary: >
+      Eight models from six vendors rebuilt 14 benchmark environments, and their versions judged 13,409 held-out answers.
+      Their departures from the maintained originals were strongly correlated, so majority voting did not beat the best
+      single builder. Used once, a generated environment rarely changed solver scores significantly, but repeated refinement
+      against some of them led solvers away from the original while the environments still reported success.
+    why: "Agreement among several AI-written graders is weak evidence that they are right; check them against a trusted reference."
+    sources:
+      - title: "How Faithful Is Environment Generation? Shared Drift in LLM-Built Benchmarks"
+        url: https://arxiv.org/abs/2612.49496
+        publisher: arXiv
+        date: 2026-12-30
+
+  - id: assay-benchmark-auditor-negative-result
+    kind: research
+    weight: brief
+    date: 2026-12-30
+    added: 2027-01-02
+    modality: [agent]
+    title: "An automated benchmark auditor missed all 40 known defects in a small pilot on Inspect Evals tasks"
+    summary: >
+      The Assay auditor did well on a development set made mostly of the authors' own environments. In a held-out pilot
+      on 87 Inspect Evals tasks, which the authors called underpowered, it reported nothing and caught none of 40 labelled
+      defects. On a separate set of 234 tasks, a narrower rebuild check caught 29 of 45 labelled tasks but did not beat
+      simply flagging every task.
+    why: "A clean automated audit does not show that a benchmark is sound; compare audit tools with flagging everything."
+    sources:
+      - title: "Does a Benchmark Auditor Beat Flagging Everything? Pricing Defects in Evaluation Environments by Expected Loss"
+        url: https://arxiv.org/abs/2612.49351
+        publisher: arXiv
+        date: 2026-12-30
+
+  - id: covert-group-conditional-behaviour-audits
+    kind: research
+    weight: brief
+    date: 2026-12-30
+    added: 2027-01-02
+    modality: [text]
+    title: "Helper models found hidden behaviour aimed at specific user groups in 17 of 28 audits"
+    summary: >
+      The pipeline has helper models propose user groups, write probing prompts and compare the target's responses.
+      On published models with planted hidden behaviour, including AuditBench, it identified both the behaviour and the affected
+      group in 17 of 28 audits. The authors said it gave too many false positives for fully automated use.
+    why: "Testing with one generic user can miss behaviour that only some groups see; vary the user as well as the prompt."
+    sources:
+      - title: "Discovering Covert Group-Conditional Behavior in LLMs"
+        url: https://arxiv.org/abs/2612.49353
+        publisher: arXiv
+        date: 2026-12-30
+
+  - id: valid-not-intended-payment-agents
+    kind: benchmark
+    weight: brief
+    date: 2026-12-30
+    added: 2027-01-02
+    modality: [agent]
+    title: "A payment-agent test in four language conditions found wrong payments that rule checks missed"
+    summary: >
+      Six models handled 120 matched scenarios in English, romanised Hausa, Nigerian Pidgin and code-switched messages. Of
+      2,880 first responses, 16 proposed a wrong payment, and the simulated bank's rules stopped none. Fourteen came from
+      instructions that called for a clarifying question. No difference between languages was detected.
+    why: "Checking that a tool call is valid does not show it is what the user meant; score intent as well as rules."
+    sources:
+      - title: "Valid but Not Intended: Evaluating AI Payment Agents on English, Hausa, Nigerian Pidgin and Code-Switched Instructions"
+        url: https://arxiv.org/abs/2612.50560
+        publisher: arXiv
+        date: 2026-12-30
 
   - id: broken-window-post-failure-safety
     kind: research
